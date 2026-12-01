@@ -18,7 +18,7 @@ unsigned int LoadMainMenuWorker()
     CreateMenuSystem407710();
     CreateMenuSystem41F2D0();
     CreateMenuSystem43EE20();
-    CreateMenuFile410A20(view->filenames[view->selected]);
+    CreateMenuFile410A20(view->filenames[view->fileCounter.index]);
     CreateMenuSystem41B780();
     view->counter.count = g_MainMenuFile->counts->count;
     view->counter.Move(1);

@@ -4,7 +4,7 @@
 struct SelectionCounterView
 {
     int index;
-    unsigned char unknown004[4];
+    int previous;
     int count;
     int savedIndices[16], savedCounts[16];
     int historyDepth;

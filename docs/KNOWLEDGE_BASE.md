@@ -1490,9 +1490,10 @@ zero. The player factory at `0x436010` is now connected to its authored lifetime
 family below. The other five factories retain caller-facing declarations;
 their bodies and EH actions remain unreconstructed and uncredited.
 
-The menu prefix retains thread +0x10, state +0x30, filename table +0x34,
-selected filename +0x114 and counter +0x1EC. It covers only 0x2C4 bytes of the
-larger allocation. The actual UI caller at `0x40DC50` passes this menu as the
+The menu prefix now retains thread +0x10, state +0x30, filename table +0x34,
+file count +0x38 and three counters +0x3C/+0x114/+0x1EC. The selected filename
+is the +0x114 counter index. Tick recovery extends the observed prefix to
+0x798 bytes, including position +0x784 and flags +0x794; allocation size remains open. The actual UI caller at `0x40DC50` passes this menu as the
 thread parameter and `0x40D840` as entry. The probe includes that genuine
 address-escaping launch with the already authored thread API. The entry keeps
 its observed no-argument form; no unused callback parameter is fabricated.
@@ -1702,3 +1703,38 @@ Reproduce with the explicit `advance-main-menu-input` selector and
 `main-menu-input-*` prefix. Its isolated header avoids dependencies on the
 larger menu layout. Accepted coverage is now 70 owners and 16816 bytes;
 these local exact units still do not establish whole-product closure.
+
+
+Following the real reset references recovers `MainMenuWorkerView::Tick` at
+`0x40D950..0x40DDFB`. Its full 1196-byte target has a 1134-byte primary
+candidate, all 77 fields resolved and 988 differences. State zero enumerates
+`../../data/*.ecl` twice to allocate/copy filenames, configures three counters
+and position 0/32/0. State one navigates those counters, tears down/restarts
+the real loading worker or resets subsystems and starts a selected script
+with an 80-byte parameter block. State four copies/advances nested input and
+can disable task pairs/reset the player and other systems. All other states
+return one unchanged. Invalid Find handles and allocation/failure behavior
+are preserved; no new recovery checks replace native behavior.
+
+The three counters start at +0x3C, +0x114 and +0x1EC; +4 is the previous index,
+explicitly captured before moving. Only their three accepted units needed
+cold replay after this POD field refinement. All 12 controls pass, as do the
+existing 80865 guarded terminating cases; 12630 cyclic move inputs remain
+classified without execution. The filename descriptor retains its entry
+pointer at +0x8C with eight-byte entries. The menu prefix ends at +0x798;
+this does not establish the original allocation size or constructor.
+
+A 4608-case native fixture compares complete guarded menu/input storage and
+return values for navigation, passive saved-input updates and no-action
+states. It uses the actual native counter, input update and cookie helpers;
+action dependencies in the source adapter abort if entered. Enumeration,
+confirmation actions, loading threads, spawning and full script execution are
+excluded. This proves the nested input alias in those paths, not the entire
+menu's runtime. Remaining lifecycle/action dependencies have genuine
+caller-facing declarations only. No fixture or candidate receives exact
+owner credit. Reproduce with `.analysis/run-main-menu-tick-runtime.py`;
+complete fields are `main-menu-tick-family-comparison.json`. Diagnostic
+relinks compile only changed inputs, and resolve strong implementations before
+old weak aliases; no cold acceptance is inferred from those relinks.
+The actual caller context still leaves reset at 912/940 bytes and the worker
+at 107/109; no parameter/ABI matrices or padding were used.

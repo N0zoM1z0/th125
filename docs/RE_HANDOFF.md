@@ -19,6 +19,14 @@ below; new candidates have no exact credit.
   `config/matches.csv` is the exact ledger; [PROGRESS.md](PROGRESS.md) is generated.
   Existing accepted producer recipes remain unchanged; new task/thread recipes
   have independent cold receipts.
+- Main menu Tick `0x40D950` is now authored as all 1196 target bytes:
+  primary candidate 1134, all 77 fields resolved, 988 differences. Its two
+  actual player-reset calls are connected to the real reset graph. The
+  4608-case guarded native fixture covers navigation, no-action states and
+  saved-input updates; file enumeration and confirmation/thread/spawn paths
+  remain untested. Three menu counters at +0x3C/+0x114/+0x1EC are explicit,
+  and their +4 previous-index field is typed. Only the three affected counter
+  units needed cold replay; 12 controls and 80865 terminating cases pass.
 - Menu input update at `0x40E170` is exact: all 146 bytes including the
   three-byte internal alignment, with no address fields. Targeted cold replay
   and four controls pass, as do 22032 full guarded native cases. It updates
@@ -235,6 +243,7 @@ fresh full owners and all fields before making any acceptance claim.
 | Task list clear / locked removal / shutdown | `0x461AF0/0x461BF0/0x461B60` | 106/76/43 / 104/76/43 | All fields resolved; 40/2/4 byte differences in current support context; bounded native evidence |
 | Task creation/registration wrappers | `0x461CE0/0x461D00/0x461D20/0x461D40` | 31 each / 82/82/90/90 | Current compiler inlines the factory; no exact credit |
 | Menu loading worker | `0x43F7F0` | 277 / 275 | All ten fields resolved; 65 differing bytes; frame 0x108 versus 0x104 and constructor/counter scheduling |
+| Main menu Tick | `0x40D950` | 1196 / 1134 | All 77 fields resolved; 988 differences; 4608 bounded native navigation/passive cases |
 | Primary menu loading worker | `0x40D850` | 109 / 107 | All ten fields resolved; missing entry/exit push/pop ECX; actual escaping thread context did not resolve it |
 | Player reset / ID retirement | `0x43ABA0/0x460C90` | 940/66 / 912/64 | All 19/two fields resolved; 890/48 differences; 3600 guarded reset cases; private ABI/layout remain open |
 | Player initialization | `0x435CA0` | 357 / 363 | All 18 fields resolved; 343 differences; private call/branch layout |
@@ -302,6 +311,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Document contents destruction | Official `--unit destroy-animation-document-contents` replay; `build-animation-document-destroy.py` | `check-animation-document-destroy.py`, `animation-document-destroy-cold-acceptance.log`, `animation-document-destroy-oracle-controls.log` |
 | Ordinary log append | Official `--unit append-log-buffer` replay; `build-log-buffer.py` | `check-log-buffer.py`, `log-buffer-cold-acceptance.log`, `log-buffer-oracle-controls.log` |
 | Document VM marking | Official `--unit mark-animation-document-vms` replay; `build-animation-document-marks.py` | `check-animation-document-marks.py`, `animation-document-marks-cold-acceptance.log`, `animation-document-marks-oracle-controls.log`, `animation-document-marks-runtime-proof.json` |
+| Main menu Tick | `build-main-menu-tick.py`; `relink-main-menu-tick.py` is diagnostic | `check-main-menu-tick.py`, `main-menu-tick-family-comparison.json`, `main-menu-tick-runtime-proof.json`; runtime builder `run-main-menu-tick-runtime.py` |
 | Menu input update | Official `--unit advance-main-menu-input` replay; `build-main-menu-input.py` | `check-main-menu-input.py`, `main-menu-input-cold-acceptance.log`, `main-menu-input-oracle-controls.log`, `main-menu-input-runtime-proof.json` |
 | Player reset | `build-player-reset.py` (`/Ob1`); `relink-player-reset.py` is diagnostic only | `check-player-reset.py`, `player-reset-family-comparison.json`, `player-reset-runtime-proof.json`, `player-reset-layout-cold-acceptance.log`; runtime builder `run-player-reset-runtime.py` |
 | Player lifetime / resource candidates | `build-player-initialize.py`; real-menu `build-main-menu-worker.py` | `check-player-lifecycle.py`, `check-player-lifecycle-eh.py` (default `PlayerInitialize`, or `--build-name MainMenuWorker`); `player-initialize-family-comparison.json`, `player-initialize-family-eh-comparison.json`, `player-resource-data-comparison.json` |
