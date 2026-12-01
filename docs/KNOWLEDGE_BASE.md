@@ -770,13 +770,13 @@ ID and reloads the counter for the output, retaining possible alias effects.
 
 All five extents, local branches, returns and following INT3 gaps were reviewed
 against the pinned target. No switch tables or EH actions occur in these
-owners. The cold creation graph currently emits 392/116/93/116/93 bytes.
+owners. The cold creation graph currently emits 396/116/93/116/93 bytes.
 All 18 creation fields and each registration's one global field resolve;
-the complete comparisons fail (163/47/77/47/77 differing or missing bytes).
+the complete comparisons fail (136/47/77/47/77 differing or missing bytes).
 No owner is exact. Prepend loses the target's redundant next-node check;
-counter update and private register choices also differ. The allocator and
-VM reset remain ordinary unresolved declarations in this diagnostic link,
-not reconstructed callees or runnable code.
+counter update and private register choices also differ. The allocator remains
+an ordinary unresolved declaration in this diagnostic link, not a reconstructed
+callee or runnable code.
 
 `AnimationVmInitialize.cpp` supplies the real initializers at `0x453A50` and
 `0x453B60` (270/298 complete bytes, five fields each). Invalid script pointers
@@ -788,10 +788,10 @@ input into origin +0x42C before execution and retains script-written scale.
 Both update manager +0xA0 and transition flags2 mode 0x80 to 0x40 only when
 that mode remains after execution. The common setup is explicitly inlined
 because the target contains it within both complete owners, with no helper
-call. Their cold candidates are 253/282 bytes with all five fields resolved
-but 252/280 differing or missing bytes. Frames and private calls remain open.
+call. Their cold candidates are 257/286 bytes with all five fields resolved
+but 242/279 differing or missing bytes. Frames and private calls remain open.
 
-The expanded graph reproduces creation's first 205 bytes, including all
+The expanded graph reproduces creation's first 234 bytes, including all
 position paths, after resolving its address fields; the full owner still
 fails. Do not truncate the comparison at this prefix. Initializer argument
 forwarding, registration and the lock epilogue remain different. Fresh
@@ -799,9 +799,32 @@ read-only recovery confirms reset `0x402F50` preserves layer and position
 across clearing the VM; its 342-byte body and constructor hypothesis are
 retained in `.analysis/animation-vm-reset.c` and `owner-00402f50.asm`.
 
+`AnimationVmReset.cpp` now authors that full reset owner. It restores six
+unit-valued float fields, an identity matrix at +0x304, the +0x3C4 sentinel,
+low flags word, script timer, ten duration fields and both embedded nodes.
+Opaque regions remain opaque; the duration names and other unreviewed field
+meanings remain provisional. The candidate is also 342 bytes with its one
+memset field resolved, but differs at 141 positions. Its source is a support
+TU in this diagnostic graph, so acceptance additionally needs an independent
+primary-TU cold context.
+
+The isolated VC9 runtime fixture passed 1536 complete guarded-buffer comparisons
+against the unchanged original reset and its reviewed scalar memset path.
+It covers eight initial patterns, six layers, eight coordinate bit patterns
+(including signed zero, infinities and NaNs) and four word-aligned positions.
+Both implementations operate on the same fixture address in successive runs,
+so self-pointers compare without normalization. The original image is mapped
+read-only; its memset dispatch flag is supplied in harness-owned zero-filled
+storage. Preferred-base and allocation attempts stopped at layout checks
+before target execution. No imports, alternate CRT path or game entry point
+execute from the target. Reproduce with
+`.analysis/run-animation-vm-reset-runtime.py`; hashes and output are in
+`.analysis/animation-vm-reset-runtime-proof.json`. This is bounded behavior
+evidence, not byte equality or whole-game execution.
+
 Reproduce with `.analysis/build-animation-creation.py` and
 `.analysis/check-animation-creation.py`. Full contracts and comparison output
 are `.analysis/animation-creation-target-units.json` and
 `.analysis/animation-creation-comparison.json`; read-only decompiler evidence
-is `.analysis/document-animation-graph.c`. These seven candidates do not intersect any
+is `.analysis/document-animation-graph.c`. These eight candidates do not intersect any
 accepted recipe, so no unrelated exact units were replayed.

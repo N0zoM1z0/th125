@@ -73,3 +73,4 @@ address,span_end,state,evidence
 0x004605D0,0x00460645,reviewed,PrependSecondaryAnimation complete 118-byte body; all branches and following INT3 gap reviewed
 0x00453A50,0x00453B5D,reviewed,InitializeDocumentAnimation complete 270-byte body; both returns and all branches reviewed
 0x00453B60,0x00453C89,reviewed,InitializePositionedDocumentAnimation complete 298-byte body; both returns and all branches reviewed
+0x00402F50,0x004030A5,reviewed,ResetCreatedAnimationVm complete 342-byte body; sole call and return plus following INT3 gap reviewed
