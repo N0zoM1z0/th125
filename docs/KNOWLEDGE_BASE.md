@@ -748,3 +748,40 @@ entry point was exercised by this test. Accepted lifecycle logs are
 `.analysis/text-resource-cold-acceptance.log` and
 `.analysis/text-resource-oracle-controls.log`; the data check is
 `.analysis/text-surface-data-comparison.json`.
+
+## Document animation creation frontier
+
+`AnimationCreation.cpp` authors the complete 386-byte owner at `0x4607A0`.
+It locks runtime section nine, increments document +0x130, allocates a VM,
+conditionally assigns layer +0x20, sets flags2 bit one and assigns position
+at +0x438. Flag one adds double-precision offsets 128 then 192 to x and 16
+to y. A missing position is zeroed only when flag eight is clear; the other
+paths retain the target's unchecked pointer use. Flag eight selects the
+positioned initializer. Flags two/four select prepend/secondary registration;
+secondary creation clears flags2 bits six/seven after registration.
+
+`AnimationVmRegistration.cpp` authors all four complete list owners at
+`0x460450/0x4604D0/0x460550/0x4605D0` (123/118/123/118 bytes). The embedded
+node is at VM +4, with next/previous at +8/+C. Manager head/tail pairs are
++0x88D6C0/+0x88D6C4 and +0x88D6C8/+0x88D6CC; the ID counter is +0x89730C.
+These are separate partial views; the VM allocator's full 0x4BC-byte layout
+and manager ownership remain open. Registration skips ID zero, stores the VM
+ID and reloads the counter for the output, retaining possible alias effects.
+
+All five extents, local branches, returns and following INT3 gaps were reviewed
+against the pinned target. No switch tables or EH actions occur in these
+owners. The cold creation graph currently emits 390/116/93/116/93 bytes.
+All 18 creation fields and each registration's one global field resolve;
+the complete comparisons fail (366/47/77/47/77 differing or missing bytes).
+No owner is exact. Prepend loses the target's redundant next-node check;
+counter update and private register choices also differ. The allocator and
+both initializers are ordinary unresolved declarations in this diagnostic
+link, not reconstructed callees or runnable code. Their Ghidra hypotheses
+are retained for continuing the real source graph.
+
+Reproduce with `.analysis/build-animation-creation.py` and
+`.analysis/check-animation-creation.py`. Full contracts and comparison output
+are `.analysis/animation-creation-target-units.json` and
+`.analysis/animation-creation-comparison.json`; read-only decompiler evidence
+is `.analysis/document-animation-graph.c`. This source does not intersect any
+accepted recipe, so no unrelated exact units were replayed.

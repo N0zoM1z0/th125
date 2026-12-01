@@ -1,9 +1,9 @@
 # TH125 handoff
 
-This is a handoff checkpoint. The operator cleared the reconstruction goal and
-requested cleanup; no reconstruction process is left running. Resume feature
-work only under the next assignment. Commit prefix remains `gpt-6.1-sol: `;
-do not push. REA is prohibited. Use local scripts/Ghidra and the pinned target.
+Reconstruction resumed under the operator's renewed assignment. Commit prefix
+remains `gpt-6.1-sol: `; do not push. REA is prohibited. Use local scripts/Ghidra
+and the pinned target. The accepted ledger remains at the verified baseline
+below; new candidates have no exact credit.
 
 ## Verified state
 
@@ -71,6 +71,8 @@ fresh full owners and all fields before making any acceptance claim.
 | Capture / edge repair | `0x433A50` / `0x43E2C0` | 350 / 351; 809 / 863 | Frame and data-flow differences |
 | Replay encoder | `0x44ADD0` | 795 / 793 | Cursor/match-length lifetimes |
 | ANM transparent pixels | `0x45E050` | 1866 / nonexact | Frame/helper lifetimes; includes both tables |
+| Document animation creation | `0x4607A0` | 386 / 390 | All 18 fields resolved; private callee graph remains open |
+| Active/secondary registration | `0x460450/0x4604D0/0x460550/0x4605D0` | 123/118/123/118 / 116/93/116/93 | Counter update and list/register scheduling |
 
 The text family and preview were rebuilt against the current source for this
 handoff. Older photo/worker sizes are retained diagnostic observations; their
@@ -109,6 +111,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Photo save / capture | Official storage replay; `build-photo-pixel-readback.py` | `check-best-shot-save.py`, `check-photo-readback.py` |
 | Encoder | `build-replay-compression-encoder.py` | `compare-replay-encoder.py`, `compare-replay-encoder-instructions.py` |
 | ANM pixel repair | `build-animation-pixels.py` | Target extent/binding records; findings in knowledge base |
+| Document animation creation | `build-animation-creation.py` | `check-animation-creation.py`, `animation-creation-comparison.json` |
 
 `decompile-scene-asset-worker.py` and `decompile-centered-text.py` recover the
 omitted functions in memory without saving analyzer changes. Target decompiles,

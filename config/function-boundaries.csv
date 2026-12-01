@@ -66,3 +66,8 @@ address,span_end,state,evidence
 0x0044BF90,0x0044BFF8,reviewed,ReleaseTextSurface complete native body; all branches and returns reviewed
 0x0044C020,0x0044C1AB,reviewed,CreateTextSurface complete native body; all branches and returns reviewed
 0x0044CEB0,0x0044D009,reviewed,InitializeTextResources complete native body; all branches and returns reviewed
+0x004607A0,0x00460921,reviewed,CreateDocumentAnimation complete 386-byte body; all branches and following INT3 gap reviewed
+0x00460450,0x004604CA,reviewed,AppendActiveAnimation complete 123-byte body; all branches and following INT3 gap reviewed
+0x004604D0,0x00460545,reviewed,PrependActiveAnimation complete 118-byte body; all branches and following INT3 gap reviewed
+0x00460550,0x004605CA,reviewed,AppendSecondaryAnimation complete 123-byte body; all branches and following INT3 gap reviewed
+0x004605D0,0x00460645,reviewed,PrependSecondaryAnimation complete 118-byte body; all branches and following INT3 gap reviewed
