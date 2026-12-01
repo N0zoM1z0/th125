@@ -25,6 +25,11 @@ below; new candidates have no exact credit.
   passes 80865 guarded terminating cases; 12630 cyclic move inputs are
   classified without execution. The menu view now embeds the attested 0xD8
   counter; its worker candidate remains 275/277 bytes with 65 differences.
+- The companion worker at `0x40D850` is now authored as a complete 107-byte
+  candidate against all 109 target bytes. All ten fields resolve; missing
+  entry/exit `push/pop ecx` shifts the other bytes (99 differences). Its actual
+  thread-launch context and embedded thread at +0x10 are retained. The counter
+  support bodies also match in this graph, with no duplicate exact credit.
 - Main worker restart at `0x42A1A0` (127 bytes,
   four fields) and immediate/suspended thread start at `0x464160/0x4641A0`
   (56 bytes, two fields each). All five affected units pass cold replay and
@@ -187,6 +192,7 @@ fresh full owners and all fields before making any acceptance claim.
 | Task list clear / locked removal / shutdown | `0x461AF0/0x461BF0/0x461B60` | 106/76/43 / 104/76/43 | All fields resolved; 40/2/4 byte differences in current support context; bounded native evidence |
 | Task creation/registration wrappers | `0x461CE0/0x461D00/0x461D20/0x461D40` | 31 each / 82/82/90/90 | Current compiler inlines the factory; no exact credit |
 | Menu loading worker | `0x43F7F0` | 277 / 275 | All ten fields resolved; 65 differing bytes; frame 0x108 versus 0x104 and constructor/counter scheduling |
+| Primary menu loading worker | `0x40D850` | 109 / 107 | All ten fields resolved; missing entry/exit push/pop ECX; actual escaping thread context did not resolve it |
 | Active/secondary VM updates | `0x4601E0/0x4602D0` | 228/244 / 223/247 | All 12/11 fields resolved; dynamic stack alignment and call scheduling differ |
 
 Text, preview and older photo/worker sizes are retained diagnostic observations;
@@ -245,6 +251,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Worker / immediate / suspended thread start | Official five-unit replay; `build-runtime-thread-start.py`, `build-runtime-thread-create.py` | `check-runtime-thread-start.py`, `check-runtime-thread-create.py`, `runtime-thread-start-cold-acceptance.log`, `runtime-thread-start-oracle-controls.log`, `runtime-thread-start-runtime-proof.json` |
 | Menu loading worker candidate | `build-menu-load-worker.py` | `check-menu-load-worker.py`, `menu-load-worker-comparison.json`, `menu-load-worker.c`, `menu-load-worker-target.asm`, `menu-load-worker-candidate.asm` |
 | Selection counter | Official three-unit replay; `build-selection-counter.py`, `run-selection-counter-runtime.py` | `check-selection-counter.py`, `selection-counter-cold-acceptance.log`, `selection-counter-oracle-controls.log`, `selection-counter-runtime-proof.json`; 80865 terminating cases |
+| Primary menu worker candidate | `build-main-menu-worker.py` | `check-main-menu-worker.py`, `main-menu-worker-comparison.json`, `main-menu-worker.c`, `main-menu-worker-decompile.log` |
 
 `decompile-scene-asset-worker.py` and `decompile-centered-text.py` recover the
 omitted functions in memory without saving analyzer changes. Target decompiles,

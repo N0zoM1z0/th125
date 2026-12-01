@@ -1477,3 +1477,43 @@ cold/control logs use the same prefix. The accepted recipe has an isolated
 counter input closure. Future counter changes replay `save-selection-counter`,
 `restore-selection-counter` and `move-selection-counter`, and rebuild the
 dependent menu candidate when relevant.
+
+## Primary menu resource-loading worker
+
+`MainMenuWorker.cpp` authors the complete worker at `0x40D850` and no-argument
+entry at `0x40D840`. It captures global menu `0x4B6784`, calls four factories,
+passes the selected filename to factory `0x410A20`, then calls `0x41B780`.
+Factory return values are ignored. It reads the current file global
+`0x4B678C`, follows its +0x9C count-descriptor pointer, copies descriptor +8
+into the menu counter, moves by one then minus one, sets state one and returns
+zero. Factories only have observed caller-facing declarations; their bodies,
+constructor layouts and EH actions remain unreconstructed and uncredited.
+
+The menu prefix retains thread +0x10, state +0x30, filename table +0x34,
+selected filename +0x114 and counter +0x1EC. It covers only 0x2C4 bytes of the
+larger allocation. The actual UI caller at `0x40DC50` passes this menu as the
+thread parameter and `0x40D840` as entry. The probe includes that genuine
+address-escaping launch with the already authored thread API. The entry keeps
+its observed no-argument form; no unused callback parameter is fabricated.
+
+Complete primary comparison covers target 109 bytes versus source 107, with
+all ten fields resolved. The native entry/exit has an extra `push/pop ecx`
+pair; remaining instructions agree after accounting for that offset shift.
+This produces 99 raw differing/missing bytes. The entry wrapper is 10 versus
+8 bytes. Adding the actual escaping launch did not change those observations.
+No reserve slot, register constraint or synthetic ABI was introduced. Native
+callee-stack requirements remain a lead, not a proven cause or fix.
+
+All three counter support bodies match their 61/48/121 bytes in this caller
+graph, without extra credit. The six factory allocation/initialization paths
+are not executed by a runtime fixture. Full original resource loading and
+worker runtime remain unverified; code-only diagnostic images are not runnable.
+
+Reproduce with `.analysis/build-main-menu-worker.py` and
+`.analysis/check-main-menu-worker.py`; complete fields/results are
+`.analysis/main-menu-worker-units.json` and `.analysis/main-menu-worker-comparison.json`.
+Read-only Ghidra also inspects the factory caller interfaces in
+`.analysis/main-menu-worker.c`. The direct-probe comparison is retained before
+the genuine launch context was added. No accepted producer input changed,
+so no additional cold replay is needed. Follow real factory implementations
+and their unwind actions next; do not insert frame padding or repeat ABI matrices.

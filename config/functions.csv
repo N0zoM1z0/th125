@@ -127,8 +127,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0040D410,207,0x0040D4DE,FUN_0040d410,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040D4E0,45,0x0040D50C,FUN_0040d4e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040D680,437,0x0040D834,FUN_0040d680,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0040D840,10,0x0040D849,manual_0040d840,ThreadEntry_0040d840,runtime-thread,unclassified,0.00,,,false,,Complete target instructions and all returns plus following gap recovered in read-only Ghidra,,Nominal class/callback ABI remains provisional; no source owner or exact credit
-0x0040D850,109,0x0040D8BC,FUN_0040d850,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0040D840,10,0x0040D849,manual_0040d840,MainMenuLoadThreadEntry,menu-load,candidate,0.00,,,false,src/MainMenuWorker.cpp,Complete source entry and actual address-escaping thread-launch context authored,,Eight-byte candidate versus ten target bytes; push/pop ECX differs; no exact credit
+0x0040D850,109,0x0040D8BC,FUN_0040d850,LoadMainMenuWorker,menu-load,candidate,0.00,,,false,src/MainMenuWorker.cpp,Complete 109-byte body and sole return/following gap recovered in read-only Ghidra,,107-byte complete primary candidate; all ten fields resolved; missing push/pop ECX pair shifts remaining bytes; 99 differing bytes; factory implementations and runtime unverified
 0x0040D950,1196,0x0040DDFB,FUN_0040d950,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040DE00,809,0x0040E128,FUN_0040de00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040E150,10,0x0040E159,FUN_0040e150,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
