@@ -87,7 +87,7 @@ fresh full owners and all fields before making any acceptance claim.
 | Document animation creation | `0x4607A0` | 386 / 390 | All 18 fields resolved; first 234 bytes agree; remaining owner differs |
 | Active/secondary registration | `0x460450/0x4604D0/0x460550/0x4605D0` | 123/118/123/118 / 116/93/116/93 | Counter update and list/register scheduling |
 | Normal/positioned VM initialization | `0x453A50/0x453B60` | 270/298 / 257/286 | All five fields each resolved; frames and private calls differ |
-| VM pool allocation | `0x461570` | 200 / 185 | Six versus five fields; mixed normal/LTCG context; heap reset merging remains |
+| VM pool allocation | `0x461570` | 200 / 190 | All six fields resolved; object-pointer lifetimes; 90 native free-slot cases pass |
 
 The text family and preview were rebuilt against the current source for this
 handoff. Older photo/worker sizes are retained diagnostic observations; their
@@ -129,6 +129,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Document animation creation | `build-animation-creation.py` | `check-animation-creation.py`, `animation-creation-comparison.json` |
 | Accepted VM reset | Official `--unit reset-animation-vm` replay | `animation-vm-reset-cold-acceptance.log`, `animation-vm-reset-oracle-controls.log` |
 | VM reset/constructor behavior | `run-animation-vm-reset-runtime.py` | `animation-vm-reset-runtime-proof.json`, 3072 guarded cases |
+| VM pool behavior | `run-animation-vm-pool-runtime.py` | `animation-vm-pool-runtime-proof.json`, 90 guarded free-slot cases; heap excluded |
 
 `decompile-scene-asset-worker.py` and `decompile-centered-text.py` recover the
 omitted functions in memory without saving analyzer changes. Target decompiles,

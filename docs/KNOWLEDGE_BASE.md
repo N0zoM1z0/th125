@@ -834,10 +834,25 @@ occupancy bytes and signed cursor are at +0x4BC0BC/+0x4BD0BC. A free first
 slot is marked without reset. Otherwise it advances modulo 4096 and either
 resets/marks the second slot or constructs a heap VM and resets it. The final
 cursor advance occurs on every path. The heap-null path still calls reset
-with null, matching the unchecked original. The current mixed-context candidate is 185 bytes
-with five resolved fields versus target six: it merges the two heap reset
-calls and differs in branch/prologue scheduling. All 200 bytes, local branches
-and following INT3 gap were reviewed. Pool/heap runtime behavior is not tested.
+with null, matching the unchecked original. Expressing both occupied-slot
+branches positively recovers the target's branch order and three separate
+reset calls. The current mixed-context candidate is 190 bytes with all six
+fields resolved, against target 200/6; its complete comparison still fails at
+183 differing or missing bytes. The remaining length gap corresponds to the
+target retaining the VM in EBP while using ESI for reset, including prologue
+and null-path moves. All 200 bytes, local branches and following INT3 gap were
+reviewed. The accepted reset was cold-replayed after this support source changed.
+
+A separate native fixture passes 90 complete guarded-pool comparisons of the
+first/second free-slot paths, including returned pointers and every byte of
+the 0x4BD0C0-byte pool view plus guards. It covers three initial patterns,
+cursors 0/1/17/4094/4095, three layers and both free-slot positions. The source
+and original operate on the same pool address in successive runs; pointer
+fields are not normalized. Target manager and scalar-memset dispatch globals
+reside in fixture-owned storage. The first-two-slot precondition excludes heap
+allocation, construction, target imports and game entry. Heap-path behavior
+remains untested. Reproduce with `.analysis/run-animation-vm-pool-runtime.py`;
+source/artifact hashes and output are `.analysis/animation-vm-pool-runtime-proof.json`.
 
 ## Exact VM constructor and reset
 

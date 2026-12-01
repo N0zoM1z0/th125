@@ -17,22 +17,22 @@ CreatedAnimationVmView *AllocateAnimationVm()
     AnimationVmPoolView *pool = reinterpret_cast<AnimationVmPoolView *>(g_AnimationManager);
     int index = pool->cursor;
     CreatedAnimationVmView *vm = &pool->slots[index];
-    if (!pool->occupied[index]) pool->occupied[index] = 1;
-    else
+    if (pool->occupied[index])
     {
         pool->cursor = (pool->cursor + 1) % 4096;
         vm = &pool->slots[pool->cursor];
-        if (!pool->occupied[pool->cursor])
-        {
-            ResetCreatedAnimationVm(vm);
-            pool->occupied[pool->cursor] = 1;
-        }
-        else
+        if (pool->occupied[pool->cursor])
         {
             vm = new CreatedAnimationVmView;
             ResetCreatedAnimationVm(vm);
         }
+        else
+        {
+            ResetCreatedAnimationVm(vm);
+            pool->occupied[pool->cursor] = 1;
+        }
     }
+    else pool->occupied[index] = 1;
     pool->cursor = (pool->cursor + 1) % 4096;
     return vm;
 }
