@@ -22,11 +22,25 @@ below; new candidates have no exact credit.
 - Message fade-out/fade-in ticks `0x450C50/0x451160` are exact across all
   93/130 bytes and four/five fields. Shared random generation `0x463880` is
   independently exact: 153 bytes, eight fields. Only these three new selectors
-  needed cold replay; 24 controls pass. The four authored ticks pass 188496
+  needed cold replay; 24 controls pass. The six authored ticks pass 280368
   guarded cases over three x87 precisions; random generation passes 197376
-  cases including all 65536 seeds and actual locking. Exit-mode and shake
-  ticks remain nonexact. The identical `0x463920` entry is inventoried without
-  source/credit pending its distinct caller/API role.
+  cases including all 65536 seeds and actual locking. The new kind-one shake
+  has a complete 265-byte zero-difference primary diagnostic; official cold
+  acceptance is pending. Exit-mode, pulse and phased shake remain nonexact.
+  The identical `0x463920` entry is inventoried without source/credit pending
+  its distinct caller/API role.
+- Message destruction `0x451C60` removes tick and draw tasks through the real
+  locked manager routine, reloading the manager between removals. Its complete
+  166-byte primary has all 19 fields resolved and four call-register differences.
+  The null-safe 27-byte delete callback agrees diagnostically but is uncredited
+  support. All six ticks pass 280368 guarded cases; the new 2160-case lifetime
+  fixture exercises destructor/delete/current-task dispatch, ownership bits,
+  null/alias/unlisted slots, manager replacement, real recursive Win32 locking
+  and depth wrap. Original CRT normal free paths execute against guarded
+  nonpoisoning fixture storage; actual heap ownership/rendering remain open.
+  Pulse `0x451350` is 181/175 bytes with all five fields resolved, 41 differences.
+  Only the three dependent accepted selectors needed cold replay; all remain
+  exact and 24 oracle controls pass with genuine lifetime support in the graph.
 - Photo save/readback now share GameState character +0x34 and scene index
   +0x54 with player initialization; the two independent scalar declarations
   are removed. Nine affected exact selectors pass cold replay and 56 controls.
@@ -38,9 +52,9 @@ below; new candidates have no exact credit.
   fields resolved, 1162 differences. Factory/replay startup are authored too.
   The 15840-case native fixture covers all kinds, allocation payloads, task
   insertion and replay timer writes; callback identities are canonicalized,
-  and this factory fixture does not execute callbacks. Four actual tick bodies
-  are now linked and separately tested above. No initializer/factory exact
-  credit; the remaining draw/cleanup bodies are declarations only.
+  and this factory fixture does not execute callbacks. All six actual tick
+  bodies and genuine destruction are now linked and separately tested. No initializer/factory exact credit; remaining draw
+  bodies are declarations only.
 - Stage animation initialization `0x406190` is exact: all 246 bytes,
   including four internal alignment bytes, and three fields. Only this new
   unit needed cold replay; eight controls and 1440 guarded native cases pass.
@@ -367,6 +381,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Ordinary log append | Official `--unit append-log-buffer` replay; `build-log-buffer.py` | `check-log-buffer.py`, `log-buffer-cold-acceptance.log`, `log-buffer-oracle-controls.log` |
 | Document VM marking | Official `--unit mark-animation-document-vms` replay; `build-animation-document-marks.py` | `check-animation-document-marks.py`, `animation-document-marks-cold-acceptance.log`, `animation-document-marks-oracle-controls.log`, `animation-document-marks-runtime-proof.json` |
 | Shared photo selection | Nine affected exact selectors; `run-photo-state-alias-runtime.py` | `photo-state-alias-cold-acceptance.log`, `photo-state-alias-oracle-controls.log`, `photo-state-alias-runtime-proof.json`, `photo-state-candidates-comparison.json`, `photo-state-data-comparison.json` |
+| Message lifetime / dispatch | `build-scene-message-lifetime.py`, `run-scene-message-lifetime-runtime.py` | `scene-message-lifetime-comparison.json`, `scene-message-lifetime-runtime-proof.json`; full six-tick primary diagnostic `scene-message-six-ticks-comparison.json`; affected exact replay `scene-message-lifetime-affected-cold.log` |
 | Message ticks / random | Official three-unit replay; `build-scene-message-tick.py`, `run-scene-message-tick-runtime.py` | `check-scene-message-tick.py`, `scene-message-tick-cold-acceptance.log`, `scene-message-tick-oracle-controls.log`, `scene-message-tick-runtime-proof.json`, `random-32-primary-comparison.json`; random recovery `decompile-message-random.py` |
 | Message / replay startup | `build-scene-message.py`, `run-scene-message-runtime.py` | `check-scene-message.py`, `scene-message-comparison.json`, `scene-message-in-scene-comparison.json`, `scene-message-runtime-proof.json`; read-only recovery `decompile-scene-startup.py`, `decompile-scene-message-callbacks.py` |
 | Stage animation initialization | Official `--unit initialize-stage-animations` replay; `build-stage-script.py` | `check-stage-script.py`, `stage-script-cold-acceptance.log`, `stage-script-oracle-controls.log`, `stage-script-runtime-proof.json`; runtime builder `run-stage-script-runtime.py` |

@@ -10,6 +10,7 @@ struct SceneMessageView
     StageTimerView time;
 
     SceneMessageView() { time.flags &= ~1u; }
+    ~SceneMessageView();
 };
 
 void __stdcall InitializeSceneMessage(SceneMessageView *message, int kind,

@@ -1967,3 +1967,48 @@ linked; its 15840 cases still do not execute callbacks. Renderer, cleanup and
 task-dispatch integration remain open. Evidence uses `scene-message-tick-*`
 and `random-32-primary-*`. Exact coverage is now 75 owners, 17524 bytes and
 584 fields; original TU partition and whole-product closure remain unproven.
+
+
+Message lifetime now uses genuine task cleanup. The complete `0x451C60` owner
+is 166 bytes, sole return at `0x451D05`, followed by ten INT3 bytes; no hidden
+EH, table or shared tail. It reads tick +8 and the manager before the first
+lock, then reloads draw +0xC and the manager after tick removal. The natural
+C++ destructor is also 166 bytes, all 19 fields resolved, with four differences
+from the private LTCG call-register assignment to RemoveTask. Do not force
+registers to erase them. The null-safe `0x4516E0` delete callback is 27 bytes
+with both fields resolved and diagnostic zero difference; it remains
+uncredited support. Existing task RemoveTask does not invoke remove callbacks.
+Dispatcher captures next before calling a task, so a return-seven callback can
+remove its own task and message without a subsequent access to that task.
+
+Kind-one `0x451460` is the complete 265-byte shake owner (seven following
+INT3 bytes). It advances time before the duration test, wraps value1-value0,
+rounds multiply/divide/add through three float assignments, and draws both
+camera offsets using shared NextRandom32 modulo three. The complete primary
+Ob2 diagnostic is zero difference with all eleven fields; official cold
+acceptance remains pending. Kind-four `0x451350` is complete at 175 bytes
+(one following INT3), reads the top color byte before abort, fades unsigned
+alpha, decrements the repeat count and resets its timer before continuing.
+Its natural candidate is 181 bytes/five resolved fields/41 differences.
+Neither has EH or local tables. Full Ob2 support can inline the timer into
+kind-six (202/123, ten source/seven target fields, 136 differences); this is a context
+change, not a newly accepted owner or original TU-partition evidence.
+
+The expanded six-tick fixture passes 280368 guarded cases over three x87
+precisions; its 197376 shared-RNG cases still pass. A separate 2160-case
+fixture executes complete original destruction, removal, all six tick bodies
+and the 352-byte dispatcher including its nine jump entries. It compares whole
+guarded message/task/manager/neighbor/controller/runtime/random storage and
+free order, with every ownership combination, null/alias/unlisted slots,
+manager replacement during first free, real recursive Win32 locking and byte
+depth wrap. Original CRT normal free paths use fixture HeapFree bindings.
+Release preserves storage for comparison; this does not prove actual heap
+ownership. Only fixture data cells are rebased, no target code/image is
+changed. Draws, allocation failure and whole-game closure remain excluded.
+Evidence uses `scene-message-lifetime-*` and `scene-message-six-ticks-*`.
+
+The gaps immediately around destruction also contain two separate uncredited
+entries: `0x451700..0x451712` (delete-and-return-pointer, thirteen following
+INT3 bytes) and an isolated RET at `0x451D10` (fifteen following INT3 bytes).
+Their caller/API roles remain unresolved; neither is folded into a neighboring
+owner or implemented for trivial match credit.

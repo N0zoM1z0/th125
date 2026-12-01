@@ -44,6 +44,54 @@ int __fastcall TickSceneMessage2(void *context)
     return 1;
 }
 
+int __fastcall TickSceneMessage1(void *context)
+{
+    SceneMessageView *message = static_cast<SceneMessageView *>(context);
+    if (g_MessageAbortRequested) return 7;
+    AdvanceStageTimer(&message->time);
+    if (message->time.current >= message->duration) return 7;
+    int difference = static_cast<int>(static_cast<unsigned int>(message->value1) - message->value0);
+    float amplitude = difference * message->time.fraction;
+    amplitude = amplitude / message->duration;
+    amplitude = amplitude + message->value0;
+    SceneShakeRuntimeView *shake = reinterpret_cast<SceneShakeRuntimeView *>(&g_MainRuntime);
+    switch (NextRandom32(&g_TextRandomState) % 3)
+    {
+    case 0: shake->x = 0.0f; break;
+    case 1: shake->x = amplitude; break;
+    case 2: shake->x = -amplitude; break;
+    }
+    switch (NextRandom32(&g_TextRandomState) % 3)
+    {
+    case 0: shake->y = 0.0f; break;
+    case 1: shake->y = amplitude; break;
+    case 2: shake->y = -amplitude; break;
+    }
+    return 1;
+}
+
+int __fastcall TickSceneMessage4(void *context)
+{
+    SceneMessageView *message = static_cast<SceneMessageView *>(context);
+    unsigned int alpha = static_cast<unsigned int>(message->value1) >> 24;
+    if (g_MessageAbortRequested) return 7;
+    if (message->time.current < message->duration)
+    {
+        message->value18 = static_cast<int>(alpha - static_cast<unsigned int>(
+            message->time.fraction * alpha / message->duration));
+        if (message->value18 < 0) message->value18 = 0;
+    }
+    else
+    {
+        --message->value0;
+        message->value18 = 0;
+        if (message->value0 <= 0) return 7;
+        SetStageTimer(&message->time, 0);
+    }
+    AdvanceStageTimer(&message->time);
+    return 1;
+}
+
 int __fastcall TickSceneMessage6(void *context)
 {
     SceneMessageView *message = static_cast<SceneMessageView *>(context);
