@@ -58,3 +58,6 @@ register-tick-task,0x00461730,147,src/CallbackTaskRegistration.cpp,exact
 register-draw-task,0x004617D0,147,src/CallbackTaskRegistration.cpp,exact
 create-callback-task,0x00461B90,82,src/CallbackTaskCreation.cpp,exact
 stop-runtime-thread,0x004640F0,101,src/RuntimeThread.cpp,exact
+start-runtime-worker,0x0042A1A0,127,src/RuntimeWorker.cpp,exact
+start-runtime-thread,0x00464160,56,src/RuntimeThreadStart.cpp,exact
+start-suspended-runtime-thread,0x004641A0,56,src/RuntimeThreadStart.cpp,exact

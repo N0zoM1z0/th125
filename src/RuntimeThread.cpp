@@ -14,6 +14,6 @@ void RuntimeThreadView::Stop()
         }
         CloseHandle(handle);
         handle = 0;
-        context = 0;
+        procedure = 0;
     }
 }

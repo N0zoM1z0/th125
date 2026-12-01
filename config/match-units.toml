@@ -1391,3 +1391,56 @@ linkages = [
   { offset = 45, type = "DIR32", symbol = "__imp__Sleep@4", target = 4812932, addend = 0 },
   { offset = 88, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 4812964, addend = 0 },
 ]
+
+[units.start-runtime-worker]
+artifact_kind = "linked-pe"
+source = "src/RuntimeWorker.cpp"
+inputs = ["src/RuntimeWorker.hpp", "src/RuntimeThread.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/RuntimeThreadStart.cpp", "src/RuntimeThread.cpp", "probes/runtime-thread-start-context.cpp"]
+output_dir = "build/match-linked/RuntimeWorker"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeThreadStartProbe@16"
+functions = ["StartRuntimeWorker"]
+symbol = "?StartRuntimeWorker@@YGHPAUMainRuntimeView@@P6GIPAX@Z@Z"
+target_address = 4366752
+size = 127
+linkages = [
+  { offset = 27, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 4812936 },
+  { offset = 44, type = "REL32", symbol = "?Stop@RuntimeThreadView@@QAEXXZ", target = 4604144 },
+  { offset = 79, type = "REL32", symbol = "__beginthreadex", target = 4640323 },
+  { offset = 112, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 4812940 },
+]
+
+[units.start-runtime-thread]
+artifact_kind = "linked-pe"
+source = "src/RuntimeThreadStart.cpp"
+inputs = ["src/RuntimeWorker.hpp", "src/RuntimeThread.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/RuntimeWorker.cpp", "src/RuntimeThread.cpp", "probes/runtime-thread-start-context.cpp"]
+output_dir = "build/match-linked/RuntimeThreadCreate"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeThreadStartProbe@16"
+functions = ["StartThread"]
+symbol = "?Start@RuntimeThreadView@@QAEXP6GIPAX@Z0@Z"
+target_address = 4604256
+size = 56
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?Stop@RuntimeThreadView@@QAEXXZ", target = 4604144 },
+  { offset = 42, type = "REL32", symbol = "__beginthreadex", target = 4640323 },
+]
+
+[units.start-suspended-runtime-thread]
+artifact_kind = "linked-pe"
+source = "src/RuntimeThreadStart.cpp"
+inputs = ["src/RuntimeWorker.hpp", "src/RuntimeThread.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/RuntimeWorker.cpp", "src/RuntimeThread.cpp", "probes/runtime-thread-start-context.cpp"]
+output_dir = "build/match-linked/RuntimeThreadCreate"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeThreadStartProbe@16"
+functions = ["StartSuspendedThread"]
+symbol = "?StartSuspended@RuntimeThreadView@@QAEXP6GIPAX@Z0@Z"
+target_address = 4604320
+size = 56
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?Stop@RuntimeThreadView@@QAEXXZ", target = 4604144 },
+  { offset = 42, type = "REL32", symbol = "__beginthreadex", target = 4640323 },
+]

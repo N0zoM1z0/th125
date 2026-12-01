@@ -935,8 +935,8 @@ clearing it; it also matches in context and receives no separate credit.
 The next gap contains six INT3 bytes, a previously omitted eight-byte flag
 initializer at `0x403470`, then eight INT3 bytes. Its complete AND/RET body is
 recorded separately in inventory/boundaries, with no source or exact credit.
-The inventory now has 2025 rows. Accepted coverage is 59 owners, 15480 bytes
-and 525 resolved fields, including the task/thread family below. VM heap,
+The inventory now has 2030 rows. Accepted coverage is 62 owners, 15719 bytes
+and 533 resolved fields, including the task/thread family below. VM heap,
 array-owner and collection-release runtime execution remain unverified;
 the bounded 3072 lifecycle, 90 free-slot, 360 registration and 720 removal cases pass.
 
@@ -1257,12 +1257,12 @@ have the separate controlled-allocation evidence below.
 `RuntimeThreadView::Stop @ 0x4640F0` independently matches all 101 bytes and
 three Win32 imports. A nonzero handle sets exit-request +0x0C and clears active
 +0x10, waits 200ms, repeats those stores and sleeps 1ms on timeout, then closes
-the handle and clears handle/context. A zero handle leaves all storage alone.
+the handle and clears handle/procedure. A zero handle leaves all storage alone.
 Failed waits still take the close/reset path. The view's opaque words and
-thread creation remain open.
+the original CRT creation body remain open.
 
 The native stop fixture passes 72 complete guarded cases: three patterns,
-six handle states and four context values. It uses null/invalid/closed handles,
+six handle states and four procedure values. It uses null/invalid/closed handles,
 signaled events, completed threads and delayed events with real Win32 APIs.
 Handle closure, LastError and the full physical buffer compare. Original code
 is read-only; only fixture IAT data binds the actual Win32 functions.
@@ -1332,3 +1332,55 @@ heap branch in removal. It does not prove allocation failure/new handlers,
 small-block heap modes, exception handling, CRT startup, locks or whole-product
 heap behavior. The four wrappers and deleting helper gain no exact credit.
 No product inputs changed, so this evidence update needs no cold replay.
+
+## Worker and thread startup
+
+`StartRuntimeWorker @ 0x42A1A0` independently matches all 127 bytes and four
+fields. It enters critical section six, stops the thread at runtime +0x7F0,
+stores the entry procedure, resets exit/active state and invokes `_beginthreadex`
+with a null parameter. It leaves the critical section and returns zero even
+when creation returns a null handle. Flag tests are repeated on leave.
+
+`RuntimeThreadView::Start/StartSuspended @ 0x464160/0x4641A0` each pass complete
+independent primary comparisons of 56 bytes and two fields. Suspended creation
+passes flag four; immediate creation passes zero. Both stop the previous handle
+before writing procedure +0x18, active one and exit-request zero. These stores
+remain even on creation failure. The parameter is a separate stack argument.
+The former `context` name for +0x18 was incorrect and is now `procedure`; its
+offset and size are unchanged. Destructor/vtable evidence also identifies the
+first word as the vtable pointer (`ThreadInf`, table `0x4A2260`). Nominal class
+and original no-argument callback boundaries remain provisional.
+
+The early context only called immediate start with a null parameter, allowing
+LTCG to specialize it to 51 bytes. Actual callers at `0x40DC50/0x43FBA1` pass
+their owning object. Adding a normal non-null-capable caller in the probe keeps
+the genuine API input live and reproduces all 56 bytes without profile/ABI
+workarounds. Resume's 15-byte body and one IAT field also match in support;
+it receives no separate exact credit.
+
+The 336-case native fixture varies three patterns, immediate/suspended/main
+worker start, lock flag, previous handle, parameter, procedure and success/failure.
+Original owner code stays read-only. A page-guard exception at the original
+`_beginthreadex` dependency entry redirects that call to a fixture adapter;
+the source uses the same adapter. It records all six real CRT arguments and
+pre-call thread/critical state, then creates a real Win32 thread or returns
+scripted failure. No machine bytes are changed. Successful suspended threads
+must remain unentered until native/source resume, receive the right parameter,
+exit with the expected code, and close through stop. Full guarded runtime
+states compare, translating only the independent handle/thread-ID outputs.
+This verifies the owner protocol under controlled CRT substitution, not the
+original CRT thread startup. Code at the guarded dependency is checked unchanged.
+
+Five affected cold replays and all 40 controls pass. Reproduce with
+`.analysis/build-runtime-thread-start.py`, `.analysis/check-runtime-thread-start.py`,
+`.analysis/build-runtime-thread-create.py`, `.analysis/check-runtime-thread-create.py`
+and `.analysis/run-runtime-thread-start-runtime.py`. Proof is
+`.analysis/runtime-thread-start-runtime-proof.json`; cold/control logs use the
+same prefix. The 72 stop, 4686 task-lifetime and 4320 heap cases were rebuilt for
+the corrected procedure field. No unrelated owner needed compilation.
+
+Read-only Ghidra reviews nine bodies totaling 332 bytes. Inventory gains the
+missing suspended start, resume, exit-request helper and two actual thread-entry
+wrappers at `0x40D840/0x43F7E0`; tiny helpers/wrappers remain uncredited.
+The entry wrappers call workers at `0x40D850` (109 bytes) and `0x43F7F0`
+(277 bytes). Those complete worker implementations are the next source frontier.

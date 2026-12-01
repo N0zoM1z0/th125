@@ -127,6 +127,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0040D410,207,0x0040D4DE,FUN_0040d410,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040D4E0,45,0x0040D50C,FUN_0040d4e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040D680,437,0x0040D834,FUN_0040d680,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0040D840,10,0x0040D849,manual_0040d840,ThreadEntry_0040d840,runtime-thread,unclassified,0.00,,,false,,Complete target instructions and all returns plus following gap recovered in read-only Ghidra,,Nominal class/callback ABI remains provisional; no source owner or exact credit
 0x0040D850,109,0x0040D8BC,FUN_0040d850,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040D950,1196,0x0040DDFB,FUN_0040d950,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040DE00,809,0x0040E128,FUN_0040de00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -409,7 +410,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00429F10,80,0x00429F5F,FUN_00429f10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00429F60,54,0x00429F95,FUN_00429f60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00429FA0,54,0x00429FD5,FUN_00429fa0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0042A1A0,127,0x0042A21E,FUN_0042a1a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0042A1A0,127,0x0042A21E,FUN_0042a1a0,StartRuntimeWorker,runtime-thread,exact,100.00,,,false,src/RuntimeWorker.cpp,Cold complete primary PE/MAP/PDB owner; 4 resolved fields; eight oracle controls,,Critical section 6 wraps restart; parameter null; always returns zero including creation failure; bounded CRT-interface/Win32 protocol evidence
 0x0042A340,93,0x0042A39C,FUN_0042a340,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042A4B0,92,0x0042A50B,FUN_0042a4b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042A580,344,0x0042A6D7,FUN_0042a580,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -560,6 +561,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0043F330,220,0x0043F40B,FUN_0043f330,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043F450,83,0x0043F4A2,FUN_0043f450,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043F5F0,439,0x0043F7A6,FUN_0043f5f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0043F7E0,8,0x0043F7E7,manual_0043f7e0,ThreadEntry_0043f7e0,runtime-thread,unclassified,0.00,,,false,,Complete target instructions and all returns plus following gap recovered in read-only Ghidra,,Nominal class/callback ABI remains provisional; no source owner or exact credit
 0x0043F7F0,277,0x0043F904,FUN_0043f7f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043F9A0,934,0x0043FD45,FUN_0043f9a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043FD50,549,0x0043FF74,FUN_0043fd50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -917,10 +919,13 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00463EC0,83,0x00463F12,FUN_00463ec0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00463F30,98,0x00463F91,FUN_00463f30,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00464030,77,0x0046407C,FUN_00464030,SumAlignedWords,checksum,exact,100.00,,,false,src/BestShotSave.cpp,Cold complete PE/MAP/PDB owner; 0 bound fields; replay-exact-units.py --unit sum-aligned-words,,Reviewed complete target instructions and all returns
-0x004640A0,36,0x004640C3,FUN_004640a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004640D0,16,0x004640DF,FUN_004640d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004640F0,101,0x00464154,FUN_004640f0,RuntimeThreadView::Stop,runtime-thread,exact,100.00,,,false,src/RuntimeThread.cpp,Cold complete primary PE/MAP/PDB owner; 3 resolved fields; eight oracle controls,,Request exit; wait with 200ms timeout and 1ms sleeps; close and reset handle/context; 72 real Win32 guarded native cases
-0x00464160,56,0x00464197,FUN_00464160,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004640A0,36,0x004640C3,FUN_004640a0,ThreadInfScalarDeletingDestructor,runtime-thread,unclassified,0.00,,,false,,Complete target instructions and all returns plus following gap recovered in read-only Ghidra,,Nominal class/callback ABI remains provisional; no source owner or exact credit
+0x004640D0,16,0x004640DF,FUN_004640d0,ThreadInfDestructor,runtime-thread,unclassified,0.00,,,false,,Complete target instructions and all returns plus following gap recovered in read-only Ghidra,,Nominal class/callback ABI remains provisional; no source owner or exact credit
+0x004640E0,8,0x004640E7,manual_004640e0,ThreadInfRequestExit,runtime-thread,unclassified,0.00,,,false,,Complete target instructions and all returns plus following gap recovered in read-only Ghidra,,Nominal class/callback ABI remains provisional; no source owner or exact credit
+0x004640F0,101,0x00464154,FUN_004640f0,RuntimeThreadView::Stop,runtime-thread,exact,100.00,,,false,src/RuntimeThread.cpp,Cold complete primary PE/MAP/PDB owner; 3 resolved fields; eight oracle controls,,Request exit; wait with 200ms timeout and 1ms sleeps; close and reset handle/procedure; 72 real Win32 guarded native cases
+0x00464160,56,0x00464197,FUN_00464160,RuntimeThreadView::Start,runtime-thread,exact,100.00,,,false,src/RuntimeThreadStart.cpp,Cold complete primary PE/MAP/PDB owner; 2 resolved fields; eight oracle controls,,Stop old handle; retain procedure; create immediate thread; bounded CRT-interface/Win32 protocol evidence
+0x004641A0,56,0x004641D7,manual_004641a0,RuntimeThreadView::StartSuspended,runtime-thread,exact,100.00,,,false,src/RuntimeThreadStart.cpp,Cold complete primary PE/MAP/PDB owner; 2 resolved fields; eight oracle controls,,Stop old handle; retain procedure; create suspended thread; bounded resume/stop protocol evidence
+0x004641E0,15,0x004641EE,manual_004641e0,RuntimeThreadView::Resume,runtime-thread,candidate,0.00,,,false,src/RuntimeThreadStart.cpp,Complete target instructions and all returns plus following gap recovered in read-only Ghidra,,Complete 15-byte support body and sole ResumeThread IAT field match; tested with suspended threads; no separate exact credit
 0x00464200,110,0x0046426D,FUN_00464200,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00464270,243,0x00464362,FUN_00464270,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00464370,202,0x00464439,FUN_00464370,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

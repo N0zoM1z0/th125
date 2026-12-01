@@ -106,3 +106,12 @@ address,span_end,state,evidence
 0x00461D20,0x00461D3E,reviewed,CreateInactiveTickTask complete 31-byte target body; all instructions and returns plus following INT3 gap reviewed in read-only Ghidra
 0x00461D40,0x00461D5E,reviewed,CreateInactiveDrawTask complete 31-byte target body; all instructions and returns plus following INT3 gap reviewed in read-only Ghidra
 0x004640F0,0x00464154,reviewed,RuntimeThreadView::Stop complete 101-byte target body; all instructions and returns plus following INT3 gap reviewed in read-only Ghidra
+0x0042A1A0,0x0042A21E,reviewed,StartRuntimeWorker complete 127-byte body; all instructions and returns plus following gap reviewed in read-only Ghidra
+0x00464160,0x00464197,reviewed,RuntimeThreadView::Start complete 56-byte body; all instructions and returns plus following gap reviewed in read-only Ghidra
+0x004641A0,0x004641D7,reviewed,RuntimeThreadView::StartSuspended complete 56-byte body; all instructions and returns plus following gap reviewed in read-only Ghidra
+0x004641E0,0x004641EE,reviewed,RuntimeThreadView::Resume complete 15-byte body; all instructions and returns plus following gap reviewed in read-only Ghidra
+0x004640A0,0x004640C3,reviewed,ThreadInfScalarDeletingDestructor complete 36-byte body; all instructions and returns plus following gap reviewed in read-only Ghidra
+0x004640D0,0x004640DF,reviewed,ThreadInfDestructor complete 16-byte body; all instructions and returns plus following gap reviewed in read-only Ghidra
+0x004640E0,0x004640E7,reviewed,ThreadInfRequestExit complete 8-byte body; all instructions and returns plus following gap reviewed in read-only Ghidra
+0x0040D840,0x0040D849,reviewed,ThreadEntry_0040d840 complete 10-byte body; all instructions and returns plus following gap reviewed in read-only Ghidra
+0x0043F7E0,0x0043F7E7,reviewed,ThreadEntry_0043f7e0 complete 8-byte body; all instructions and returns plus following gap reviewed in read-only Ghidra

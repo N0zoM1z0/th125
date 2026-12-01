@@ -12,14 +12,22 @@ below; new candidates have no exact credit.
 - VC9 RTM 15.00.21022.08; immutable tool payloads are shared through symlinks.
   Wine prefix, compiler lock and Ghidra state belong to TH125. Use CPU 5 for
   native builds. Never modify another game's worktree/prefix or shared tools.
-- **59 exact owners, 15480 complete compared bytes, 525 resolved fields**.
-  Inventory: 2025 rows, including provisional/library entries. No authored-code
+- **62 exact owners, 15719 complete compared bytes, 533 resolved fields**.
+  Inventory: 2030 rows, including provisional/library entries. No authored-code
   denominator, whole-game build, original TU partition or runtime closure.
 - `config/match-units.toml` contains accepted recipes;
   `config/matches.csv` is the exact ledger; [PROGRESS.md](PROGRESS.md) is generated.
   Existing accepted producer recipes remain unchanged; new task/thread recipes
   have independent cold receipts.
-- Latest accepted owners: task creation at `0x461B90` (82 bytes, one field)
+- Latest accepted family: main worker restart at `0x42A1A0` (127 bytes,
+  four fields) and immediate/suspended thread start at `0x464160/0x4641A0`
+  (56 bytes, two fields each). All five affected units pass cold replay and
+  40 controls. A 336-case native fixture uses a CRT-entry adapter with real
+  Win32 threads/critical sections; the original CRT creation body is excluded.
+  Field +0x18 is the procedure, not the parameter. Stop/heap/task fixtures were
+  rebuilt for the corrected physical view. Resume and deleting helpers gain
+  no separate exact credit.
+- Task creation at `0x461B90` (82 bytes, one field)
   and thread stop at `0x4640F0` (101 bytes, three fields). Only these two units
   needed cold replay; all 16 controls pass. Thread stop also passes 72 guarded
   native cases using real Win32 event/thread handles and API calls.
@@ -112,7 +120,7 @@ taskset --cpu-list 5 python3 scripts/replay-exact-units.py \
 ```
 
 Select units whose recipe input closure intersects changed files. Do not
-rebuild unrelated cohorts by default. `MainRuntime.hpp` now affects twenty-nine
+rebuild unrelated cohorts by default. `MainRuntime.hpp` now affects thirty-two
 accepted units, including the three new text-resource owners. Changing
 `TextSurface.hpp`, `TextSurfaceData.cpp` or their lifecycle support graph
 requires replaying all three text-resource units. The accepted queue recipe
@@ -131,8 +139,10 @@ current header-specific lists. Support owners do not inherit exact credit.
 task-registration units. `AnimationManagerConstruct.hpp` and its constructor/data
 graph affect those three manager/task units. `CallbackTask.hpp` affects them
 plus `create-callback-task` and `stop-runtime-thread`. The new creation,
-cleanup, dispatch/removal and thread sources/headers support both new recipes;
-changes require those two selectors. Derive selectors from full input closures.
+cleanup and dispatch/removal sources support `create-callback-task` and
+`stop-runtime-thread`. `RuntimeThread.cpp/.hpp` additionally affect all three
+new startup units. `RuntimeThreadStart.cpp`, `RuntimeWorker.*` and their probe
+affect those three startup units. Derive selectors from full input closures.
 
 ## Open source frontiers
 
@@ -217,6 +227,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Task dispatch/removal candidates | `build-callback-task-dispatch.py`, `build-callback-task-removal.py`, `run-callback-task-runtime.py` | `check-callback-task-dispatch.py`, `check-callback-task-removal.py`, `callback-task-runtime-proof.json`, `callback-task-runtime-affected-cold-acceptance.log`, `callback-task-runtime-affected-oracle-controls.log` |
 | Task creation / thread stop / cleanup family | Official two-unit replay; `build-callback-task-lifetime.py`, `build-runtime-thread-stop.py` | `check-callback-task-lifetime.py`, `check-runtime-thread-stop.py`, `callback-task-lifetime-cold-acceptance.log`, `callback-task-lifetime-oracle-controls.log`, `callback-task-lifetime-runtime-proof.json`, `runtime-thread-stop-runtime-proof.json` |
 | Task owned-heap paths | `run-callback-task-heap-runtime.py` | `callback-task-heap-runtime-proof.json`; 4320 cases; read-only original code and CRT heap-mode-one success paths with guarded allocation adapters |
+| Worker / immediate / suspended thread start | Official five-unit replay; `build-runtime-thread-start.py`, `build-runtime-thread-create.py` | `check-runtime-thread-start.py`, `check-runtime-thread-create.py`, `runtime-thread-start-cold-acceptance.log`, `runtime-thread-start-oracle-controls.log`, `runtime-thread-start-runtime-proof.json` |
 
 `decompile-scene-asset-worker.py` and `decompile-centered-text.py` recover the
 omitted functions in memory without saving analyzer changes. Target decompiles,
