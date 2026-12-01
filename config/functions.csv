@@ -176,7 +176,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00410190,28,0x004101AB,FUN_00410190,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004101B0,27,0x004101CA,FUN_004101b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00410210,38,0x00410235,FUN_00410210,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00410240,581,0x00410484,FUN_00410240,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00410240,657,0x004104D0,FUN_00410240,StartMainMenuScript,,unclassified,0.00,,,false,,Local complete dispatch review: 581 code bytes; three internal alignment bytes; five jump entries at 0x410488; 53-byte map at 0x41049C,,15 following INT3 bytes; source declaration only; 80-byte spawn parameters read as words; no exact credit
 0x004104E0,97,0x00410540,FUN_004104e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00410580,348,0x004106DB,FUN_00410580,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00410710,25,0x00410728,FUN_00410710,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -265,7 +265,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0041D580,955,0x0041D93A,FUN_0041d580,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041D940,111,0x0041D9AE,FUN_0041d940,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041D9B0,38,0x0041D9D5,FUN_0041d9b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0041DA00,1276,0x0041DEFB,FUN_0041da00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0041DA00,1276,0x0041DEFB,FUN_0041da00,TickSceneLifecycle,scene-runtime,candidate,0.00,,,false,src/SceneLifecycle.cpp,Complete 1276-byte target versus 1207-byte primary candidate; all 94 fields resolved; 1220 differences,,11556 guarded passive/demo/early-return native cases; startup/cleanup/spawn/audio/refresh excluded; no exact credit
 0x0041DF70,35,0x0041DF92,FUN_0041df70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041DFA0,69,0x0041DFE4,FUN_0041dfa0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041E170,113,0x0041E1E0,FUN_0041e170,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

@@ -19,6 +19,13 @@ below; new candidates have no exact credit.
   `config/matches.csv` is the exact ledger; [PROGRESS.md](PROGRESS.md) is generated.
   Existing accepted producer recipes remain unchanged; new task/thread recipes
   have independent cold receipts.
+- Scene lifecycle `0x41DA00` is authored across all 1276 target bytes:
+  primary candidate 1207, all 94 fields resolved, 1220 differences. A bounded
+  native fixture passes 11556 passive/demo/early-return cases. Startup, cleanup,
+  spawning, audio and state refresh remain excluded. The 192-byte GameState
+  root now unifies character selection, frame counters, clock and timer;
+  six data spans (284 bytes) match without credit. No accepted recipe is
+  affected; the player-reset and menu fixtures were rebuilt for changed headers.
 - Main menu Tick `0x40D950` is now authored as all 1196 target bytes:
   primary candidate 1134, all 77 fields resolved, 988 differences. Its two
   actual player-reset calls are connected to the real reset graph. The
@@ -243,6 +250,7 @@ fresh full owners and all fields before making any acceptance claim.
 | Task list clear / locked removal / shutdown | `0x461AF0/0x461BF0/0x461B60` | 106/76/43 / 104/76/43 | All fields resolved; 40/2/4 byte differences in current support context; bounded native evidence |
 | Task creation/registration wrappers | `0x461CE0/0x461D00/0x461D20/0x461D40` | 31 each / 82/82/90/90 | Current compiler inlines the factory; no exact credit |
 | Menu loading worker | `0x43F7F0` | 277 / 275 | All ten fields resolved; 65 differing bytes; frame 0x108 versus 0x104 and constructor/counter scheduling |
+| Scene lifecycle / state data | `build-scene-lifecycle.py`; `relink-scene-lifecycle.py` is diagnostic | `check-scene-lifecycle.py`, `scene-lifecycle-family-comparison.json`, `scene-lifecycle-runtime-proof.json`, `game-state-data-comparison.json`; runtime builder `run-scene-lifecycle-runtime.py` |
 | Main menu Tick | `0x40D950` | 1196 / 1134 | All 77 fields resolved; 988 differences; 4608 bounded native navigation/passive cases |
 | Primary menu loading worker | `0x40D850` | 109 / 107 | All ten fields resolved; missing entry/exit push/pop ECX; actual escaping thread context did not resolve it |
 | Player reset / ID retirement | `0x43ABA0/0x460C90` | 940/66 / 912/64 | All 19/two fields resolved; 890/48 differences; 3600 guarded reset cases; private ABI/layout remain open |

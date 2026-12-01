@@ -1738,3 +1738,38 @@ relinks compile only changed inputs, and resolve strong implementations before
 old weak aliases; no cold acceptance is inferred from those relinks.
 The actual caller context still leaves reset at 912/940 bytes and the worker
 at 107/109; no parameter/ABI matrices or padding were used.
+
+
+Scene lifecycle `0x41DA00..0x41DEFB` is authored as one complete owner,
+including both real player-reset calls. The primary candidate is 1207 bytes
+against 1276, with all 94 address fields resolved and 1220 differences; no
+exact credit. It handles loading/replay cleanup, fresh/replay scene startup,
+task enabling, animation interrupts, demo transitions and timer advancement.
+After the animation interrupt callback, the source clears the captured ID
+slot, preserving behavior if the callback replaces its global owner.
+
+The shared state at `0x4B3058` spans 0xC0 bytes: character selection +0x34,
+frame counters +0x68/+0x6C, four-byte-aligned double clock +0x8C, timer +0xA8
+and flags +0xBC. Initial words +0x4C/+0x80 are one; all other bytes are zero.
+Player initialization now uses that physical root. Six state/string spans
+match 284 bytes without credit. No accepted producer includes these changed
+headers. The reset (3600 cases) and menu Tick (4608) native fixtures were
+rebuilt; the new lifecycle fixture passes 11556 complete guarded passive,
+demo-input, status and early-return cases using actual timer/zero-handle Stop
+code. Startup, clock, cleanup, heap, audio, spawning and state refresh are
+untested. Evidence uses `scene-lifecycle-*` and `game-state-data-*` prefixes.
+
+The script-spawn owner `0x410240` was undercounted by the initial inventory:
+581 code bytes are followed by three internal LEA alignment bytes, five
+jump-table entries and a 53-byte index map, ending at `0x4104D0` (657 complete
+bytes). Fifteen following INT3 bytes separate the next function. It reads the
+80-byte parameter block as scalar words at +0xC/+0x10/+0x14/+0x18/+0x1C and
+copies 12 words from +0x20. Typing these actual words removes a false
+character-array GS cookie in the scene caller; no compiler security flag was
+disabled. Spawn itself still has only a genuine declaration, without credit.
+
+AdvanceStageTimer remains 83/83 bytes with 12 differences in the increment
+register sequence; all four fields resolve. One natural member-update/return
+formulation in a private overlay retained eight exact tween owners but made
+the timer comparison worse (14 differences). It was rejected without changing
+tracked source. The 59-byte setter matches as support only, without credit.

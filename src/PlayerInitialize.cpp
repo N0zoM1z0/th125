@@ -3,7 +3,7 @@
 
 int PlayerSystemView::Initialize()
 {
-    if (g_PlayerCharacter == 0)
+    if (g_GameState.playerCharacter == 0)
         document = LoadAnimationDocumentSlot(7, g_PlayerAnimationFile);
     else
         document = LoadAnimationDocumentSlot(7, g_Player2AnimationFile);

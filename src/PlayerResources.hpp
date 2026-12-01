@@ -1,6 +1,7 @@
 #pragma once
 #include "PlayerLifecycle.hpp"
 #include "AnimationDocumentLifetime.hpp"
+#include "GameState.hpp"
 
 struct PlayerShotRecordView
 {
@@ -24,7 +25,6 @@ struct PlayerDataHeaderView
 int __stdcall LoadPlayerData(PlayerSystemView *player);
 void __stdcall ResetPlayerState(PlayerSystemView *player);
 
-extern int g_PlayerCharacter;
 extern const char g_PlayerAnimationFile[], g_Player2AnimationFile[];
 extern const char g_PlayerDataFile[], g_PlayerDataError[];
 int __fastcall PlayerTick(void *context);

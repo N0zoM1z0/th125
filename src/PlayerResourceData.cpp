@@ -1,6 +1,5 @@
 #include "PlayerResources.hpp"
 
-int g_PlayerCharacter;
 const char g_PlayerAnimationFile[] = "player.anm";
 const char g_Player2AnimationFile[] = "player2.anm";
 const char g_PlayerDataFile[] = "player.sht";

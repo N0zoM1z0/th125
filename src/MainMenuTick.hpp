@@ -12,9 +12,10 @@ struct MenuTaskOwnerView
 struct MainMenuSpawnView
 {
     CameraVector position;
-    unsigned char unknown00c[8];
+    unsigned int value0c, value10;
     int initialValue;
-    unsigned char unknown018[0x50 - 0x18];
+    unsigned int flag18, flag1c;
+    unsigned int scriptArguments[12];
 };
 
 extern MenuTaskOwnerView *g_MenuTaskOwner4B677C, *g_MenuTaskOwner4B68A0;
