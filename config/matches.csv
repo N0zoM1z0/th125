@@ -65,3 +65,4 @@ save-selection-counter,0x00463D40,61,src/SelectionCounter.cpp,exact
 restore-selection-counter,0x00463D80,48,src/SelectionCounter.cpp,exact
 move-selection-counter,0x00463DB0,121,src/SelectionCounter.cpp,exact
 construct-player-system,0x00435B70,189,src/PlayerConstruct.cpp,exact
+mark-animation-document-vms,0x00460E30,78,src/AnimationDocumentMarks.cpp,exact

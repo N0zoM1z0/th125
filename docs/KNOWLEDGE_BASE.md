@@ -935,7 +935,7 @@ clearing it; it also matches in context and receives no separate credit.
 The next gap contains six INT3 bytes, a previously omitted eight-byte flag
 initializer at `0x403470`, then eight INT3 bytes. Its complete AND/RET body is
 recorded separately in inventory/boundaries, with no source or exact credit.
-The inventory now has 2032 rows. Accepted coverage is 66 owners, 16138 bytes
+The inventory now has 2032 rows. Accepted coverage is 67 owners, 16216 bytes
 and 541 resolved fields, including the task/thread family below. VM heap,
 array-owner and collection-release runtime execution remain unverified;
 the bounded 3072 lifecycle, 90 free-slot, 360 registration and 720 removal cases pass.
@@ -1551,3 +1551,17 @@ These connected owners remain unaccepted; player resource/heap runtime is
 unverified. Reproduce the accepted owner with its explicit selector and
 `.analysis/check-player-construct-eh.py`; retained evidence uses the
 `player-construct-*` prefix. No previous accepted producer input changed.
+
+
+The real document marker `0x460E30..0x460E7D` is now an accepted 78-byte
+primary owner, with no address fields, EH actions or jump tables. Both loops
+cache the next node before reading the VM, compare document +0x400 and OR bit
+29 in flags +0x484. This read order reproduces the complete owner without
+register constraints. Targeted cold replay and four linked oracle controls
+pass. A native fixture passes 1125 complete differential cases: empty through
+four-node lists, mixed/null document identities, existing flag bits and three
+memory patterns. Only the manager head page is committed; all other manager
+pages are inaccessible, and the complete page/eight guarded VM buffers are
+compared. No target imports, heap/GPU calls or game entry point are executed.
+Reproduction/evidence uses `.analysis/*animation-document-marks*`. No previous
+accepted producer input changed; no unrelated units were replayed.

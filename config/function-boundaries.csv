@@ -124,3 +124,4 @@ address,span_end,state,evidence
 0x00435C30,0x00435C36,reviewed,Player flag initializer complete 7-byte body; all instructions and following gap reviewed; no separate exact credit
 0x00435C40,0x00435C79,reviewed,PlayerEffectsView constructor complete 58-byte body; all instructions and following gap reviewed; no separate exact credit
 0x00435C80,0x00435C95,reviewed,PlayerEffectsView destructor complete 22-byte body; all instructions and following gap reviewed; no separate exact credit
+0x00460E30,0x00460E7D,reviewed,MarkDocumentVms complete 78-byte body; both loops and all branch targets/return plus two following INT3 bytes reviewed; no EH or jump tables

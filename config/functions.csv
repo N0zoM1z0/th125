@@ -862,7 +862,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00460C10,128,0x00460C8F,FUN_00460c10,RunAnimationInterrupt,animation-runtime,candidate,0.00,,,false,src/AnimationVmInterrupt.cpp,Complete native owner decoded; all branches and returns reviewed; real scene-preview dependency,,Source candidate only; no exact credit
 0x00460C90,66,0x00460CD1,FUN_00460c90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00460CE0,49,0x00460D10,FUN_00460ce0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00460E30,78,0x00460E7D,FUN_00460e30,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00460E30,78,0x00460E7D,FUN_00460e30,MarkDocumentVms,animation-document,exact,100.00,,,false,src/AnimationDocumentMarks.cpp,Cold complete primary PE/MAP/PDB owner; no address fields or EH/tables; four oracle controls pass,,Native sparse guarded manager fixture passes 1125 complete cases; no heap or GPU operations
 0x00460EA0,21,0x00460EB4,FUN_00460ea0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00460F90,64,0x00460FCF,FUN_00460f90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00460FD0,64,0x0046100F,FUN_00460fd0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

@@ -12,13 +12,18 @@ below; new candidates have no exact credit.
 - VC9 RTM 15.00.21022.08; immutable tool payloads are shared through symlinks.
   Wine prefix, compiler lock and Ghidra state belong to TH125. Use CPU 5 for
   native builds. Never modify another game's worktree/prefix or shared tools.
-- **66 exact owners, 16138 complete compared bytes, 541 resolved fields**.
+- **67 exact owners, 16216 complete compared bytes, 541 resolved fields**.
   Inventory: 2032 rows, including provisional/library entries. No authored-code
   denominator, whole-game build, original TU partition or runtime closure.
 - `config/match-units.toml` contains accepted recipes;
   `config/matches.csv` is the exact ledger; [PROGRESS.md](PROGRESS.md) is generated.
   Existing accepted producer recipes remain unchanged; new task/thread recipes
   have independent cold receipts.
+- Document VM marking at `0x460E30` is exact: both lists, all 78 bytes and
+  no address fields. Targeted cold replay and all four controls pass. The
+  source caches the next node before reading the VM and setting bit 29.
+  Native comparison passes 1125 guarded cases using a sparse manager whose
+  head page alone is committed. Heap/GPU cleanup is outside this fixture.
 - Player construction at `0x435B70` is exact: all 189 bytes and eight fields.
   Its 38-byte EH action/handler and 44-byte unwind/FuncInfo contribution also
   compare exactly, with no auxiliary credit. Targeted cold replay and all
@@ -259,6 +264,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Task owned-heap paths | `run-callback-task-heap-runtime.py` | `callback-task-heap-runtime-proof.json`; 4320 cases; read-only original code and CRT heap-mode-one success paths with guarded allocation adapters |
 | Worker / immediate / suspended thread start | Official five-unit replay; `build-runtime-thread-start.py`, `build-runtime-thread-create.py` | `check-runtime-thread-start.py`, `check-runtime-thread-create.py`, `runtime-thread-start-cold-acceptance.log`, `runtime-thread-start-oracle-controls.log`, `runtime-thread-start-runtime-proof.json` |
 | Menu loading worker candidate | `build-menu-load-worker.py` | `check-menu-load-worker.py`, `menu-load-worker-comparison.json`, `menu-load-worker.c`, `menu-load-worker-target.asm`, `menu-load-worker-candidate.asm` |
+| Document VM marking | Official `--unit mark-animation-document-vms` replay; `build-animation-document-marks.py` | `check-animation-document-marks.py`, `animation-document-marks-cold-acceptance.log`, `animation-document-marks-oracle-controls.log`, `animation-document-marks-runtime-proof.json` |
 | Player constructor | Official `--unit construct-player-system` replay; `build-player-construct.py` | `check-player-construct.py`, `check-player-construct-eh.py`, `player-construct-cold-acceptance.log`, `player-construct-oracle-controls.log`, `player-construct-eh-comparison.json` |
 | Selection counter | Official three-unit replay; `build-selection-counter.py`, `run-selection-counter-runtime.py` | `check-selection-counter.py`, `selection-counter-cold-acceptance.log`, `selection-counter-oracle-controls.log`, `selection-counter-runtime-proof.json`; 80865 terminating cases |
 | Primary menu worker candidate | `build-main-menu-worker.py` | `check-main-menu-worker.py`, `main-menu-worker-comparison.json`, `main-menu-worker.c`, `main-menu-worker-decompile.log` |

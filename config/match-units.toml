@@ -1509,3 +1509,17 @@ linkages = [
   { offset = 154, type = "REL32", symbol = "_memset", target = 4676352 },
   { offset = 163, type = "DIR32", symbol = "?g_PlayerSystem@@3PAUPlayerSystemView@@A", target = 4942024 },
 ]
+
+[units.mark-animation-document-vms]
+artifact_kind = "linked-pe"
+source = "src/AnimationDocumentMarks.cpp"
+inputs = ["src/AnimationDocumentMarks.hpp", "src/AnimationVmRemoval.hpp", "src/AnimationCreation.hpp", "src/AnimationDocument.hpp", "src/CameraVector.hpp", "src/StageTimer.hpp"]
+support_sources = ["probes/animation-document-marks-context.cpp"]
+output_dir = "build/match-linked/AnimationDocumentMarks"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationDocumentMarksProbe@8"
+functions = ["MarkDocumentVms"]
+symbol = "?MarkDocumentVms@@YGXPAUAnimationVmRemovalManagerView@@PAUAnimationDocumentView@@@Z"
+target_address = 4591152
+size = 78
+linkages = []
