@@ -12,14 +12,21 @@ below; new candidates have no exact credit.
 - VC9 RTM 15.00.21022.08; immutable tool payloads are shared through symlinks.
   Wine prefix, compiler lock and Ghidra state belong to TH125. Use CPU 5 for
   native builds. Never modify another game's worktree/prefix or shared tools.
-- **54 exact owners, 12251 complete compared bytes, 374 resolved fields**.
+- **57 exact owners, 15297 complete compared bytes, 521 resolved fields**.
   Inventory: 2016 rows, including provisional/library entries. No authored-code
   denominator, whole-game build, original TU partition or runtime closure.
 - `config/match-units.toml` contains accepted recipes;
   `config/matches.csv` is the exact ledger; [PROGRESS.md](PROGRESS.md) is generated.
-  The previous 17 linked receipts were checked during handoff cleanup; the eight
+  The previous 17 linked receipts were checked during handoff cleanup; the eleven
   new lifecycle/registration/collection receipts are bound to their cold graphs.
-- Latest accepted owner: manager destruction at `0x45DC90`, all 229 bytes and
+- Latest accepted family: manager construction at `0x45D1B0` (2752 bytes,
+  129 fields), and tick/draw task registration at `0x461730/0x4617D0`
+  (147 bytes, nine fields each). All five affected owners pass targeted cold
+  replay and 40 controls. Task registration passes 1152 guarded native cases.
+  Constructor EH closure is separately exact (158 uncredited bytes), as are
+  208 loader-zero global bytes and the lifecycle support owners in its graph.
+  Heap/GPU execution of the complete constructor remains unverified.
+- Manager destruction at `0x45DC90`, all 229 bytes and
   nine resolved fields. Its three unwind actions, handler and EH data also
   compare exactly (158 auxiliary bytes, uncredited). Only this new owner and
   the existing removal recipe needed cold replay; all 16 controls pass.
@@ -87,7 +94,7 @@ taskset --cpu-list 5 python3 scripts/replay-exact-units.py \
 ```
 
 Select units whose recipe input closure intersects changed files. Do not
-rebuild unrelated cohorts by default. `MainRuntime.hpp` now affects twenty-four
+rebuild unrelated cohorts by default. `MainRuntime.hpp` now affects twenty-seven
 accepted units, including the three new text-resource owners. Changing
 `TextSurface.hpp`, `TextSurfaceData.cpp` or their lifecycle support graph
 requires replaying all three text-resource units. The accepted queue recipe
@@ -96,12 +103,16 @@ Changes to `AnimationCreation.hpp` require targeted `construct-animation-vm`,
 `reset-animation-vm`, `allocate-animation-vm`, `construct-animation-vm-array-owner`,
 `append-active-animation`, `append-secondary-animation`,
 `release-animation-id-collection`, `remove-animation-vm` and
-`destroy-animation-manager`
+`destroy-animation-manager`, `construct-animation-manager`,
+`register-tick-task` and `register-draw-task`
 replays. The reset/pool recipes include creation/initialization/registration,
 the scene caller, destructor and array owner. Their input closures determine
 the affected selectors; `.analysis/vm-view-affected-units.json` retains the
 current header-specific lists. Support owners do not inherit exact credit.
-`AnimationVmRemoval.hpp` affects `remove-animation-vm` and `destroy-animation-manager`.
+`AnimationVmRemoval.hpp` affects removal, destruction, construction and both
+task-registration units. `CallbackTask.hpp`, `AnimationManagerConstruct.hpp`
+and the constructor/data support graph affect the three new units. Derive
+selectors from their complete input closures.
 
 ## Open source frontiers
 
@@ -147,7 +158,7 @@ The next reconstruction step should follow concrete remaining source/callee
 relationships in this family. Additional caller recovery did not fix the
 private argument ordering. Do not repeat parameter/local-order matrices,
 insert frame padding, fabricate ABI parameters or mask relocations. The
-interpreter at `0x454430`, manager construction at `0x45D1B0`, document
+interpreter at `0x454430`, task dispatch/removal at `0x461870/0x4619D0/0x461C40`, document
 animation creation at `0x4607A0`, photo
 presentation at `0x433C20`, main/window/audio startup and whole-product data
 placement remain open. Large unreviewed inventory spans are not complete-owner
@@ -178,6 +189,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | VM removal | Official targeted replay; `run-animation-vm-removal-runtime.py` | `animation-vm-removal-family-cold-acceptance.log`, `animation-vm-removal-runtime-proof.json`, 720 cases |
 | VM update candidates | `build-animation-vm-update.py`, `run-animation-vm-update-runtime.py` | `check-animation-vm-update.py`, `animation-vm-update-runtime-proof.json`, `animation-vm-update-layout-cold-acceptance.log` |
 | Accepted manager destructor / current layout | Official `--unit remove-animation-vm --unit destroy-animation-manager` replay | `check-animation-manager-destroy.py`, `animation-manager-destroy-cold-acceptance.log`, `animation-manager-destroy-oracle-controls.log`, `animation-manager-destroy-comparison.json` |
+| Accepted manager construction / task registration | Official targeted replay; `run-callback-task-registration-runtime.py` | `check-animation-manager-construct.py`, `check-callback-task-registration.py`, `animation-manager-construction-cold-acceptance.log`, `animation-manager-construction-oracle-controls.log`, `callback-task-registration-runtime-proof.json` |
 
 `decompile-scene-asset-worker.py` and `decompile-centered-text.py` recover the
 omitted functions in memory without saving analyzer changes. Target decompiles,

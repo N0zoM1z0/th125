@@ -53,3 +53,6 @@ append-secondary-animation,0x00460550,123,src/AnimationVmRegistration.cpp,exact
 release-animation-id-collection,0x004032B0,231,src/AnimationIdCollection.cpp,exact
 remove-animation-vm,0x00460650,325,src/AnimationVmRemoval.cpp,exact
 destroy-animation-manager,0x0045DC90,229,src/AnimationManagerDestroy.cpp,exact
+construct-animation-manager,0x0045D1B0,2752,src/AnimationManagerConstruct.cpp,exact
+register-tick-task,0x00461730,147,src/CallbackTaskRegistration.cpp,exact
+register-draw-task,0x004617D0,147,src/CallbackTaskRegistration.cpp,exact

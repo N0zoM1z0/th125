@@ -170,6 +170,198 @@ linkages = [
   { offset = 204, type = "REL32", symbol = "??_M@YGXPAXIHP6EX0@Z@Z", target = 4635248 },
 ]
 
+[units.construct-animation-manager]
+artifact_kind = "linked-pe"
+source = "src/AnimationManagerConstruct.cpp"
+inputs = ["src/AnimationManagerConstruct.hpp", "src/CallbackTask.hpp", "src/AnimationVmRemoval.hpp", "src/AnimationCreation.hpp", "src/AnimationDocument.hpp", "src/CameraVector.hpp", "src/StageTimer.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/AnimationVmConstruct.cpp", "src/AnimationVmDestroy.cpp", "src/AnimationVmReset.cpp", "src/CallbackTaskRegistration.cpp", "src/AnimationManagerData.cpp", "probes/animation-manager-construct-context.cpp"]
+output_dir = "build/match-linked/AnimationManagerConstruct"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationManagerConstructProbe@4"
+functions = ["ConstructAnimationManager"]
+symbol = "??0AnimationVmRemovalManagerView@@QAE@XZ"
+target_address = 4575664
+size = 2752
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__ehhandler$??0AnimationVmRemovalManagerView@@QAE@XZ", target = 4807959, addend = 0, eh_static = true },
+  { offset = 19, type = "DIR32", symbol = "___security_cookie", target = 4899128, addend = 0 },
+  { offset = 41, type = "DIR32", symbol = "??1CreatedAnimationVmView@@QAE@XZ", target = 4206912, addend = 0 },
+  { offset = 46, type = "DIR32", symbol = "??0CreatedAnimationVmView@@QAE@XZ", target = 4207168, addend = 0 },
+  { offset = 68, type = "REL32", symbol = "??_L@YGXPAXIHP6EX0@Z1@Z", target = 4635035, addend = 0 },
+  { offset = 85, type = "REL32", symbol = "??0CreatedAnimationVmView@@QAE@XZ", target = 4207168, addend = 0 },
+  { offset = 90, type = "DIR32", symbol = "??1CreatedAnimationVmView@@QAE@XZ", target = 4206912, addend = 0 },
+  { offset = 95, type = "DIR32", symbol = "??0CreatedAnimationVmView@@QAE@XZ", target = 4207168, addend = 0 },
+  { offset = 119, type = "REL32", symbol = "??_L@YGXPAXIHP6EX0@Z1@Z", target = 4635035, addend = 0 },
+  { offset = 136, type = "REL32", symbol = "_memset", target = 4676352, addend = 0 },
+  { offset = 144, type = "DIR32", symbol = "?g_AnimationQuad@@3PAUAnimationQuadVertexView@@A", target = 5082224, addend = 84 },
+  { offset = 153, type = "DIR32", symbol = "?g_AnimationQuad@@3PAUAnimationQuadVertexView@@A", target = 5082224, addend = 60 },
+  { offset = 162, type = "DIR32", symbol = "?g_AnimationQuad@@3PAUAnimationQuadVertexView@@A", target = 5082224, addend = 36 },
+  { offset = 173, type = "DIR32", symbol = "?g_AnimationQuad@@3PAUAnimationQuadVertexView@@A", target = 5082224, addend = 12 },
+  { offset = 181, type = "DIR32", symbol = "?g_AnimationQuad@@3PAUAnimationQuadVertexView@@A", target = 5082224, addend = 16 },
+  { offset = 187, type = "DIR32", symbol = "?g_AnimationQuad@@3PAUAnimationQuadVertexView@@A", target = 5082224, addend = 20 },
+  { offset = 193, type = "DIR32", symbol = "?g_AnimationQuad@@3PAUAnimationQuadVertexView@@A", target = 5082224, addend = 44 },
+  { offset = 199, type = "DIR32", symbol = "?g_AnimationQuad@@3PAUAnimationQuadVertexView@@A", target = 5082224, addend = 64 },
+  { offset = 205, type = "DIR32", symbol = "?g_AnimationColoredQuad@@3PAUAnimationColoredQuadVertexView@@A", target = 5082320, addend = 20 },
+  { offset = 211, type = "DIR32", symbol = "?g_AnimationColoredQuad@@3PAUAnimationColoredQuadVertexView@@A", target = 5082320, addend = 24 },
+  { offset = 217, type = "DIR32", symbol = "?g_AnimationColoredQuad@@3PAUAnimationColoredQuadVertexView@@A", target = 5082320, addend = 52 },
+  { offset = 223, type = "DIR32", symbol = "?g_AnimationColoredQuad@@3PAUAnimationColoredQuadVertexView@@A", target = 5082320, addend = 76 },
+  { offset = 229, type = "DIR32", symbol = "?g_AnimationQuad@@3PAUAnimationQuadVertexView@@A", target = 5082224, addend = 40 },
+  { offset = 235, type = "DIR32", symbol = "?g_AnimationQuad@@3PAUAnimationQuadVertexView@@A", target = 5082224, addend = 68 },
+  { offset = 241, type = "DIR32", symbol = "?g_AnimationQuad@@3PAUAnimationQuadVertexView@@A", target = 5082224, addend = 88 },
+  { offset = 247, type = "DIR32", symbol = "?g_AnimationQuad@@3PAUAnimationQuadVertexView@@A", target = 5082224, addend = 92 },
+  { offset = 253, type = "DIR32", symbol = "?g_AnimationColoredQuad@@3PAUAnimationColoredQuadVertexView@@A", target = 5082320, addend = 96 },
+  { offset = 259, type = "DIR32", symbol = "?g_AnimationColoredQuad@@3PAUAnimationColoredQuadVertexView@@A", target = 5082320, addend = 68 },
+  { offset = 265, type = "DIR32", symbol = "?g_AnimationColoredQuad@@3PAUAnimationColoredQuadVertexView@@A", target = 5082320, addend = 40 },
+  { offset = 271, type = "DIR32", symbol = "?g_AnimationColoredQuad@@3PAUAnimationColoredQuadVertexView@@A", target = 5082320, addend = 12 },
+  { offset = 277, type = "DIR32", symbol = "?g_AnimationColoredQuad@@3PAUAnimationColoredQuadVertexView@@A", target = 5082320, addend = 48 },
+  { offset = 283, type = "DIR32", symbol = "?g_AnimationColoredQuad@@3PAUAnimationColoredQuadVertexView@@A", target = 5082320, addend = 80 },
+  { offset = 289, type = "DIR32", symbol = "?g_AnimationColoredQuad@@3PAUAnimationColoredQuadVertexView@@A", target = 5082320, addend = 104 },
+  { offset = 295, type = "DIR32", symbol = "?g_AnimationColoredQuad@@3PAUAnimationColoredQuadVertexView@@A", target = 5082320, addend = 108 },
+  { offset = 369, type = "REL32", symbol = "?ResetCreatedAnimationVm@@YGXPAUCreatedAnimationVmView@@@Z", target = 4206416, addend = 0 },
+  { offset = 387, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 448, type = "DIR32", symbol = "?AnimationManagerTickActive@@YIHPAX@Z", target = 4586880, addend = 0 },
+  { offset = 456, type = "REL32", symbol = "?RegisterTickTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593456, addend = 0 },
+  { offset = 463, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 517, type = "DIR32", symbol = "?AnimationManagerTickSecondary@@YIHPAX@Z", target = 4586928, addend = 0 },
+  { offset = 531, type = "REL32", symbol = "?RegisterTickTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593456, addend = 0 },
+  { offset = 538, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 592, type = "DIR32", symbol = "?AnimationManagerDraw00@@YIHPAX@Z", target = 4586944, addend = 0 },
+  { offset = 606, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 613, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 667, type = "DIR32", symbol = "?AnimationManagerDraw01@@YIHPAX@Z", target = 4586960, addend = 0 },
+  { offset = 681, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 688, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 742, type = "DIR32", symbol = "?AnimationManagerDraw02@@YIHPAX@Z", target = 4586976, addend = 0 },
+  { offset = 756, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 763, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 817, type = "DIR32", symbol = "?AnimationManagerDraw03@@YIHPAX@Z", target = 4586992, addend = 0 },
+  { offset = 831, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 838, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 892, type = "DIR32", symbol = "?AnimationManagerDraw04@@YIHPAX@Z", target = 4587008, addend = 0 },
+  { offset = 906, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 913, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 967, type = "DIR32", symbol = "?AnimationManagerDraw05@@YIHPAX@Z", target = 4587136, addend = 0 },
+  { offset = 981, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 988, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 1042, type = "DIR32", symbol = "?AnimationManagerDraw06@@YIHPAX@Z", target = 4587152, addend = 0 },
+  { offset = 1056, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 1063, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 1117, type = "DIR32", symbol = "?AnimationManagerDraw07@@YIHPAX@Z", target = 4587168, addend = 0 },
+  { offset = 1131, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 1138, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 1192, type = "DIR32", symbol = "?AnimationManagerDraw08@@YIHPAX@Z", target = 4587184, addend = 0 },
+  { offset = 1206, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 1213, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 1267, type = "DIR32", symbol = "?AnimationManagerDraw09@@YIHPAX@Z", target = 4587200, addend = 0 },
+  { offset = 1281, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 1288, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 1342, type = "DIR32", symbol = "?AnimationManagerDraw10@@YIHPAX@Z", target = 4587216, addend = 0 },
+  { offset = 1356, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 1363, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 1417, type = "DIR32", symbol = "?AnimationManagerDraw11@@YIHPAX@Z", target = 4587232, addend = 0 },
+  { offset = 1431, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 1438, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 1492, type = "DIR32", symbol = "?AnimationManagerDraw12@@YIHPAX@Z", target = 4587248, addend = 0 },
+  { offset = 1506, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 1513, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 1567, type = "DIR32", symbol = "?AnimationManagerDraw13@@YIHPAX@Z", target = 4587264, addend = 0 },
+  { offset = 1581, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 1588, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 1642, type = "DIR32", symbol = "?AnimationManagerDraw14@@YIHPAX@Z", target = 4587280, addend = 0 },
+  { offset = 1656, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 1663, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 1717, type = "DIR32", symbol = "?AnimationManagerDraw15@@YIHPAX@Z", target = 4587296, addend = 0 },
+  { offset = 1731, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 1738, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 1792, type = "DIR32", symbol = "?AnimationManagerDraw16@@YIHPAX@Z", target = 4587312, addend = 0 },
+  { offset = 1806, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 1813, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 1867, type = "DIR32", symbol = "?AnimationManagerDraw17@@YIHPAX@Z", target = 4587328, addend = 0 },
+  { offset = 1881, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 1888, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 1942, type = "DIR32", symbol = "?AnimationManagerDraw18@@YIHPAX@Z", target = 4587344, addend = 0 },
+  { offset = 1956, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 1963, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 2017, type = "DIR32", symbol = "?AnimationManagerDraw19@@YIHPAX@Z", target = 4587360, addend = 0 },
+  { offset = 2031, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 2038, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 2092, type = "DIR32", symbol = "?AnimationManagerDraw20@@YIHPAX@Z", target = 4587440, addend = 0 },
+  { offset = 2106, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 2113, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 2167, type = "DIR32", symbol = "?AnimationManagerDraw23@@YIHPAX@Z", target = 4587408, addend = 0 },
+  { offset = 2181, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 2188, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 2242, type = "DIR32", symbol = "?AnimationManagerDraw25@@YIHPAX@Z", target = 4587392, addend = 0 },
+  { offset = 2256, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 2263, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 2317, type = "DIR32", symbol = "?AnimationManagerDraw26@@YIHPAX@Z", target = 4587376, addend = 0 },
+  { offset = 2331, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 2338, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 2392, type = "DIR32", symbol = "?AnimationManagerDraw22@@YIHPAX@Z", target = 4587424, addend = 0 },
+  { offset = 2406, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 2413, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 2467, type = "DIR32", symbol = "?AnimationManagerDraw21@@YIHPAX@Z", target = 4587488, addend = 0 },
+  { offset = 2481, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 2488, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 2542, type = "DIR32", symbol = "?AnimationManagerDraw24@@YIHPAX@Z", target = 4587632, addend = 0 },
+  { offset = 2556, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 2563, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 2617, type = "DIR32", symbol = "?AnimationManagerDraw31@@YIHPAX@Z", target = 4587776, addend = 0 },
+  { offset = 2631, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 2638, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 2692, type = "DIR32", symbol = "?AnimationManagerDraw32@@YIHPAX@Z", target = 4587856, addend = 0 },
+  { offset = 2706, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 4593616, addend = 0 },
+  { offset = 2711, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 5049552, addend = 8 },
+]
+
+[units.register-tick-task]
+artifact_kind = "linked-pe"
+source = "src/CallbackTaskRegistration.cpp"
+inputs = ["src/AnimationManagerConstruct.hpp", "src/CallbackTask.hpp", "src/AnimationVmRemoval.hpp", "src/AnimationCreation.hpp", "src/AnimationDocument.hpp", "src/CameraVector.hpp", "src/StageTimer.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/AnimationManagerConstruct.cpp", "src/AnimationVmConstruct.cpp", "src/AnimationVmDestroy.cpp", "src/AnimationVmReset.cpp", "src/AnimationManagerData.cpp", "probes/animation-manager-construct-context.cpp"]
+output_dir = "build/match-linked/CallbackTaskRegistration"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationManagerConstructProbe@4"
+functions = ["RegisterTickTask"]
+symbol = "?RegisterTickTask@@YGHPAUCallbackTaskView@@H@Z"
+target_address = 4593456
+size = 147
+linkages = [
+  { offset = 9, type = "DIR32", symbol = "?g_CallbackTaskManager@@3PAUCallbackTaskManagerView@@A", target = 5049424, addend = 0 },
+  { offset = 33, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 5049552, addend = 1424 },
+  { offset = 44, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 5049552, addend = 2064 },
+  { offset = 50, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 4812936, addend = 0 },
+  { offset = 56, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 5049552, addend = 2352 },
+  { offset = 115, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 5049552, addend = 1424 },
+  { offset = 126, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 5049552, addend = 2064 },
+  { offset = 132, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 4812940, addend = 0 },
+  { offset = 138, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 5049552, addend = 2352 },
+]
+
+[units.register-draw-task]
+artifact_kind = "linked-pe"
+source = "src/CallbackTaskRegistration.cpp"
+inputs = ["src/AnimationManagerConstruct.hpp", "src/CallbackTask.hpp", "src/AnimationVmRemoval.hpp", "src/AnimationCreation.hpp", "src/AnimationDocument.hpp", "src/CameraVector.hpp", "src/StageTimer.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/AnimationManagerConstruct.cpp", "src/AnimationVmConstruct.cpp", "src/AnimationVmDestroy.cpp", "src/AnimationVmReset.cpp", "src/AnimationManagerData.cpp", "probes/animation-manager-construct-context.cpp"]
+output_dir = "build/match-linked/CallbackTaskRegistration"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationManagerConstructProbe@4"
+functions = ["RegisterDrawTask"]
+symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z"
+target_address = 4593616
+size = 147
+linkages = [
+  { offset = 9, type = "DIR32", symbol = "?g_CallbackTaskManager@@3PAUCallbackTaskManagerView@@A", target = 5049424, addend = 0 },
+  { offset = 33, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 5049552, addend = 1424 },
+  { offset = 44, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 5049552, addend = 2064 },
+  { offset = 50, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 4812936, addend = 0 },
+  { offset = 56, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 5049552, addend = 2352 },
+  { offset = 115, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 5049552, addend = 1424 },
+  { offset = 126, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 5049552, addend = 2064 },
+  { offset = 132, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 4812940, addend = 0 },
+  { offset = 138, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 5049552, addend = 2352 },
+]
+
 [units.file-exists]
 artifact_kind = "coff"
 source = "src/FileSystem.cpp"

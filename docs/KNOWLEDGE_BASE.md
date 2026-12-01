@@ -935,8 +935,8 @@ clearing it; it also matches in context and receives no separate credit.
 The next gap contains six INT3 bytes, a previously omitted eight-byte flag
 initializer at `0x403470`, then eight INT3 bytes. Its complete AND/RET body is
 recorded separately in inventory/boundaries, with no source or exact credit.
-The inventory now has 2016 rows. Accepted coverage is 54 owners, 12251 bytes
-and 374 resolved fields, including the manager destructor below. Heap-path,
+The inventory now has 2016 rows. Accepted coverage is 57 owners, 15297 bytes
+and 521 resolved fields, including the manager construction family below. Heap-path,
 array-owner and collection-release runtime execution remain unverified;
 the bounded 3072 lifecycle, 90 free-slot, 360 registration and 720 removal cases pass.
 
@@ -962,7 +962,7 @@ Reproduce with `.analysis/build-animation-creation.py` and
 are `.analysis/animation-creation-target-units.json` and
 `.analysis/animation-creation-comparison.json`; read-only decompiler evidence
 is `.analysis/document-animation-graph.c`. Changes to `AnimationCreation.hpp`
-now affect nine accepted lifecycle/registration/collection owners and require their targeted replays.
+now affect twelve accepted lifecycle/registration/collection/task owners and require their targeted replays.
 The reset/pool/registration recipes bind the full creation/lifecycle graph.
 Creation, two prepend registrations and two script initializers remain candidates; support functions
 do not inherit lifecycle credit. No unrelated exact units were replayed.
@@ -1093,8 +1093,9 @@ member destruction handles 33 layer VMs, one standalone VM at +0x4BD180, then
 4096 pool VMs. The standalone VM's owned-buffer field is +0x4BD600; the middle
 EH action calls the same VM destructor at +0x4BD180. This supplies direct type
 evidence beyond the normal-path free. The native constructor also constructs
-that VM and clears 0x897318 bytes; the authored manager view still covers only
-the required prefix ending at +0x89730C.
+that VM and clears 0x897318 bytes. Construction recovery below extends the
+authored physical view through that extent, including ID counter +0x89730C
+and two opaque trailing words.
 
 The initial direct node-field spelling emitted 227 bytes. An ordinary inline
 node accessor preserves the observed callsite dataflow and reproduces all
@@ -1128,3 +1129,64 @@ The iterator's absolute VM callback addresses require the original mapping.
 Existing removal/update native fixtures were rebuilt for the new standalone
 member; heap and exception
 unwinding are still outside their scope.
+
+## Manager construction and task registration
+
+`AnimationVmRemovalManagerView::AnimationVmRemovalManagerView @ 0x45D1B0`
+passes a complete primary-TU cold comparison: 2752 bytes and all 129 fields.
+Its 4096 pooled VMs, standalone VM and 33 layer VMs construct before the
+0x897318-byte clear. It initializes two quad templates, cache bytes and four
+binding IDs, resets all pool VMs, registers 31 callback tasks and clears the
+device vertex shader. The SDK confirms vtable +0x170 is `SetVertexShader`.
+The physical view now names the four 0x28-byte bindings, cache +0x4BD63C and
+trailing counter/words. Meanings of opaque fields and nominal types stay open.
+
+Both 24-byte and 28-byte quad vertex views retain position/color storage while
+the constructor assigns RHW and UVs. Their 96/112-byte globals at
+`0x4D8C70/0x4D8CD0` are loader-zero virtual data in both images. These 208 bytes
+match separately; this does not establish whole-product data placement.
+The first complete constructor comparison differed in 196 bytes because
+chained assignments wrote independent fields in reverse order. Explicit
+sequential initialization reproduces the full owner with ordinary `/Ob2 /EHsc /GL`.
+
+The constructor's three unwind actions (30/14/27 bytes), 27-byte handler and
+60-byte primary FuncInfo/unwind contribution all compare exactly. Cleanup
+destroys the remaining layer, standalone and pool members; partial array
+cleanup belongs to the runtime iterator. These 158 auxiliary bytes receive no
+extra credit. Constructor/reset/destructor support bodies (110/342/34 bytes)
+also match fully in this graph without duplicate credit.
+
+`RegisterTickTask @ 0x461730` and `RegisterDrawTask @ 0x4617D0` pass independent
+primary-TU cold comparisons: 147 bytes and nine fields each. The 0x24-byte
+task has a flag wrapper, three callbacks, an intrusive node at +0x14 and
+context at +0x20. Registration captures the global manager before invoking
+and clearing initialization callback +0x0C, then inserts by signed priority
+before equal-priority nodes under critical section zero. Initialization's
+return is propagated after insertion, including nonzero values. Empty-list
+insertion preserves an incoming stale next pointer, matching the native path.
+
+The new fixture passes 1152 complete guarded comparisons: three initial
+patterns, two lists, eight shapes, six priorities including INT_MIN/INT_MAX,
+and four initialization modes. It covers duplicate priorities, changed node
+ownership, callback replacement of the pending list and changes to the global
+manager pointer. Both manager buffers, eight tasks, callback counts, return
+and guards compare at identical reused addresses. Locks/imports stay disabled.
+Reproduce with `.analysis/run-callback-task-registration-runtime.py`; current
+hashes/output are `.analysis/callback-task-registration-runtime-proof.json`.
+
+Official five-unit replay and all 40 controls are retained in
+`.analysis/animation-manager-construction-cold-acceptance.log` and
+`.analysis/animation-manager-construction-oracle-controls.log`. Complete
+comparisons are `.analysis/check-animation-manager-construct.py`,
+`.analysis/check-callback-task-registration.py` and
+`.analysis/check-animation-manager-data-support.py`. Seven unaffected VM cold
+contexts were revalidated without recompilation; the two affected native VM
+fixtures were rebuilt. Constructor heap/GPU execution and exception unwinding
+remain unverified. The 31 callback entries are address-bound declarations;
+their remaining implementations have no source/exact credit from this owner.
+
+Next, the task dispatch inventory's 313/256-byte bodies omit their switch
+tables. Reviewed local table targets give complete extents of 352 bytes
+(313 + three alignment bytes + nine pointers) and 280 bytes (256 + six pointers).
+These functions remain unauthored and uncredited. Retained evidence is
+`.analysis/callback-task-dispatch-table-extents.json`.

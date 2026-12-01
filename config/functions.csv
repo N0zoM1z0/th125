@@ -813,7 +813,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0045CBB0,805,0x0045CED4,FUN_0045cbb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0045CEE0,598,0x0045D135,FUN_0045cee0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0045D160,30,0x0045D17D,FUN_0045d160,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0045D1B0,2752,0x0045DC6F,FUN_0045d1b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0045D1B0,2752,0x0045DC6F,FUN_0045d1b0,AnimationVmRemovalManagerView::AnimationVmRemovalManagerView,animation-manager,exact,100.00,,,false,src/AnimationManagerConstruct.cpp,Cold complete primary PE/MAP/PDB owner; 129 resolved fields; eight oracle controls,,Full constructor; 31 callback tasks and all three member EH actions reviewed; heap/GPU runtime remains unverified
 0x0045DC70,3,0x0045DC72,manual_0045dc70,,,unclassified,0.00,,,false,,Previously omitted identity helper; MOV EAX ECX and RET; thirteen following INT3 bytes reviewed,,Nominal accessor type open; no source or exact credit
 0x0045DC80,3,0x0045DC82,manual_0045dc80,,,unclassified,0.00,,,false,,Previously omitted identity helper; MOV EAX ECX and RET; thirteen following INT3 bytes reviewed,,Nominal accessor type open; no source or exact credit
 0x0045DC90,229,0x0045DD74,FUN_0045dc90,AnimationVmRemovalManagerView::~AnimationVmRemovalManagerView,animation-vm,exact,100.00,,,false,src/AnimationManagerDestroy.cpp,Cold complete primary PE/MAP/PDB owner; nine resolved fields; eight oracle controls; all three EH actions reviewed,,Implicit layers then standalone then pool cleanup; 158 auxiliary EH bytes exact without separate credit; native teardown unverified due preferred-span reservation failure
@@ -870,8 +870,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00461570,200,0x00461637,FUN_00461570,AllocateAnimationVm,animation-vm,exact,100.00,,,false,src/AnimationVmPool.cpp,Cold complete primary PE/MAP/PDB owner; six resolved fields; real array-callback graph,,Complete pool owner including heap/null paths; 90 native free-slot behavior cases pass
 0x00461690,1,0x00461690,FUN_00461690,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004616E0,12,0x004616EB,FUN_004616e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00461730,147,0x004617C2,FUN_00461730,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004617D0,147,0x00461862,FUN_004617d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00461730,147,0x004617C2,FUN_00461730,RegisterTickTask,callback-task,exact,100.00,,,false,src/CallbackTaskRegistration.cpp,Cold complete primary PE/MAP/PDB owner; 9 resolved fields; eight oracle controls,,Initialization before lock; signed sorted insertion before ties; native registration family passes 1152 guarded cases
+0x004617D0,147,0x00461862,FUN_004617d0,RegisterDrawTask,callback-task,exact,100.00,,,false,src/CallbackTaskRegistration.cpp,Cold complete primary PE/MAP/PDB owner; 9 resolved fields; eight oracle controls,,Initialization before lock; signed sorted insertion before ties; native registration family passes 1152 guarded cases
 0x00461870,313,0x004619A8,FUN_00461870,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004619D0,256,0x00461ACF,FUN_004619d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00461AF0,106,0x00461B59,FUN_00461af0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

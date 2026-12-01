@@ -89,3 +89,6 @@ address,span_end,state,evidence
 0x0045DC90,0x0045DD74,reviewed,Complete 229-byte manager destructor; nine fields; three EH actions and 158 code/data auxiliary bytes; eleven following INT3 bytes
 0x0045DC70,0x0045DC72,reviewed,Previously omitted 3-byte identity helper; MOV EAX ECX and RET; thirteen following INT3 bytes; no source or exact credit
 0x0045DC80,0x0045DC82,reviewed,Previously omitted 3-byte identity helper; MOV EAX ECX and RET; thirteen following INT3 bytes; no source or exact credit
+0x0045D1B0,0x0045DC6F,reviewed,Complete 2752-byte manager constructor; 129 fields; all returns and branches; 31 task registrations; three EH actions and 158 auxiliary bytes reviewed
+0x00461730,0x004617C2,reviewed,Complete 147-byte tick registration; nine fields; initialize and sorted link paths; thirteen following INT3 bytes
+0x004617D0,0x00461862,reviewed,Complete 147-byte draw registration; nine fields; initialize and sorted link paths; thirteen following INT3 bytes
