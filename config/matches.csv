@@ -33,3 +33,8 @@ replay-compression-splice-private,0x0044B530,80,src/ReplayCompressionTreeOps.cpp
 replay-compression-replace-private,0x0044B580,134,src/ReplayCompressionTreeOps.cpp,exact
 replay-compression-predecessor,0x0044B610,49,src/ReplayCompressionTreeOps.cpp,exact
 replay-compression-tree-reset,0x0044B300,52,src/ReplayCompressionTree.cpp,exact
+open-shared-file-for-write,0x004633F0,180,src/SharedFile.cpp,exact
+write-shared-file,0x00463570,88,src/SharedFile.cpp,exact
+close-shared-file-for-write,0x00463620,49,src/SharedFile.cpp,exact
+release-best-shot,0x0042B7D0,90,src/BestShotSave.cpp,exact
+sum-aligned-words,0x00464030,77,src/BestShotSave.cpp,exact

@@ -35,3 +35,11 @@ address,span_end,state,evidence
 0x0044B610,0x0044B640,reviewed,replay-compression-predecessor complete target body; all instructions and returns
 0x0044B300,0x0044B333,reviewed,replay-compression-tree-reset complete target body; all instructions and returns
 0x0044ADD0,0x0044B0EA,reviewed,compress-replay-data complete 240 instructions; both returns and all token loops
+0x004633F0,0x004634A3,reviewed,open-shared-file-for-write complete target instructions and all return paths
+0x00463570,0x004635C7,reviewed,write-shared-file complete target instructions and all return paths
+0x00463620,0x00463650,reviewed,close-shared-file-for-write complete target instructions and all return paths
+0x0042B7D0,0x0042B829,reviewed,release-best-shot complete target instructions and all return paths
+0x00464030,0x0046407C,reviewed,sum-aligned-words complete target instructions and all return paths
+0x0043D550,0x0043DAEF,reviewed,photo-storage complete target body and all branches/returns; source nonexact
+0x00433A50,0x00433BAD,reviewed,photo-storage complete target body and all branches/returns; source nonexact
+0x0043E2C0,0x0043E5E8,reviewed,photo-storage complete target body and all branches/returns; source nonexact

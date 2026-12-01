@@ -1,0 +1,30 @@
+#include "BestShotData.hpp"
+#include "AnimationDocument.hpp"
+#include <stdlib.h>
+#include <string.h>
+
+int __stdcall CaptureBestShotPixels(int index, PhotoCameraView *camera)
+{
+    int slot = g_ActiveCharacter * 140 + g_CurrentScene;
+    ScoreDataView *data = g_ScoreData;
+    IDirect3DSurface9 *surface = 0;
+    unsigned char *allocated = static_cast<unsigned char *>(
+        malloc(data->bestShots[slot].height * data->bestShots[slot].width * data->bestShots[slot].componentCount));
+    data->bestShots[g_ActiveCharacter * 140 + g_CurrentScene].pixels = allocated;
+    IDirect3DTexture9 *texture = camera->document->textures[index].texture;
+    texture->GetSurfaceLevel(0, &surface);
+    D3DLOCKED_RECT locked;
+    surface->LockRect(&locked, 0, 0);
+    data = g_ScoreData;
+    unsigned char *destination = data->bestShots[g_ActiveCharacter * 140 + g_CurrentScene].pixels;
+    unsigned char *source = static_cast<unsigned char *>(locked.pBits);
+    for (int row = 0; row < data->bestShots[g_ActiveCharacter * 140 + g_CurrentScene].height; ++row)
+    {
+        memcpy(destination, source, data->bestShots[g_ActiveCharacter * 140 + g_CurrentScene].width * data->bestShots[g_ActiveCharacter * 140 + g_CurrentScene].componentCount);
+        source += locked.Pitch;
+        destination += data->bestShots[g_ActiveCharacter * 140 + g_CurrentScene].width * data->bestShots[g_ActiveCharacter * 140 + g_CurrentScene].componentCount;
+    }
+    surface->UnlockRect();
+    surface->Release();
+    return 0;
+}

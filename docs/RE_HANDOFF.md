@@ -5,10 +5,11 @@ the operator; use local scripts/Ghidra and only target-attested IDA if needed.
 TH125 owns its Wine prefix, project and compiler lock. Other games' shared
 immutable tool payloads are read-only references.
 
-The current exact ledger has 34 complete owners, 8,901 compared bytes and 248
+The current exact ledger has 39 complete owners, 9,385 compared bytes and 281
 resolved address fields. The interpolation family, easing dispatch and seven
 ANM decoding/texture/sprite owners plus six resource/archive owners pass real
-VC9 LTCG contexts. Six compression search/tree/reset owners have also passed.
+VC9 LTCG contexts. Six compression search/tree/reset owners and five best-shot storage/checksum
+owners have also passed.
 See generated
 `PROGRESS.md`; whole-game reconstruction and authored coverage remain open.
 
@@ -74,6 +75,31 @@ helpers and upload sources remain unaccepted dependencies/candidates. Changing
 shared inputs requires selecting affected owners across the ANM/archive graphs;
 the unrelated interpolation and COFF cohorts need no automatic rebuild.
 
+## Best-shot source graph
+
+`BestShotSave.cpp`, `BestShotData.hpp`, `PhotoPixelReadback.cpp`,
+`PhotoPixelRepair.cpp`, `SharedFile.cpp`, `SharedFileWrite.hpp`,
+`AlignedChecksum.hpp`, and `probes/best-shot-save-context.cpp` retain the real
+save-pipeline candidate and its TH125 views. The five accepted storage owners
+are in `BestShotSave` and `SharedFile` cold contexts. Their final replay log is
+`.analysis/storage-acceptance.log`; `.analysis/storage-oracle-controls.log`
+records all 36 focused controls. Changing any support source in either recipe
+requires replaying those five explicit units. Earlier compression recipes do
+not include these new storage sources.
+
+The save/capture/edge targets remain 1440/350/809 bytes, with candidates
+1334/351/863 at this checkpoint. No exact credit. The capture target's local
+frame is 16 bytes versus source 12; the row-copy body is much closer than its
+entry register/global-load ordering. Its actual large photo-update caller is
+`0x430AD0`, has an eight-byte-aligned frame and keeps the camera live after
+capture. An aligned small caller, `/Zi`, and ordinary fastcall encoder test
+failed to change the remaining gaps. No phantom arguments/padding were used.
+Read the persistence section in `KNOWLEDGE_BASE.md` before further changes.
+The save candidate caches scene/capture references across metric writes;
+recheck those alias-sensitive reloads against the target as a concrete next
+source correction. The target still performs metric reads for negative photo
+indices before its repair guard. Preserve failure-path leaks/cwd behavior.
+
 ## Exact interpolation context
 
 `src/StageTween.cpp`, `StageEasing.cpp`, `StageTween.hpp`, `StageTimer.hpp`,
@@ -106,6 +132,8 @@ python3 scripts/replay-exact-units.py --unit load-resource-file --unit read-arch
 python3 scripts/replay-exact-units.py --unit replay-compression-match-search --unit replay-compression-delete-private --unit replay-compression-splice-private --unit replay-compression-replace-private --unit replay-compression-predecessor --unit replay-compression-tree-reset
 python3 scripts/test-linked-oracle.py --unit step-stage-vector-tween --unit step-stage-fog-tween --unit evaluate-stage-easing
 python3 scripts/test-linked-oracle.py --unit replay-compression-match-search --unit replay-compression-delete-private --unit replay-compression-splice-private --unit replay-compression-replace-private --unit replay-compression-predecessor
+python3 scripts/replay-exact-units.py --unit open-shared-file-for-write --unit write-shared-file --unit close-shared-file-for-write --unit release-best-shot --unit sum-aligned-words
+python3 scripts/test-linked-oracle.py --unit open-shared-file-for-write --unit write-shared-file --unit close-shared-file-for-write --unit release-best-shot --unit sum-aligned-words
 python3 scripts/ghidra.py decompile .analysis/replay-compression-encoder-target.c 0x0044ADD0
 ```
 

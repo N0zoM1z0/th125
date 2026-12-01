@@ -330,3 +330,60 @@ The second caller contains `bestshot/bs2_sp_%d.dat` and compresses captured
 pixel bytes plus a later serialized block. This makes it a camera-persistence
 lead as well as an encoder-context lead; the reconstruction's current replay
 name does not imply replay-exclusive use.
+
+
+## Best-shot persistence
+
+Five complete owners pass independent primary-TU cold replays: write-open at
+`0x4633F0` (180 bytes, 17 fields), write at `0x463570` (88, eight), write-close
+at `0x463620` (49, six), best-shot release at `0x42B7D0` (90, two), and aligned
+word checksum at `0x464030` (77, no fields). They add 484 bytes and 33 bindings;
+all 36 focused positive/negative comparator controls pass. The ordinary save
+caller retains the target's out-of-line photo writes and inline score writes.
+The diagnostic contexts are sufficient compiler recipes, not evidence of the
+original TU partition or exact CRT header version. Their `/Oi-` and empty
+`_CRTNOALIAS` / `_CRTRESTRICT` definitions model unknown memory effects at CRT
+calls without changing tool payloads. The unreviewed read-open source carries
+no exact credit.
+
+`BestShotData.hpp` records independently observed partial views. The score
+manager holds its file-header pointer at zero, profile at `+8` (0x474 bytes),
+280 scene records at `+0x47C` (0x48 stride), and 280 best-shot records at
+`+0x533C` (0xF4 stride). Best-shot width/height are at `+0xC/+0xE`, component
+count at `+5`, half dimensions at `+0x18/+0x1A`, checksum at `+0x90`, comment
+at `+0x94` (0x50 bytes), pending-save flag at `+0xE4`, photo index at `+0xE8`,
+and owned raw/pixel pointers at `+0xEC/+0xF0`. Release frees both pointers,
+zeros them and clears both bytes at `+0xE4/+0xE5`. Meanings of unused fields
+remain opaque; TH095's names were not promoted into TH125 facts.
+
+`SaveBestShotData @ 0x43D550` has a complete 1,440-byte target and a nonexact
+source candidate. It conditionally reads back captured pixels, copies three
+capture metrics into a scene score, repairs transparent edges, sets half
+width/height fields, computes checksums, and writes the best-shot header,
+comment and compressed pixels. The edge operation is not image resizing.
+Paths distinguish `bs_`/`bs2_`, EX group 12 and SP group 13. It then serializes
+valid scene records plus the profile, compresses them, applies GatherXorBlocks
+with key/step/block `0xAC/0x35/0x10`, and writes `scoreth125.dat`. The original
+open-failure path leaks its temporary buffers and leaves the changed working
+directory; the candidate preserves that behavior. Negative photo indices
+still reach the metric reads before the later edge-repair guard.
+
+`CaptureBestShotPixels @ 0x433A50` has a complete 350-byte target; its candidate
+currently emits 351 bytes. It allocates width*height*components, locks an
+animation texture surface, copies rows using the D3D pitch, then unlocks and
+releases it. The real caller `0x430AD0` passes the texture index in EAX and a
+live camera on the stack. Explicit texture/surface locals and conservative
+CRT effects recover most data flow, but source has a 12-byte local frame
+versus target 16 and different entry allocation. An eight-byte-aligned caller
+probe and `/Zi` did not close that gap. Do not add padding or fictional ABI
+arguments to force it.
+
+`FixBestShotEdges @ 0x43E2C0` has a complete 809-byte target and an unaccepted
+863-byte candidate. It reads from a pixel snapshot, spreads alpha into fully
+transparent pixels from four neighbors, and averages neighbor colors for
+alpha 254. The lower-neighbor alpha test in the latter branch uses width,
+while its RGB address uses stride; retain and recheck this native distinction.
+Neither these two helpers nor the save/encoder candidates have exact credit.
+The real save graph, debug-information profile and ordinary fastcall encoder
+declaration all leave the encoder at 793 bytes. A forced-inline tree-delete
+helper also restores only 793; an ordinary inline helper stays out of line.

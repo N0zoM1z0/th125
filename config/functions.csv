@@ -428,7 +428,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0042B610,1,0x0042B610,FUN_0042b610,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042B620,255,0x0042B71E,FUN_0042b620,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042B7A0,37,0x0042B7C4,FUN_0042b7a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0042B7D0,90,0x0042B829,FUN_0042b7d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0042B7D0,90,0x0042B829,FUN_0042b7d0,ScoreDataView::ReleaseBestShot,photo-storage,exact,100.00,,,false,src/BestShotSave.cpp,Cold complete PE/MAP/PDB owner; 2 bound fields; replay-exact-units.py --unit release-best-shot,,Reviewed complete target instructions and all returns
 0x0042B850,308,0x0042B983,FUN_0042b850,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042B9B0,165,0x0042BA54,FUN_0042b9b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042BA60,586,0x0042BCA9,FUN_0042ba60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -469,7 +469,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00433000,490,0x004331E9,FUN_00433000,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004332D0,1716,0x00433983,FUN_004332d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004339C0,129,0x00433A40,FUN_004339c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00433A50,350,0x00433BAD,FUN_00433a50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00433A50,350,0x00433BAD,FUN_00433a50,CaptureBestShotPixels,photo-storage,candidate,0.00,,,false,src/PhotoPixelReadback.cpp,TH125 complete target and actual callers reviewed; typed views and complete source candidate compile,,Source remains nonexact; no exact credit
 0x00433BB0,104,0x00433C17,FUN_00433bb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00433C20,6340,0x004354E3,FUN_00433c20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004354F0,164,0x00435593,FUN_004354f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -537,7 +537,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0043D2B0,118,0x0043D325,FUN_0043d2b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043D330,96,0x0043D38F,FUN_0043d330,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043D3E0,367,0x0043D54E,FUN_0043d3e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0043D550,1440,0x0043DAEF,FUN_0043d550,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0043D550,1440,0x0043DAEF,FUN_0043d550,SaveBestShotData,photo-storage,candidate,0.00,,,false,src/BestShotSave.cpp,TH125 complete target and actual callers reviewed; typed views and complete source candidate compile,,Source remains nonexact; no exact credit
 0x0043DAF0,720,0x0043DDBF,FUN_0043daf0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043DDC0,207,0x0043DE8E,FUN_0043ddc0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043DE90,316,0x0043DFCB,FUN_0043de90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -546,7 +546,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0043E080,58,0x0043E0B9,FUN_0043e080,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043E0C0,197,0x0043E184,FUN_0043e0c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043E250,71,0x0043E296,FUN_0043e250,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0043E2C0,809,0x0043E5E8,FUN_0043e2c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0043E2C0,809,0x0043E5E8,FUN_0043e2c0,FixBestShotEdges,photo-storage,candidate,0.00,,,false,src/PhotoPixelRepair.cpp,TH125 complete target and actual callers reviewed; typed views and complete source candidate compile,,Source remains nonexact; no exact credit
 0x0043E780,260,0x0043E883,FUN_0043e780,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043EAA0,236,0x0043EB8B,FUN_0043eaa0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043EBA0,10,0x0043EBA9,FUN_0043eba0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -878,11 +878,11 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00463050,466,0x00463221,FUN_00463050,LoadResourceFile,resource-file,exact,100.00,,,false,src/ResourceFile.cpp,Cold complete PE/MAP/PDB owner; 36 bound fields; replay-exact-units.py --unit load-resource-file,,Reviewed complete target instructions and all returns
 0x00463230,141,0x004632BC,FUN_00463230,FileExists,src/FileSystem.cpp,exact,100.00,,,false,src/FileSystem.cpp,"Complete normal COFF owner, all relocations resolved; scripts/replay-exact-units.py --unit file-exists",,Reviewed full reachable body and return extents
 0x004632C0,297,0x004633E8,FUN_004632c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004633F0,180,0x004634A3,FUN_004633f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004633F0,180,0x004634A3,FUN_004633f0,OpenSharedFileForWrite,file-io,exact,100.00,,,false,src/SharedFile.cpp,Cold complete PE/MAP/PDB owner; 17 bound fields; replay-exact-units.py --unit open-shared-file-for-write,,Reviewed complete target instructions and all returns
 0x004634B0,180,0x00463563,FUN_004634b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00463570,88,0x004635C7,FUN_00463570,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00463570,88,0x004635C7,FUN_00463570,WriteSharedFile,file-io,exact,100.00,,,false,src/SharedFile.cpp,Cold complete PE/MAP/PDB owner; 8 bound fields; replay-exact-units.py --unit write-shared-file,,Reviewed complete target instructions and all returns
 0x004635D0,69,0x00463614,FUN_004635d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00463620,49,0x00463650,FUN_00463620,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00463620,49,0x00463650,FUN_00463620,CloseSharedFileForWrite,file-io,exact,100.00,,,false,src/SharedFile.cpp,Cold complete PE/MAP/PDB owner; 6 bound fields; replay-exact-units.py --unit close-shared-file-for-write,,Reviewed complete target instructions and all returns
 0x00463660,211,0x00463732,FUN_00463660,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00463740,207,0x0046380E,FUN_00463740,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00463810,105,0x00463878,FUN_00463810,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -899,7 +899,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00463E60,96,0x00463EBF,FUN_00463e60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00463EC0,83,0x00463F12,FUN_00463ec0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00463F30,98,0x00463F91,FUN_00463f30,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00464030,77,0x0046407C,FUN_00464030,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00464030,77,0x0046407C,FUN_00464030,SumAlignedWords,checksum,exact,100.00,,,false,src/BestShotSave.cpp,Cold complete PE/MAP/PDB owner; 0 bound fields; replay-exact-units.py --unit sum-aligned-words,,Reviewed complete target instructions and all returns
 0x004640A0,36,0x004640C3,FUN_004640a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004640D0,16,0x004640DF,FUN_004640d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004640F0,101,0x00464154,FUN_004640f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

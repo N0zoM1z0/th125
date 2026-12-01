@@ -9,7 +9,8 @@ The baseline has complete VC9 COFF matches for file existence, angle
 arithmetic, input repeat state and capture geometry, plus native LTCG matches
 for vector/fog interpolation, the complete easing dispatch, and animation
 chunk decoding, texture creation, load advancement, sprite setup and the
-resource/archive decoding chain, and compression match/tree operations. See
+resource/archive decoding chain, compression match/tree operations and five
+best-shot storage/checksum owners. See
 [progress](docs/PROGRESS.md),
 [current work](docs/RE_HANDOFF.md) and [findings](docs/KNOWLEDGE_BASE.md).
 The full game has not been rebuilt or runtime-validated.
