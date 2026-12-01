@@ -585,8 +585,9 @@ callback calls establish VM in ECX and sign-extended interrupt in EDX, matching
 the ordinary fastcall callback type. Dispatch invokes the callback before
 storing the interrupt, and propagates to children only when the mode is zero.
 The immediate variant also advances each VM. The interpreter at 0x454430,
-document creation, centered text and photo-detail presentation remain external
-native dependencies; there is no runnable product closure.
+document creation and photo-detail presentation remain external native
+dependencies; the text pipeline is now authored below. There is no runnable
+product closure.
 
 Ghidra reports 34 callers of interrupt setting and nine of immediate dispatch.
 Dynamic compile-only probes preserve varying interrupt codes, manager pointers
@@ -606,3 +607,66 @@ native consumer strength-reduces division by 1000 using 0x10624DD3, while the
 worker uses IDIV for 255. Constant-division behavior is therefore not uniformly
 disabled across this target; recover the local source/link context instead of
 assuming a global optimization switch will fix the worker.
+
+## Right-aligned sprite text
+
+The former provisional centered-text declaration at `0x45F950` is actually
+right-aligned sprite text. All 225 bytes (68 instructions, three branches)
+are reviewed, including the unsigned half-advance calculation and its emitted
+float-conversion branch. `AnimationVmText.cpp` uses a 128-byte variadic buffer,
+default height 17, VM byte +0x4A4, sprite pointer +0x3FC, solid-text bit four
+of +0x488 and visible bit zero of +0x484. Its x coordinate is sprite width
+minus `((height-1)*byteLength)>>1`. Font and spacing are genuine inputs, not
+the formerly guessed x/y offsets. TH12 supplies the closest source algorithm;
+TH125's VM offsets are eight bytes higher and the solid bit differs.
+
+`SpriteText.cpp` and `TextSurfaceRendering.cpp` implement complete native
+owners at 0x45F800 (173), 0x44D040 (631) and 0x44D2C0 (523). Height at most
+zero defaults to 17; positive heights through eight return without drawing.
+Sprite RECT coordinates truncate through the ordinary float-to-int helper.
+Both GDI paths clamp height to 17. Outlined text draws four shadow offsets
+and a foreground pass. Solid text fills the workspace's 16-bit color first.
+TH125's solid path supports the same double-byte spacing loop and y=2 as
+the outlined foreground; TH12's solid implementation lacks that spacing path
+and uses y=0. Preserve this real version difference.
+
+The partial workspace at 0x4B3180 has format/width/height/imageBytes/pitch/DC/
+pixels at +0x100/+0x104/+0x108/+0x10C/+0x110/+0x114/+0x120. Four independently
+located HFONT globals are bound as numbered fonts; their family names remain
+unproven. Upload uses level zero, filter four, a source width of twice the
+destination width plus 22 capped to 1024, and height twice the glyph height
+plus two. It preserves unchecked GDI/D3D results and restores the selected
+font twice. Source font selection and upload helpers inline into each owner;
+the target has no helper calls at those sites.
+
+`TextSurfacePixels.cpp` implements alpha inversion at 0x44C600 (165) and
+transparent-neighbor coloring at 0x44C290 (872). Inversion handles formats
+21/25/26; coloring handles 21/26 and leaves alpha unchanged. Four opaque
+neighbors contribute averaged RGB. The 16-bit coloring branch additionally
+halves the averaged channels; the one-bit inversion clears the whole pixel
+when its resulting alpha is zero. These observed behaviors were retained.
+
+A private native differential harness passed 864 comparisons of both return
+values and complete guarded buffers, covering formats 21/25/26/99, widths
+0/1/2/7, heights 1/2/5, several row counts and random/zero/opaque patterns.
+The original EXE has no relocations. The harness maps its unchanged image,
+executes only these two call-free, locally branching owners, and supplies their
+absolute workspace inside a harness-owned buffer. No game entry point or GDI
+function runs, and no code is patched. Initial preferred-base/workspace mapping
+attempts stopped before calling the functions. Padded fixtures require matching
+front guards: the horizontal cursor advances by width, while vertical reads
+use pitch. The original file hash was reverified after the successful run.
+Reproduce with `.analysis/run-text-pixels-runtime.py`; the source, log and
+input/artifact hashes are `.analysis/text-pixels-runtime.cpp`,
+`text-pixels-runtime.log` and `text-pixels-runtime-proof.json`. This proves the
+bounded pixel fixtures, not whole-game runtime fidelity or byte exactness.
+
+All six target descriptors are independently decoded in
+`.analysis/text-pipeline-target-units.json`. Current target/source sizes are
+225/225, 173/169, 631/637, 523/512, 165/152 and 872/847 respectively. The text
+owner still fails exhaustive field positions: its float constant/conversion
+are at 154/161 versus source 141/148, despite six fields on both sides. The
+others also remain unaccepted. A logical argument-order/branch-order experiment
+did not fix the text owner and was removed; do not infer original signatures
+from private LTCG stack order. The complete consumer with the real variadic
+method now emits 1281 bytes/51 fields versus 1306/51. No new exact credit.

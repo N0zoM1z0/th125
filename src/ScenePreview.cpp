@@ -96,8 +96,8 @@ int __stdcall ConsumeSceneAssets(SceneAssetsView *view)
                 CreateSceneAnimation(view, 0x6a);
                 BestShotRecordView *record = GetBestShotRecord(
                     view->readyPhotos.Front() / 1000, view->readyPhotos.Front() % 1000);
-                DrawCenteredAnimationText(g_AnimationManager->FindVm(
-                    view->animationIds[0x6a]), 0x008fdfef, 0, 0, 0, record->comment);
+                g_AnimationManager->FindVm(view->animationIds[0x6a])->
+                    FormatRightAlignedText(0x008fdfef, 0, 0, 0, record->comment);
                 RunAnimationInterrupt(view->animationIds[0x2a], 2);
                 if (view->flags & 0x40)
                 {

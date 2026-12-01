@@ -22,7 +22,7 @@ in `AnimationRuntime.hpp`, `AnimationVmLookup.cpp`, `AnimationVmInterrupt.cpp`,
 `SceneAnimation.cpp`, and `BestShotAccess.cpp`. The reviewed consumer at
 `0x443290..0x4437A9` has 1306 bytes, 355 instructions, 55 internal branches,
 four returns, and 51 independently bound address fields. It remains nonexact;
-the final cold candidate is 1280 bytes with 51 fields and a 12-byte local
+the current cold candidate is 1281 bytes with 51 fields and a 12-byte local
 frame, versus the target's 16-byte frame. None of these new owners is in the
 exact ledger. Read the preview/interrupt
 section of `KNOWLEDGE_BASE.md` before changing the graph.
@@ -31,9 +31,9 @@ Reproduce with `.analysis/build-scene-preview.py`, then
 `.analysis/check-scene-preview.py` and `.analysis/diff-scene-preview.py`.
 Full diagnostic artifacts are `build/match-linked/ScenePreview`; the target
 contract is `.analysis/consume-scene-assets-unit.json` and private input/artifact
-bindings are `.analysis/scene-preview-candidate-receipt.json`. Final comparison
-and instruction-shape diagnostics are `scene-preview-final-comparison.log` and
-`scene-preview-final-instruction-diff.txt` under `.analysis/`. Incremental relinks
+bindings are `.analysis/scene-preview-candidate-receipt.json`. Current comparison
+and instruction-shape diagnostics are `scene-preview-text-comparison.log` and
+`scene-preview-text-instruction-diff.txt` under `.analysis/`. Incremental relinks
 in `build/probes/ScenePreviewDiagnostic` are diagnostics only, never acceptance.
 
 The actual consumer context still emits the best-shot upload's 207-byte body
@@ -42,9 +42,9 @@ keeps the ID on the stack; the current 73-byte source promotes it to a register
 versus native 79. Immediate interrupt dispatch's native 128-byte owner aligns
 ESP to eight, while its current source does not. The interpreter at 0x454430
 is still external. Recover source/callee relationships rather than adding frame
-padding, extra arguments or forced registers. Centered text also remains an
-external variadic call with ordinary source parameters; its real 225-byte body
-at 0x45F950 is a concrete next dependency for the consumer.
+padding, extra arguments or forced registers. The formerly guessed centered
+text call is now the real right-aligned `AnimationVmView::FormatRightAlignedText`
+method, with complete glyph/GDI/pixel dependencies. See the text frontier below.
 
 The shared scene header now exposes document/selection/animation-ID fields
 without changing any previous offsets. Its three affected exact queue owners
@@ -53,6 +53,36 @@ focused checks passed in `.analysis/scene-preview-queue-oracle-controls.log`.
 The older ANM/archive/storage contexts do not include this scene header, so no
 unrelated replay was needed. New preview sources are not yet dependencies of
 the accepted queue recipe.
+
+## Sprite text frontier
+
+`AnimationVmText.cpp`, `SpriteText.*`, `TextSurface.hpp`,
+`TextSurfaceRendering.cpp`, `TextSurfacePixels.cpp`, and
+`probes/animation-vm-text-context.cpp` retain the complete six-owner text
+pipeline. All six extents, branches and address bindings are reviewed. No
+text owner is exact: target/source sizes are 225/225, 173/169, 631/637,
+523/512, 165/152 and 872/847. In particular the 225-byte method has six fields
+on both sides but different float-constant/conversion offsets (154/161 versus
+141/148); equal lengths do not establish a match.
+
+Private reproduction is `.analysis/build-animation-vm-text.py`, then
+`.analysis/check-animation-vm-text.py` and `.analysis/check-text-pipeline.py`.
+The latter writes `.analysis/text-pipeline-target-units.json`; the first
+method's complete primary-TU contract is
+`.analysis/format-right-aligned-sprite-text-unit.json`. The pixel support TU is
+normal COFF; the others use VC9 LTCG. An attempted logical parameter/branch
+reordering did not fix the method and was removed. Keep the real source inputs.
+An additional real glyph-renderer caller is the provisional 148-byte formatter
+at 0x45F8B0. Recover its complete body and arguments next; supplying actual
+formatting callers is preferable to more private argument-order experiments.
+
+The two pixel functions passed 864 isolated native differential comparisons.
+Reproduce with `.analysis/run-text-pixels-runtime.py`; its proof and limitations
+are in `KNOWLEDGE_BASE.md`. The original image is mapped unchanged, only the
+two reviewed call-free owners execute, and the game entry point never runs.
+The harness's workspace is a test fixture, not reconstructed product placement.
+GDI/texture runtime closure remains open. Current tracked changes affect no
+existing exact recipe inputs; no unrelated exact cohort required rebuilding.
 
 ## Scene asset worker frontier
 
