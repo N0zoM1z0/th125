@@ -687,7 +687,11 @@ have no exact credit; the separate lifecycle family below is now exact.
 `FormatText @ 0x45F8B0..0x45F943` is the reviewed 148-byte positioned formatter
 (40 instructions, no branches). It passes the VM's raw text-height byte to
 the renderer, which supplies the default for zero. Its x coordinate is an
-explicit input. The current complete source emits 144 bytes and is not exact.
+explicit input. Height is captured before `vsprintf`, matching the observed
+read order even if formatting aliases VM storage. With that correction the
+complete source emits 148 bytes and four fields, but still differs at 52 byte
+positions; it is not exact. Right-aligned/centered sizes remain 225/213 with
+six/five fields and their field-position mismatches remain.
 
 `FormatCenteredText @ 0x45FA40..0x45FB14` was omitted from the initial inventory.
 Its full 213 bytes contain 66 instructions and two local branches, followed

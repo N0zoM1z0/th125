@@ -7,13 +7,14 @@
 void __cdecl AnimationVmView::FormatText(COLORREF foreground, COLORREF shadow,
     int x, int font, unsigned int spacing, const char *format, ...)
 {
+    unsigned int height = textHeight;
     char buffer[128];
     va_list arguments;
     va_start(arguments, format);
     vsprintf(buffer, format, arguments);
     va_end(arguments);
     AnimationSpriteView *selected = sprite;
-    RenderSpriteText(textHeight, buffer, font, selected->texture->texture,
+    RenderSpriteText(height, buffer, font, selected->texture->texture,
         selected, x, foreground, shadow, (flags2 >> 4) & 1, spacing);
     flags |= 1;
 }

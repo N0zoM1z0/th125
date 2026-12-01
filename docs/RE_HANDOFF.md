@@ -57,7 +57,7 @@ fresh full owners and all fields before making any acceptance claim.
 
 | Owner | Address | Target / candidate bytes | Remaining issue |
 | --- | --- | ---: | --- |
-| Positioned text | `0x45F8B0` | 148 / 144 | Frame and private call scheduling |
+| Positioned text | `0x45F8B0` | 148 / 148 | 52 byte differences; frame and private call scheduling |
 | Right-aligned text | `0x45F950` | 225 / 225 | Six fields each, positions differ |
 | Centered text | `0x45FA40` | 213 / 213 | Five fields each, positions differ |
 | Glyph renderer | `0x45F800` | 173 / 169 | Frame/alignment and argument placement |
