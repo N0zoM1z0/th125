@@ -145,3 +145,4 @@ address,span_end,state,evidence
 0x00410240,0x004104D0,reviewed,StartMainMenuScript complete 581-byte code plus three LEA alignment bytes and five jump entries with 53-byte index map; all five local destinations and fifteen following INT3 bytes reviewed; no source or exact credit
 0x0041E230,0x0041E285,reviewed,RefreshSceneState complete 86-byte body; single call and conditional timer initialization/clamp plus sole return and ten following INT3 bytes reviewed; no EH/tables
 0x00463E60,0x00463EBF,reviewed,AddStageTimer complete 96-byte body; both threshold branches and float rounding stores/conversion calls/returns reviewed; following AdvanceStageTimer is adjacent; no EH/tables
+0x0044F5F0,0x0044F6F3,reviewed,ReadSceneClock complete 260-byte body; both clock branches and lock paths with two returns plus twelve following INT3 bytes reviewed in read-only Ghidra and pinned disassembly; no EH/tables

@@ -1797,3 +1797,41 @@ spawn paths remain excluded. Linking those real dependencies changes the full
 scene primary to 1223/1276 bytes, all 94 fields resolved, 1191 differences.
 Its source and table boundaries are reviewed without additional exact credit.
 Accepted coverage is now 71 owners, 16902 bytes and 564 resolved fields.
+
+
+Scene clock `0x44F5F0..0x44F6F3` is now a complete 260-byte candidate owner,
+with both returns and twelve following INT3 bytes reviewed in read-only Ghidra
+and disassembly. The independent primary is 272 bytes with all 26 fields
+resolved and 260 differences. Its real scene-call context removes explicit
+stack realignment (266 bytes, 206 differences), but retains different local
+slots and floating comparison scheduling. No ABI/type/local-order matrices,
+frame padding or code patches were used; no exact credit.
+
+The physical runtime view extends to frequency +0xB20 and origin +0xB28,
+rooted at the same `g_MainRuntime`; it does not establish the full allocation
+size. Lock/depth index five is conditional on flag 0x8000. A separate double
+at `0x4D3830` is the minimum sample. Frequency != 0 uses signed 64-bit counter
+difference divided by frequency, updates the minimum if lower, then returns
+sample-minus-minimum. The fallback converts unsigned timeGetTime to double,
+compares its raw milliseconds to that same minimum, then returns
+`(milliseconds - minimum * 1000.0) / 1000.0`. Preserve that unusual formula.
+The unsigned high-bit conversion and lock-call rounding are observable.
+
+The native fixture passes 35280 complete guarded comparisons, including
+bitwise double returns, API order/depth traces, both sampling branches, large
+and negative signed counter inputs, unsigned tick boundaries, finite minima,
+byte-depth wrap and three x87 precisions. Deterministic clock adapters feed
+both unchanged target instructions and source; only the source clock TU's
+import spellings are adapted in this private fixture. Lock adapters invoke
+actual Win32 critical-section procedures. All bindings/IAT cells live in the
+fixture workspace; the mapped target is unchanged. Actual clock sampling,
+clock initialization and full-game timing remain unverified.
+
+The 11556-case scene fixture now includes actual clock calls with those
+adapters, exercising the start-time write before the frame-zero early exit;
+its heavy startup/replay, cleanup, audio and spawn paths remain excluded.
+Scene stays 1223/1276 with all 94 fields resolved and 1191 differences. The
+loader-zero minimum adds an eight-byte uncredited data span: seven state/
+string spans now match 292 bytes. No accepted producer changed, so no cold
+replay was required for this clock checkpoint. Evidence uses `scene-clock-*`;
+full caller evidence remains `scene-lifecycle-*`.

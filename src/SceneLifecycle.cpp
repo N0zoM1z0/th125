@@ -4,6 +4,7 @@
 #include "RuntimeThread.hpp"
 #include "AnimationRuntime.hpp"
 #include "StageTween.hpp"
+#include "SceneClock.hpp"
 #include <string.h>
 
 const char g_SceneAppearScript[] = "Appear";
@@ -11,7 +12,6 @@ const char g_SceneAppearScript[] = "Appear";
 // These dependencies retain observed, ordinary caller-facing interfaces.
 void __stdcall DestroySceneLoadingContents(SceneLoadingView *loading);
 void __stdcall DestroySceneReplayContents(SceneReplayView *replay);
-double ReadSceneClock();
 void PrepareSceneInput41E2D0();
 void PrepareSceneReplay406190();
 void PrepareSceneReplay406290();
