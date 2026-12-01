@@ -770,18 +770,38 @@ ID and reloads the counter for the output, retaining possible alias effects.
 
 All five extents, local branches, returns and following INT3 gaps were reviewed
 against the pinned target. No switch tables or EH actions occur in these
-owners. The cold creation graph currently emits 390/116/93/116/93 bytes.
+owners. The cold creation graph currently emits 392/116/93/116/93 bytes.
 All 18 creation fields and each registration's one global field resolve;
-the complete comparisons fail (366/47/77/47/77 differing or missing bytes).
+the complete comparisons fail (163/47/77/47/77 differing or missing bytes).
 No owner is exact. Prepend loses the target's redundant next-node check;
 counter update and private register choices also differ. The allocator and
-both initializers are ordinary unresolved declarations in this diagnostic
-link, not reconstructed callees or runnable code. Their Ghidra hypotheses
-are retained for continuing the real source graph.
+VM reset remain ordinary unresolved declarations in this diagnostic link,
+not reconstructed callees or runnable code.
+
+`AnimationVmInitialize.cpp` supplies the real initializers at `0x453A50` and
+`0x453B60` (270/298 complete bytes, five fields each). Invalid script pointers
+or busy documents clear all 0x4BC VM bytes. Otherwise they reset the VM,
+publish document/script indices and pointers, initialize the script timer,
+clear visibility and execute the interpreter once. The normal initializer
+then resets x/y scale to one; the positioned initializer instead copies the
+input into origin +0x42C before execution and retains script-written scale.
+Both update manager +0xA0 and transition flags2 mode 0x80 to 0x40 only when
+that mode remains after execution. The common setup is explicitly inlined
+because the target contains it within both complete owners, with no helper
+call. Their cold candidates are 253/282 bytes with all five fields resolved
+but 252/280 differing or missing bytes. Frames and private calls remain open.
+
+The expanded graph reproduces creation's first 205 bytes, including all
+position paths, after resolving its address fields; the full owner still
+fails. Do not truncate the comparison at this prefix. Initializer argument
+forwarding, registration and the lock epilogue remain different. Fresh
+read-only recovery confirms reset `0x402F50` preserves layer and position
+across clearing the VM; its 342-byte body and constructor hypothesis are
+retained in `.analysis/animation-vm-reset.c` and `owner-00402f50.asm`.
 
 Reproduce with `.analysis/build-animation-creation.py` and
 `.analysis/check-animation-creation.py`. Full contracts and comparison output
 are `.analysis/animation-creation-target-units.json` and
 `.analysis/animation-creation-comparison.json`; read-only decompiler evidence
-is `.analysis/document-animation-graph.c`. This source does not intersect any
+is `.analysis/document-animation-graph.c`. These seven candidates do not intersect any
 accepted recipe, so no unrelated exact units were replayed.

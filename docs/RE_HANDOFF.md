@@ -71,8 +71,9 @@ fresh full owners and all fields before making any acceptance claim.
 | Capture / edge repair | `0x433A50` / `0x43E2C0` | 350 / 351; 809 / 863 | Frame and data-flow differences |
 | Replay encoder | `0x44ADD0` | 795 / 793 | Cursor/match-length lifetimes |
 | ANM transparent pixels | `0x45E050` | 1866 / nonexact | Frame/helper lifetimes; includes both tables |
-| Document animation creation | `0x4607A0` | 386 / 390 | All 18 fields resolved; private callee graph remains open |
+| Document animation creation | `0x4607A0` | 386 / 392 | All 18 fields resolved; first 205 bytes agree; remaining owner differs |
 | Active/secondary registration | `0x460450/0x4604D0/0x460550/0x4605D0` | 123/118/123/118 / 116/93/116/93 | Counter update and list/register scheduling |
+| Normal/positioned VM initialization | `0x453A50/0x453B60` | 270/298 / 253/282 | All five fields each resolved; frames and private calls differ |
 
 The text family and preview were rebuilt against the current source for this
 handoff. Older photo/worker sizes are retained diagnostic observations; their
