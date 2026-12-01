@@ -160,3 +160,5 @@ address,span_end,state,evidence
 0x00451570,0x004516D8,reviewed,TickSceneMessage8 previously omitted complete 361-byte entry; all local branches and returns plus 7 following INT3 bytes reviewed; no EH/tables; no source or exact credit
 0x00451770,0x00451782,reviewed,DeleteSceneMessage previously omitted complete 19-byte entry; all local branches and returns plus 13 following INT3 bytes reviewed; no EH/tables; no source or exact credit
 0x00451790,0x004517CA,reviewed,BeginSceneMessageExit previously omitted complete 59-byte entry; all local branches and returns plus 5 following INT3 bytes reviewed; no EH/tables; no source or exact credit
+0x00463880,0x00463918,reviewed,NextRandom32 complete 153-byte body; both conditional lock paths and seed/counter update plus sole return and seven following INT3 bytes reviewed in pinned disassembly; no EH/tables
+0x00463920,0x004639B8,reviewed,Previously omitted complete 153-byte random entry; all local branches and return plus seven following INT3 bytes reviewed in read-only Ghidra and pinned disassembly; byte-identical neighbor 0x463880; distinct API role open; no source or exact credit

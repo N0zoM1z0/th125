@@ -1929,3 +1929,41 @@ changed. Real GPU, failures and actual heap ownership are excluded. Readback
 remains 351/350 bytes (twelve fields, 314 differences); save remains 1440/1440
 (72/70 fields, 744 differences). Neither receives exact credit. Reproduction
 and current proofs use `photo-state-*`; no full save-I/O claim is made.
+
+
+Message fade-out `0x450C50` and fade-in `0x451160` now independently match
+all 93/130 bytes and four/five fields. Their actual initializer stores the
+function addresses as TaskCallback pointers; the producer includes that real
+escaping context. The global abort word is `0x4D0910`. Fade-out clamps negative
+alpha and returns seven at duration; fade-in reaches alpha 255, runs until
+signed wrapping duration+2, and pauses advancement for controller bits zero/two.
+Exit-mode `0x451240` still advances without the global abort test; its +0x2C
+mode selects an eight-frame fade. It remains 123/123 bytes, seven fields,
+50 differences. Shake `0x451570` is 335/361, fourteen fields, 319 differences.
+It checks controller flags, advances time before testing phase boundaries,
+uses unsigned decay-end conversions, and samples both camera offsets through
+the shared random state. All fields are resolved; neither candidate is credited.
+
+NextRandom32 `0x463880..0x463918` is independently exact as a primary TU:
+153 bytes, eight fields, both conditional critical-section-ten paths. It
+increments calls by two, applies the ushort XOR/subtract/rotate recurrence
+twice and returns the two pre-rotation scrambled halves. The final rotated
+seed is stored. This is the same `g_TextRandomState` used by text noise, whose
+16-bit helper returns the rotated seed instead. No duplicate random state was
+introduced. Abort/state data add twelve loader-zero bytes without code credit.
+The neighbor `0x463920..0x4639B8` is byte-identical, with seven following INT3
+bytes; its distinct caller/API role is unresolved and it receives no source
+or exact credit. Read-only recovery is `message-random.c`.
+
+Only the three new exact selectors needed cold replay; all 24 controls pass.
+The native fixture executes all four complete tick owners in 188496 guarded
+cases over finite phases, abort/controller flags, scales and three x87
+precisions. It compares complete message/controller/runtime/shared-RNG storage.
+Another 197376 cases cover every 16-bit seed, counter/depth wrap and actual
+Win32 locking. Nonfinite/overflowing float conversions and selected invalid
+zero-divisor shake states remain excluded. No target code is changed.
+The factory/replay fixture was also rebuilt with the four real tick bodies
+linked; its 15840 cases still do not execute callbacks. Renderer, cleanup and
+task-dispatch integration remain open. Evidence uses `scene-message-tick-*`
+and `random-32-primary-*`. Exact coverage is now 75 owners, 17524 bytes and
+584 fields; original TU partition and whole-product closure remain unproven.

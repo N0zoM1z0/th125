@@ -12,13 +12,21 @@ below; new candidates have no exact credit.
 - VC9 RTM 15.00.21022.08; immutable tool payloads are shared through symlinks.
   Wine prefix, compiler lock and Ghidra state belong to TH125. Use CPU 5 for
   native builds. Never modify another game's worktree/prefix or shared tools.
-- **72 exact owners, 17148 complete compared bytes, 567 resolved fields**.
-  Inventory: 2043 rows, including provisional/library entries. No authored-code
+- **75 exact owners, 17524 complete compared bytes, 584 resolved fields**.
+  Inventory: 2044 rows, including provisional/library entries. No authored-code
   denominator, whole-game build, original TU partition or runtime closure.
 - `config/match-units.toml` contains accepted recipes;
   `config/matches.csv` is the exact ledger; [PROGRESS.md](PROGRESS.md) is generated.
   Existing accepted producer recipes remain unchanged; new task/thread recipes
   have independent cold receipts.
+- Message fade-out/fade-in ticks `0x450C50/0x451160` are exact across all
+  93/130 bytes and four/five fields. Shared random generation `0x463880` is
+  independently exact: 153 bytes, eight fields. Only these three new selectors
+  needed cold replay; 24 controls pass. The four authored ticks pass 188496
+  guarded cases over three x87 precisions; random generation passes 197376
+  cases including all 65536 seeds and actual locking. Exit-mode and shake
+  ticks remain nonexact. The identical `0x463920` entry is inventoried without
+  source/credit pending its distinct caller/API role.
 - Photo save/readback now share GameState character +0x34 and scene index
   +0x54 with player initialization; the two independent scalar declarations
   are removed. Nine affected exact selectors pass cold replay and 56 controls.
@@ -30,8 +38,9 @@ below; new candidates have no exact credit.
   fields resolved, 1162 differences. Factory/replay startup are authored too.
   The 15840-case native fixture covers all kinds, allocation payloads, task
   insertion and replay timer writes; callback identities are canonicalized,
-  and callbacks are never executed. No exact credit. Eight omitted callback/
-  cleanup entries are inventoried without source or credit.
+  and this factory fixture does not execute callbacks. Four actual tick bodies
+  are now linked and separately tested above. No initializer/factory exact
+  credit; the remaining draw/cleanup bodies are declarations only.
 - Stage animation initialization `0x406190` is exact: all 246 bytes,
   including four internal alignment bytes, and three fields. Only this new
   unit needed cold replay; eight controls and 1440 guarded native cases pass.
@@ -283,6 +292,7 @@ fresh full owners and all fields before making any acceptance claim.
 | Task list clear / locked removal / shutdown | `0x461AF0/0x461BF0/0x461B60` | 106/76/43 / 104/76/43 | All fields resolved; 40/2/4 byte differences in current support context; bounded native evidence |
 | Task creation/registration wrappers | `0x461CE0/0x461D00/0x461D20/0x461D40` | 31 each / 82/82/90/90 | Current compiler inlines the factory; no exact credit |
 | Menu loading worker | `0x43F7F0` | 277 / 275 | All ten fields resolved; 65 differing bytes; frame 0x108 versus 0x104 and constructor/counter scheduling |
+| Message exit-mode / shake ticks | `0x451240/0x451570` | 123/361 / 123/335 | All seven/fourteen fields resolved; 50/319 differences; complete guarded native comparisons pass |
 | Message initialization / factory | `0x4517D0/0x451720` | 1168/80 / 348/73 | All 54/3 target and 37/3 source fields resolved; 1162/29 differences; task creation wrappers remain out of line |
 | Replay scene startup | `0x406290` | 159 / 262 | All six target/eleven source fields resolved; 259 differences; real message setup inlines differently |
 | Scene clock | `0x44F5F0` | 260 / 272 | All 26 fields resolved; 260 differences; scene support 266 with 206 differences; 35280 guarded native cases |
@@ -357,6 +367,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Ordinary log append | Official `--unit append-log-buffer` replay; `build-log-buffer.py` | `check-log-buffer.py`, `log-buffer-cold-acceptance.log`, `log-buffer-oracle-controls.log` |
 | Document VM marking | Official `--unit mark-animation-document-vms` replay; `build-animation-document-marks.py` | `check-animation-document-marks.py`, `animation-document-marks-cold-acceptance.log`, `animation-document-marks-oracle-controls.log`, `animation-document-marks-runtime-proof.json` |
 | Shared photo selection | Nine affected exact selectors; `run-photo-state-alias-runtime.py` | `photo-state-alias-cold-acceptance.log`, `photo-state-alias-oracle-controls.log`, `photo-state-alias-runtime-proof.json`, `photo-state-candidates-comparison.json`, `photo-state-data-comparison.json` |
+| Message ticks / random | Official three-unit replay; `build-scene-message-tick.py`, `run-scene-message-tick-runtime.py` | `check-scene-message-tick.py`, `scene-message-tick-cold-acceptance.log`, `scene-message-tick-oracle-controls.log`, `scene-message-tick-runtime-proof.json`, `random-32-primary-comparison.json`; random recovery `decompile-message-random.py` |
 | Message / replay startup | `build-scene-message.py`, `run-scene-message-runtime.py` | `check-scene-message.py`, `scene-message-comparison.json`, `scene-message-in-scene-comparison.json`, `scene-message-runtime-proof.json`; read-only recovery `decompile-scene-startup.py`, `decompile-scene-message-callbacks.py` |
 | Stage animation initialization | Official `--unit initialize-stage-animations` replay; `build-stage-script.py` | `check-stage-script.py`, `stage-script-cold-acceptance.log`, `stage-script-oracle-controls.log`, `stage-script-runtime-proof.json`; runtime builder `run-stage-script-runtime.py` |
 | Scene clock | `build-scene-clock.py`; `run-scene-clock-runtime.py` | `check-scene-clock.py`, `scene-clock-comparison.json`, `scene-clock-runtime-proof.json`, `scene-clock.c`, `scene-clock-decompile.log`; recovered read-only by `decompile-scene-clock.py` |

@@ -1,13 +1,10 @@
 #include "SceneMessage.hpp"
 #include "CallbackTaskCreation.hpp"
+#include "SceneMessageCallbacks.hpp"
 #include <string.h>
 
-int __fastcall TickSceneMessageBase(void *message);
 int __fastcall TickSceneMessage1(void *message);
-int __fastcall TickSceneMessage2(void *message);
 int __fastcall TickSceneMessage4(void *message);
-int __fastcall TickSceneMessage6(void *message);
-int __fastcall TickSceneMessage8(void *message);
 int __fastcall DrawSceneMessageBase(void *message);
 int __fastcall DrawSceneMessage2(void *message);
 int __fastcall DrawSceneMessage4(void *message);
