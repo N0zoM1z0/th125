@@ -26,6 +26,12 @@ below; new candidates have no exact credit.
   Constructor EH closure is separately exact (158 uncredited bytes), as are
   208 loader-zero global bytes and the lifecycle support owners in its graph.
   Heap/GPU execution of the complete constructor remains unverified.
+- Task tick/draw dispatch and removal are authored candidates, with complete
+  352/280/125-byte owners including both switch tables. Primary comparisons
+  resolve 26/24/1 fields but retain 7/6/19 byte differences; no exact credit.
+  The bounded native fixture passes 2160 dispatch and 1008 removal cases.
+  Adding the real task destructor preserves the three affected accepted
+  construction/registration units under targeted cold replay and 24 controls.
 - Manager destruction at `0x45DC90`, all 229 bytes and
   nine resolved fields. Its three unwind actions, handler and EH data also
   compare exactly (158 auxiliary bytes, uncredited). Only this new owner and
@@ -113,6 +119,8 @@ current header-specific lists. Support owners do not inherit exact credit.
 task-registration units. `CallbackTask.hpp`, `AnimationManagerConstruct.hpp`
 and the constructor/data support graph affect the three new units. Derive
 selectors from their complete input closures.
+`CallbackTaskRuntime.hpp` and the new dispatch/removal sources are isolated
+candidate inputs; they do not enter existing accepted producer graphs.
 
 ## Open source frontiers
 
@@ -138,6 +146,8 @@ fresh full owners and all fields before making any acceptance claim.
 | Document animation creation | `0x4607A0` | 386 / 390 | All 18 fields resolved; first 234 bytes agree; remaining owner differs |
 | Active/secondary prepend | `0x4604D0/0x4605D0` | 118/118 / 100/100 | Target retains next-node check; private registers differ |
 | Normal/positioned VM initialization | `0x453A50/0x453B60` | 270/298 / 257/286 | All five fields each resolved; frames and private calls differ |
+| Tick/draw task dispatch | `0x461870/0x4619D0` | 352/280 / 352/280 | Full switch tables; 26/24 fields resolved; 7/6 byte differences; 2160 bounded native cases |
+| Task removal | `0x461C40` | 125 / 125 | Sole delete field resolved; ECX/EDX encoding differs in 19 bytes; 1008 bounded native cases |
 | Active/secondary VM updates | `0x4601E0/0x4602D0` | 228/244 / 223/247 | All 12/11 fields resolved; dynamic stack alignment and call scheduling differ |
 
 Text, preview and older photo/worker sizes are retained diagnostic observations;
@@ -190,6 +200,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | VM update candidates | `build-animation-vm-update.py`, `run-animation-vm-update-runtime.py` | `check-animation-vm-update.py`, `animation-vm-update-runtime-proof.json`, `animation-vm-update-layout-cold-acceptance.log` |
 | Accepted manager destructor / current layout | Official `--unit remove-animation-vm --unit destroy-animation-manager` replay | `check-animation-manager-destroy.py`, `animation-manager-destroy-cold-acceptance.log`, `animation-manager-destroy-oracle-controls.log`, `animation-manager-destroy-comparison.json` |
 | Accepted manager construction / task registration | Official targeted replay; `run-callback-task-registration-runtime.py` | `check-animation-manager-construct.py`, `check-callback-task-registration.py`, `animation-manager-construction-cold-acceptance.log`, `animation-manager-construction-oracle-controls.log`, `callback-task-registration-runtime-proof.json` |
+| Task dispatch/removal candidates | `build-callback-task-dispatch.py`, `build-callback-task-removal.py`, `run-callback-task-runtime.py` | `check-callback-task-dispatch.py`, `check-callback-task-removal.py`, `callback-task-runtime-proof.json`, `callback-task-runtime-affected-cold-acceptance.log`, `callback-task-runtime-affected-oracle-controls.log` |
 
 `decompile-scene-asset-worker.py` and `decompile-centered-text.py` recover the
 omitted functions in memory without saving analyzer changes. Target decompiles,

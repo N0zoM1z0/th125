@@ -1185,8 +1185,63 @@ fixtures were rebuilt. Constructor heap/GPU execution and exception unwinding
 remain unverified. The 31 callback entries are address-bound declarations;
 their remaining implementations have no source/exact credit from this owner.
 
-Next, the task dispatch inventory's 313/256-byte bodies omit their switch
+The task dispatch inventory's former 313/256-byte bodies omitted their switch
 tables. Reviewed local table targets give complete extents of 352 bytes
 (313 + three alignment bytes + nine pointers) and 280 bytes (256 + six pointers).
-These functions remain unauthored and uncredited. Retained evidence is
+These extents now replace the provisional inventory spans. Retained evidence is
 `.analysis/callback-task-dispatch-table-extents.json`.
+
+## Task dispatch and removal candidates
+
+`CallbackTaskDispatch.cpp` authors both complete dispatchers, including tick
+restart, retry while active, early returns, the pause/remove callback and draw
+dispatch's smaller result switch. Null callback tasks do not increment the
+count; disabled tasks do. Each callback runs outside critical section zero;
+the lock is reacquired before interpreting its result. The shared traversal
+cursor at +0x48 allows callbacks and removal to change the pending node.
+Tick pause state is +0x4C. Result seven and paused tick execution invoke the
+remove callback without unlinking; result zero invokes actual removal.
+
+`CallbackTaskRemoval.cpp` searches both sentinel-rooted lists by node owner,
+updates a matching traversal cursor, and unlinks only nodes with a previous
+pointer. It clears the task callback; owned flag bit zero additionally deletes
+the task. The real task destructor clears callback/initialize/remove fields;
+removal does not invoke the remove callback. Node ownership can differ from
+the task containing the node. Nominal class/API boundaries remain provisional.
+
+Independent primary `/GL` comparisons cover 352/280/125 bytes with all 26/24/1
+fields resolved diagnostically. They retain 7/6/19 differing bytes. Removal's
+differences exchange ECX/EDX; dispatch also has swapped zero/one return blocks
+and their table destinations. The strict oracle rejects changed local offsets;
+these owners have no exact credit. A genuine two-argument member `__fastcall`
+declaration did not prevent LTCG from choosing the alternate private register
+assignment; it was discarded. Do not repeat register/prototype matrices or
+introduce dummy parameters, byte patches or reduced table extents.
+
+The native fixture passes 1008 removal cases (three patterns, two lists, six
+shapes, seven selected owners and four cursor positions) and 2160 dispatch
+cases (three patterns, two lists, six shapes, ten return values and six callback
+modes). It covers null/not-found/sentinel owners, detached previous links,
+aliasing node ownership, retry/restart, disabled callbacks, changed next node,
+global-manager replacement, pause and removal-callback mutation. Both manager
+buffers, eight tasks, contexts, trace, returns and guards compare at identical
+reused addresses. The original image stays read-only; the two absolute switch
+tables are instantiated as rebased data in fixture BSS. No target code is
+patched. Heap ownership and locks remain excluded.
+
+Reproduce with `.analysis/build-callback-task-dispatch.py`,
+`.analysis/build-callback-task-removal.py` and
+`.analysis/run-callback-task-runtime.py`; current comparisons/proof have the
+corresponding `check-` and `callback-task-runtime-proof.json` names. The task
+destructor changes only three accepted input closures: manager construction
+and tick/draw registration. Their targeted cold replay and 24 controls pass;
+the 1152 registration cases were rebuilt. Logs are
+`.analysis/callback-task-runtime-affected-cold-acceptance.log` and
+`.analysis/callback-task-runtime-affected-oracle-controls.log`.
+
+Gap review after removal found a 23-byte deleting helper at `0x461CC0` and
+four 31-byte creation/registration wrappers at `0x461CE0/0x461D00/0x461D20/0x461D40`.
+These are provisional findings in `.analysis/owner-gap-00461cc0.asm`, with no
+new inventory or exact credit. The wrappers call creation at `0x461B90`, then
+tick/draw registration with active mask `0x2` set/cleared. Recover this actual
+caller family next; keep the complete dispatch comparisons intact.

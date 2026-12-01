@@ -44,6 +44,13 @@ struct CallbackTaskView
         link.next = 0;
         link.previous = 0;
     }
+
+    ~CallbackTaskView()
+    {
+        callback = 0;
+        initialize = 0;
+        remove = 0;
+    }
 };
 
 struct CallbackTaskManagerView

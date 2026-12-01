@@ -1,4 +1,7 @@
 address,span_end,state,evidence
+0x00461870,0x004619CF,reviewed,DispatchTickTasks complete 313-byte body plus three alignment bytes and nine local switch pointers; all branches and returns reviewed
+0x004619D0,0x00461AE7,reviewed,DispatchDrawTasks complete 256-byte body plus six local switch pointers; eight following INT3 bytes reviewed
+0x00461C40,0x00461CBC,reviewed,RemoveTask complete 125-byte body; both returns and sole delete call plus three INT3 bytes before omitted helper reviewed
 0x00463230,0x004632BC,reviewed,file-exists complete target instruction/return review
 0x00463B20,0x00463BB0,reviewed,normalize-angle complete target instruction/return review
 0x00463A80,0x00463B1C,reviewed,add-angles complete target instruction/return review

@@ -872,10 +872,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004616E0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00461730,authored,callback-task,include,target-and-compiler-observed,register-tick-task
 0x004617D0,authored,callback-task,include,target-and-compiler-observed,register-draw-task
-0x00461870,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x004619D0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00461870,authored,callback-task,include,target-and-compiler-observed,dispatch-tick-tasks-candidate
+0x004619D0,authored,callback-task,include,target-and-compiler-observed,dispatch-draw-tasks-candidate
 0x00461AF0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00461C40,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00461C40,authored,callback-task,include,target-and-compiler-observed,remove-callback-task-candidate
 0x00461D60,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00461E30,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00462160,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
