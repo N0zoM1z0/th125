@@ -516,7 +516,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0043A490,593,0x0043A6E0,FUN_0043a490,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043A6F0,557,0x0043A91C,FUN_0043a6f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043A920,626,0x0043AB91,FUN_0043a920,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0043ABA0,940,0x0043AF4B,FUN_0043aba0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0043ABA0,940,0x0043AF4B,FUN_0043aba0,ResetPlayerState,player-lifecycle,candidate,0.00,,,false,src/PlayerReset.cpp,Complete 940-byte target versus 912-byte primary candidate; all 19 fields resolved; 890 differences,,3600 full guarded native differential cases; initializer early returns only; interpreter excluded; no exact credit
+0x0043AF50,30,0x0043AF6D,FUN_0043af50,,player-lifecycle,unclassified,0.00,,,false,,Previously omitted complete 30-byte timer-change/even-frame predicate; both returns and two following INT3 bytes reviewed,,No source or exact credit
 0x0043AF70,93,0x0043AFCC,FUN_0043af70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043B010,101,0x0043B074,FUN_0043b010,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043B0F0,20,0x0043B103,FUN_0043b0f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -862,7 +863,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00460B50,79,0x00460B9E,FUN_00460b50,AnimationManagerView::FindVm,animation-runtime,candidate,0.00,,,false,src/AnimationVmLookup.cpp,Complete native owner decoded; all branches and returns reviewed; real scene-preview dependency,,Source candidate only; no exact credit
 0x00460BA0,102,0x00460C05,FUN_00460ba0,SetAnimationInterrupt,animation-runtime,candidate,0.00,,,false,src/AnimationVmInterrupt.cpp,Complete native owner decoded; all branches and returns reviewed; real scene-preview dependency,,Source candidate only; no exact credit
 0x00460C10,128,0x00460C8F,FUN_00460c10,RunAnimationInterrupt,animation-runtime,candidate,0.00,,,false,src/AnimationVmInterrupt.cpp,Complete native owner decoded; all branches and returns reviewed; real scene-preview dependency,,Source candidate only; no exact credit
-0x00460C90,66,0x00460CD1,FUN_00460c90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00460C90,66,0x00460CD1,FUN_00460c90,RetireAnimationVm,animation-runtime,candidate,0.00,,,false,src/AnimationVmRetire.cpp,Complete 66-byte target versus 64-byte support candidate; both fields resolved; 48 differences,,Real ID lookup then bit-29 marking of VM and eligible child list; covered inside 3600 reset cases; no exact credit
 0x00460CE0,49,0x00460D10,FUN_00460ce0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00460E30,78,0x00460E7D,FUN_00460e30,MarkDocumentVms,animation-document,exact,100.00,,,false,src/AnimationDocumentMarks.cpp,Cold complete primary PE/MAP/PDB owner; no address fields or EH/tables; four oracle controls pass,,Native sparse guarded manager fixture passes 1125 complete cases; no heap or GPU operations
 0x00460EA0,21,0x00460EB4,FUN_00460ea0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

@@ -136,3 +136,6 @@ address,span_end,state,evidence
 0x00461690,0x00461690,reviewed,TraceAnimationLoad complete one-byte RET plus fifteen following INT3 bytes reviewed; actual no-op receives no exact credit
 0x00435E10,0x00435E12,reviewed,Previously omitted complete three-byte XOR EAX/EAX and RET; thirteen following INT3 bytes reviewed; no source or exact credit
 0x00435E20,0x00435E22,reviewed,Previously omitted complete three-byte XOR EAX/EAX and RET; thirteen following INT3 bytes reviewed; no source or exact credit
+0x0043ABA0,0x0043AF4B,reviewed,ResetPlayerState complete 940-byte body; all branches/calls/return and internal alignment plus four following INT3 bytes reviewed in read-only Ghidra; no EH/tables
+0x00460C90,0x00460CD1,reviewed,RetireAnimationVm complete 66-byte body; both branches and child loop/return plus fourteen following INT3 bytes reviewed; no EH/tables
+0x0043AF50,0x0043AF6D,reviewed,Previously omitted complete 30-byte predicate; both returns plus two following INT3 bytes reviewed; no source or exact credit

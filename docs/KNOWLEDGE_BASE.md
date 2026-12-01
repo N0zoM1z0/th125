@@ -935,7 +935,7 @@ clearing it; it also matches in context and receives no separate credit.
 The next gap contains six INT3 bytes, a previously omitted eight-byte flag
 initializer at `0x403470`, then eight INT3 bytes. Its complete AND/RET body is
 recorded separately in inventory/boundaries, with no source or exact credit.
-The inventory now has 2034 rows. Accepted coverage is 69 owners, 16670 bytes
+The inventory now has 2035 rows. Accepted coverage is 69 owners, 16670 bytes
 and 561 resolved fields, including the task/thread family below. VM heap,
 array-owner and collection-release runtime execution remain unverified;
 the bounded 3072 lifecycle, 90 free-slot, 360 registration and 720 removal cases pass.
@@ -1628,7 +1628,7 @@ Slot loading returns an existing cached pointer or marks a newly loaded file
 busy and waits with Sleep until clear/runtime flags allow exit. The trace
 callee at `0x461690` is an actual one-byte RET, implemented without credit.
 No logger stub substitutes for a missing body. The player's three callbacks
-and reset `0x43ABA0` still have genuine declarations only; full resource,
+still have genuine declarations only; reset `0x43ABA0` is now authored below. Full resource,
 heap, GPU and player runtime remain unverified.
 
 `MainMenuWorker.cpp` now calls the authored `CreatePlayerSystem` and its full
@@ -1637,3 +1637,45 @@ resolved and 99 raw differences; thread entry remains 8/10. Its real escaping
 launch and counter support are retained. The independent accepted constructor,
 marker, ordinary logger and document destructor recipes are unchanged by this
 caller-context work. Rebuild only affected selectors when their inputs change.
+
+
+Player reset `0x43ABA0..0x43AF4B` now has natural C++ for all 940 target bytes.
+The current primary candidate is 912 bytes, with all 19 address fields resolved
+and 890 raw differences; no exact credit. A component helper initially stayed
+out of line and produced a 551-byte candidate with an unmatched call. Keeping
+the one-use effects cleanup directly in the actual reset owner removes that
+foreign boundary. The profile follows the same-target accepted ID collection
+release (`/Ob1`). No ABI/register constraints or padding were introduced.
+ID retirement `0x460C90` is also authored (target 66, candidate 64, two fields,
+48 differences); lookup remains a complete 73/79-byte candidate. Later changed
+inputs use a three-object diagnostic relink; that is not a cold receipt.
+
+The player view now exposes state +0x10, extents +0x5D4, position +0x5F8,
+fixed coordinates +0x604/+0x608, four speeds +0x60C, animation ID +0x2470 and
+effect scale +0x3878. Effects hold nine IDs +0x1C and two more +0x40/+0x44.
+Reset sets state one, assigns timer0 to -1 and timer1 to zero, retires all twelve
+IDs, resets/reinitializes the standalone VM, sets X/Y to 0/400 and fixed X/Y
+to 0/51200, converts four speeds times double 128 to integers, then assigns
+timer0 to -1 again. Three shot-header extents are halved into equal X/Y values
+with Z=5. Position Z and surrounding storage stay untouched. The repeated
+timer assignment and unused surrounding fields are preserved.
+
+The native fixture passes 3600 full guarded comparisons across ID/list shapes,
+duplicates/child modes, timer flags, finite speed/extent values and both VM
+initialization early returns. It executes the original reset, retirement,
+lookup, VM reset and scalar memset/x87 conversion paths. Standard absolute
+COFF data symbols bind source time-scale/manager globals to fixture-owned
+storage at their native addresses; no output bytes or target code are patched.
+The original interpreter page is inaccessible and the source interpreter
+adapter aborts if reached. Full player, script, heap and GPU runtime remain
+unverified. Reproduce with `.analysis/run-player-reset-runtime.py`; strict
+source/target fields are in `player-reset-family-comparison.json`.
+
+Refining only POD fields preserves the accepted 189-byte player constructor:
+its explicit unit cold replay, eight controls and 82-byte EH closure pass.
+The omitted 30-byte timer predicate at `0x43AF50`, including both returns and
+two following INT3 bytes, is inventoried without source/exact credit.
+A structural reference scan finds four other reset call sites at `0x40D9E5`,
+`0x40DB45`, `0x41DAD3`, `0x41DC8B`, besides initialization, and no literal
+absolute pointer occurrences. These are leads for recovering real callers;
+the scan does not prove that no indirect call exists.

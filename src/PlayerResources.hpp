@@ -17,7 +17,7 @@ struct PlayerShotSlotView
 struct PlayerDataHeaderView
 {
     unsigned short unknown000, count;
-    unsigned char unknown004[0x10];
+    float extent0, extent1, unknown00c, extent2;
     float axisX, axisY, diagonalX, diagonalY;
 };
 
