@@ -12,14 +12,18 @@ below; new candidates have no exact credit.
 - VC9 RTM 15.00.21022.08; immutable tool payloads are shared through symlinks.
   Wine prefix, compiler lock and Ghidra state belong to TH125. Use CPU 5 for
   native builds. Never modify another game's worktree/prefix or shared tools.
-- **49 exact owners, 11220 complete compared bytes, 354 resolved fields**.
+- **51 exact owners, 11466 complete compared bytes, 356 resolved fields**.
   Inventory: 2011 rows, including provisional/library entries. No authored-code
   denominator, whole-game build, original TU partition or runtime closure.
 - `config/match-units.toml` contains accepted recipes;
   `config/matches.csv` is the exact ledger; [PROGRESS.md](PROGRESS.md) is generated.
-  The previous 17 linked receipts were checked during handoff cleanup; the three
-  new lifecycle receipts are bound to current cold graphs.
-- Latest accepted owners: VM pool allocation (200 bytes, six fields) and the
+  The previous 17 linked receipts were checked during handoff cleanup; the four
+  new lifecycle/registration receipts are bound to current cold graphs.
+- Latest accepted owners: active/secondary append registration, 123 bytes and
+  one resolved field each. Independent primary-TU cold replay and eight controls
+  each pass. All four registration paths pass 360 guarded native comparisons,
+  including ID wraparound; prepend remains a candidate.
+- VM pool allocation (200 bytes, six fields) and the
   VM array owner (186 bytes, nine fields). Independent primary-TU cold replay
   passes; all three linked lifecycle units pass 24 focused oracle controls.
   The array owner's 98-byte EH code/data closure is separately resolved and
@@ -61,13 +65,14 @@ python3 scripts/test-linked-oracle.py --unit reset-animation-vm \
 ```
 
 Select units whose recipe input closure intersects changed files. Do not
-rebuild unrelated cohorts by default. `MainRuntime.hpp` now affects twenty-two
+rebuild unrelated cohorts by default. `MainRuntime.hpp` now affects twenty-four
 accepted units, including the three new text-resource owners. Changing
 `TextSurface.hpp`, `TextSurfaceData.cpp` or their lifecycle support graph
 requires replaying all three text-resource units. The accepted queue recipe
 includes scene worker/load/storage/archive support, but not preview/text code.
 Changes to `AnimationCreation.hpp` require targeted `construct-animation-vm`,
-`reset-animation-vm`, `allocate-animation-vm` and `construct-animation-vm-array-owner`
+`reset-animation-vm`, `allocate-animation-vm`, `construct-animation-vm-array-owner`,
+`append-active-animation` and `append-secondary-animation`
 replays. The reset/pool recipes include creation/initialization/registration,
 the scene caller, destructor and array owner. Their input closures determine
 the affected selectors; `.analysis/vm-view-affected-units.json` retains the
@@ -95,7 +100,7 @@ fresh full owners and all fields before making any acceptance claim.
 | Replay encoder | `0x44ADD0` | 795 / 793 | Cursor/match-length lifetimes |
 | ANM transparent pixels | `0x45E050` | 1866 / nonexact | Frame/helper lifetimes; includes both tables |
 | Document animation creation | `0x4607A0` | 386 / 390 | All 18 fields resolved; first 234 bytes agree; remaining owner differs |
-| Active/secondary registration | `0x460450/0x4604D0/0x460550/0x4605D0` | 123/118/123/118 / 116/93/116/93 | Counter update and list/register scheduling |
+| Active/secondary prepend | `0x4604D0/0x4605D0` | 118/118 / 100/100 | Target retains next-node check; private registers differ |
 | Normal/positioned VM initialization | `0x453A50/0x453B60` | 270/298 / 257/286 | All five fields each resolved; frames and private calls differ |
 
 The text family and preview were rebuilt against the current source for this
@@ -140,6 +145,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Accepted pool / array owner | Official targeted replay | `vm-creation-family-cold-acceptance.log`, `vm-creation-family-oracle-controls.log`, `animation-vm-array-eh-comparison.json` |
 | VM reset/constructor behavior | `run-animation-vm-reset-runtime.py` | `animation-vm-reset-runtime-proof.json`, 3072 guarded cases |
 | VM pool behavior | `run-animation-vm-pool-runtime.py` | `animation-vm-pool-runtime-proof.json`, 90 guarded free-slot cases; heap excluded |
+| Registration | Official append replay; `run-animation-registration-runtime.py` | `animation-registration-cold-acceptance.log`, `animation-registration-runtime-proof.json`, 360 cases |
 
 `decompile-scene-asset-worker.py` and `decompile-centered-text.py` recover the
 omitted functions in memory without saving analyzer changes. Target decompiles,

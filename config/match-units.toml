@@ -75,6 +75,38 @@ linkages = [
   { offset = 154, type = "REL32", symbol = "_memset", target = 4676352 },
 ]
 
+[units.append-active-animation]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmRegistration.cpp"
+inputs = ["src/AnimationCreation.hpp", "src/AnimationDocument.hpp", "src/AnimationRuntime.hpp", "src/MainRuntime.hpp", "src/CameraVector.hpp", "src/StageTimer.hpp"]
+support_sources = ["src/AnimationCreation.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmConstruct.cpp", "src/AnimationVmReset.cpp", "src/AnimationVmInitialize.cpp", "src/SceneAnimation.cpp", "src/AnimationVmDestroy.cpp", "src/AnimationVmArrayOwner.cpp", "probes/animation-vm-array-context.cpp", "probes/animation-creation-context.cpp"]
+output_dir = "build/match-linked/AnimationVmRegistration"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationCreationProbe@24"
+functions = ["AppendActiveAnimation"]
+symbol = "?AppendActiveAnimation@@YG?AUAnimationVmId@@PAUCreatedAnimationVmView@@@Z"
+target_address = 4588624
+size = 123
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_AnimationManager@@3PAUAnimationManagerView@@A", target = 5049524, addend = 0 },
+]
+
+[units.append-secondary-animation]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmRegistration.cpp"
+inputs = ["src/AnimationCreation.hpp", "src/AnimationDocument.hpp", "src/AnimationRuntime.hpp", "src/MainRuntime.hpp", "src/CameraVector.hpp", "src/StageTimer.hpp"]
+support_sources = ["src/AnimationCreation.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmConstruct.cpp", "src/AnimationVmReset.cpp", "src/AnimationVmInitialize.cpp", "src/SceneAnimation.cpp", "src/AnimationVmDestroy.cpp", "src/AnimationVmArrayOwner.cpp", "probes/animation-vm-array-context.cpp", "probes/animation-creation-context.cpp"]
+output_dir = "build/match-linked/AnimationVmRegistration"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationCreationProbe@24"
+functions = ["AppendSecondaryAnimation"]
+symbol = "?AppendSecondaryAnimation@@YG?AUAnimationVmId@@PAUCreatedAnimationVmView@@@Z"
+target_address = 4588880
+size = 123
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_AnimationManager@@3PAUAnimationManagerView@@A", target = 5049524, addend = 0 },
+]
+
 [units.file-exists]
 artifact_kind = "coff"
 source = "src/FileSystem.cpp"

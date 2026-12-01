@@ -8,6 +8,13 @@ struct AnimationVmId
 {
     unsigned int value;
     AnimationVmId(unsigned int initial) : value(initial) {}
+
+    AnimationVmId &operator++()
+    {
+        ++value;
+        return *this;
+    }
+    bool operator!() const { return value == 0; }
 };
 
 struct CreatedAnimationVmView;
@@ -23,7 +30,7 @@ struct CreatedAnimationLinkView
         vm = owner;
     }
 
-    __forceinline void InsertAfter(CreatedAnimationLinkView *node)
+    void InsertAfter(CreatedAnimationLinkView *node)
     {
         if (next)
         {

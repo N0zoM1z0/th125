@@ -775,11 +775,12 @@ ID and reloads the counter for the output, retaining possible alias effects.
 
 All five extents, local branches, returns and following INT3 gaps were reviewed
 against the pinned target. No switch tables or EH actions occur in these
-owners. The cold creation graph currently emits 390/116/93/116/93 bytes.
-All 18 creation fields and each registration's one global field resolve;
-the complete comparisons fail (143/47/77/47/77 differing or missing bytes).
-No owner is exact. Prepend loses the target's redundant next-node check;
-counter update and private register choices also differ. The graph now includes
+owners. The creation candidate remains 390 bytes with 18 resolved fields and
+143 differing or missing bytes. Both append registrations now match all 123
+bytes and their one global field, as described below. Each prepend candidate
+is 100 bytes against target 118, with its one field resolved but 80 differing
+or missing bytes: it loses the target's next-node check and chooses different
+private registers. The graph now includes
 the real pool allocator, constructor and reset. The interpreter and other
 unresolved diagnostic anchors still prevent running this linked image.
 
@@ -857,6 +858,33 @@ source/artifact hashes and output are `.analysis/animation-vm-pool-runtime-proof
 
 ## Exact VM lifecycle
 
+`AppendActiveAnimation @ 0x460450` and `AppendSecondaryAnimation @ 0x460550`
+pass independent primary-TU cold comparisons: 123 bytes and one resolved
+manager-pointer field each. The ID counter at +0x89730C now uses the same
+four-byte value wrapper as the return type, with ordinary increment and zero
+test operations. This retains the native reread/second-increment sequence
+when wraparound reaches zero. The two list views preserve the independently
+observed head/tail offsets. Registration retains the target's owner/next/
+previous initialization order. No private register annotations are used.
+The nominal original ID/list types remain hypotheses.
+
+All six affected accepted units were cold-replayed after the shared view
+changed. Five linked units pass 40 positive/negative controls; the constructor
+passes nine COFF controls. Results are `.analysis/animation-registration-cold-acceptance.log`
+and `.analysis/animation-registration-oracle-controls.log`.
+
+The four original registration entries also pass 360 complete guarded native
+comparisons against compiled source. These cover three byte patterns, five
+list shapes, six counter values including 0x7FFFFFFF/0x80000000/0xFFFFFFFF,
+and all active/secondary append/prepend operations. The full 0x897310-byte
+manager prefix, five VMs and guards compare without pointer normalization;
+the inactive list is checked too. Both implementations operate on the same
+fixture addresses in successive runs. Target code has no calls or imports
+and its entry point does not execute. Reproduce with
+`.analysis/run-animation-registration-runtime.py`; hashes and output are
+`.analysis/animation-registration-runtime-proof.json`. Prepend has behavior
+evidence but no exact credit.
+
 `AnimationVmConstruct.cpp` matches all 110 bytes at `0x403240` under normal
 VC9 COFF `/TP /O2 /Ob1 /Gy /MT /Isrc /EHsc`. The sole relocation at +89
 resolves to the original memset at `0x475B00`. An official cold
@@ -905,8 +933,8 @@ clearing it; it also matches in context and receives no separate credit.
 The next gap contains six INT3 bytes, a previously omitted eight-byte flag
 initializer at `0x403470`, then eight INT3 bytes. Its complete AND/RET body is
 recorded separately in inventory/boundaries, with no source or exact credit.
-The inventory now has 2011 rows. Accepted coverage is 49 owners, 11220 bytes
-and 354 resolved fields. Heap-path and array-owner runtime execution remain
+The inventory now has 2011 rows. Accepted coverage is 51 owners, 11466 bytes
+and 356 resolved fields. Heap-path and array-owner runtime execution remain
 unverified; the bounded 3072 lifecycle and 90 free-slot cases pass.
 
 Reset acceptance and controls are `.analysis/animation-vm-reset-cold-acceptance.log`,
@@ -931,9 +959,9 @@ Reproduce with `.analysis/build-animation-creation.py` and
 are `.analysis/animation-creation-target-units.json` and
 `.analysis/animation-creation-comparison.json`; read-only decompiler evidence
 is `.analysis/document-animation-graph.c`. Changes to `AnimationCreation.hpp`
-now affect four accepted lifecycle owners and require their targeted replays.
-The reset/pool recipes bind the full creation/lifecycle graph. Creation, four
-registrations and two script initializers remain candidates; support functions
+now affect six accepted lifecycle/registration owners and require their targeted replays.
+The reset/pool/registration recipes bind the full creation/lifecycle graph.
+Creation, two prepend registrations and two script initializers remain candidates; support functions
 do not inherit lifecycle credit. No unrelated exact units were replayed.
 The preview consumer was also rebuilt with the complete array-callback graph.
 It remains 1281 bytes with 51 fields
