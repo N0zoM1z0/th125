@@ -21,7 +21,7 @@ TH12 may have progressed since that scan. Repeated aliases and overlapping
 extents are not additive coverage. Current TH125 acceptance is in
 `config/matches.csv`, not in this table.
 
-| TH125 address | Reference bytes | Lead | Source |
+| TH125 address | Reference bytes | Lead | TH12 reference source |
 | --- | ---: | --- | --- |
 | `0x4063a0` | 883 | step-stage-vector-tween | `src/StageTween.cpp` |
 | `0x45f1f0` | 811 | decode-animation-chunk | `src/AnimationChunk.cpp` |
@@ -86,4 +86,5 @@ as authored work.
 
 The positioned and centered formatters are also now authored. The centered
 owner at `0x45FA40` was recovered from a gap in the bootstrap inventory. Read
-`RE_HANDOFF.md` for the current 45-owner checkpoint and remaining differences.
+`RE_HANDOFF.md` and the generated `PROGRESS.md` for current acceptance and
+remaining differences; this scan snapshot is historical.
