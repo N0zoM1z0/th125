@@ -83,9 +83,12 @@ int __fastcall TickSceneMessage4(void *context)
     }
     else
     {
-        --message->value0;
+        if (--message->value0 <= 0)
+        {
+            message->value18 = 0;
+            return 7;
+        }
         message->value18 = 0;
-        if (message->value0 <= 0) return 7;
         SetStageTimer(&message->time, 0);
     }
     AdvanceStageTimer(&message->time);

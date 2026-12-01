@@ -2025,3 +2025,15 @@ coverage is 76 exact owners, 17789 bytes and 595 fields; the authored-code
 denominator, original TU partition and whole-product closure remain open.
 Evidence: `scene-message-linear-shake-cold-comparison.json` and
 `scene-message-linear-shake-oracle-controls.log`.
+
+
+Pulse tick `0x451350` now matches the complete 175-byte primary owner and all
+five fields. Expressing repeat exhaustion directly before the alpha-zero
+write reproduces the original memory comparison and shared return path;
+there is no padding or ABI change. Targeted replay of the five related units
+passes with 40 positive/negative controls. In addition to the six-tick matrix,
+294912 guarded pulse cases cover every alpha byte, finite VC9 conversions,
+repeat reset and x87 control-word preservation at three precisions. The 2160
+lifetime/dispatch cases pass again. Exact coverage is 77 owners, 17964 bytes
+and 600 fields; whole-product closure remains open. Evidence uses
+`scene-message-pulse-*` and the refreshed `scene-message-tick-runtime-proof.json`.
