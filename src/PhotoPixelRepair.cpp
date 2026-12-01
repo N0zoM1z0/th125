@@ -29,26 +29,26 @@ struct CapturedArgbPixel
         ++neighbors; \
     }
 
-void __stdcall FixBestShotEdges(unsigned char *pixels, BestShotRecordView *record, int stride)
+void __stdcall FixBestShotEdges(unsigned char *pixels, PhotoFileHeaderView *header, int stride)
 {
-    void *copy = malloc(record->height * record->componentCount * stride);
-    memcpy(copy, pixels, record->height * record->componentCount * stride);
-    if (record->componentCount == 4)
+    void *copy = malloc(header->height * header->bytesPerPixel * stride);
+    memcpy(copy, pixels, header->height * header->bytesPerPixel * stride);
+    if (header->bytesPerPixel == 4)
     {
         const CapturedArgbPixel *source = static_cast<const CapturedArgbPixel *>(copy);
         CapturedArgbPixel *destination = reinterpret_cast<CapturedArgbPixel *>(pixels);
-        for (int row = 0; row < record->height; ++row)
+        for (int row = 0; row < header->height; ++row)
         {
-            for (int column = 0; column < record->width; ++column)
+            for (int column = 0; column < header->width; ++column)
             {
                 if (!source->alpha)
                 {
                     unsigned int red = 0, green = 0, blue = 0;
                     unsigned int colors = 0, alpha = 0, neighbors = 0;
                     if (column != 0) ACCUMULATE_EDGE(source - 1);
-                    if (column != record->width - 1) ACCUMULATE_EDGE(source + 1);
+                    if (column != header->width - 1) ACCUMULATE_EDGE(source + 1);
                     if (row != 0) ACCUMULATE_EDGE(source - stride);
-                    if (row != record->height - 1) ACCUMULATE_EDGE(source + stride);
+                    if (row != header->height - 1) ACCUMULATE_EDGE(source + stride);
                     if (neighbors)
                     {
                         unsigned int average = alpha / neighbors;
@@ -71,10 +71,10 @@ void __stdcall FixBestShotEdges(unsigned char *pixels, BestShotRecordView *recor
                 {
                     unsigned int red = 0, green = 0, blue = 0, colors = 0;
                     if (column != 0) ACCUMULATE_COLOR(source - 1);
-                    if (column != record->width - 1) ACCUMULATE_COLOR(source + 1);
+                    if (column != header->width - 1) ACCUMULATE_COLOR(source + 1);
                     if (row != 0) ACCUMULATE_COLOR(source - stride);
                     // The native lower-alpha test uses width, while RGB uses stride.
-                    if (row != record->height - 1 && (source + record->width)->alpha)
+                    if (row != header->height - 1 && (source + header->width)->alpha)
                     {
                         red += (source + stride)->red;
                         green += (source + stride)->green;
@@ -91,8 +91,8 @@ void __stdcall FixBestShotEdges(unsigned char *pixels, BestShotRecordView *recor
                 ++source;
                 ++destination;
             }
-            source += stride - record->width;
-            destination += stride - record->width;
+            source += stride - header->width;
+            destination += stride - header->width;
         }
     }
     if (copy) free(copy);

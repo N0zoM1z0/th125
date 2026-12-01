@@ -413,3 +413,87 @@ six-argument relationship. This does not prove the original caller/TU graph.
 Declaring readback as an ordinary camera member also leaves it at 351 bytes;
 no fictional parameters or stack padding were introduced. The best-shot
 storage/checksum exact owners were cold-replayed again after these changes.
+
+
+## Photo-file loading and preview
+
+`PhotoFileHeaderView` now separates the shared 0x94-byte serialized prefix
+from both runtime record types. Native capture copies exactly this prefix to
+the selected best shot; saving writes it before the 0x50-byte comment. The
+byte at `+5` is bytes per pixel, not an RGB component count: the preview
+selects A8R8G8B8 (21) for four bytes and A4R4G4B4 (26) otherwise. Capture
+initialization selects two or four from its animation texture's byte width.
+The byte at best-shot `+0xE5` is named `pixelsValidated`: release clears it,
+successful file validation sets it, and preview upload tests it.
+
+`LoadBestShotData @ 0x43DAF0` is a complete 720-byte owner with 29 independently
+bound fields. Its current source emits 705 bytes and is not exact. It maps
+(group, scene) through the table at `0x4B0A9C`, releases the existing buffers,
+and uses the same six path forms as saving. Missing files clear the scene's
+photo metric and 64-bit timestamp. A present file supplies the 0x94-byte
+header, 0x50-byte comment and LZSS payload. Validation requires format code 5
+and matching photo/scene checksums. The photo sum includes the stored header
+checksum, then subtracts that value before comparison. Invalid data leaves
+owned buffers available for the next release; it does not gain new cleanup
+or early bounds checks. Every path after entering the save directory restores
+the return directory; the initial zero-timestamp rejection does not change it.
+
+`UploadBestShotPixels @ 0x43DDC0` has a complete 207-byte comparison with three
+bound fields. Its current source also emits 207, but 13 bytes differ, all due
+to the four-byte local-frame difference and derived stack offsets. Native has
+24 local bytes, source 20; integer instructions and register choices now
+agree. The function gets surface zero of texture slot one, conditionally
+uploads validated pixels with a shared RECT and filter 2, then releases the
+surface. Its initial metadata uses a saved manager pointer, while pixel data
+uses the reloaded global manager. `/arch:SSE2` and `/EHsc` do not change the
+remaining mismatch. A real texture-slot argument specialized to one, and an
+ordinary manager member declaration, also leave that frame gap. Grouping real
+locals into a state object instead introduces an aligned EBP frame and extra
+stores (226 bytes); that rejected experiment was removed. No padding or
+fictional parameters were retained. Ordinary cdecl capture emits a plain RET
+and 349 bytes, which rejects the target's RET 4.
+
+A diagnostic that exposes both global-index addresses restores the save
+function's two index reloads, but emits 1456 bytes and an extra camera-pointer
+load. Direct address references were not found in the bounded code/data scan;
+the diagnostic is not a recovered original caller. Direct index-write probes
+leave the canonical save at 1440 bytes and 70 fields. A raw integer metric view
+also failed and was discarded. Keep the canonical typed accesses and recover
+actual source relationships instead of repeating local/ABI matrices.
+
+## Packaged score sample
+
+The operator archive's `全开档/scoreth125.dat` is 7511 bytes, SHA-256
+`90992e9d05a7c273928d168b75e4a09eea05f844f5c627bd474fa45994a64778`.
+A private bounded reader applies the recovered scatter cipher and LZSS
+algorithm: the `T125` header describes 7487 packed bytes and 16692 decoded
+bytes. The result has 216 SC records of 0x48 bytes plus one ST profile of
+0x474 bytes. All 217 record checksums pass. Each character has 108 records;
+both index sets exactly match the EXE's scene definitions.
+
+The 14 observed group pointers reference 0x74-stride records with
+(index, group, scene) equal to `(group*10+scene, group, scene)`. Their counts
+are 6,6,8,7,8,8,7,8,8,8,8,8,9,9. This explains the sparse 140-slot bank per
+character and maximum valid index 138. Three inter-group DWORDs are nonzero
+and remain untyped; do not assume one contiguous packed definition array.
+This is sample-format validation, not a native runtime or byte-exact claim.
+The original save and decoded data stay private under `.analysis/`.
+
+## Omitted scene asset worker
+
+Following the loader reference at `0x44623B` recovered an owner absent from
+the bootstrap inventory: `ProcessSceneAssetQueue @ 0x445FF0..0x446622`, 1587
+bytes. All 364 instructions, 64 local branch destinations and its sole return
+were checked; padding precedes the next owner. A read-only Ghidra session
+created the function in memory, decompiled the complete extent, and explicitly
+discarded project changes. Inventory and boundary records now retain it;
+there is no source or exact credit for this worker yet.
+
+The worker reads a queued group/scene/character code, calls the photo loader,
+publishes a ready-scene code and loads face/mission assets under runtime
+critical sections. The loader's actual direct caller had been missed by
+linear scans limited to inventory rows. Preview upload is called at
+`0x443624` inside `0x443290`. This worker and the real preview consumer are
+stronger next source-graph leads than synthetic caller experiments. TH095's
+scene-asset worker and preview supply algorithm leads; its VC7.1 allocator
+padding and local-name tricks were not copied.

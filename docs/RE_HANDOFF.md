@@ -15,7 +15,34 @@ See generated
 
 ## Next selected owner
 
-Continue `SaveBestShotData @ 0x43D550`, the complete 1,440-byte persistence
+Recover the real scene asset worker `0x445FF0..0x446622` (1587 bytes), now
+registered as `ProcessSceneAssetQueue`. It was completely absent from the
+bootstrap inventory. The code has 364 instructions, 64 checked local branch
+targets, one return, and the actual photo-load call at `0x44623B`. The complete
+read-only Ghidra hypothesis is `.analysis/scene-asset-worker-target.c`;
+`.analysis/scene-asset-worker-boundary.json` retains the independent boundary
+check. `.analysis/decompile-scene-asset-worker.py` can reproduce that private
+recovery without persisting analyzer changes. The inventory has 2009 rows.
+
+The source worker in TH095's `SceneSelectAssets.cpp` is an algorithm lead.
+Recover TH125's queue/layout and cancellation/locking facts from the native
+body. Supplying this real consumer should be a more useful next context for
+`BestShotLoad.cpp` than more local-variable experiments. Its complete 720-byte
+target has 29 fields; current source is 705 and strict comparison rejects its
+size. Private reproduction is `.analysis/build-best-shot-load.py` followed by
+`check-best-shot-load.py`. No loader exact credit.
+
+`BestShotUpload.cpp` matches the native integer instruction/register sequence
+and all three linkage positions, but its complete 207-byte comparison still
+has 13 differing bytes from local frame 20 versus target 24. All are frame
+allocation or derived stack offsets. Keep the plain real locals. `/EHsc`,
+`/arch:SSE2`, a texture-slot parameter specialized to one, and a manager member
+method did not fix it. A real-local aggregate instead added alignment and
+stores and was removed. The actual consumer is `0x443290` (call `0x443624`).
+
+## Save dependency frontier
+
+`SaveBestShotData @ 0x43D550` is the complete 1,440-byte persistence
 owner in `src/BestShotSave.cpp`. The current recipe emits 1,440 bytes but
 fails exhaustive fields: 70 source versus 72 target. No save match unit or
 exact credit. `.analysis/save-best-shot-data-target-unit.json` independently
@@ -92,12 +119,13 @@ the unrelated interpolation and COFF cohorts need no automatic rebuild.
 
 ## Best-shot source graph
 
-`BestShotSave.cpp`, `BestShotData.hpp`, `PhotoPixelReadback.cpp`,
+`BestShotSave.cpp`, `BestShotLoad.cpp`, `BestShotUpload.cpp`,
+`BestShotData.hpp`, `PhotoPixelReadback.cpp`,
 `PhotoPixelRepair.cpp`, `SharedFile.cpp`, `SharedFileWrite.hpp`,
 `AlignedChecksum.hpp`, and `probes/best-shot-save-context.cpp` retain the real
 save-pipeline candidate and its TH125 views. The five accepted storage owners
 are in `BestShotSave` and `SharedFile` cold contexts. Their final replay log is
-`.analysis/storage-timestamp-final-acceptance.log`; `.analysis/storage-timestamp-oracle-controls.log`
+`.analysis/storage-shared-header-acceptance.log`; `.analysis/storage-shared-header-oracle-controls.log`
 records all 36 focused controls. Changing any support source in either recipe
 requires replaying those five explicit units. Earlier compression recipes do
 not include these new storage sources.
@@ -115,6 +143,19 @@ identified from the native time call. The save candidate still caches the
 current scene address across the first metadata write; recover the native
 alias-sensitive reloads next. The target still performs metric reads for negative photo
 indices before its repair guard. Preserve failure-path leaks/cwd behavior.
+
+The shared `PhotoFileHeaderView` is 0x94 bytes. Its byte `+5` is
+`bytesPerPixel` (two or four), and E5 in the runtime best-shot record is
+`pixelsValidated`. Scene definitions have the observed 0x74 stride. The new
+load/upload sources are unaccepted candidates and are not extra dependencies
+of the five accepted storage recipes. Do not rebuild unrelated families.
+
+A private reader validated the packaged full-unlock save: 216 scene records
+plus one profile, all 217 checksums valid. Each character's 108 scene indices
+matches the EXE's 14 definition groups. Reproduce with
+`.analysis/inspect-operator-score.py`; its sample hash and limits are in
+`KNOWLEDGE_BASE.md`. The sample is private; this is data-format validation,
+not a game-runtime result.
 
 ## Exact interpolation context
 

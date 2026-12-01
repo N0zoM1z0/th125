@@ -15,7 +15,7 @@ void ScoreDataView::ReleaseBestShot(int character, int scene)
     bestShots[index].rawFileData = 0;
     if (bestShots[index].pixels) free(bestShots[index].pixels);
     bestShots[index].pixels = 0;
-    bestShots[index].unknown0e5 = 0;
+    bestShots[index].pixelsValidated = 0;
     bestShots[index].pendingSave = 0;
 }
 
@@ -35,22 +35,22 @@ int SaveBestShotData()
             if (data->bestShots[slot].photoIndex >= 0)
                 CaptureBestShotPixels(data->bestShots[slot].photoIndex, g_PhotoCamera);
             g_ScoreData->scores[g_ActiveCharacter * 140 + g_CurrentScene].photoMetricC =
-                CapturedPhotoAt(g_PhotoCamera, data->bestShots[slot].photoIndex)->metricC;
+                CapturedPhotoAt(g_PhotoCamera, data->bestShots[slot].photoIndex)->header.metricC;
             g_ScoreData->scores[g_ActiveCharacter * 140 + g_CurrentScene].capturedAt =
-                CapturedPhotoAt(g_PhotoCamera, data->bestShots[slot].photoIndex)->capturedAt;
+                CapturedPhotoAt(g_PhotoCamera, data->bestShots[slot].photoIndex)->header.capturedAt;
             if (data->bestShots[slot].photoIndex < 0 || !CapturedPhotoAt(g_PhotoCamera, data->bestShots[slot].photoIndex)->hasPixels)
-                FixBestShotEdges(data->bestShots[slot].pixels, &data->bestShots[slot], data->bestShots[slot].width);
-            data->bestShots[slot].halfWidth = data->bestShots[slot].width >> 1;
-            data->bestShots[slot].halfHeight = data->bestShots[slot].height >> 1;
+                FixBestShotEdges(data->bestShots[slot].pixels, &data->bestShots[slot].header, data->bestShots[slot].header.width);
+            data->bestShots[slot].header.halfWidth = data->bestShots[slot].header.width >> 1;
+            data->bestShots[slot].header.halfHeight = data->bestShots[slot].header.height >> 1;
             data->scores[slot].header.version = 0;
             data->scores[slot].header.size = sizeof(SceneScoreRecordView);
             data->scores[slot].header.magic = 0x4353;
-            data->bestShots[slot].checksum = 0;
-            data->scores[slot].bestShotChecksum = data->bestShots[slot].checksum =
+            data->bestShots[slot].header.checksum = 0;
+            data->scores[slot].bestShotChecksum = data->bestShots[slot].header.checksum =
                 SumAlignedWords(offsetof(BestShotRecordView, comment), &data->bestShots[slot]) +
                 SumAlignedWords(sizeof(data->bestShots[slot].comment), data->bestShots[slot].comment) +
-                SumAlignedWords(data->bestShots[slot].componentCount * data->bestShots[slot].height *
-                    data->bestShots[slot].width, data->bestShots[slot].pixels);
+                SumAlignedWords(data->bestShots[slot].header.bytesPerPixel * data->bestShots[slot].header.height *
+                    data->bestShots[slot].header.width, data->bestShots[slot].pixels);
             char path[256];
             if (!character)
             {
@@ -75,7 +75,7 @@ int SaveBestShotData()
             WriteSharedFile(data->bestShots[slot].comment, sizeof(data->bestShots[slot].comment));
             int packedSize;
             unsigned char *packed = CompressReplayData(data->bestShots[slot].pixels,
-                data->bestShots[slot].componentCount * data->bestShots[slot].height * data->bestShots[slot].width, &packedSize);
+                data->bestShots[slot].header.bytesPerPixel * data->bestShots[slot].header.height * data->bestShots[slot].header.width, &packedSize);
             WriteSharedFile(packed, packedSize);
             CloseSharedFileForWrite();
             data->bestShots[slot].pendingSave = 0;

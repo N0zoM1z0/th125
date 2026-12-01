@@ -9,7 +9,7 @@ int __stdcall CaptureBestShotPixels(int index, PhotoCameraView *camera)
     ScoreDataView *data = g_ScoreData;
     IDirect3DSurface9 *surface = 0;
     unsigned char *allocated = static_cast<unsigned char *>(
-        malloc(data->bestShots[slot].height * data->bestShots[slot].width * data->bestShots[slot].componentCount));
+        malloc(data->bestShots[slot].header.height * data->bestShots[slot].header.width * data->bestShots[slot].header.bytesPerPixel));
     data->bestShots[g_ActiveCharacter * 140 + g_CurrentScene].pixels = allocated;
     IDirect3DTexture9 *texture = camera->document->textures[index].texture;
     texture->GetSurfaceLevel(0, &surface);
@@ -18,11 +18,11 @@ int __stdcall CaptureBestShotPixels(int index, PhotoCameraView *camera)
     data = g_ScoreData;
     unsigned char *destination = data->bestShots[g_ActiveCharacter * 140 + g_CurrentScene].pixels;
     unsigned char *source = static_cast<unsigned char *>(locked.pBits);
-    for (int row = 0; row < data->bestShots[g_ActiveCharacter * 140 + g_CurrentScene].height; ++row)
+    for (int row = 0; row < data->bestShots[g_ActiveCharacter * 140 + g_CurrentScene].header.height; ++row)
     {
-        memcpy(destination, source, data->bestShots[g_ActiveCharacter * 140 + g_CurrentScene].width * data->bestShots[g_ActiveCharacter * 140 + g_CurrentScene].componentCount);
+        memcpy(destination, source, data->bestShots[g_ActiveCharacter * 140 + g_CurrentScene].header.width * data->bestShots[g_ActiveCharacter * 140 + g_CurrentScene].header.bytesPerPixel);
         source += locked.Pitch;
-        destination += data->bestShots[g_ActiveCharacter * 140 + g_CurrentScene].width * data->bestShots[g_ActiveCharacter * 140 + g_CurrentScene].componentCount;
+        destination += data->bestShots[g_ActiveCharacter * 140 + g_CurrentScene].header.width * data->bestShots[g_ActiveCharacter * 140 + g_CurrentScene].header.bytesPerPixel;
     }
     surface->UnlockRect();
     surface->Release();

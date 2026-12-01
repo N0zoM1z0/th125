@@ -11,6 +11,6 @@ extern "C" unsigned char *__stdcall BestShotSaveProbe(unsigned char *input, int 
         CaptureBestShotPixels(index, camera);
         *observed = camera->document;
     }
-    if (save & 4) FixBestShotEdges(input, record, stride);
+    if (save & 4) FixBestShotEdges(input, &record->header, stride);
     return CompressReplayData(input, size, packedSize);
 }

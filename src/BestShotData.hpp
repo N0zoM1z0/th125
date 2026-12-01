@@ -39,17 +39,27 @@ struct SceneScoreRecordView
     unsigned char unknown040[8];
 };
 
-struct BestShotRecordView
+// Shared serialized prefix: copied from captures and written before comments.
+struct PhotoFileHeaderView
 {
-    unsigned char unknown000[5], componentCount;
+    unsigned int magic;
+    unsigned char formatCode, bytesPerPixel;
     unsigned char unknown006[6];
     unsigned short width, height;
     unsigned char unknown010[8];
     unsigned short halfWidth, halfHeight;
-    unsigned char unknown01c[0x90 - 0x1c];
+    __int64 capturedAt;
+    unsigned char unknown024[8];
+    int metricC;
+    unsigned char unknown030[0x60];
     unsigned int checksum;
+};
+
+struct BestShotRecordView
+{
+    PhotoFileHeaderView header;
     char comment[0x50];
-    unsigned char pendingSave, unknown0e5, unknown0e6[2];
+    unsigned char pendingSave, pixelsValidated, unknown0e6[2];
     int photoIndex;
     unsigned char *rawFileData, *pixels;
 };
@@ -68,7 +78,11 @@ struct ScoreDataView
 
 #pragma pack(pop)
 
-struct SelectedSceneView { int index, group, scene; };
+struct SelectedSceneView
+{
+    int index, group, scene;
+    unsigned char unknown00c[0x74 - 0xc];
+};
 struct AnimationDocumentView;
 struct PhotoCameraView
 {
@@ -80,13 +94,10 @@ struct PhotoCameraView
 #pragma pack(push, 4)
 struct CapturedPhotoRecordView
 {
-    unsigned char unknown000[0x1c];
-    __int64 capturedAt;
-    unsigned char unknown024[8];
-    int metricC;
-    unsigned char unknown030[0x64];
+    PhotoFileHeaderView header;
     unsigned int hasPixels;
-    unsigned char unknown098[0xec - 0x98];
+    unsigned char unknown098[4];
+    char comment[0x50];
 };
 
 #pragma pack(pop)
@@ -99,22 +110,29 @@ inline CapturedPhotoRecordView *CapturedPhotoAt(PhotoCameraView *camera, int ind
 
 extern ScoreDataView *g_ScoreData;
 extern SelectedSceneView *g_SelectedScene;
+extern SelectedSceneView *g_SceneGroups[];
 extern PhotoCameraView *g_PhotoCamera;
 extern int g_ActiveCharacter, g_CurrentScene;
 extern char g_SaveWorkingDirectory[], g_ReturnWorkingDirectory[];
 
 int SaveBestShotData();
+int __stdcall LoadBestShotData(int group, int scene, int character);
+int __stdcall UploadBestShotPixels(AnimationDocumentView *document, int character, int scene);
 int __stdcall CaptureBestShotPixels(int index, PhotoCameraView *camera);
-void __stdcall FixBestShotEdges(unsigned char *pixels, BestShotRecordView *record, int stride);
+void __stdcall FixBestShotEdges(unsigned char *pixels, PhotoFileHeaderView *header, int stride);
 int __cdecl CloseSharedFileForWrite();
 
 typedef char ScoreFileHeaderSize[(sizeof(ScoreFileHeaderView) == 0x18) ? 1 : -1];
 typedef char ScoreProfileSize[(sizeof(ScoreProfileView) == 0x474) ? 1 : -1];
 typedef char SceneScoreRecordSize[(sizeof(SceneScoreRecordView) == 0x48) ? 1 : -1];
 typedef char SceneScoreTimeOffset[(offsetof(SceneScoreRecordView, capturedAt) == 0x2c) ? 1 : -1];
-typedef char CapturedPhotoTimeOffset[(offsetof(CapturedPhotoRecordView, capturedAt) == 0x1c) ? 1 : -1];
+typedef char PhotoHeaderSize[(sizeof(PhotoFileHeaderView) == 0x94) ? 1 : -1];
+typedef char PhotoHeaderTimeOffset[(offsetof(PhotoFileHeaderView, capturedAt) == 0x1c) ? 1 : -1];
 typedef char BestShotRecordSize[(sizeof(BestShotRecordView) == 0xf4) ? 1 : -1];
-typedef char BestShotChecksumOffset[(offsetof(BestShotRecordView, checksum) == 0x90) ? 1 : -1];
+typedef char SceneDefinitionStride[(sizeof(SelectedSceneView) == 0x74) ? 1 : -1];
+typedef char BestShotHeaderOffset[(offsetof(BestShotRecordView, header) == 0) ? 1 : -1];
+typedef char CapturedPhotoHeaderOffset[(offsetof(CapturedPhotoRecordView, header) == 0) ? 1 : -1];
+typedef char PhotoHeaderChecksumOffset[(offsetof(PhotoFileHeaderView, checksum) == 0x90) ? 1 : -1];
 typedef char BestShotCommentOffset[(offsetof(BestShotRecordView, comment) == 0x94) ? 1 : -1];
 typedef char BestShotPixelsOffset[(offsetof(BestShotRecordView, pixels) == 0xf0) ? 1 : -1];
 typedef char ScoreDataScoresOffset[(offsetof(ScoreDataView, scores) == 0x47c) ? 1 : -1];
