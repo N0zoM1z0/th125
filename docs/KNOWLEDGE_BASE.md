@@ -1,0 +1,98 @@
+# TH125 findings
+
+## Target and compiler
+
+The supplied RAR contains both `th125.exe` and `th125c.exe`. The selected
+Japanese executable identifies itself as v1.00a, is 743,424 bytes, and has
+SHA-256 `4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c`.
+Its PE image base is `0x400000`, entry is `0x46D115`, and the linker version is
+9.0. Rich build 21022 appears in 44 normal C++ and 52 LTCG C++ records, plus
+136 C and 49 MASM records. These observations select VC9 RTM as the initial
+compiler candidate. The shared, pinned candidate is 15.00.21022.08.
+
+TH12 supplies useful VC9 tooling and source hypotheses. TH10's VC7.1 workflow
+and strict COFF comparator are reusable infrastructure; its compiler flags
+and target facts are not TH125 evidence. Both normal and LTCG inputs exist.
+Original translation units, whole-link flags, data ownership and runnable
+product closure remain open.
+
+## Complete source matches
+
+`FileExists @ 0x463230` is a complete 141-byte stdcall owner. It checks runtime
+flags `0x4D1260 & 0x8000`, uses file lock `0x4D1510` and depth byte `0x4D1602`,
+and opens with `GENERIC_READ`, `FILE_SHARE_READ`, `OPEN_EXISTING`,
+`FILE_ATTRIBUTE_NORMAL | FILE_FLAG_SEQUENTIAL_SCAN`. IAT entries independently
+identify EnterCriticalSection `0x497088`, LeaveCriticalSection `0x49708C`,
+CreateFileA `0x49709C` and CloseHandle `0x4970A4`. All 14 COFF relocations are
+bound. These globals differ from TH12 and must not retain its addresses.
+
+`AddAngles @ 0x463A80` (157 bytes) and `NormalizeAngle @ 0x463B20` (145 bytes)
+retain the shared correction budget and float rounding of TH12's source.
+The data operands are doubles holding float-rounded pi `0x4A2798`, two pi
+`0x4A2790`, and negative pi `0x4A27D0`. Their observed bytes are
+`00000060fb210940`, `00000060fb211940`, and `00000060fb2109c0` respectively.
+Each owner has three resolved relocations, including the generated negative
+constant. Conditional paths and every return belong to the comparison.
+
+`UpdateInputRepeatState @ 0x465340` is 115 bytes, with no relocations. It scans
+32 bits, exposes held state after 8 frames, repeats after 26, then subtracts
+8 from the counter. Unlike TH12, TH125 writes the current counter to another
+array at `+0x114` for held inputs only. The held mask is at `+0x22C`, so the
+view size is `0x230`, not TH12's `0x130`. The second array's consumer semantics
+remain unresolved; `heldFrameCopies` describes its observed writes only.
+
+These four units reproduce with `/TP /O2 /Gy /MT /Isrc`. Cold replays compare
+all 558 bytes, including 20 explicitly resolved relocation fields.
+
+## Photo-system entry points and TH095 comparison
+
+The target's `photo.anm` string is at `0x49F86C`; its reference in
+`0x430400` identifies photo-resource initialization. Allocation in `0x4307A0`
+requests `0xA3F4` bytes, calls constructor `0x430370` and initializer
+`0x430400`, then destructor `0x430610` on initialization failure.
+The process photo pointer is `0x4B68C4`. Destruction visits two animation
+VMs at `+0x68` and 30 VMs at `+0x14D8`, with stride `0x4BC`. Resource storage
+is at `+0xA3E4`; callback nodes are at `+8`, `+0xC`, and `+0xA7C`.
+These layouts come from TH125 instructions and cannot be copied from TH095.
+
+TH095 is useful for camera charge, viewfinder, target counting, bullet capture
+and scoring vocabulary. Its `PhotoCameraState`, `PhotoScoreBreakdownView`,
+`PhotoGame` and photo-stage owners are leads rather than layout equivalents.
+TH125 additionally names both Aya and Hatate in shipped data and references
+`player.anm` / `player2.anm`. Its best-shot filename formats have separate
+`bs_` and `bs2_` families. Character-specific capture and scoring rules still
+need instruction and resource evidence before implementing them.
+
+`0x430AD0` is an 8,051-byte photo update/capture owner. It dispatches on
+`+0xA3F0`, tests flags `+0xA3EC`, computes capture clipping, calls geometric
+helpers, and processes captured surface pixels. `0x433C20` is a 6,340-byte
+score-breakdown presentation owner, not a charge update: it tests many bonus
+bits and emits corresponding animation/text entries. Its decompiler's
+inferred EAX/stack parameters are provisional. Do not name a function from
+size or location alone.
+
+`0x464820` tests a point using projections from a shared corner along two
+rectangle edges. `0x464C30` tests segment intersections, including a distinct
+collinear branch. `0x464FD0` adds an intersection point, using custom EBX/EDI
+output pointers. The capture owner calls `0x464820` and `0x464FD0`.
+Natural-source geometry candidates exist but receive no exact credit until
+the complete target comparison passes.
+
+## RNG and analysis hazards
+
+TH125 retains TH095's `0x9630` XOR and `0x6553` subtract constants. However,
+`0x463810` uses an ESI state pointer and a conditional RNG lock at `0x4D15D0`
+with depth byte `0x4D160A`, distinct from the file lock. The eight-byte state
+still includes a word seed and a generation counter at `+4`.
+
+The 32-bit helper at `0x463880` increments the count twice, stores a rotated
+final state, but combines the pre-rotation intermediates in its return.
+That differs from blindly composing two TH095 `GetRandomU16()` returns.
+`0x463920` contains another complete similar body missed by the initial
+Ghidra inventory. Review its callers and function boundary before adding it.
+Ghidra also infers implausible return/argument types for several LTCG owners;
+assembly and callers decide the ABI.
+
+The initial Ghidra inventory contains 2,008 provisional candidates, including
+CRT/library functions and overlapping spans. The largest anonymous row is
+not automatically authored. Do not use that count as an authored denominator.

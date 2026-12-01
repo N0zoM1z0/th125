@@ -1,0 +1,70 @@
+schema_version = 1
+target_sha256 = "4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c"
+
+[units.file-exists]
+artifact_kind = "coff"
+source = "src/FileSystem.cpp"
+inputs = ["src/FileSystem.hpp"]
+object = "build/match/FileSystem.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+symbol = "?FileExists@@YGHPBD@Z"
+target_address = 0x463230
+size = 141
+relocations = [
+  { offset = 2, type = "DIR32", symbol = "?g_RuntimeFlags@@3IA", target = 0x4d1260 },
+  { offset = 13, type = "DIR32", symbol = "?g_FileCriticalSection@@3U_RTL_CRITICAL_SECTION@@A", target = 0x4d1510 },
+  { offset = 19, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x497088 },
+  { offset = 25, type = "DIR32", symbol = "?g_FileCriticalDepth@@3EA", target = 0x4d1602 },
+  { offset = 54, type = "DIR32", symbol = "__imp__CreateFileA@28", target = 0x49709c },
+  { offset = 66, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x4970a4 },
+  { offset = 72, type = "DIR32", symbol = "?g_RuntimeFlags@@3IA", target = 0x4d1260 },
+  { offset = 83, type = "DIR32", symbol = "?g_FileCriticalSection@@3U_RTL_CRITICAL_SECTION@@A", target = 0x4d1510 },
+  { offset = 89, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49708c },
+  { offset = 95, type = "DIR32", symbol = "?g_FileCriticalDepth@@3EA", target = 0x4d1602 },
+  { offset = 109, type = "DIR32", symbol = "?g_RuntimeFlags@@3IA", target = 0x4d1260 },
+  { offset = 120, type = "DIR32", symbol = "?g_FileCriticalSection@@3U_RTL_CRITICAL_SECTION@@A", target = 0x4d1510 },
+  { offset = 126, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49708c },
+  { offset = 132, type = "DIR32", symbol = "?g_FileCriticalDepth@@3EA", target = 0x4d1602 },
+]
+
+[units.normalize-angle]
+artifact_kind = "coff"
+source = "src/AngleMath.cpp"
+inputs = ["src/AngleMath.hpp"]
+object = "build/match/AngleMath.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+symbol = "?NormalizeAngle@@YGMM@Z"
+target_address = 0x463b20
+size = 145
+relocations = [
+  { offset = 8, type = "DIR32", symbol = "_kPi", target = 0x4a2798 },
+  { offset = 18, type = "DIR32", symbol = "_kTwoPi", target = 0x4a2790 },
+  { offset = 68, type = "DIR32", symbol = "__real@c00921fb60000000", target = 0x4a27d0 },
+]
+
+[units.add-angles]
+artifact_kind = "coff"
+source = "src/AngleMath.cpp"
+inputs = ["src/AngleMath.hpp"]
+object = "build/match/AngleMath.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+symbol = "?AddAngles@@YGMMM@Z"
+target_address = 0x463a80
+size = 157
+relocations = [
+  { offset = 20, type = "DIR32", symbol = "_kPi", target = 0x4a2798 },
+  { offset = 30, type = "DIR32", symbol = "_kTwoPi", target = 0x4a2790 },
+  { offset = 80, type = "DIR32", symbol = "__real@c00921fb60000000", target = 0x4a27d0 },
+]
+
+[units.input-repeat-state]
+artifact_kind = "coff"
+source = "src/InputState.cpp"
+inputs = ["src/InputState.hpp"]
+object = "build/match/InputState.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+symbol = "?UpdateInputRepeatState@@YIXPAUInputStateView@@@Z"
+target_address = 0x465340
+size = 115
+relocations = [
+]

@@ -1,0 +1,7 @@
+.analysis/
+.tools/
+build/
+ghidra-project/
+resources/*
+__pycache__/
+*.pyc

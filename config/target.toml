@@ -1,0 +1,101 @@
+[target]
+title = "ダブルスポイラー ～ 東方文花帖 (Double Spoiler)"
+version = "1.00a"
+region = "bundled-japanese"
+filename = "th125.exe"
+size = 743424
+sha256 = "4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c"
+sha1 = "6c5b3a7131558c8067d4e188b074ab7af67ee4d4"
+md5 = "e78dca661aa0f96cb7eb3517a149627e"
+
+[pe]
+machine = "i386"
+machine_id = 332
+image_base = 4194304
+entry_point = 4641045
+size_of_image = 905216
+headers_raw_size = 1024
+text_start = 4198400
+text_end = 4809476
+text_virtual_size = 611077
+text_raw_offset = 1024
+text_raw_size = 611328
+timestamp_unix = 1267822137
+text_sha256 = "e3996355d57d9fd86a3ddb17f2735664fab363ff4b97ff92a1dcca5782e47b52"
+linker_version = "9.0"
+
+[toolchain]
+family = "Microsoft Visual C++ 2008 RTM (VC9)"
+compiler_version_candidate = "15.00.21022.08"
+profile_state = "unknown"
+evidence = "PE linker 9.0; Rich build 21022 includes 44 normal C++, 52 LTCG C++, 136 C and 49 MASM records. TH10 and TH095 VC7.1 profiles must not be transplanted."
+
+[[rich_header.records]]
+product_id = 150
+build = 20413
+count = 1
+
+[[rich_header.records]]
+product_id = 132
+build = 21022
+count = 49
+
+[[rich_header.records]]
+product_id = 149
+build = 21022
+count = 44
+
+[[rich_header.records]]
+product_id = 131
+build = 21022
+count = 136
+
+[[rich_header.records]]
+product_id = 109
+build = 50727
+count = 4
+
+[[rich_header.records]]
+product_id = 110
+build = 50727
+count = 1
+
+[[rich_header.records]]
+product_id = 147
+build = 30729
+count = 2
+
+[[rich_header.records]]
+product_id = 123
+build = 50727
+count = 12
+
+[[rich_header.records]]
+product_id = 1
+build = 0
+count = 185
+
+[[rich_header.records]]
+product_id = 93
+build = 4035
+count = 5
+
+[[rich_header.records]]
+product_id = 95
+build = 4035
+count = 2
+
+[[rich_header.records]]
+product_id = 138
+build = 21022
+count = 52
+
+[[rich_header.records]]
+product_id = 148
+build = 21022
+count = 1
+
+[[rich_header.records]]
+product_id = 145
+build = 21022
+count = 1

@@ -1,0 +1,16 @@
+# Private inputs extracted from the operator-supplied RAR.
+
+[[files]]
+filename = "th125.exe"
+size = 743424
+sha256 = "4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c"
+
+[[files]]
+filename = "th125.dat"
+size = 30222346
+sha256 = "18fcf64c0a3e3586158ffe4c88e0ac4d958b68e2d6410cd1361c5e4928127f3b"
+
+[[files]]
+filename = "thbgm.dat"
+size = 125377712
+sha256 = "1f3516f290aefd83f345ae36cb1d6e47da4bf75a093c13d74b741efc4fe0473b"
