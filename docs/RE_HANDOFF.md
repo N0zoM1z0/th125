@@ -5,23 +5,29 @@ the operator; use local scripts/Ghidra and only target-attested IDA if needed.
 TH125 owns its Wine prefix, project and compiler lock. Other games' shared
 immutable tool payloads are read-only references.
 
-The current exact ledger has 22 complete owners, 6,232 compared bytes and 133
+The current exact ledger has 28 complete owners, 8,091 compared bytes and 192
 resolved address fields. The interpolation family, easing dispatch and seven
-ANM decoding/texture/sprite owners pass real VC9 LTCG contexts. See generated
+ANM decoding/texture/sprite owners plus six resource/archive owners pass real
+VC9 LTCG contexts. See generated
 `PROGRESS.md`; whole-game reconstruction and authored coverage remain open.
 
 ## Next selected owner
 
-Review `LoadResourceFile @ 0x463050` (466-byte structural lead). Its source is
-already present as unaccepted ANM support. Inspect its complete target owner,
-callers, archive/runtime views and bindings before a primary-source cold replay.
+Recover `FindReplayCompressionMatch @ 0x44B340` (416-byte structural lead).
+TH12's `replay-compression-match-search` recipe uses `ReplayCompressionSearch.cpp`,
+tree/tree-operations sources and two ordinary encoder/context files. Its source
+graph is reasonably small and follows the now-recovered archive/byte-transform
+chain. Inspect the complete TH125 owner and tree/window views, copy only the
+necessary declarations, compile early and bind every field independently.
 TH12's manifest supplies context hypotheses, never target addresses or credit.
-The ANM-only graph emits a 259-byte resource helper because its callers pass
-the disk flag as constant 1; preserve the real archive path in a full caller
-graph before comparing the 466-byte target. This smaller support emission is
-not a candidate boundary.
-Continue with archive decompression at `0x44B0F0` if the resource-loading graph
-needs it. Keep one meaningful owner through complete comparison.
+Keep one meaningful owner through complete comparison.
+
+Resource loading now passes its complete 466-byte primary owner; the ANM-only
+259-byte specialized emission was never accepted. Archived-file reading,
+472-byte LZSS decoding, both 284-byte block transforms and 53-byte lookup also
+pass independent cold comparisons. The code binds an 8 KiB window at `0x4CE900`
+and cipher rules at `0x4AD210`; separate data ownership and runtime extraction
+remain open. The exact sources and recipes are already retained locally.
 
 The transparent-pixel frontier is documented in `KNOWLEDGE_BASE.md`. Its
 complete extent is now correctly 1,866 bytes, including both sparse-switch
@@ -34,9 +40,9 @@ graph is a more grounded next experiment than forcing compiler/register knobs.
 
 ANM exact contexts are `AnimationChunkDecode`, `AnimationTexture`, and
 `AnimationSprite` under `build/match-linked/`. The first also owns the accepted
-load-advancement function. `AnimationTransparentPixels.cpp`, resource/error
+load-advancement function. `AnimationTransparentPixels.cpp`, error
 helpers and upload sources remain unaccepted dependencies/candidates. Changing
-any shared supporting source requires replaying the seven affected ANM units;
+shared inputs requires selecting affected owners across the ANM/archive graphs;
 the unrelated interpolation and COFF cohorts need no automatic rebuild.
 
 ## Exact interpolation context
@@ -67,8 +73,9 @@ python3 scripts/verify-toolchain.py
 python3 scripts/replay-exact-units.py --unit step-stage-vector-tween --unit step-stage-fog-tween --unit stage-vector-tween-factor --unit stage-fog-tween-factor --unit subtract-stage-fog --unit scale-stage-fog --unit add-stage-fog --unit pack-stage-fog
 python3 scripts/replay-exact-units.py --unit evaluate-stage-easing
 python3 scripts/replay-exact-units.py --unit decode-animation-chunk --unit advance-animation-document --unit store-animation-sprite --unit create-animation-file-texture --unit create-animation-embedded-texture --unit create-animation-empty-texture --unit create-animation-render-target
+python3 scripts/replay-exact-units.py --unit load-resource-file --unit read-archived-file --unit decompress-archive-data --unit scatter-xor-blocks --unit gather-xor-blocks --unit find-archive-entry
 python3 scripts/test-linked-oracle.py --unit step-stage-vector-tween --unit step-stage-fog-tween --unit evaluate-stage-easing
-python3 scripts/ghidra.py decompile .analysis/resource-file-target.c 0x00463050
+python3 scripts/ghidra.py decompile .analysis/replay-compression-search-target.c 0x0044B340
 ```
 
 LTCG outputs are non-runnable diagnostic link contexts with unresolved-symbol
@@ -79,6 +86,11 @@ Wine state is used. `bootstrap-local-tools.py` selects it on a fresh checkout.
 
 Private current results are in `.analysis/exact/`, `animation-chunk-acceptance.log`,
 `animation-texture-acceptance.log`, and `animation-leaves-acceptance.log`.
+The next six owners' logs are `resource-file-acceptance.log`,
+`archive-owners-acceptance.log` and `archive-cipher-acceptance.log`; all 48
+focused controls passed. Their graph-local recipes use `ResourceFile`,
+`ReadArchivedFile`, `ArchiveDecompress`, `ByteCipher` and `ArchiveLookup`
+under `build/match-linked/`.
 Focused linked controls pass on the new external-field owners and fieldless
 sprite; the harness now skips inapplicable field mutations for fieldless
 owners. Original target

@@ -62,8 +62,10 @@ The transparent-pixel owner at `0x45E050` illustrates why original-code reuse
 is insufficient: its complete 1,866 bytes agree with the TH12 executable
 outside seven local address fields, but the current candidate source does
 not reproduce either binary. It remains unaccepted. The largest outstanding
-structural leads include archive decompression and resource loading; the
-resource-loading source is already present as an unaccepted ANM dependency.
+structural leads now include window handling, replay compression, text and
+audio. Resource loading, archived-file reading, decompression, both block-XOR
+directions and archive lookup have subsequently passed six independent
+primary-source comparisons, adding 1,859 bytes with 59 bound address fields.
 
 Animation decoding, archive decompression, resource loading and byte-cipher
 helpers provide further engine reuse leads.

@@ -39,4 +39,5 @@ Keep tracked code, manifests and useful English documentation small. No new
 frameworks or repetitive audit/report gates. Documentation changes need only
 diff review. Update generated `docs/PROGRESS.md` when match ledgers change.
 Keep `.analysis/` scratch, `build/` artifacts and `ghidra-project/` private.
-Create local English commits; never push without an explicit request.
+Create local English commits with the operator's `gpt-6.1-sol: ...` prefix;
+never push without an explicit request.

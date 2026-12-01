@@ -611,9 +611,9 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00449FF0,134,0x0044A075,FUN_00449ff0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0044A080,101,0x0044A0E4,FUN_0044a080,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0044A0F0,109,0x0044A15C,FUN_0044a0f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0044A190,300,0x0044A2BB,FUN_0044a190,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0044A190,300,0x0044A2BB,FUN_0044a190,ReadArchivedFile,archive,exact,100.00,,,false,src/Archive.cpp,Cold complete PE/MAP/PDB owner; 12 bound fields; replay-exact-units.py --unit read-archived-file,,Reviewed complete target instructions and all returns
 0x0044A2C0,51,0x0044A2F2,FUN_0044a2c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0044A300,53,0x0044A334,FUN_0044a300,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0044A300,53,0x0044A334,FUN_0044a300,FindArchiveEntry,archive,exact,100.00,,,false,src/ArchiveLookup.cpp,Cold complete PE/MAP/PDB owner; 1 bound fields; replay-exact-units.py --unit find-archive-entry,,Reviewed complete target instructions and all returns
 0x0044A340,336,0x0044A48F,FUN_0044a340,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0044A490,363,0x0044A5FA,FUN_0044a490,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0044A600,47,0x0044A62E,FUN_0044a600,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -635,7 +635,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0044AC10,218,0x0044ACE9,FUN_0044ac10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0044ACF0,202,0x0044ADB9,FUN_0044acf0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0044ADD0,795,0x0044B0EA,FUN_0044add0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0044B0F0,472,0x0044B2C7,FUN_0044b0f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0044B0F0,472,0x0044B2C7,FUN_0044b0f0,DecompressArchiveData,archive,exact,100.00,,,false,src/ArchiveDecompress.cpp,Cold complete PE/MAP/PDB owner; 4 bound fields; replay-exact-units.py --unit decompress-archive-data,,Reviewed complete target instructions and all returns
 0x0044B300,52,0x0044B333,FUN_0044b300,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0044B340,416,0x0044B4DF,FUN_0044b340,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0044B4E0,79,0x0044B52E,FUN_0044b4e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -873,9 +873,9 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00462160,267,0x0046226A,FUN_00462160,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00462270,938,0x00462619,FUN_00462270,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00462DC0,75,0x00462E0A,FUN_00462dc0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00462E10,284,0x00462F2B,FUN_00462e10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00462F30,284,0x0046304B,FUN_00462f30,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00463050,466,0x00463221,FUN_00463050,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00462E10,284,0x00462F2B,FUN_00462e10,ScatterXorBlocks,archive,exact,100.00,,,false,src/ByteCipher.cpp,Cold complete PE/MAP/PDB owner; 3 bound fields; replay-exact-units.py --unit scatter-xor-blocks,,Reviewed complete target instructions and all returns
+0x00462F30,284,0x0046304B,FUN_00462f30,GatherXorBlocks,archive,exact,100.00,,,false,src/ByteCipher.cpp,Cold complete PE/MAP/PDB owner; 3 bound fields; replay-exact-units.py --unit gather-xor-blocks,,Reviewed complete target instructions and all returns
+0x00463050,466,0x00463221,FUN_00463050,LoadResourceFile,resource-file,exact,100.00,,,false,src/ResourceFile.cpp,Cold complete PE/MAP/PDB owner; 36 bound fields; replay-exact-units.py --unit load-resource-file,,Reviewed complete target instructions and all returns
 0x00463230,141,0x004632BC,FUN_00463230,FileExists,src/FileSystem.cpp,exact,100.00,,,false,src/FileSystem.cpp,"Complete normal COFF owner, all relocations resolved; scripts/replay-exact-units.py --unit file-exists",,Reviewed full reachable body and return extents
 0x004632C0,297,0x004633E8,FUN_004632c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004633F0,180,0x004634A3,FUN_004633f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

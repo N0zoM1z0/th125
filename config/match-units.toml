@@ -443,3 +443,152 @@ target_address = 0x45f760
 size = 149
 linkages = [
 ]
+
+[units.load-resource-file]
+artifact_kind = "linked-pe"
+source = "src/ResourceFile.cpp"
+inputs = []
+support_sources = ["src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "probes/runtime-critical-context.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp"]
+output_dir = "build/match-linked/ResourceFile"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ResourceFileProbe@24"
+functions = ["LoadResourceFile"]
+symbol = "?LoadResourceFile@@YGPAEPBDPAIH@Z"
+target_address = 0x463050
+size = 466
+linkages = [
+  { offset = 14, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 1424 },
+  { offset = 21, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 2112 },
+  { offset = 27, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x497088, addend = 0 },
+  { offset = 33, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 2354 },
+  { offset = 52, type = "REL32", symbol = "_strrchr", target = 0x46c0b0, addend = 0 },
+  { offset = 72, type = "REL32", symbol = "_strrchr", target = 0x46c0b0, addend = 0 },
+  { offset = 92, type = "DIR32", symbol = "?g_GameArchive@@3UArchiveStateView@@A", target = 0x4d9478, addend = 0 },
+  { offset = 102, type = "DIR32", symbol = "?g_GameArchive@@3UArchiveStateView@@A", target = 0x4d9478, addend = 4 },
+  { offset = 117, type = "REL32", symbol = "__stricmp", target = 0x46ccf0, addend = 0 },
+  { offset = 162, type = "DIR32", symbol = "??_C@_0BB@PMABEFFC@?$CFs?5Decode?5?4?4?4?5?$AN?6?$AA@", target = 0x4a2148, addend = 0 },
+  { offset = 167, type = "REL32", symbol = "?InputAcquireHook@@YAXPBDZZ", target = 0x4653c0, addend = 0 },
+  { offset = 177, type = "REL32", symbol = "_malloc", target = 0x46bb9c, addend = 0 },
+  { offset = 196, type = "DIR32", symbol = "?g_GameArchive@@3UArchiveStateView@@A", target = 0x4d9478, addend = 0 },
+  { offset = 203, type = "REL32", symbol = "?ReadArchivedFile@@YGPAEPAUArchiveStateView@@PBDPAE@Z", target = 0x44a190, addend = 0 },
+  { offset = 213, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 0 },
+  { offset = 218, type = "REL32", symbol = "?LeaveRuntimeCriticalSection@@YGXPAUMainRuntimeView@@H@Z", target = 0x42b420, addend = 0 },
+  { offset = 239, type = "DIR32", symbol = "??_C@_0P@IFHIHFM@?$CFs?5Load?5?4?4?4?5?$AN?6?$AA@", target = 0x4a215c, addend = 0 },
+  { offset = 244, type = "REL32", symbol = "?InputAcquireHook@@YAXPBDZZ", target = 0x4653c0, addend = 0 },
+  { offset = 272, type = "DIR32", symbol = "__imp__CreateFileA@28", target = 0x49709c, addend = 0 },
+  { offset = 285, type = "DIR32", symbol = "??_C@_0BL@GMPHOEEC@error?5?3?5?$CFs?5is?5not?5found?4?$AN?6?$AA@", target = 0x4a216c, addend = 0 },
+  { offset = 290, type = "REL32", symbol = "?InputAcquireHook@@YAXPBDZZ", target = 0x4653c0, addend = 0 },
+  { offset = 304, type = "DIR32", symbol = "__imp__GetFileSize@8", target = 0x4970b0, addend = 0 },
+  { offset = 314, type = "REL32", symbol = "_malloc", target = 0x46bb9c, addend = 0 },
+  { offset = 329, type = "DIR32", symbol = "??_C@_0BP@MOEMMACF@error?5?3?5?$CFs?5allocation?5error?4?$AN?6?$AA@", target = 0x4a2188, addend = 0 },
+  { offset = 334, type = "REL32", symbol = "?InputAcquireHook@@YAXPBDZZ", target = 0x4653c0, addend = 0 },
+  { offset = 344, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x4970a4, addend = 0 },
+  { offset = 357, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 1424 },
+  { offset = 364, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 2112 },
+  { offset = 370, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49708c, addend = 0 },
+  { offset = 376, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 2354 },
+  { offset = 406, type = "DIR32", symbol = "__imp__ReadFile@20", target = 0x4970a8, addend = 0 },
+  { offset = 427, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x4970a4, addend = 0 },
+  { offset = 433, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 1424 },
+  { offset = 440, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 2112 },
+  { offset = 446, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49708c, addend = 0 },
+  { offset = 452, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 2354 },
+]
+
+[units.decompress-archive-data]
+artifact_kind = "linked-pe"
+source = "src/ArchiveDecompress.cpp"
+inputs = ["src/ByteCipher.hpp", "src/Archive.hpp"]
+support_sources = ["src/ByteCipher.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "probes/archive-read-context.cpp"]
+output_dir = "build/match-linked/ArchiveDecompress"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ArchiveReadProbe@24"
+functions = ["DecompressArchiveData"]
+symbol = "?DecompressArchiveData@@YGPAEIPAEH0@Z"
+target_address = 0x44b0f0
+size = 472
+linkages = [
+  { offset = 23, type = "REL32", symbol = "_malloc", target = 0x46bb9c },
+  { offset = 214, type = "DIR32", symbol = "?g_ReplayCompressionWindow@@3PAEA", target = 0x4ce900 },
+  { offset = 401, type = "DIR32", symbol = "?g_ReplayCompressionWindow@@3PAEA", target = 0x4ce900 },
+  { offset = 419, type = "DIR32", symbol = "?g_ReplayCompressionWindow@@3PAEA", target = 0x4ce900 },
+]
+
+[units.read-archived-file]
+artifact_kind = "linked-pe"
+source = "src/Archive.cpp"
+inputs = []
+support_sources = ["probes/archive-read-context.cpp", "src/ArchiveLookup.cpp", "src/ArchiveDecompress.cpp", "src/ByteCipher.cpp"]
+output_dir = "build/match-linked/ReadArchivedFile"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ArchiveReadProbe@24"
+functions = ["ReadArchivedFile"]
+symbol = "?ReadArchivedFile@@YGPAEPAUArchiveStateView@@PBDPAE@Z"
+target_address = 0x44a190
+size = 300
+linkages = [
+  { offset = 27, type = "REL32", symbol = "?FindArchiveEntry@@YGPAUArchiveEntryView@@PAUArchiveStateView@@PBD@Z", target = 0x44a300 },
+  { offset = 64, type = "REL32", symbol = "_malloc", target = 0x46bb9c },
+  { offset = 118, type = "DIR32", symbol = "??_C@_0BC@MEMJKKEL@info?5?3?5?$CFs?5error?$AN?6?$AA@", target = 0x4a0ce4 },
+  { offset = 123, type = "REL32", symbol = "?ArchiveTrace@@YAXPBDZZ", target = 0x44a6b0 },
+  { offset = 136, type = "REL32", symbol = "_free", target = 0x46b493 },
+  { offset = 210, type = "DIR32", symbol = "?g_ArchiveCipherRules@@3PAUArchiveCipherRule@@A", target = 0x4ad210, addend = 8 },
+  { offset = 217, type = "DIR32", symbol = "?g_ArchiveCipherRules@@3PAUArchiveCipherRule@@A", target = 0x4ad210, addend = 4 },
+  { offset = 227, type = "DIR32", symbol = "?g_ArchiveCipherRules@@3PAUArchiveCipherRule@@A", target = 0x4ad210, addend = 1 },
+  { offset = 233, type = "DIR32", symbol = "?g_ArchiveCipherRules@@3PAUArchiveCipherRule@@A", target = 0x4ad210 },
+  { offset = 242, type = "REL32", symbol = "?ScatterXorBlocks@@YGPAEPAEHEEHH@Z", target = 0x462e10 },
+  { offset = 262, type = "REL32", symbol = "?DecompressArchiveData@@YGPAEIPAEH0@Z", target = 0x44b0f0 },
+  { offset = 284, type = "REL32", symbol = "_free", target = 0x46b493 },
+]
+
+[units.scatter-xor-blocks]
+artifact_kind = "linked-pe"
+source = "src/ByteCipher.cpp"
+inputs = ["src/ByteCipher.hpp", "src/Archive.hpp"]
+support_sources = ["src/ArchiveDecompress.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "probes/archive-read-context.cpp", "probes/byte-cipher-context.cpp"]
+output_dir = "build/match-linked/ByteCipher"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ByteCipherProbe@28"
+functions = ["ScatterXorBlocks"]
+symbol = "?ScatterXorBlocks@@YGPAEPAEHEEHH@Z"
+target_address = 0x462e10
+size = 284
+linkages = [
+  { offset = 79, type = "REL32", symbol = "_malloc", target = 0x46bb9c },
+  { offset = 127, type = "REL32", symbol = "_memcpy", target = 0x4762d0 },
+  { offset = 263, type = "REL32", symbol = "_free", target = 0x46b493 },
+]
+
+[units.gather-xor-blocks]
+artifact_kind = "linked-pe"
+source = "src/ByteCipher.cpp"
+inputs = ["src/ByteCipher.hpp", "src/Archive.hpp"]
+support_sources = ["src/ArchiveDecompress.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "probes/archive-read-context.cpp", "probes/byte-cipher-context.cpp"]
+output_dir = "build/match-linked/ByteCipher"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ByteCipherProbe@28"
+functions = ["GatherXorBlocks"]
+symbol = "?GatherXorBlocks@@YGPAEPAEHEEHH@Z"
+target_address = 0x462f30
+size = 284
+linkages = [
+  { offset = 75, type = "REL32", symbol = "_malloc", target = 0x46bb9c },
+  { offset = 131, type = "REL32", symbol = "_memcpy", target = 0x4762d0 },
+  { offset = 263, type = "REL32", symbol = "_free", target = 0x46b493 },
+]
+
+[units.find-archive-entry]
+artifact_kind = "linked-pe"
+source = "src/ArchiveLookup.cpp"
+inputs = []
+support_sources = ["src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ResourceFile.cpp", "src/ByteCipher.cpp", "probes/runtime-critical-context.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp"]
+output_dir = "build/match-linked/ArchiveLookup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ResourceFileProbe@24"
+functions = ["FindArchiveEntry"]
+symbol = "?FindArchiveEntry@@YGPAUArchiveEntryView@@PAUArchiveStateView@@PBD@Z"
+target_address = 0x44a300
+size = 53
+linkages = [
+  { offset = 24, type = "REL32", symbol = "__stricmp", target = 0x46ccf0, addend = 0 },
+]

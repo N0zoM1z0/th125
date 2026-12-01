@@ -189,9 +189,10 @@ were checked through their FF25 import thunks against the named PE imports.
 The log buffer is at `0x4B3300`, append helper at `0x463740`, and postload
 trace format at `0x4A1F84` is `::postloadAnim : %d, %d\n`.
 
-`ResourceFile.cpp`, `ErrorLog.cpp` and their unaccepted dependency views are
-provisional TH12-derived support code. Their presence in exact caller graphs
-does not establish their own implementation, layout or runtime correctness.
+`ErrorLog.cpp` and its unaccepted dependency views remain provisional
+TH12-derived support code. Their presence in exact caller graphs does not
+establish their own implementation, layout or runtime correctness. Resource
+loading was subsequently verified in its own complete graph, described below.
 Unrelated TH12 document-manager offsets and the full-document size assertion
 were deliberately omitted. None of these diagnostic links is a runnable game.
 
@@ -221,3 +222,51 @@ choices: first upload is 140 versus target 147 bytes; region upload is 154
 versus target 149. Target caller evidence identifies `0x41EA80` and `0x443290`
 for the first, and `0x443290` for the second. Recover those real source
 relationships before changing profiles or attempting further source shapes.
+
+## Resource loading and archive decoding
+
+`LoadResourceFile @ 0x463050` passes all 466 bytes and 36 address fields with
+unknown disk/archive mode and output pointers retained by ordinary callers.
+The smaller ANM-only graph had specialized it to 259 bytes because every
+visible caller used disk mode; that emission was never accepted as an owner.
+The full owner includes locking, both input modes, allocation failures and
+every return. Its IAT bindings were checked against named PE imports.
+
+Archive state is rooted at `0x4D9478`: entry pointer +0, count +4, diagnostic
+filename +8 and virtual stream +C. Entries have 16-byte stride with name,
+offset and unpacked size at +0/+4/+8. Resource loading preserves the target's
+path behavior, including falling back to the original filename when the
+forward-slash search fails after a backslash search. It records archive size
+before allocation and ignores the archived-read return when returning its
+allocated buffer, as the target does. These quirks are not corrected.
+
+`ReadArchivedFile @ 0x44A190` passes 300 bytes and 12 address fields. The packed
+size comes from the next entry's offset. Stream Read/Seek use virtual slots
++8/+18. The byte sum of the stored filename selects one of eight 12-byte
+cipher records at `0x4AD210`; key/step/block size/limit are +0/+1/+4/+8.
+Uncompressed data can use the supplied destination directly. Compressed data
+calls the decoder at `0x44B0F0`; temporary-buffer release and all error paths
+belong to the complete comparison.
+
+`DecompressArchiveData @ 0x44B0F0` passes 472 bytes and four address fields.
+The target uses a persistent 8 KiB window at `0x4CE900`, resets the cursor to
+1, reads bits from the high bit downward, and encodes literals as eight bits.
+Matches use a 13-bit offset and four-bit length plus three; offset zero ends
+the stream, followed by consumption to a byte boundary. The source preserves
+the target's fetch-before-bound-check order and optional output allocation.
+The window and cipher table addresses are code bindings; no separate data
+owner has been credited. Whole archive extraction and game runtime validation
+remain separate work.
+
+`ScatterXorBlocks @ 0x462E10` and `GatherXorBlocks @ 0x462F30` each pass
+284 bytes and three address fields. Both preserve the target's partial-block,
+odd-byte and limit handling, temporary copy, evolving byte key and two reverse
+strided passes. Their complete caller graph retains both directions and all
+six transform arguments. The target's AL key input and five stack arguments
+come from LTCG optimization of ordinary declarations. `FindArchiveEntry @
+0x44A300` passes all 53 bytes and its case-insensitive comparison call.
+
+The six resource/archive owners add 1,859 compared bytes and 59 resolved
+fields. Their independent primary-source cold contexts and all 48 focused
+positive/negative controls pass. No original source TU partition, complete
+archive object size or whole-game link has been inferred from those results.

@@ -21,3 +21,9 @@ create-animation-empty-texture,0x0045ECF0,67,src/AnimationTexture.cpp,exact
 create-animation-render-target,0x0045ED40,69,src/AnimationTexture.cpp,exact
 advance-animation-document,0x0045F110,212,src/AnimationChunk.cpp,exact
 store-animation-sprite,0x0045F760,149,src/AnimationSprite.cpp,exact
+load-resource-file,0x00463050,466,src/ResourceFile.cpp,exact
+decompress-archive-data,0x0044B0F0,472,src/ArchiveDecompress.cpp,exact
+read-archived-file,0x0044A190,300,src/Archive.cpp,exact
+scatter-xor-blocks,0x00462E10,284,src/ByteCipher.cpp,exact
+gather-xor-blocks,0x00462F30,284,src/ByteCipher.cpp,exact
+find-archive-entry,0x0044A300,53,src/ArchiveLookup.cpp,exact

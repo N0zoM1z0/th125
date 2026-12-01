@@ -8,7 +8,8 @@ The Chinese-patched executable is a separate input and is not the target.
 The baseline has complete VC9 COFF matches for file existence, angle
 arithmetic, input repeat state and capture geometry, plus native LTCG matches
 for vector/fog interpolation, the complete easing dispatch, and animation
-chunk decoding, texture creation, load advancement and sprite setup. See
+chunk decoding, texture creation, load advancement, sprite setup and the
+resource/archive decoding chain. See
 [progress](docs/PROGRESS.md),
 [current work](docs/RE_HANDOFF.md) and [findings](docs/KNOWLEDGE_BASE.md).
 The full game has not been rebuilt or runtime-validated.
@@ -22,6 +23,7 @@ python3 scripts/replay-exact-units.py --unit add-angles --unit normalize-angle
 python3 scripts/replay-exact-units.py --unit step-stage-vector-tween --unit step-stage-fog-tween
 python3 scripts/replay-exact-units.py --unit evaluate-stage-easing
 python3 scripts/replay-exact-units.py --unit decode-animation-chunk --unit advance-animation-document --unit store-animation-sprite
+python3 scripts/replay-exact-units.py --unit load-resource-file --unit read-archived-file --unit decompress-archive-data
 ```
 
 Installed VC9, Ghidra and JDK payloads are shared through local symlinks.
