@@ -36,17 +36,17 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00406190,246,0x00406285,FUN_00406190,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00406290,159,0x0040632E,FUN_00406290,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00406330,103,0x00406396,FUN_00406330,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004063A0,883,0x00406712,FUN_004063a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00406730,737,0x00406A10,FUN_00406730,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00406AC0,39,0x00406AE6,FUN_00406ac0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00406AF0,45,0x00406B1C,FUN_00406af0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00406B30,61,0x00406B6C,FUN_00406b30,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00406B70,64,0x00406BAF,FUN_00406b70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00406BB0,61,0x00406BEC,FUN_00406bb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004063A0,883,0x00406712,FUN_004063a0,StepStageVectorTween,stage-tween,exact,100.00,,,false,src/StageTween.cpp,Cold complete PE/MAP/PDB owner; 4 exhaustively bound fields; replay-exact-units.py --unit step-stage-vector-tween,,Reviewed complete target owner and natural VC9 LTCG caller context
+0x00406730,737,0x00406A10,FUN_00406730,StepStageFogTween,stage-tween,exact,100.00,,,false,src/StageTween.cpp,Cold complete PE/MAP/PDB owner; 16 exhaustively bound fields; replay-exact-units.py --unit step-stage-fog-tween,,Reviewed complete target owner and natural VC9 LTCG caller context
+0x00406AC0,39,0x00406AE6,FUN_00406ac0,StageVectorTweenFactor,stage-tween,exact,100.00,,,false,src/StageTween.cpp,Cold complete PE/MAP/PDB owner; 1 exhaustively bound fields; replay-exact-units.py --unit stage-vector-tween-factor,,Reviewed complete target owner and natural VC9 LTCG caller context
+0x00406AF0,45,0x00406B1C,FUN_00406af0,StageFogTweenFactor,stage-tween,exact,100.00,,,false,src/StageTween.cpp,Cold complete PE/MAP/PDB owner; 1 exhaustively bound fields; replay-exact-units.py --unit stage-fog-tween-factor,,Reviewed complete target owner and natural VC9 LTCG caller context
+0x00406B30,61,0x00406B6C,FUN_00406b30,SubtractStageFog,stage-tween,exact,100.00,,,false,src/StageTween.cpp,Cold complete PE/MAP/PDB owner; 1 exhaustively bound fields; replay-exact-units.py --unit subtract-stage-fog,,Reviewed complete target owner and natural VC9 LTCG caller context
+0x00406B70,64,0x00406BAF,FUN_00406b70,ScaleStageFog,stage-tween,exact,100.00,,,false,src/StageTween.cpp,Cold complete PE/MAP/PDB owner; 1 exhaustively bound fields; replay-exact-units.py --unit scale-stage-fog,,Reviewed complete target owner and natural VC9 LTCG caller context
+0x00406BB0,61,0x00406BEC,FUN_00406bb0,AddStageFog,stage-tween,exact,100.00,,,false,src/StageTween.cpp,Cold complete PE/MAP/PDB owner; 1 exhaustively bound fields; replay-exact-units.py --unit add-stage-fog,,Reviewed complete target owner and natural VC9 LTCG caller context
 0x00406C10,31,0x00406C2E,FUN_00406c10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00406C30,20,0x00406C43,FUN_00406c30,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00406C60,30,0x00406C7D,FUN_00406c60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00406CC0,171,0x00406D6A,FUN_00406cc0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00406CC0,171,0x00406D6A,FUN_00406cc0,PackStageFog,stage-tween,exact,100.00,,,false,src/StageTween.cpp,Cold complete PE/MAP/PDB owner; 0 exhaustively bound fields; replay-exact-units.py --unit pack-stage-fog,,Reviewed complete target owner and natural VC9 LTCG caller context
 0x00406DB0,52,0x00406DE3,FUN_00406db0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00406EB0,15,0x00406EBE,FUN_00406eb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00406FF0,62,0x0040702D,FUN_00406ff0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -907,7 +907,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00464200,110,0x0046426D,FUN_00464200,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00464270,243,0x00464362,FUN_00464270,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00464370,202,0x00464439,FUN_00464370,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00464440,7,0x00464446,FUN_00464440,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00464440,764,0x0046473B,FUN_00464440,EvaluateStageEasing,stage-tween,exact,100.00,,,false,src/StageEasing.cpp,Cold complete PE/MAP/PDB owner; 35 exhaustively bound fields; replay-exact-units.py --unit evaluate-stage-easing,,Reviewed all 16 cases and 64-byte owned table; Ghidra initially found only the 7-byte dispatch
 0x00464740,218,0x00464819,FUN_00464740,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00464820,246,0x00464915,FUN_00464820,PhotoPointInRectangle,src/PhotoGeometry.cpp,exact,100.00,,,false,src/PhotoGeometry.cpp,"Complete normal COFF owner, no relocations; scripts/replay-exact-units.py --unit photo-point-in-rectangle",,"Reviewed complete x87 body, collinear paths and all returns"
 0x00464920,542,0x00464B3D,FUN_00464920,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

@@ -12,4 +12,5 @@ for component in lock['msvc90']['components'].values():
     check(ROOT / '.tools/msvc900' / component['path'], component['sha256'])
 for path, expected in [('ghidra/Ghidra/application.properties', lock['ghidra']['application_properties_sha256']), ('ghidra/support/analyzeHeadless', lock['ghidra']['analyze_headless_sha256']), ('jdk/bin/java', lock['temurin_jdk']['java_sha256']), ('jdk/lib/modules', lock['temurin_jdk']['modules_sha256'])]:
     check(ROOT / '.tools' / path, expected)
-print('Pinned VC9 compiler, frontend, optimizer, linker, SDK tools, Ghidra and JDK OK')
+check(ROOT / '.tools/winbind/usr/bin/ntlm_auth', lock['ntlm_auth']['binary_sha256'])
+print('Pinned VC9 compiler, frontend, optimizer, linker, SDK tools, Ghidra, JDK and NTLM helper OK')

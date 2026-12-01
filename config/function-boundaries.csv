@@ -1,0 +1,16 @@
+address,span_end,state,evidence
+0x00463230,0x004632BC,reviewed,file-exists complete target instruction/return review
+0x00463B20,0x00463BB0,reviewed,normalize-angle complete target instruction/return review
+0x00463A80,0x00463B1C,reviewed,add-angles complete target instruction/return review
+0x00465340,0x004653B2,reviewed,input-repeat-state complete target instruction/return review
+0x00464820,0x00464915,reviewed,photo-point-in-rectangle complete target instruction/return review
+0x00464C30,0x00464E28,reviewed,photo-segments-intersect complete target instruction/return review
+0x004063A0,0x00406712,reviewed,step-stage-vector-tween complete target instruction/return review
+0x00464440,0x0046473B,reviewed,16-case owned switch; 700 code/alignment bytes and 64-byte destination table
+0x00406730,0x00406A10,reviewed,step-stage-fog-tween complete instruction and return review
+0x00406AC0,0x00406AE6,reviewed,stage-vector-tween-factor complete instruction and return review
+0x00406AF0,0x00406B1C,reviewed,stage-fog-tween-factor complete instruction and return review
+0x00406B30,0x00406B6C,reviewed,subtract-stage-fog complete instruction and return review
+0x00406B70,0x00406BAF,reviewed,scale-stage-fog complete instruction and return review
+0x00406BB0,0x00406BEC,reviewed,add-stage-fog complete instruction and return review
+0x00406CC0,0x00406D6A,reviewed,pack-stage-fog complete instruction and return review

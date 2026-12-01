@@ -8,7 +8,7 @@ matches = list(csv.DictReader((ROOT / 'config/matches.csv').open()))
 exact = [r for r in matches if r['status'] == 'exact']
 text = f'''# TH125 reconstruction progress
 
-- Provisional analyzer candidates: {len(functions):,} (includes runtime/library code).
+- Function inventory rows: {len(functions):,} (includes provisional and runtime/library entries).
 - Reviewed exact source owners: {len(exact)}.
 - Complete compared owner bytes: {sum(int(r['size']) for r in exact):,}.
 - Authored-code denominator and whole-product closure: not established.

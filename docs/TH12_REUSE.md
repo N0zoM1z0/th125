@@ -40,22 +40,26 @@ The bootstrap scan examined 285 reference owners and found 199 structural leads 
 | `0x465590` | 272 | configure-primary-sound-format | `src/MusicStream.cpp` |
 | `0x462160` | 267 | poll-joystick-buttons | `src/JoystickButtons.cpp` |
 
-The next owner is `StepStageVectorTween @ 0x4063A0` (883 bytes). Its complete
-non-address shape matches TH12, but a first ordinary COFF compile produces
-866 bytes and a different return/self ABI. Reproduce TH12's real VC9 LTCG
-context: `StageTween.cpp`, `StageEasing.cpp`, and `stage-tween-context.cpp`,
-with `/O2 /Ob1 /Gy /MT /EHsc /GL`. Preserve the actual value-return ABI;
-do not force it with a fictitious declaration. Private copied source/context
-leads are in `.analysis/stage-probe/`.
+Vector and fog interpolation are now complete TH125 matches. The real VC9
+LTCG caller context reproduces the 883-byte vector owner; normal COFF had
+produced 866 bytes with a different ABI. Fog required a TH125-specific source
+refinement: inline accumulation and a separate out-of-line addition operation
+recover all 737 bytes. These are accepted target results, rather than credit
+from the cross-game scan.
 
-`EvaluateStageEasing @ 0x464440` illustrates an inventory hazard: its 764-byte
-reference extent has a complete structural lead, while Ghidra inventories a
-7-byte dispatch wrapper. Review case blocks and the owned table before
-reconciling it. The source spelling and matching byte range alone do not
-establish a reviewed owner.
+`EvaluateStageEasing @ 0x464440` is now a reviewed 764-byte owner: 700 bytes of
+code/alignment plus a 64-byte table. The original Ghidra row described only its
+7-byte dispatch. All 16 destinations were checked against owned instruction
+starts, and all 35 fields passed strict replay. `config/functions.csv` and the
+reviewed boundary row now contain the complete extent.
 
-After tween recovery, animation decoding (811 bytes), archive decompression,
-resource loading and byte-cipher helpers provide concrete engine reuse leads.
+The next selected owner is `DecodeAnimationChunk @ 0x45F1F0` (811 bytes).
+Its TH12 source/context is a structural lead and still needs target bindings,
+layout/callee review and a complete cold comparison. The pinned private
+TH125 decompilation is `.analysis/animation-chunk-target.c`.
+
+Animation decoding, archive decompression, resource loading and byte-cipher
+helpers provide further engine reuse leads.
 Most of these use LTCG and need their caller contexts. Small STL instances
 in the scan must be classified as library/compiler code rather than counted
 as authored work.

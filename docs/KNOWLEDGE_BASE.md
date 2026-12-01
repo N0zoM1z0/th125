@@ -109,3 +109,53 @@ not automatically authored. Do not use that count as an authored denominator.
 See [TH12_REUSE.md](TH12_REUSE.md) for target-pinned complete-extent structural
 leads and the next 883-byte vector-tween owner. The scan does not add exact
 credit or supply target bindings.
+
+## Native LTCG interpolation family
+
+The VC9 `/TP /O2 /Ob1 /Gy /MT /Isrc /EHsc /GL` context now reproduces the
+883-byte `StepStageVectorTween @ 0x4063A0`, 737-byte `StepStageFogTween @
+0x406730`, their 39/45-byte factor helpers, three 61/64/61-byte fog arithmetic
+operators, and the 171-byte packed-color writer. All are complete primary-TU
+PDB contributions. The vector owner uses EBX for output storage and EDI for
+self; fog uses EBX for self and a stack output pointer. Ordinary C++ value
+returns plus real caller code recover these conventions without ABI shims.
+
+The vector view is `0x4C` bytes: four three-float vectors, timer at `+0x30`,
+duration at `+0x44`, and mode at `+0x48`. Fog values hold start/end, four float
+channels and packed color in `0x1C` bytes. Its tween is `0x8C` bytes, with timer
+at `+0x70`, duration `+0x84` and mode `+0x88`. The timer itself is `0x14` bytes,
+with previous/current/fraction/scale/flags at offsets 0/4/8/C/10. Only these
+TH125-observed views were retained; unrelated TH12 stage-script declarations
+were omitted.
+
+Fog mode 7 accumulates target into the prior initial value. Mode 17 first
+accumulates control2 into initial, then adds target to control2. The first two
+operations inline six float additions and `Pack`; the latter uses the actual
+out-of-line `operator+`. Reusing TH12's all-inline spelling generated 794
+bytes. A natural inline accumulation helper with the ordinary out-of-line
+operator recovers the complete 737-byte target, including temporary lifetimes
+and operand order. Vector and all direct fog helpers remain exact in that
+same cold graph.
+
+`EvaluateStageEasing @ 0x464440..0x46473B` owns its 16-case dispatch, every case
+body, alignment and the table at `0x4646FC`. Its complete 764-byte comparison
+includes 35 bound fields: 18 references to typed double constants and 17 local
+addresses (dispatch plus table entries). All destinations are owned instruction
+starts. Ghidra's original 7-byte row was incomplete. The source deliberately
+keeps the target's caller-enforced domain of 0..15.
+
+The first linked lane was adapted from TH12: pinned source/tool/artifact
+receipts, PE/MAP/PDB owner agreement and exhaustive decoded fields. The
+unresolved-symbol data anchors are diagnostic-only and never executed.
+Twenty-five real-artifact positive/negative controls pass across vector, fog
+and easing; wrong sizes, fields, symbols, producer context, TU ownership and
+local destinations are rejected. A wrong external destination differs in the
+complete byte comparison. The retained COFF lane also passed a cold two-owner
+capture-geometry smoke after the orchestration change.
+
+`AdvanceStageTimer @ 0x463EC0` remains an unaccepted 83-byte candidate. Its
+near-unity branch differs by eight bytes: the current unsigned-increment
+source returns through LEA/EAX, while the target increments EDX and copies it
+to EAX. Simple field-increment spellings did not improve the complete match.
+Do not give it exact credit from the already exact callers. Original whole
+translation units, runnable link closure and runtime validation remain open.

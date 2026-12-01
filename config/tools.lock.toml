@@ -100,3 +100,53 @@ java_sha256 = "2a207f5e7d075afa01d97f8048389a64432a44c4a5af0f5e77d6e286ec5f401d"
 modules_sha256 = "70c5465dabf8e1bec2860631ea3ffd342f0ec23a5e2efd3a389d2abe32448f98"
 release_sha256 = "ebbd70bf00bab6d39addf51969c5ff244030b86b29de400b9fb10612ebd3ceec"
 banner_substring = "openjdk version \"21.0.12.1\" 2026-08-18 LTS"
+
+[ntlm_auth]
+selection = ".tools/winbind"
+platform = "ubuntu-24.04-amd64"
+version_banner = "Version 4.19.5-Ubuntu"
+binary_sha256 = "49c9215b0e64832945fc56585b1fa19b5358419adbffb7c4cae3892ff60f2600"
+tree_sha256 = "1fd79a0827c89ac9798f656b15a1be8a5e3a07ca4ec303ab7a1e67e6149bba5f"
+note = "Private distro package extraction supplies Wine RPC NTLM authentication for VC9 PDB generation. No system package or host daemon is installed. Other ordinary Ubuntu 24.04 shared libraries remain system prerequisites."
+
+[[ntlm_auth.packages]]
+name = "winbind"
+version = "2:4.19.5+dfsg-4ubuntu9.8"
+url = "https://archive.ubuntu.com/ubuntu/pool/main/s/samba/winbind_4.19.5+dfsg-4ubuntu9.8_amd64.deb"
+sha256 = "e686660f22d46f718d004e84e740eb15447f2373e7b8e7a16f0c9ea477199fbf"
+
+[[ntlm_auth.packages]]
+name = "samba-libs"
+version = "2:4.19.5+dfsg-4ubuntu9.8"
+url = "https://archive.ubuntu.com/ubuntu/pool/main/s/samba/samba-libs_4.19.5+dfsg-4ubuntu9.8_amd64.deb"
+sha256 = "2fe84917f55d0f2cbcbe6f67a8ee68ada08e3e6cfb31580c486a30f34e46f2aa"
+
+[[ntlm_auth.packages]]
+name = "libwbclient0"
+version = "2:4.19.5+dfsg-4ubuntu9.8"
+url = "https://archive.ubuntu.com/ubuntu/pool/main/s/samba/libwbclient0_4.19.5+dfsg-4ubuntu9.8_amd64.deb"
+sha256 = "3dd1634973ae87c38cf4989572042cec0f8cdbd5aab5b995aaf051079b9d1508"
+
+[[ntlm_auth.packages]]
+name = "libtalloc2"
+version = "2.4.2-1build2"
+url = "https://archive.ubuntu.com/ubuntu/pool/main/t/talloc/libtalloc2_2.4.2-1build2_amd64.deb"
+sha256 = "c9728388084bdccdbcfb3e97358535431855f4ce57992c2a775534dc1bd4935f"
+
+[[ntlm_auth.packages]]
+name = "libtevent0t64"
+version = "0.16.1-2build1"
+url = "https://archive.ubuntu.com/ubuntu/pool/main/t/tevent/libtevent0t64_0.16.1-2build1_amd64.deb"
+sha256 = "42be6d518cb261943109e62065fd17437e13bffdaeb061d1985916456efce97a"
+
+[[ntlm_auth.packages]]
+name = "libtdb1"
+version = "1.4.10-1build1"
+url = "https://archive.ubuntu.com/ubuntu/pool/main/t/tdb/libtdb1_1.4.10-1build1_amd64.deb"
+sha256 = "5b647b74d61b8bfe32f7bc03ffd22bac146a557df0724bd8e361b09f55237860"
+
+[[ntlm_auth.packages]]
+name = "libldb2"
+version = "2:2.8.0+samba4.19.5+dfsg-4ubuntu9.8"
+url = "https://archive.ubuntu.com/ubuntu/pool/main/s/samba/libldb2_2.8.0+samba4.19.5+dfsg-4ubuntu9.8_amd64.deb"
+sha256 = "c43d3114298de29b0cbc92e12ed5c700f1349f795618f9b9241338bb0ae9f514"

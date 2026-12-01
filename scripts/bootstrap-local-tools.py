@@ -9,7 +9,7 @@ p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--reference', type=Path, default=ROOT.parent.parent / 'th12-reconsctruction/th12')
 a = p.parse_args()
 (ROOT / '.tools').mkdir(exist_ok=True)
-for name in ['ghidra', 'jdk', 'msvc900', 'capstone']:
+for name in ['ghidra', 'jdk', 'msvc900', 'capstone', 'winbind']:
     src = (a.reference / '.tools' / name).resolve(strict=True)
     dst = ROOT / '.tools' / name
     if dst.is_symlink() or dst.exists():

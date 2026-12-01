@@ -90,3 +90,198 @@ symbol = "?PhotoSegmentsIntersect@@YGHMMMMMMMM@Z"
 target_address = 0x00464C30
 size = 505
 relocations = []
+
+[units.step-stage-vector-tween]
+artifact_kind = "linked-pe"
+source = "src/StageTween.cpp"
+inputs = []
+support_sources = ["src/StageEasing.cpp", "probes/stage-tween-context.cpp"]
+output_dir = "build/match-linked/StageTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageTweenProbe@16"
+functions = ["StepStageVectorTween"]
+symbol = "?StepStageVectorTween@@YG?AUCameraVector@@PAUStageVectorTween@@@Z"
+target_address = 0x004063A0
+size = 883
+linkages = [
+  { offset = 23, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00463EC0 },
+  { offset = 74, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B5308 },
+  { offset = 456, type = "DIR32", symbol = "__real@4008000000000000", target = 0x004A2960 },
+  { offset = 751, type = "REL32", symbol = "?StageVectorTweenFactor@@YGMPAUStageVectorTween@@@Z", target = 0x00406AC0 },
+]
+
+[units.evaluate-stage-easing]
+artifact_kind = "linked-pe"
+source = "src/StageEasing.cpp"
+inputs = []
+support_sources = ["probes/stage-easing-context.cpp"]
+output_dir = "build/match-linked/StageEasing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageEasingProbe@8"
+functions = ["EvaluateStageEasing"]
+symbol = "?EvaluateStageEasing@@YGMHM@Z"
+target_address = 0x464440
+size = 764
+linkages = [
+  { offset = 3, type = "DIR32", local = true, target = 0x4646fc },
+  { offset = 161, type = "DIR32", symbol = "__real@4000000000000000", target = 0x4a27c8, addend = 0 },
+  { offset = 196, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a27c0, addend = 0 },
+  { offset = 219, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a27c0, addend = 0 },
+  { offset = 269, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a27c0, addend = 0 },
+  { offset = 290, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x4a27a0, addend = 0 },
+  { offset = 298, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a27c0, addend = 0 },
+  { offset = 323, type = "DIR32", symbol = "__real@4000000000000000", target = 0x4a27c8, addend = 0 },
+  { offset = 362, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a27c0, addend = 0 },
+  { offset = 389, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a27c0, addend = 0 },
+  { offset = 443, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a27c0, addend = 0 },
+  { offset = 464, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x4a27a0, addend = 0 },
+  { offset = 476, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a27c0, addend = 0 },
+  { offset = 501, type = "DIR32", symbol = "__real@4000000000000000", target = 0x4a27c8, addend = 0 },
+  { offset = 542, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a27c0, addend = 0 },
+  { offset = 571, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a27c0, addend = 0 },
+  { offset = 627, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a27c0, addend = 0 },
+  { offset = 648, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x4a27a0, addend = 0 },
+  { offset = 662, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a27c0, addend = 0 },
+  { offset = 700, type = "DIR32", local = true, target = 0x464447 },
+  { offset = 704, type = "DIR32", local = true, target = 0x464473 },
+  { offset = 708, type = "DIR32", local = true, target = 0x4644a5 },
+  { offset = 712, type = "DIR32", local = true, target = 0x464458 },
+  { offset = 716, type = "DIR32", local = true, target = 0x464488 },
+  { offset = 720, type = "DIR32", local = true, target = 0x4644bc },
+  { offset = 724, type = "DIR32", local = true, target = 0x4646f3 },
+  { offset = 728, type = "DIR32", local = true, target = 0x4646f3 },
+  { offset = 732, type = "DIR32", local = true, target = 0x4644db },
+  { offset = 736, type = "DIR32", local = true, target = 0x46457d },
+  { offset = 740, type = "DIR32", local = true, target = 0x46462f },
+  { offset = 744, type = "DIR32", local = true, target = 0x46452a },
+  { offset = 748, type = "DIR32", local = true, target = 0x4645d4 },
+  { offset = 752, type = "DIR32", local = true, target = 0x46468a },
+  { offset = 756, type = "DIR32", local = true, target = 0x4646e9 },
+  { offset = 760, type = "DIR32", local = true, target = 0x4646ee },
+]
+
+[units.step-stage-fog-tween]
+artifact_kind = "linked-pe"
+source = "src/StageTween.cpp"
+inputs = []
+support_sources = ["src/StageEasing.cpp", "probes/stage-tween-context.cpp"]
+output_dir = "build/match-linked/StageTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageTweenProbe@16"
+functions = ["StepStageFogTween"]
+symbol = "?StepStageFogTween@@YG?AUStageFogView@@PAUStageFogTween@@@Z"
+target_address = 0x406730
+size = 737
+linkages = [
+  { offset = 32, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x463ec0 },
+  { offset = 82, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b5308 },
+  { offset = 253, type = "REL32", symbol = "?Pack@StageFogView@@QAEXXZ", target = 0x406cc0 },
+  { offset = 376, type = "REL32", symbol = "?Pack@StageFogView@@QAEXXZ", target = 0x406cc0 },
+  { offset = 403, type = "REL32", symbol = "??HStageFogView@@QBE?AU0@ABU0@@Z", target = 0x406bb0 },
+  { offset = 493, type = "DIR32", symbol = "__real@4008000000000000", target = 0x4a2960 },
+  { offset = 531, type = "REL32", symbol = "??DStageFogView@@QBE?AU0@M@Z", target = 0x406b70 },
+  { offset = 553, type = "REL32", symbol = "??DStageFogView@@QBE?AU0@M@Z", target = 0x406b70 },
+  { offset = 578, type = "REL32", symbol = "??DStageFogView@@QBE?AU0@M@Z", target = 0x406b70 },
+  { offset = 604, type = "REL32", symbol = "??DStageFogView@@QBE?AU0@M@Z", target = 0x406b70 },
+  { offset = 619, type = "REL32", symbol = "??HStageFogView@@QBE?AU0@ABU0@@Z", target = 0x406bb0 },
+  { offset = 635, type = "REL32", symbol = "??HStageFogView@@QBE?AU0@ABU0@@Z", target = 0x406bb0 },
+  { offset = 652, type = "REL32", symbol = "?StageFogTweenFactor@@YGMPAUStageFogTween@@@Z", target = 0x406af0 },
+  { offset = 678, type = "REL32", symbol = "??GStageFogView@@QBE?AU0@ABU0@@Z", target = 0x406b30 },
+  { offset = 690, type = "REL32", symbol = "??DStageFogView@@QBE?AU0@M@Z", target = 0x406b70 },
+  { offset = 703, type = "REL32", symbol = "??HStageFogView@@QBE?AU0@ABU0@@Z", target = 0x406bb0 },
+]
+
+[units.stage-vector-tween-factor]
+artifact_kind = "linked-pe"
+source = "src/StageTween.cpp"
+inputs = []
+support_sources = ["src/StageEasing.cpp", "probes/stage-tween-context.cpp"]
+output_dir = "build/match-linked/StageTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageTweenProbe@16"
+functions = ["StageVectorTweenFactor"]
+symbol = "?StageVectorTweenFactor@@YGMPAUStageVectorTween@@@Z"
+target_address = 0x406ac0
+size = 39
+linkages = [
+  { offset = 27, type = "REL32", symbol = "?EvaluateStageEasing@@YGMHM@Z", target = 0x464440 },
+]
+
+[units.stage-fog-tween-factor]
+artifact_kind = "linked-pe"
+source = "src/StageTween.cpp"
+inputs = []
+support_sources = ["src/StageEasing.cpp", "probes/stage-tween-context.cpp"]
+output_dir = "build/match-linked/StageTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageTweenProbe@16"
+functions = ["StageFogTweenFactor"]
+symbol = "?StageFogTweenFactor@@YGMPAUStageFogTween@@@Z"
+target_address = 0x406af0
+size = 45
+linkages = [
+  { offset = 33, type = "REL32", symbol = "?EvaluateStageEasing@@YGMHM@Z", target = 0x464440 },
+]
+
+[units.subtract-stage-fog]
+artifact_kind = "linked-pe"
+source = "src/StageTween.cpp"
+inputs = []
+support_sources = ["src/StageEasing.cpp", "probes/stage-tween-context.cpp"]
+output_dir = "build/match-linked/StageTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageTweenProbe@16"
+functions = ["SubtractStageFog"]
+symbol = "??GStageFogView@@QBE?AU0@ABU0@@Z"
+target_address = 0x406b30
+size = 61
+linkages = [
+  { offset = 54, type = "REL32", symbol = "?Pack@StageFogView@@QAEXXZ", target = 0x406cc0 },
+]
+
+[units.scale-stage-fog]
+artifact_kind = "linked-pe"
+source = "src/StageTween.cpp"
+inputs = []
+support_sources = ["src/StageEasing.cpp", "probes/stage-tween-context.cpp"]
+output_dir = "build/match-linked/StageTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageTweenProbe@16"
+functions = ["ScaleStageFog"]
+symbol = "??DStageFogView@@QBE?AU0@M@Z"
+target_address = 0x406b70
+size = 64
+linkages = [
+  { offset = 55, type = "REL32", symbol = "?Pack@StageFogView@@QAEXXZ", target = 0x406cc0 },
+]
+
+[units.add-stage-fog]
+artifact_kind = "linked-pe"
+source = "src/StageTween.cpp"
+inputs = []
+support_sources = ["src/StageEasing.cpp", "probes/stage-tween-context.cpp"]
+output_dir = "build/match-linked/StageTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageTweenProbe@16"
+functions = ["AddStageFog"]
+symbol = "??HStageFogView@@QBE?AU0@ABU0@@Z"
+target_address = 0x406bb0
+size = 61
+linkages = [
+  { offset = 54, type = "REL32", symbol = "?Pack@StageFogView@@QAEXXZ", target = 0x406cc0 },
+]
+
+[units.pack-stage-fog]
+artifact_kind = "linked-pe"
+source = "src/StageTween.cpp"
+inputs = []
+support_sources = ["src/StageEasing.cpp", "probes/stage-tween-context.cpp"]
+output_dir = "build/match-linked/StageTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageTweenProbe@16"
+functions = ["PackStageFog"]
+symbol = "?Pack@StageFogView@@QAEXXZ"
+target_address = 0x406cc0
+size = 171
+linkages = [
+]
