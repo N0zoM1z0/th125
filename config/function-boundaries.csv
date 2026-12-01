@@ -46,3 +46,6 @@ address,span_end,state,evidence
 0x0043DAF0,0x0043DDBF,reviewed,load-best-shot-data complete target instructions and all return paths; source nonexact
 0x0043DDC0,0x0043DE8E,reviewed,upload-best-shot-pixels complete target instructions and all return paths; source nonexact
 0x00445FF0,0x00446622,reviewed,omitted scene asset worker; 364 instructions and 64 local branches decoded; sole return and following INT3 gap reviewed
+0x00449B00,0x00449B69,reviewed,pop-scene-asset-queue complete native body; all branches and returns reviewed
+0x00449A80,0x00449A95,reviewed,push-scene-asset-pointer complete native body; all branches and returns reviewed
+0x00449AD0,0x00449AE5,reviewed,push-scene-asset-word complete native body; all branches and returns reviewed

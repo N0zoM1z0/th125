@@ -5,18 +5,20 @@ the operator; use local scripts/Ghidra and only target-attested IDA if needed.
 TH125 owns its Wine prefix, project and compiler lock. Other games' shared
 immutable tool payloads are read-only references.
 
-The current exact ledger has 39 complete owners, 9,385 compared bytes and 281
+The current exact ledger has 42 complete owners, 9,535 compared bytes and 281
 resolved address fields. The interpolation family, easing dispatch and seven
 ANM decoding/texture/sprite owners plus six resource/archive owners pass real
 VC9 LTCG contexts. Six compression search/tree/reset owners and five best-shot storage/checksum
-owners have also passed.
+owners have also passed. Three scene-asset queue owners now pass in the full
+worker/load/storage linked context.
 See generated
 `PROGRESS.md`; whole-game reconstruction and authored coverage remain open.
 
 ## Next selected owner
 
-Recover the real scene asset worker `0x445FF0..0x446622` (1587 bytes), now
-registered as `ProcessSceneAssetQueue`. It was completely absent from the
+Continue the complete source worker `src/SceneAssets.cpp` against
+`0x445FF0..0x446622` (1587 bytes), registered as `ProcessSceneAssetQueue`.
+It was completely absent from the
 bootstrap inventory. The code has 364 instructions, 64 checked local branch
 targets, one return, and the actual photo-load call at `0x44623B`. The complete
 read-only Ghidra hypothesis is `.analysis/scene-asset-worker-target.c`;
@@ -24,10 +26,38 @@ read-only Ghidra hypothesis is `.analysis/scene-asset-worker-target.c`;
 check. `.analysis/decompile-scene-asset-worker.py` can reproduce that private
 recovery without persisting analyzer changes. The inventory has 2009 rows.
 
-The source worker in TH095's `SceneSelectAssets.cpp` is an algorithm lead.
-Recover TH125's queue/layout and cancellation/locking facts from the native
-body. Supplying this real consumer should be a more useful next context for
-`BestShotLoad.cpp` than more local-variable experiments. Its complete 720-byte
+TH095's `SceneSelectAssets.cpp` supplied an algorithm lead. The TH125 partial
+view, queue API, lock boundaries and failure/cancellation paths are now in
+`SceneAssets.hpp`, `SceneAssetQueue.cpp`, and `SceneAssetRuntime.*`; the worker
+implements all three asset paths. The generic lock helpers remain nonexact.
+`MainRuntime.hpp` exposes observed exit/active fields at +0x7FC/+0x800 without
+changing any previous offsets or the partial view size. Read the scene-worker
+section of `KNOWLEDGE_BASE.md` for publication edge cases and rejected compiler
+experiments before making changes.
+
+Private reproduction is `.analysis/build-scene-assets.py`, followed by
+`.analysis/check-scene-assets.py` and the diagnostic
+`.analysis/diff-scene-assets.py`. The checker independently binds all 111
+target fields and requires the complete primary-TU PDB owner. The source
+has the native 0x114-byte local frame but emits 1597 bytes with 110 fields;
+the 1587-byte target has 111 fields. The final cold comparison is recorded in
+`.analysis/scene-assets-final-comparison.log`, with private input/artifact
+bindings in `.analysis/scene-assets-final-candidate-receipt.json`. Do not count it
+or the generic runtime locks from their presence in a linked context.
+Keep the plain source remainder; constant-divisor helper and `/Os` experiments
+did not reproduce the target. Actual consumer `0x443290` is still a useful
+next graph lead, alongside concrete differences in this full worker.
+
+The queue acceptance log is `.analysis/scene-assets-cold-acceptance.log`:
+three new primary owners plus fourteen existing units affected by the runtime
+view all cold-replayed exactly. The new fieldless owners passed twelve focused
+controls in `.analysis/scene-asset-queue-oracle-controls.log`. Changing the
+worker/runtime/load/storage/archive support graph requires replaying all three
+queue units. Changing `MainRuntime.hpp` additionally affects the seven ANM
+owners, resource load/lookup and five accepted storage owners; select those
+explicitly rather than rebuilding unrelated interpolation/compression units.
+
+The photo loader's complete 720-byte
 target has 29 fields; current source is 705 and strict comparison rejects its
 size. Private reproduction is `.analysis/build-best-shot-load.py` followed by
 `check-best-shot-load.py`. No loader exact credit.
@@ -191,6 +221,8 @@ python3 scripts/test-linked-oracle.py --unit step-stage-vector-tween --unit step
 python3 scripts/test-linked-oracle.py --unit replay-compression-match-search --unit replay-compression-delete-private --unit replay-compression-splice-private --unit replay-compression-replace-private --unit replay-compression-predecessor
 python3 scripts/replay-exact-units.py --unit open-shared-file-for-write --unit write-shared-file --unit close-shared-file-for-write --unit release-best-shot --unit sum-aligned-words
 python3 scripts/test-linked-oracle.py --unit open-shared-file-for-write --unit write-shared-file --unit close-shared-file-for-write --unit release-best-shot --unit sum-aligned-words
+python3 scripts/replay-exact-units.py --unit pop-scene-asset-queue --unit push-scene-asset-pointer --unit push-scene-asset-word
+python3 scripts/test-linked-oracle.py --unit pop-scene-asset-queue --unit push-scene-asset-pointer --unit push-scene-asset-word
 python3 scripts/ghidra.py decompile .analysis/replay-compression-encoder-target.c 0x0044ADD0
 ```
 

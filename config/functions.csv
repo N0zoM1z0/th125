@@ -589,7 +589,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00445940,163,0x004459E2,FUN_00445940,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004459F0,1401,0x00445F68,FUN_004459f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00445F80,104,0x00445FE7,FUN_00445f80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00445FF0,1587,0x00446622,manual_00445ff0,ProcessSceneAssetQueue,photo-assets,candidate,0.00,,,false,,Manually recovered omitted owner; all 364 instructions and 64 local branch targets reviewed; load call at 0x0044623B,,Missing from bootstrap inventory; no source reconstruction or exact credit
+0x00445FF0,1587,0x00446622,manual_00445ff0,ProcessSceneAssetQueue,photo-assets,candidate,0.00,,,false,src/SceneAssets.cpp,Manually recovered omitted owner; all 364 instructions and 64 local branch targets reviewed; load call at 0x0044623B,,Complete source candidate; no exact credit
 0x00446630,1250,0x00446B11,FUN_00446630,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00446B20,3259,0x004477DA,FUN_00446b20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004477F0,2748,0x004482AB,FUN_004477f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -601,9 +601,9 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00449020,89,0x00449078,FUN_00449020,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00449080,278,0x00449195,FUN_00449080,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004491A0,2222,0x00449A4D,FUN_004491a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00449A80,22,0x00449A95,FUN_00449a80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00449AD0,22,0x00449AE5,FUN_00449ad0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00449B00,106,0x00449B69,FUN_00449b00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00449A80,22,0x00449A95,FUN_00449a80,SceneAssetQueueView::PushPointer,photo-assets,exact,100.00,,,false,src/SceneAssetQueue.cpp,Cold complete PE/MAP/PDB owner; 0 address fields; replay-exact-units.py --unit push-scene-asset-pointer,,All fifteen slots shift on pop; distinct pointer/word push targets
+0x00449AD0,22,0x00449AE5,FUN_00449ad0,SceneAssetQueueView::PushWord,photo-assets,exact,100.00,,,false,src/SceneAssetQueue.cpp,Cold complete PE/MAP/PDB owner; 0 address fields; replay-exact-units.py --unit push-scene-asset-word,,All fifteen slots shift on pop; distinct pointer/word push targets
+0x00449B00,106,0x00449B69,FUN_00449b00,SceneAssetQueueView::Pop,photo-assets,exact,100.00,,,false,src/SceneAssetQueue.cpp,Cold complete PE/MAP/PDB owner; 0 address fields; replay-exact-units.py --unit pop-scene-asset-queue,,All fifteen slots shift on pop; distinct pointer/word push targets
 0x00449BB0,219,0x00449C8A,FUN_00449bb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00449DF0,220,0x00449ECB,FUN_00449df0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00449F10,106,0x00449F79,FUN_00449f10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

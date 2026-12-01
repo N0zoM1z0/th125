@@ -486,8 +486,8 @@ the bootstrap inventory: `ProcessSceneAssetQueue @ 0x445FF0..0x446622`, 1587
 bytes. All 364 instructions, 64 local branch destinations and its sole return
 were checked; padding precedes the next owner. A read-only Ghidra session
 created the function in memory, decompiled the complete extent, and explicitly
-discarded project changes. Inventory and boundary records now retain it;
-there is no source or exact credit for this worker yet.
+discarded project changes. Inventory and boundary records retain it. The
+complete source candidate is now `src/SceneAssets.cpp`; it remains nonexact.
 
 The worker reads a queued group/scene/character code, calls the photo loader,
 publishes a ready-scene code and loads face/mission assets under runtime
@@ -497,3 +497,45 @@ linear scans limited to inventory rows. Preview upload is called at
 stronger next source-graph leads than synthetic caller experiments. TH095's
 scene-asset worker and preview supply algorithm leads; its VC7.1 allocator
 padding and local-name tricks were not copied.
+
+The partial TH125 scene view has flags at 0x65E0, 16-slot queues with count
+at +0x40 and capacity at +0x44, photo requests/evictions at 0x65EC/0x6634,
+and completed photo codes at 0x6680. Four data/size queues start at 0x66C8,
+followed by mission requests at 0x67E8/0x6830 and completed missions at
+0x6878. Face requests are a distinct three-element queue at 0x68C0; its
+count is at 0x68CC, completed count at 0x68DC, data at 0x68E0 and sizes at
+0x68EC. These are observed offsets, not a recovered allocation size.
+
+Work priority is faces, photos, then mission images. An idle pass sleeps
+one millisecond; publication waits sleep ten. Lock index four uses critical
+section 0x4D1540 and byte depth 0x4D1604. Constant-index calls inline, while
+mission publication calls the generic runtime lock helpers. Stop checks use
+runtime flags 0x180, scene flags 0x20 and runtime +0x7FC; exit writes one
+there before clearing +0x800. The source orders these two writes explicitly;
+this does not establish an atomic pair or a join protocol.
+
+Preserve the unusual paths: a failed face load still advances its completed
+count; photo eviction runs even when its queue is empty; cancellation breaks
+a publication wait but still publishes the pending result. A successful photo
+publishes `(character % 255) * 1000 + scene.index`, and failure publishes -1.
+Positive missions load a second image numbered request+100. Negative missions
+publish zero secondary data/size using the word-push helper. Both mission
+request queues are consumed even if the primary image fails to load.
+
+`SceneAssetQueue.cpp` retains the three actual out-of-line operations. Pop
+shifts all fifteen following slots and leaves the last slot unchanged, even
+when removing the sole item. Empty pop returns zero; full push returns -1;
+successful push returns the new count. Pointer and word push have identical
+native bodies but distinct call targets. The ready-photo push is inlined in
+the worker. Do not replace these with a library container that changes these
+observable edge cases.
+
+The complete worker target has 111 independently bound address fields.
+Its source now has the native 0x114-byte local frame, but remaining differences
+include signed remainder strength reduction versus native IDIV, branch-tail
+sharing, register allocation and completion-store/cookie scheduling. A primary
+`/Os` experiment outlined much of the body and was rejected. Inline and
+separate-translation-unit constant-divisor helpers still strength-reduced the
+remainder; neither was retained. Generic lock helpers are also nonexact (one
+commuted SIB byte in an earlier 37-byte candidate). No padding, register ABI
+changes, masked acceptance or shortened owner is used.

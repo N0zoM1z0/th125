@@ -844,3 +844,51 @@ profile = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS="
 entry = "BestShotSaveProbe@36"
 support_sources = ["src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp", "src/PhotoPixelReadback.cpp", "src/ReplayCompressionEncoder.cpp", "src/PhotoPixelRepair.cpp", "src/SharedFile.cpp", "src/ByteCipher.cpp", "probes/byte-cipher-context.cpp", "probes/best-shot-save-context.cpp"]
 output_dir = "build/match-linked/BestShotSave"
+
+[units.pop-scene-asset-queue]
+artifact_kind = "linked-pe"
+source = "src/SceneAssetQueue.cpp"
+inputs = []
+support_sources = ["src/SceneAssets.cpp", "src/SceneAssetRuntime.cpp", "src/BestShotLoad.cpp", "src/BestShotSave.cpp", "src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp", "src/PhotoPixelReadback.cpp", "src/ReplayCompressionEncoder.cpp", "src/PhotoPixelRepair.cpp", "src/SharedFile.cpp", "src/ByteCipher.cpp", "probes/byte-cipher-context.cpp", "probes/best-shot-save-context.cpp", "src/ResourceFile.cpp", "src/ArchiveDecompress.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "src/FileSystem.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "probes/scene-assets-context.cpp"]
+normal_support_sources = ["src/FileSystem.cpp"]
+support_profiles = { "src/BestShotSave.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/ReplayCompressionSearch.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/ReplayCompressionTreeOps.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/ReplayCompressionTree.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/PhotoPixelReadback.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/ReplayCompressionEncoder.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/PhotoPixelRepair.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/SharedFile.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/ByteCipher.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "probes/byte-cipher-context.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "probes/best-shot-save-context.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/BestShotLoad.cpp" = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"] }
+output_dir = "build/match-linked/SceneAssetQueue"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SceneAssetsProbe@0"
+functions = ["SceneAssetQueueView::Pop"]
+symbol = "?Pop@SceneAssetQueueView@@QAEHXZ"
+target_address = 0x449b00
+size = 106
+linkages = []
+
+[units.push-scene-asset-pointer]
+artifact_kind = "linked-pe"
+source = "src/SceneAssetQueue.cpp"
+inputs = []
+support_sources = ["src/SceneAssets.cpp", "src/SceneAssetRuntime.cpp", "src/BestShotLoad.cpp", "src/BestShotSave.cpp", "src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp", "src/PhotoPixelReadback.cpp", "src/ReplayCompressionEncoder.cpp", "src/PhotoPixelRepair.cpp", "src/SharedFile.cpp", "src/ByteCipher.cpp", "probes/byte-cipher-context.cpp", "probes/best-shot-save-context.cpp", "src/ResourceFile.cpp", "src/ArchiveDecompress.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "src/FileSystem.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "probes/scene-assets-context.cpp"]
+normal_support_sources = ["src/FileSystem.cpp"]
+support_profiles = { "src/BestShotSave.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/ReplayCompressionSearch.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/ReplayCompressionTreeOps.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/ReplayCompressionTree.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/PhotoPixelReadback.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/ReplayCompressionEncoder.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/PhotoPixelRepair.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/SharedFile.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/ByteCipher.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "probes/byte-cipher-context.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "probes/best-shot-save-context.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/BestShotLoad.cpp" = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"] }
+output_dir = "build/match-linked/SceneAssetQueue"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SceneAssetsProbe@0"
+functions = ["SceneAssetQueueView::PushPointer"]
+symbol = "?PushPointer@SceneAssetQueueView@@QAEHPAE@Z"
+target_address = 0x449a80
+size = 22
+linkages = []
+
+[units.push-scene-asset-word]
+artifact_kind = "linked-pe"
+source = "src/SceneAssetQueue.cpp"
+inputs = []
+support_sources = ["src/SceneAssets.cpp", "src/SceneAssetRuntime.cpp", "src/BestShotLoad.cpp", "src/BestShotSave.cpp", "src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp", "src/PhotoPixelReadback.cpp", "src/ReplayCompressionEncoder.cpp", "src/PhotoPixelRepair.cpp", "src/SharedFile.cpp", "src/ByteCipher.cpp", "probes/byte-cipher-context.cpp", "probes/best-shot-save-context.cpp", "src/ResourceFile.cpp", "src/ArchiveDecompress.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "src/FileSystem.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "probes/scene-assets-context.cpp"]
+normal_support_sources = ["src/FileSystem.cpp"]
+support_profiles = { "src/BestShotSave.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/ReplayCompressionSearch.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/ReplayCompressionTreeOps.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/ReplayCompressionTree.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/PhotoPixelReadback.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/ReplayCompressionEncoder.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/PhotoPixelRepair.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/SharedFile.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/ByteCipher.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "probes/byte-cipher-context.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "probes/best-shot-save-context.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"], "src/BestShotLoad.cpp" = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"] }
+output_dir = "build/match-linked/SceneAssetQueue"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SceneAssetsProbe@0"
+functions = ["SceneAssetQueueView::PushWord"]
+symbol = "?PushWord@SceneAssetQueueView@@QAEHI@Z"
+target_address = 0x449ad0
+size = 22
+linkages = []
