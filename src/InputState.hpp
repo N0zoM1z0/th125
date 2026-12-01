@@ -1,5 +1,7 @@
 #pragma once
 
+#include <stddef.h>
+
 struct InputStateView
 {
     unsigned int current;
@@ -17,3 +19,6 @@ struct InputStateView
 typedef char InputStateViewSize[(sizeof(InputStateView) == 0x230) ? 1 : -1];
 
 void __fastcall UpdateInputRepeatState(InputStateView *self);
+
+typedef char HeldFrameCopiesAt114[(offsetof(InputStateView, heldFrameCopies) == 0x114) ? 1 : -1];
+typedef char HeldMaskAt22C[(offsetof(InputStateView, held) == 0x22c) ? 1 : -1];

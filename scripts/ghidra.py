@@ -22,8 +22,9 @@ env['JAVA_TOOL_OPTIONS'] = '-Duser.home=' + str(state) + ' -Djava.io.tmpdir=' + 
 cmd = [str(ROOT / '.tools/ghidra/support/analyzeHeadless'), str(project), 'TH125', '-max-cpu', '1', '-scriptPath', str(ROOT / 'scripts/ghidra'), '-log', str(state / 'headless.log'), '-preScript', 'VerifyTarget.java', target['sha256'], hex(pe['text_start']), str(pe['text_virtual_size']), pe['text_sha256']]
 if a.mode == 'import':
     if (project / 'TH125.gpr').exists(): raise SystemExit('project exists; use query/decompile')
-    pe = tomllib.loads((ROOT / 'config/target.toml').read_text())['pe']
-    cmd += ['-import', str(ROOT / 'resources/th125.exe'), '-analysisTimeoutPerFile', '600', '-postScript', 'ExportInventory.java', str(ROOT / 'config/functions.csv'), str(ROOT / 'config/origins.csv'), hex(pe['text_start']), hex(pe['text_end']), target['sha256']]
+    inventory = state / 'inventory' if any((ROOT / 'config' / f).exists() for f in ['functions.csv', 'origins.csv']) else ROOT / 'config'
+    inventory.mkdir(parents=True, exist_ok=True)
+    cmd += ['-import', str(ROOT / 'resources/th125.exe'), '-analysisTimeoutPerFile', '600', '-postScript', 'ExportInventory.java', str(inventory / 'functions.csv'), str(inventory / 'origins.csv'), hex(pe['text_start']), hex(pe['text_end']), target['sha256']]
 else:
     cmd += ['-process', 'th125.exe', '-noanalysis', '-readOnly', '-postScript', 'DecompileFunctions.java' if a.mode == 'decompile' else 'QueryProgram.java', *a.arguments]
 with (state / 'project.lock').open('w') as lock:

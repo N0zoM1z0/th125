@@ -6,7 +6,7 @@ operator. The executable is 743,424 bytes, SHA-256
 The Chinese-patched executable is a separate input and is not the target.
 
 The initial baseline has complete VC9 COFF matches for file existence,
-angle arithmetic and input repeat state. See [progress](docs/PROGRESS.md),
+angle arithmetic, input repeat state, and both capture-geometry helpers. See [progress](docs/PROGRESS.md),
 [current work](docs/RE_HANDOFF.md) and [findings](docs/KNOWLEDGE_BASE.md).
 The full game has not been rebuilt or runtime-validated.
 
@@ -37,5 +37,6 @@ bindings in `config/match-units.toml`. Only strict results enter
 `config/functions.csv` and `config/origins.csv`.
 
 The bootstrap adapts local TH10 comparison utilities and TH12 VC9 wrappers and
-source leads. TH095 informs photo-system hypotheses. See [AGENTS.md](AGENTS.md)
+source leads. [TH12 reuse leads](docs/TH12_REUSE.md) identify the next larger
+owners. TH095 informs photo-system hypotheses. See [AGENTS.md](AGENTS.md)
 for the reconstruction and evidence rules.

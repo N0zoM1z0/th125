@@ -5,47 +5,49 @@ TH125-local Wine prefix and Ghidra project. The operator requested no REA and
 explicitly suggested TH10, TH095 and TH12 as references. No other game files
 or mutable analyzer/runtime state have been modified.
 
-Four complete owners are strict exact: file existence, both angle helpers,
-and the TH125-specific input repeat state (558 bytes, 20 bound relocations).
-`config/matches.csv` and generated `PROGRESS.md` contain accepted coverage.
-`config/functions.csv` is a provisional Ghidra inventory, not an authored-code
-coverage denominator. Whole-game reconstruction remains in progress.
+Six complete owners are strict exact: file existence, both angle helpers,
+TH125-specific input repeat state, and both capture-geometry predicates.
+They cover 1,309 bytes and 20 bound relocation fields. `config/matches.csv`
+and generated `PROGRESS.md` contain accepted coverage. Whole-game
+reconstruction, authored boundary reconciliation and runtime closure remain open.
 
-Current work is the photo geometry used by capture owner `0x430AD0`.
-`src/PhotoGeometry.cpp` contains natural initial source candidates for
-`PhotoPointInRectangle @ 0x464820` (246 bytes) and
-`PhotoSegmentsIntersect @ 0x464C30` (505 bytes). Neither is accepted yet.
-First comparisons produced 244 and 475 bytes. The first point-helper attempt
-mutated arguments; try separate delta locals and the target's conditional
-ordering. Segment comparison first differs in spilled temporary placement
-and floating comparison branching. Keep full target extents.
+The next selected owner is `StepStageVectorTween @ 0x4063A0` (883 bytes).
+The systematic TH12 scan finds a complete structural lead, but the first
+ordinary COFF source produces 866 bytes with a different value-return/self
+ABI. Use the real VC9 LTCG context rather than forcing registers. TH12 has
+working `ltcg_link.py`, `linked_image.py`, `compare-linked-function.py`,
+`linked_receipt.py` and the `step-stage-vector-tween` recipe. Adapt only the
+needed lane and keep TH125's prefix/project/targets isolated.
 
-Private evidence:
-
-- `.analysis/photo-core.c`: photo initializer/destructor/factory,
-  pause/resume, capture update, pixel helper and score presentation hypotheses.
-- `.analysis/photo-geometry.c`: six geometric helpers; read assembly before
-  accepting floating comparison or custom ABI guesses.
-- `.analysis/photo-initial.c`: RNG observations. `0x439650` was an invalid
-  exploratory address and has no function evidence.
-- `.analysis/exact/`: cold results and compiler logs for accepted owners.
-- `.analysis/geometry-probes.*`: bounded source-shape experiments.
+The reference graph uses `StageTween.cpp`, `StageEasing.cpp`,
+`StageTween.hpp`, `StageScript.hpp`, `CameraVector.hpp`, and
+`probes/stage-tween-context.cpp`; flags are `/TP /O2 /Ob1 /Gy /MT /Isrc
+/EHsc /GL`. Private source leads are in `.analysis/stage-probe/`.
+Read [TH12_REUSE.md](TH12_REUSE.md) for larger engine leads and the 7-byte
+Ghidra wrapper versus 764-byte easing-owner boundary issue. Cross-game
+structural matches confer no TH125 exact credit.
 
 Useful commands:
 
 ```bash
 python3 scripts/verify-target.py
 python3 scripts/verify-toolchain.py
-python3 scripts/replay-exact-units.py --unit file-exists
-python3 scripts/replay-exact-units.py --unit add-angles --unit normalize-angle
+python3 scripts/replay-exact-units.py --unit photo-point-in-rectangle --unit photo-segments-intersect
 python3 scripts/replay-exact-units.py --unit input-repeat-state
-python3 scripts/ghidra.py decompile .analysis/owner.c 0x00430AD0
-python3 scripts/ghidra.py query .analysis/callers.txt callers 0x00464820
-python3 scripts/compare-coff-function.py build/match/PhotoGeometry.obj --list-functions --json
+python3 scripts/scan-th12.py
+python3 scripts/ghidra.py decompile .analysis/owner.c 0x004063A0
+python3 scripts/ghidra.py query .analysis/callers.txt callers 0x004063A0
 ```
 
-`docs/KNOWLEDGE_BASE.md` records target-specific layouts and comparison leads.
-The next substantial photo owner is `0x430AD0`, covering capture states,
-clipping, targets and image surfaces. `0x433C20` presents score bonuses;
-it is not the camera charge updater. Recover callers and register arguments
-before trying to compile those LTCG bodies.
+Private evidence includes `.analysis/photo-core.c`, `photo-geometry.c`,
+`photo-callers.txt`, `photo-initial.c` (RNG), `stage-vector-target.c`, and
+`.analysis/exact/` cold results/compiler logs. The geometry frontier is closed:
+`PhotoPointInRectangle` is 246/246 and `PhotoSegmentsIntersect` is 505/505.
+A bounded source probe identified legitimate reuse of the first orientation
+value as swap scratch; no bytes or comparison fields were masked.
+
+The photo update/capture owner `0x430AD0` is 8,051 bytes, with state dispatch,
+clipping, targets and image surfaces. `0x433C20` is score-bonus presentation,
+not camera charge. Read [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) for their
+observed fields and TH095 comparison. Build larger engine/context knowledge
+before compiling those LTCG bodies.

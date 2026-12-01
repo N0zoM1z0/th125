@@ -3,3 +3,5 @@ file-exists,0x00463230,141,src/FileSystem.cpp,exact
 normalize-angle,0x00463B20,145,src/AngleMath.cpp,exact
 add-angles,0x00463A80,157,src/AngleMath.cpp,exact
 input-repeat-state,0x00465340,115,src/InputState.cpp,exact
+photo-point-in-rectangle,0x00464820,246,src/PhotoGeometry.cpp,exact
+photo-segments-intersect,0x00464C30,505,src/PhotoGeometry.cpp,exact

@@ -75,8 +75,15 @@ size or location alone.
 rectangle edges. `0x464C30` tests segment intersections, including a distinct
 collinear branch. `0x464FD0` adds an intersection point, using custom EBX/EDI
 output pointers. The capture owner calls `0x464820` and `0x464FD0`.
-Natural-source geometry candidates exist but receive no exact credit until
-the complete target comparison passes.
+The point helper now matches all 246 bytes and the segment helper all 505,
+with no relocations. Explicit delta locals and inclusive conjunctions recover
+the point helper's x87 scheduling. The segment helper rejects positive
+orientation products, preserves its collinear endpoint ordering, and reuses
+the dead first orientation value for endpoint-swap scratch. Separate swap
+locals leave exactly four stack-slot byte differences; declaration reorderings,
+commuted arithmetic and the tested LTCG context did not remove them. Reusing
+the live algorithm scratch naturally eliminates those differences. All returns
+and collinear paths remain in the complete comparison.
 
 ## RNG and analysis hazards
 
@@ -96,3 +103,9 @@ assembly and callers decide the ABI.
 The initial Ghidra inventory contains 2,008 provisional candidates, including
 CRT/library functions and overlapping spans. The largest anonymous row is
 not automatically authored. Do not use that count as an authored denominator.
+
+## Broader TH12 reuse
+
+See [TH12_REUSE.md](TH12_REUSE.md) for target-pinned complete-extent structural
+leads and the next 883-byte vector-tween owner. The scan does not add exact
+credit or supply target bindings.

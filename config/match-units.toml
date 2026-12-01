@@ -68,3 +68,25 @@ target_address = 0x465340
 size = 115
 relocations = [
 ]
+
+[units.photo-point-in-rectangle]
+artifact_kind = "coff"
+source = "src/PhotoGeometry.cpp"
+inputs = ["src/PhotoGeometry.hpp"]
+object = "build/match/PhotoGeometry.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+symbol = "?PhotoPointInRectangle@@YGHMMMMMMMM@Z"
+target_address = 0x00464820
+size = 246
+relocations = []
+
+[units.photo-segments-intersect]
+artifact_kind = "coff"
+source = "src/PhotoGeometry.cpp"
+inputs = ["src/PhotoGeometry.hpp"]
+object = "build/match/PhotoGeometry.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+symbol = "?PhotoSegmentsIntersect@@YGHMMMMMMMM@Z"
+target_address = 0x00464C30
+size = 505
+relocations = []
