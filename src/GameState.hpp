@@ -23,6 +23,7 @@ struct GameStateView
 #pragma pack(pop)
 
 extern GameStateView g_GameState;
+void __stdcall RefreshSceneState(GameStateView *state);
 typedef char GameStateCharacterOffset[(offsetof(GameStateView, playerCharacter) == 0x34) ? 1 : -1];
 typedef char GameStateFramesOffset[(offsetof(GameStateView, sceneFrames) == 0x68) ? 1 : -1];
 typedef char GameStateClockOffset[(offsetof(GameStateView, sceneStartTime) == 0x8c) ? 1 : -1];

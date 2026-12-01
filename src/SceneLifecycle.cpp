@@ -29,7 +29,6 @@ void StopSceneAudio();
 void __stdcall ConfigureSceneAudio(int flag, int value);
 void __stdcall StartSceneMessage(int kind, int duration, int value0, int value1, int value2);
 void __stdcall ChangeMainMenuState(MainRuntimeView *runtime, int state);
-void __stdcall RefreshSceneState(GameStateView *state);
 
 struct SceneRuntimeModeView
 {

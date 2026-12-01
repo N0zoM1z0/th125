@@ -12,20 +12,27 @@ below; new candidates have no exact credit.
 - VC9 RTM 15.00.21022.08; immutable tool payloads are shared through symlinks.
   Wine prefix, compiler lock and Ghidra state belong to TH125. Use CPU 5 for
   native builds. Never modify another game's worktree/prefix or shared tools.
-- **70 exact owners, 16816 complete compared bytes, 561 resolved fields**.
+- **71 exact owners, 16902 complete compared bytes, 564 resolved fields**.
   Inventory: 2035 rows, including provisional/library entries. No authored-code
   denominator, whole-game build, original TU partition or runtime closure.
 - `config/match-units.toml` contains accepted recipes;
   `config/matches.csv` is the exact ledger; [PROGRESS.md](PROGRESS.md) is generated.
   Existing accepted producer recipes remain unchanged; new task/thread recipes
   have independent cold receipts.
+- State refresh `0x41E230` is exact: all 86 bytes and three resolved fields.
+  Only its new unit needed cold replay; all eight controls pass. The native
+  fixture passes 15972 complete state updates and 15972 timer additions over
+  finite values, scale thresholds, both initialization flags and frame-counter
+  wrap. The 96-byte timer-add owner remains a 106-byte/four-field candidate
+  with 68 differences; no exact credit for it.
 - Scene lifecycle `0x41DA00` is authored across all 1276 target bytes:
-  primary candidate 1207, all 94 fields resolved, 1220 differences. A bounded
+  primary candidate 1223, all 94 fields resolved, 1191 differences. A bounded
   native fixture passes 11556 passive/demo/early-return cases. Startup, cleanup,
-  spawning, audio and state refresh remain excluded. The 192-byte GameState
-  root now unifies character selection, frame counters, clock and timer;
-  six data spans (284 bytes) match without credit. No accepted recipe is
-  affected; the player-reset and menu fixtures were rebuilt for changed headers.
+  spawning and audio remain excluded; actual state refresh is now exercised.
+  The 192-byte GameState root unifies character selection, frame counters,
+  clock and timer;
+  six data spans (284 bytes) match without credit. Other accepted recipes are
+  unchanged; the player-reset and menu fixtures were rebuilt for changed headers.
 - Main menu Tick `0x40D950` is now authored as all 1196 target bytes:
   primary candidate 1134, all 77 fields resolved, 988 differences. Its two
   actual player-reset calls are connected to the real reset graph. The
@@ -250,7 +257,8 @@ fresh full owners and all fields before making any acceptance claim.
 | Task list clear / locked removal / shutdown | `0x461AF0/0x461BF0/0x461B60` | 106/76/43 / 104/76/43 | All fields resolved; 40/2/4 byte differences in current support context; bounded native evidence |
 | Task creation/registration wrappers | `0x461CE0/0x461D00/0x461D20/0x461D40` | 31 each / 82/82/90/90 | Current compiler inlines the factory; no exact credit |
 | Menu loading worker | `0x43F7F0` | 277 / 275 | All ten fields resolved; 65 differing bytes; frame 0x108 versus 0x104 and constructor/counter scheduling |
-| Scene lifecycle / state data | `build-scene-lifecycle.py`; `relink-scene-lifecycle.py` is diagnostic | `check-scene-lifecycle.py`, `scene-lifecycle-family-comparison.json`, `scene-lifecycle-runtime-proof.json`, `game-state-data-comparison.json`; runtime builder `run-scene-lifecycle-runtime.py` |
+| Scene lifecycle | `0x41DA00` | 1276 / 1223 | All 94 fields resolved; 1191 differences; 11556 bounded native cases with real state refresh |
+| Timer addition | `0x463E60` | 96 / 106 | All four fields resolved; 68 differences; 15972 guarded finite native cases |
 | Main menu Tick | `0x40D950` | 1196 / 1134 | All 77 fields resolved; 988 differences; 4608 bounded native navigation/passive cases |
 | Primary menu loading worker | `0x40D850` | 109 / 107 | All ten fields resolved; missing entry/exit push/pop ECX; actual escaping thread context did not resolve it |
 | Player reset / ID retirement | `0x43ABA0/0x460C90` | 940/66 / 912/64 | All 19/two fields resolved; 890/48 differences; 3600 guarded reset cases; private ABI/layout remain open |
@@ -319,6 +327,8 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Document contents destruction | Official `--unit destroy-animation-document-contents` replay; `build-animation-document-destroy.py` | `check-animation-document-destroy.py`, `animation-document-destroy-cold-acceptance.log`, `animation-document-destroy-oracle-controls.log` |
 | Ordinary log append | Official `--unit append-log-buffer` replay; `build-log-buffer.py` | `check-log-buffer.py`, `log-buffer-cold-acceptance.log`, `log-buffer-oracle-controls.log` |
 | Document VM marking | Official `--unit mark-animation-document-vms` replay; `build-animation-document-marks.py` | `check-animation-document-marks.py`, `animation-document-marks-cold-acceptance.log`, `animation-document-marks-oracle-controls.log`, `animation-document-marks-runtime-proof.json` |
+| Scene state refresh | Official `--unit refresh-scene-state` replay; `build-game-state-update.py` | `game-state-update-cold-acceptance.log`, `game-state-update-oracle-controls.log`, `scene-lifecycle-runtime-proof.json`; direct timer/state cases are in the scene fixture |
+| Scene lifecycle / state data | `build-scene-lifecycle.py`; `relink-scene-lifecycle.py` is diagnostic | `check-scene-lifecycle.py`, `scene-lifecycle-family-comparison.json`, `scene-lifecycle-runtime-proof.json`, `game-state-data-comparison.json`; runtime builder `run-scene-lifecycle-runtime.py` |
 | Main menu Tick | `build-main-menu-tick.py`; `relink-main-menu-tick.py` is diagnostic | `check-main-menu-tick.py`, `main-menu-tick-family-comparison.json`, `main-menu-tick-runtime-proof.json`; runtime builder `run-main-menu-tick-runtime.py` |
 | Menu input update | Official `--unit advance-main-menu-input` replay; `build-main-menu-input.py` | `check-main-menu-input.py`, `main-menu-input-cold-acceptance.log`, `main-menu-input-oracle-controls.log`, `main-menu-input-runtime-proof.json` |
 | Player reset | `build-player-reset.py` (`/Ob1`); `relink-player-reset.py` is diagnostic only | `check-player-reset.py`, `player-reset-family-comparison.json`, `player-reset-runtime-proof.json`, `player-reset-layout-cold-acceptance.log`; runtime builder `run-player-reset-runtime.py` |

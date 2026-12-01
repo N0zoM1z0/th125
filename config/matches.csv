@@ -69,3 +69,4 @@ mark-animation-document-vms,0x00460E30,78,src/AnimationDocumentMarks.cpp,exact
 append-log-buffer,0x00463660,211,src/LogBuffer.cpp,exact
 destroy-animation-document-contents,0x0045F630,243,src/AnimationDocumentDestroy.cpp,exact
 advance-main-menu-input,0x0040E170,146,src/MainMenuInput.cpp,exact
+refresh-scene-state,0x0041E230,86,src/GameStateUpdate.cpp,exact

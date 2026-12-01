@@ -1773,3 +1773,27 @@ register sequence; all four fields resolve. One natural member-update/return
 formulation in a private overlay retained eight exact tween owners but made
 the timer comparison worse (14 differences). It was rejected without changing
 tracked source. The 59-byte setter matches as support only, without credit.
+
+
+The scene state's actual refresh at `0x41E230..0x41E285` is now exact as an
+independent primary TU: all 86 bytes and three fields, plus ten following
+INT3 bytes outside the owner. Only `refresh-scene-state` needed cold replay;
+all eight positive/negative controls pass. It increments both unsigned frame
+counters, adds -1 through the actual timer helper, and clamps negative time
+to zero with previous=-1. A clear initialization flag first installs the
+default scale; an already initialized timer preserves its existing scale.
+The condition reads the state's timer member; reset operations use its cached
+subobject. Ordinary source types/ABIs suffice; no register constraints were used.
+
+Timer addition `0x463E60..0x463EBF` is fully authored as a 106-byte candidate
+against 96, all four fields resolved, 68 differences. It has no initialization
+guard. Outside the near-unit scale interval, the multiplication is rounded to
+float before the separate addition/conversion. No exact credit. The extended
+native fixture passes 15972 complete guarded additions and 15972 state updates
+over finite scales/deltas/fractions, threshold neighbors, four alignments,
+initialization flags and counter wrap. The original 11556 lifecycle cases now
+also exercise actual refresh when enabled; startup/clock/cleanup/heap/audio/
+spawn paths remain excluded. Linking those real dependencies changes the full
+scene primary to 1223/1276 bytes, all 94 fields resolved, 1191 differences.
+Its source and table boundaries are reviewed without additional exact credit.
+Accepted coverage is now 71 owners, 16902 bytes and 564 resolved fields.
