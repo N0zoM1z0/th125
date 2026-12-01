@@ -23,7 +23,8 @@ below; new candidates have no exact credit.
   and thread stop at `0x4640F0` (101 bytes, three fields). Only these two units
   needed cold replay; all 16 controls pass. Thread stop also passes 72 guarded
   native cases using real Win32 event/thread handles and API calls.
-  Task allocation failure and heap runtime remain unverified.
+  The guarded task heap-adapter family also passes 4320 cases. Allocation
+  failure, other CRT heap modes, EH and CRT startup remain unverified.
 - Manager construction at `0x45D1B0` (2752 bytes,
   129 fields), and tick/draw task registration at `0x461730/0x4617D0`
   (147 bytes, nine fields each). All five affected owners pass targeted cold
@@ -41,6 +42,8 @@ below; new candidates have no exact credit.
   4686 cases, adding constructor, locked removal, list clear and shutdown to
   the prior dispatch/removal cases. Heap ownership, locks and worker handles
   are excluded from this fixture; thread-stop handles have separate evidence.
+  A separate heap fixture now covers owned-task deletion, removal, list clear
+  and dispatch through the original normal CRT allocation/free path.
 - Manager destruction at `0x45DC90`, all 229 bytes and
   nine resolved fields. Its three unwind actions, handler and EH data also
   compare exactly (158 auxiliary bytes, uncredited). Only this new owner and
@@ -213,6 +216,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Accepted manager construction / task registration | Official targeted replay; `run-callback-task-registration-runtime.py` | `check-animation-manager-construct.py`, `check-callback-task-registration.py`, `animation-manager-construction-cold-acceptance.log`, `animation-manager-construction-oracle-controls.log`, `callback-task-registration-runtime-proof.json` |
 | Task dispatch/removal candidates | `build-callback-task-dispatch.py`, `build-callback-task-removal.py`, `run-callback-task-runtime.py` | `check-callback-task-dispatch.py`, `check-callback-task-removal.py`, `callback-task-runtime-proof.json`, `callback-task-runtime-affected-cold-acceptance.log`, `callback-task-runtime-affected-oracle-controls.log` |
 | Task creation / thread stop / cleanup family | Official two-unit replay; `build-callback-task-lifetime.py`, `build-runtime-thread-stop.py` | `check-callback-task-lifetime.py`, `check-runtime-thread-stop.py`, `callback-task-lifetime-cold-acceptance.log`, `callback-task-lifetime-oracle-controls.log`, `callback-task-lifetime-runtime-proof.json`, `runtime-thread-stop-runtime-proof.json` |
+| Task owned-heap paths | `run-callback-task-heap-runtime.py` | `callback-task-heap-runtime-proof.json`; 4320 cases; read-only original code and CRT heap-mode-one success paths with guarded allocation adapters |
 
 `decompile-scene-asset-worker.py` and `decompile-centered-text.py` recover the
 omitted functions in memory without saving analyzer changes. Target decompiles,

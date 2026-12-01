@@ -936,7 +936,7 @@ The next gap contains six INT3 bytes, a previously omitted eight-byte flag
 initializer at `0x403470`, then eight INT3 bytes. Its complete AND/RET body is
 recorded separately in inventory/boundaries, with no source or exact credit.
 The inventory now has 2025 rows. Accepted coverage is 59 owners, 15480 bytes
-and 525 resolved fields, including the task/thread family below. Heap-path,
+and 525 resolved fields, including the task/thread family below. VM heap,
 array-owner and collection-release runtime execution remain unverified;
 the bounded 3072 lifecycle, 90 free-slot, 360 registration and 720 removal cases pass.
 
@@ -1251,7 +1251,8 @@ registration with active mask `0x2` set/cleared.
 all 82 bytes and the sole allocation field. It constructs a 0x24-byte task,
 sets owned flag `0x1`, assigns the callback and clears initialization/removal
 callbacks. Context stays untouched. The compiler-emitted null-allocation branch
-is included; allocation failure and heap execution remain unverified.
+is included; allocation failure remains unverified. Normal owned-heap paths
+have the separate controlled-allocation evidence below.
 
 `RuntimeThreadView::Stop @ 0x4640F0` independently matches all 101 bytes and
 three Win32 imports. A nonzero handle sets exit-request +0x0C and clears active
@@ -1303,3 +1304,31 @@ The existing 57 accepted producer recipes and their input bytes are unchanged;
 no unrelated owners needed compilation. The new two accepted recipes bind the
 complete caller graph, so future changes to its candidate support sources must
 replay `create-callback-task` and `stop-runtime-thread`.
+
+## Controlled task heap execution
+
+`.analysis/run-callback-task-heap-runtime.py` passes 4320 guarded cases across
+three allocation patterns, the factory/four wrappers, four deletion routes,
+six signed priorities, four list shapes and three contexts. It compares the
+complete initialized task, complete payload immediately before free, callback
+counts and complete guarded manager/list buffers. The deletion routes are the
+native deleting helper, direct removal, list clear and a zero dispatch result.
+Every phase allocates/frees exactly once and checks both 64-byte heap guards.
+
+Original factory/registration/dispatch/removal/deleting code remains read-only.
+Its original `operator new`, CRT malloc and CRT free also execute their normal
+success path. The fixture sets CRT heap mode `1` at `0x4DA8D8` and supplies a
+private Win32 heap through `0x4B5FC4`. IAT data for `HeapAlloc/HeapFree` binds
+guarded adapters; the source's fixture-only new/delete use the same adapters.
+Allocation is preseeded so untouched flags/context storage can be compared.
+Independent dynamic addresses are translated only in audited task owner/link
+and manager cursor fields, preserving full byte comparisons elsewhere. This
+is runtime correspondence; the exact code comparator and ledger are unchanged.
+
+Current inputs, artifacts and output are in
+`.analysis/callback-task-heap-runtime-proof.json`. This proves the bounded
+owned-task paths with controlled allocation, including the previously missing
+heap branch in removal. It does not prove allocation failure/new handlers,
+small-block heap modes, exception handling, CRT startup, locks or whole-product
+heap behavior. The four wrappers and deleting helper gain no exact credit.
+No product inputs changed, so this evidence update needs no cold replay.
