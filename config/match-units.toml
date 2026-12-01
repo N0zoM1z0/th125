@@ -1357,3 +1357,37 @@ linkages = [
   { offset = 330, type = "DIR32", symbol = "?g_TextFont2@@3PAUHFONT__@@A", target = 0x4d0900 },
   { offset = 340, type = "DIR32", symbol = "?g_TextFontDefault@@3PAUHFONT__@@A", target = 0x4ce8fc },
 ]
+
+[units.create-callback-task]
+artifact_kind = "linked-pe"
+source = "src/CallbackTaskCreation.cpp"
+inputs = ["src/CallbackTaskRuntime.hpp", "src/CallbackTaskCreation.hpp", "src/CallbackTask.hpp", "src/RuntimeThread.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/CallbackTaskDispatch.cpp", "src/CallbackTaskRemoval.cpp", "src/CallbackTaskRegistration.cpp", "src/CallbackTaskCleanup.cpp", "src/RuntimeThread.cpp", "probes/callback-task-lifetime-context.cpp"]
+output_dir = "build/match-linked/CallbackTaskLifetime"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "CallbackTaskLifetimeProbe@20"
+functions = ["CreateCallbackTask"]
+symbol = "?CreateCallbackTask@@YGPAUCallbackTaskView@@P6IHPAX@Z@Z"
+target_address = 4594576
+size = 82
+linkages = [
+  { offset = 3, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+]
+
+[units.stop-runtime-thread]
+artifact_kind = "linked-pe"
+source = "src/RuntimeThread.cpp"
+inputs = ["src/CallbackTaskRuntime.hpp", "src/CallbackTaskCreation.hpp", "src/CallbackTask.hpp", "src/RuntimeThread.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/CallbackTaskCreation.cpp", "src/CallbackTaskDispatch.cpp", "src/CallbackTaskRemoval.cpp", "src/CallbackTaskRegistration.cpp", "src/CallbackTaskCleanup.cpp", "probes/callback-task-lifetime-context.cpp"]
+output_dir = "build/match-linked/RuntimeThreadStop"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "CallbackTaskLifetimeProbe@20"
+functions = ["StopThread"]
+symbol = "?Stop@RuntimeThreadView@@QAEXXZ"
+target_address = 4604144
+size = 101
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "__imp__WaitForSingleObject@8", target = 4813056, addend = 0 },
+  { offset = 45, type = "DIR32", symbol = "__imp__Sleep@4", target = 4812932, addend = 0 },
+  { offset = 88, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 4812964, addend = 0 },
+]

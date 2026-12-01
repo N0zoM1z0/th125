@@ -7,9 +7,13 @@ struct CallbackTaskRuntimeView
     CallbackTaskLinkView *next;
     int paused;
 
+    CallbackTaskRuntimeView();
     void RemoveTask(CallbackTaskView *task);
+    void RemoveTaskLocked(CallbackTaskView *task);
+    void Shutdown();
 };
 
+void __stdcall ClearCallbackTasks(CallbackTaskView *root, CallbackTaskRuntimeView *manager);
 int __stdcall DispatchTickTasks(CallbackTaskRuntimeView *manager);
 int DispatchDrawTasks();
 

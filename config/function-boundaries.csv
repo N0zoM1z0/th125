@@ -95,3 +95,14 @@ address,span_end,state,evidence
 0x0045D1B0,0x0045DC6F,reviewed,Complete 2752-byte manager constructor; 129 fields; all returns and branches; 31 task registrations; three EH actions and 158 auxiliary bytes reviewed
 0x00461730,0x004617C2,reviewed,Complete 147-byte tick registration; nine fields; initialize and sorted link paths; thirteen following INT3 bytes
 0x004617D0,0x00461862,reviewed,Complete 147-byte draw registration; nine fields; initialize and sorted link paths; thirteen following INT3 bytes
+0x004616F0,0x00461728,reviewed,CallbackTaskRuntimeView::CallbackTaskRuntimeView complete 57-byte target body; all instructions and returns plus following INT3 gap reviewed in read-only Ghidra
+0x00461AF0,0x00461B59,reviewed,ClearCallbackTasks complete 106-byte target body; all instructions and returns plus following INT3 gap reviewed in read-only Ghidra
+0x00461B60,0x00461B8A,reviewed,CallbackTaskRuntimeView::Shutdown complete 43-byte target body; all instructions and returns plus following INT3 gap reviewed in read-only Ghidra
+0x00461B90,0x00461BE1,reviewed,CreateCallbackTask complete 82-byte target body; all instructions and returns plus following INT3 gap reviewed in read-only Ghidra
+0x00461BF0,0x00461C3B,reviewed,CallbackTaskRuntimeView::RemoveTaskLocked complete 76-byte target body; all instructions and returns plus following INT3 gap reviewed in read-only Ghidra
+0x00461CC0,0x00461CD6,reviewed,DeletingCallbackTaskHelper complete 23-byte target body; all instructions and returns plus following INT3 gap reviewed in read-only Ghidra
+0x00461CE0,0x00461CFE,reviewed,CreateActiveTickTask complete 31-byte target body; all instructions and returns plus following INT3 gap reviewed in read-only Ghidra
+0x00461D00,0x00461D1E,reviewed,CreateActiveDrawTask complete 31-byte target body; all instructions and returns plus following INT3 gap reviewed in read-only Ghidra
+0x00461D20,0x00461D3E,reviewed,CreateInactiveTickTask complete 31-byte target body; all instructions and returns plus following INT3 gap reviewed in read-only Ghidra
+0x00461D40,0x00461D5E,reviewed,CreateInactiveDrawTask complete 31-byte target body; all instructions and returns plus following INT3 gap reviewed in read-only Ghidra
+0x004640F0,0x00464154,reviewed,RuntimeThreadView::Stop complete 101-byte target body; all instructions and returns plus following INT3 gap reviewed in read-only Ghidra

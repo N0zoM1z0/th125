@@ -12,14 +12,19 @@ below; new candidates have no exact credit.
 - VC9 RTM 15.00.21022.08; immutable tool payloads are shared through symlinks.
   Wine prefix, compiler lock and Ghidra state belong to TH125. Use CPU 5 for
   native builds. Never modify another game's worktree/prefix or shared tools.
-- **57 exact owners, 15297 complete compared bytes, 521 resolved fields**.
-  Inventory: 2016 rows, including provisional/library entries. No authored-code
+- **59 exact owners, 15480 complete compared bytes, 525 resolved fields**.
+  Inventory: 2025 rows, including provisional/library entries. No authored-code
   denominator, whole-game build, original TU partition or runtime closure.
 - `config/match-units.toml` contains accepted recipes;
   `config/matches.csv` is the exact ledger; [PROGRESS.md](PROGRESS.md) is generated.
-  The previous 17 linked receipts were checked during handoff cleanup; the eleven
-  new lifecycle/registration/collection receipts are bound to their cold graphs.
-- Latest accepted family: manager construction at `0x45D1B0` (2752 bytes,
+  Existing accepted producer recipes remain unchanged; new task/thread recipes
+  have independent cold receipts.
+- Latest accepted owners: task creation at `0x461B90` (82 bytes, one field)
+  and thread stop at `0x4640F0` (101 bytes, three fields). Only these two units
+  needed cold replay; all 16 controls pass. Thread stop also passes 72 guarded
+  native cases using real Win32 event/thread handles and API calls.
+  Task allocation failure and heap runtime remain unverified.
+- Manager construction at `0x45D1B0` (2752 bytes,
   129 fields), and tick/draw task registration at `0x461730/0x4617D0`
   (147 bytes, nine fields each). All five affected owners pass targeted cold
   replay and 40 controls. Task registration passes 1152 guarded native cases.
@@ -32,6 +37,10 @@ below; new candidates have no exact credit.
   The bounded native fixture passes 2160 dispatch and 1008 removal cases.
   Adding the real task destructor preserves the three affected accepted
   construction/registration units under targeted cold replay and 24 controls.
+  The actual cleanup callers are now authored too. A larger fixture passes
+  4686 cases, adding constructor, locked removal, list clear and shutdown to
+  the prior dispatch/removal cases. Heap ownership, locks and worker handles
+  are excluded from this fixture; thread-stop handles have separate evidence.
 - Manager destruction at `0x45DC90`, all 229 bytes and
   nine resolved fields. Its three unwind actions, handler and EH data also
   compare exactly (158 auxiliary bytes, uncredited). Only this new owner and
@@ -100,7 +109,7 @@ taskset --cpu-list 5 python3 scripts/replay-exact-units.py \
 ```
 
 Select units whose recipe input closure intersects changed files. Do not
-rebuild unrelated cohorts by default. `MainRuntime.hpp` now affects twenty-seven
+rebuild unrelated cohorts by default. `MainRuntime.hpp` now affects twenty-nine
 accepted units, including the three new text-resource owners. Changing
 `TextSurface.hpp`, `TextSurfaceData.cpp` or their lifecycle support graph
 requires replaying all three text-resource units. The accepted queue recipe
@@ -116,11 +125,11 @@ the scene caller, destructor and array owner. Their input closures determine
 the affected selectors; `.analysis/vm-view-affected-units.json` retains the
 current header-specific lists. Support owners do not inherit exact credit.
 `AnimationVmRemoval.hpp` affects removal, destruction, construction and both
-task-registration units. `CallbackTask.hpp`, `AnimationManagerConstruct.hpp`
-and the constructor/data support graph affect the three new units. Derive
-selectors from their complete input closures.
-`CallbackTaskRuntime.hpp` and the new dispatch/removal sources are isolated
-candidate inputs; they do not enter existing accepted producer graphs.
+task-registration units. `AnimationManagerConstruct.hpp` and its constructor/data
+graph affect those three manager/task units. `CallbackTask.hpp` affects them
+plus `create-callback-task` and `stop-runtime-thread`. The new creation,
+cleanup, dispatch/removal and thread sources/headers support both new recipes;
+changes require those two selectors. Derive selectors from full input closures.
 
 ## Open source frontiers
 
@@ -148,6 +157,8 @@ fresh full owners and all fields before making any acceptance claim.
 | Normal/positioned VM initialization | `0x453A50/0x453B60` | 270/298 / 257/286 | All five fields each resolved; frames and private calls differ |
 | Tick/draw task dispatch | `0x461870/0x4619D0` | 352/280 / 352/280 | Full switch tables; 26/24 fields resolved; 7/6 byte differences; 2160 bounded native cases |
 | Task removal | `0x461C40` | 125 / 125 | Sole delete field resolved; ECX/EDX encoding differs in 19 bytes; 1008 bounded native cases |
+| Task list clear / locked removal / shutdown | `0x461AF0/0x461BF0/0x461B60` | 106/76/43 / 104/76/43 | All fields resolved; 40/2/4 byte differences in current support context; bounded native evidence |
+| Task creation/registration wrappers | `0x461CE0/0x461D00/0x461D20/0x461D40` | 31 each / 82/82/90/90 | Current compiler inlines the factory; no exact credit |
 | Active/secondary VM updates | `0x4601E0/0x4602D0` | 228/244 / 223/247 | All 12/11 fields resolved; dynamic stack alignment and call scheduling differ |
 
 Text, preview and older photo/worker sizes are retained diagnostic observations;
@@ -201,6 +212,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Accepted manager destructor / current layout | Official `--unit remove-animation-vm --unit destroy-animation-manager` replay | `check-animation-manager-destroy.py`, `animation-manager-destroy-cold-acceptance.log`, `animation-manager-destroy-oracle-controls.log`, `animation-manager-destroy-comparison.json` |
 | Accepted manager construction / task registration | Official targeted replay; `run-callback-task-registration-runtime.py` | `check-animation-manager-construct.py`, `check-callback-task-registration.py`, `animation-manager-construction-cold-acceptance.log`, `animation-manager-construction-oracle-controls.log`, `callback-task-registration-runtime-proof.json` |
 | Task dispatch/removal candidates | `build-callback-task-dispatch.py`, `build-callback-task-removal.py`, `run-callback-task-runtime.py` | `check-callback-task-dispatch.py`, `check-callback-task-removal.py`, `callback-task-runtime-proof.json`, `callback-task-runtime-affected-cold-acceptance.log`, `callback-task-runtime-affected-oracle-controls.log` |
+| Task creation / thread stop / cleanup family | Official two-unit replay; `build-callback-task-lifetime.py`, `build-runtime-thread-stop.py` | `check-callback-task-lifetime.py`, `check-runtime-thread-stop.py`, `callback-task-lifetime-cold-acceptance.log`, `callback-task-lifetime-oracle-controls.log`, `callback-task-lifetime-runtime-proof.json`, `runtime-thread-stop-runtime-proof.json` |
 
 `decompile-scene-asset-worker.py` and `decompile-centered-text.py` recover the
 omitted functions in memory without saving analyzer changes. Target decompiles,

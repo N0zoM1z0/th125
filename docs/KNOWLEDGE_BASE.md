@@ -935,8 +935,8 @@ clearing it; it also matches in context and receives no separate credit.
 The next gap contains six INT3 bytes, a previously omitted eight-byte flag
 initializer at `0x403470`, then eight INT3 bytes. Its complete AND/RET body is
 recorded separately in inventory/boundaries, with no source or exact credit.
-The inventory now has 2016 rows. Accepted coverage is 57 owners, 15297 bytes
-and 521 resolved fields, including the manager construction family below. Heap-path,
+The inventory now has 2025 rows. Accepted coverage is 59 owners, 15480 bytes
+and 525 resolved fields, including the task/thread family below. Heap-path,
 array-owner and collection-release runtime execution remain unverified;
 the bounded 3072 lifecycle, 90 free-slot, 360 registration and 720 removal cases pass.
 
@@ -1241,7 +1241,65 @@ the 1152 registration cases were rebuilt. Logs are
 
 Gap review after removal found a 23-byte deleting helper at `0x461CC0` and
 four 31-byte creation/registration wrappers at `0x461CE0/0x461D00/0x461D20/0x461D40`.
-These are provisional findings in `.analysis/owner-gap-00461cc0.asm`, with no
-new inventory or exact credit. The wrappers call creation at `0x461B90`, then
-tick/draw registration with active mask `0x2` set/cleared. Recover this actual
-caller family next; keep the complete dispatch comparisons intact.
+Read-only Ghidra recovery below now records these complete bodies in inventory,
+without exact credit. The wrappers call creation at `0x461B90`, then tick/draw
+registration with active mask `0x2` set/cleared.
+
+## Task creation, cleanup callers and worker-thread stop
+
+`CreateCallbackTask @ 0x461B90` passes independent primary cold comparison of
+all 82 bytes and the sole allocation field. It constructs a 0x24-byte task,
+sets owned flag `0x1`, assigns the callback and clears initialization/removal
+callbacks. Context stays untouched. The compiler-emitted null-allocation branch
+is included; allocation failure and heap execution remain unverified.
+
+`RuntimeThreadView::Stop @ 0x4640F0` independently matches all 101 bytes and
+three Win32 imports. A nonzero handle sets exit-request +0x0C and clears active
++0x10, waits 200ms, repeats those stores and sleeps 1ms on timeout, then closes
+the handle and clears handle/context. A zero handle leaves all storage alone.
+Failed waits still take the close/reset path. The view's opaque words and
+thread creation remain open.
+
+The native stop fixture passes 72 complete guarded cases: three patterns,
+six handle states and four context values. It uses null/invalid/closed handles,
+signaled events, completed threads and delayed events with real Win32 APIs.
+Handle closure, LastError and the full physical buffer compare. Original code
+is read-only; only fixture IAT data binds the actual Win32 functions.
+Reproduce with `.analysis/run-runtime-thread-stop-runtime.py`; proof is
+`.analysis/runtime-thread-stop-runtime-proof.json`.
+
+Shutdown at `0x461B60` stops the shared main-runtime thread at +0x7F0, sets
+pause, dispatches tick removal callbacks, then clears both lists. That thread's
+exit/active fields coincide with already observed scene-worker +0x7FC/+0x800.
+`MainRuntime.hpp` stays unchanged. List clear at `0x461AF0` captures each next
+node before locked removal and skips null owners. Locked removal at `0x461BF0`
+also skips a null task. These 106/76/43-byte owners remain candidates: current
+support bodies are 104/76/43 bytes with all 9/9/5 fields resolved and 40/2/4
+byte differences. Runtime construction at `0x4616F0` initializes both sentinel
+tasks and pause, leaving the traversal cursor untouched; its 57-byte candidate
+has 19 register-encoding differences. No support body gains exact credit.
+
+The expanded fixture passes 4686 complete guarded cases: the prior 3168
+dispatch/removal cases plus six constructors, 1008 locked removals, 288 list
+clears and 216 shutdowns. It covers null node owners and changed cursors;
+shutdown's thread handle is zero. Code stays read-only and switch data is
+rebased in fixture BSS. Heap ownership and locks remain excluded. Reproduce
+with `.analysis/run-callback-task-lifetime-runtime.py`; current hashes/output
+are `.analysis/callback-task-lifetime-runtime-proof.json`.
+
+Read-only Ghidra verifies eleven complete bodies totaling 612 bytes. Nine were
+missing from inventory: constructor, shutdown, factory, locked removal, deleting
+helper and four registration wrappers. The factory and thread stop alone enter
+the exact ledger. The wrappers are 31 bytes each in the target, but the current
+compiler inlines the factory and emits 82/82/90/90 bytes. Actual caller recovery
+preserves the previous dispatch/removal differences; do not repeat ABI matrices.
+
+Official targeted replay and 16 controls are retained in
+`.analysis/callback-task-lifetime-cold-acceptance.log` and
+`.analysis/callback-task-lifetime-oracle-controls.log`. Builders/checkers are
+`.analysis/build-callback-task-lifetime.py`, `.analysis/check-callback-task-lifetime.py`,
+`.analysis/build-runtime-thread-stop.py` and `.analysis/check-runtime-thread-stop.py`.
+The existing 57 accepted producer recipes and their input bytes are unchanged;
+no unrelated owners needed compilation. The new two accepted recipes bind the
+complete caller graph, so future changes to its candidate support sources must
+replay `create-callback-task` and `stop-runtime-thread`.

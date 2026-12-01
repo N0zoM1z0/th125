@@ -56,3 +56,5 @@ destroy-animation-manager,0x0045DC90,229,src/AnimationManagerDestroy.cpp,exact
 construct-animation-manager,0x0045D1B0,2752,src/AnimationManagerConstruct.cpp,exact
 register-tick-task,0x00461730,147,src/CallbackTaskRegistration.cpp,exact
 register-draw-task,0x004617D0,147,src/CallbackTaskRegistration.cpp,exact
+create-callback-task,0x00461B90,82,src/CallbackTaskCreation.cpp,exact
+stop-runtime-thread,0x004640F0,101,src/RuntimeThread.cpp,exact
