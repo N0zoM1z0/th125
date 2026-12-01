@@ -935,8 +935,8 @@ clearing it; it also matches in context and receives no separate credit.
 The next gap contains six INT3 bytes, a previously omitted eight-byte flag
 initializer at `0x403470`, then eight INT3 bytes. Its complete AND/RET body is
 recorded separately in inventory/boundaries, with no source or exact credit.
-The inventory now has 2030 rows. Accepted coverage is 65 owners, 15949 bytes
-and 533 resolved fields, including the task/thread family below. VM heap,
+The inventory now has 2032 rows. Accepted coverage is 66 owners, 16138 bytes
+and 541 resolved fields, including the task/thread family below. VM heap,
 array-owner and collection-release runtime execution remain unverified;
 the bounded 3072 lifecycle, 90 free-slot, 360 registration and 720 removal cases pass.
 
@@ -1517,3 +1517,37 @@ Read-only Ghidra also inspects the factory caller interfaces in
 the genuine launch context was added. No accepted producer input changed,
 so no additional cold replay is needed. Follow real factory implementations
 and their unwind actions next; do not insert frame padding or repeat ABI matrices.
+
+
+## Player construction and connected lifetime owners
+
+Following the primary menu factory at `0x436010` reaches the player system:
+initialization selects `player.anm` or `player2.anm`, loads slot seven, then
+loads `player.sht`. The complete constructor `0x435B70..0x435C2C` is now exact
+from natural C++ member construction followed by clearing all 0x3898 bytes
+and publishing `g_PlayerSystem` at `0x4B68C8`. All 189 bytes and eight fields
+pass independent primary-TU cold replay and eight oracle controls. The
+compiler profile follows the same-target VM array owner, not another game.
+
+The physical view retains a VM at +0x18, data pointer +0x644, timers at
++0x648/+0x65C, 128 records of stride 0x3C beginning +0x670, and a nested effects
+member +0x2484. Its four VMs start +0x24CC, followed by four timers +0x37D4.
+The nested member is established by the real destructor unwind action, which
+adds +0x2484 and calls `0x435C80`; a flat array layout would miss this EH fact.
+Constructor EH action `0x495910` (11 bytes), handler `0x49591B` (27), and
+FuncInfo `0x4AA3B8` plus its preceding unwind table (44) are fully rebased and
+zero-difference compared, with precise primary PDB data ownership. These 82
+auxiliary bytes and matching VM destructor support receive no extra credit.
+The omitted seven-byte flag helper at `0x435C30` and 58-byte nested constructor
+at `0x435C40`, including their INT3 gaps, are inventoried without exact credit.
+
+Initialization `0x435CA0` (357), destructor `0x435E30` (465), factory
+`0x436010` (152) and player data loader `0x436A90` (161) have complete read-only
+Ghidra extents. The teardown either releases document slot seven when the
+runtime mode +0x564 is nonzero, or marks matching VMs in both lists via
+`0x460E30`; it does not free the document in the latter path. It removes three
+owned tasks and frees the data buffer before implicit member destruction.
+These connected owners remain unaccepted; player resource/heap runtime is
+unverified. Reproduce the accepted owner with its explicit selector and
+`.analysis/check-player-construct-eh.py`; retained evidence uses the
+`player-construct-*` prefix. No previous accepted producer input changed.

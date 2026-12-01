@@ -482,7 +482,9 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004358A0,196,0x00435963,FUN_004358a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00435990,212,0x00435A63,FUN_00435990,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00435B20,40,0x00435B47,FUN_00435b20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00435B70,189,0x00435C2C,FUN_00435b70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00435B70,189,0x00435C2C,FUN_00435b70,PlayerSystemView::PlayerSystemView,player-lifecycle,exact,100.00,,,false,src/PlayerConstruct.cpp,Cold complete primary PE/MAP/PDB owner; 8 resolved fields; 82-byte EH code/data closure exact; eight oracle controls pass,,0x3898 physical view; effects member at +0x2484 follows destructor unwind evidence; runtime unverified
+0x00435C30,7,0x00435C36,FUN_00435c30,PlayerFlagInitializer,player-lifecycle,identified,0.00,,,false,,Pinned complete instruction extent and following INT3 gap reviewed; omitted by initial inventory,,No exact credit; implicit construction support
+0x00435C40,58,0x00435C79,FUN_00435c40,PlayerEffectsView::PlayerEffectsView,player-lifecycle,identified,0.00,,,false,,Pinned complete instruction extent and following INT3 gap reviewed; omitted by initial inventory,,No exact credit; implicit construction support
 0x00435C80,22,0x00435C95,FUN_00435c80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00435CA0,357,0x00435E04,FUN_00435ca0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00435E30,465,0x00436000,FUN_00435e30,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

@@ -1486,3 +1486,26 @@ symbol = "?Move@SelectionCounterView@@QAEHH@Z"
 target_address = 4603312
 size = 121
 linkages = []
+
+[units.construct-player-system]
+artifact_kind = "linked-pe"
+source = "src/PlayerConstruct.cpp"
+inputs = ["src/PlayerLifecycle.hpp", "src/AnimationCreation.hpp", "src/CallbackTask.hpp", "src/AnimationDocument.hpp", "src/CameraVector.hpp", "src/StageTimer.hpp", "src/RuntimeThread.hpp"]
+support_sources = ["src/AnimationVmConstruct.cpp", "src/AnimationVmDestroy.cpp", "probes/player-construct-context.cpp"]
+output_dir = "build/match-linked/PlayerConstruct"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PlayerConstructProbe@4"
+functions = ["ConstructPlayerSystem"]
+symbol = "??0PlayerSystemView@@QAE@XZ"
+target_address = 4414320
+size = 189
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__ehhandler$??0PlayerSystemView@@QAE@XZ", target = 4806939, eh_static = true },
+  { offset = 17, type = "DIR32", symbol = "___security_cookie", target = 4899128 },
+  { offset = 42, type = "REL32", symbol = "??0CreatedAnimationVmView@@QAE@XZ", target = 4207168 },
+  { offset = 93, type = "DIR32", symbol = "??1CreatedAnimationVmView@@QAE@XZ", target = 4206912 },
+  { offset = 98, type = "DIR32", symbol = "??0CreatedAnimationVmView@@QAE@XZ", target = 4207168 },
+  { offset = 117, type = "REL32", symbol = "??_L@YGXPAXIHP6EX0@Z1@Z", target = 4635035 },
+  { offset = 154, type = "REL32", symbol = "_memset", target = 4676352 },
+  { offset = 163, type = "DIR32", symbol = "?g_PlayerSystem@@3PAUPlayerSystemView@@A", target = 4942024 },
+]

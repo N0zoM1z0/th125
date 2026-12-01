@@ -120,3 +120,7 @@ address,span_end,state,evidence
 0x00463D40,0x00463D7C,reviewed,SelectionCounterView::Save complete 61-byte body; all instructions and local branches/return plus following gap reviewed in read-only Ghidra; no calls or EH/jump tables
 0x00463D80,0x00463DAF,reviewed,SelectionCounterView::Restore complete 48-byte body; all instructions and local branches/return plus following gap reviewed in read-only Ghidra; no calls or EH/jump tables
 0x00463DB0,0x00463E28,reviewed,SelectionCounterView::Move complete 121-byte body; all instructions and local branches/return plus following gap reviewed in read-only Ghidra; no calls or EH/jump tables
+0x00435B70,0x00435C2C,reviewed,PlayerSystemView constructor complete 189-byte body; all instructions and following gap reviewed; constructor EH action/handler/data closure separately compared
+0x00435C30,0x00435C36,reviewed,Player flag initializer complete 7-byte body; all instructions and following gap reviewed; no separate exact credit
+0x00435C40,0x00435C79,reviewed,PlayerEffectsView constructor complete 58-byte body; all instructions and following gap reviewed; no separate exact credit
+0x00435C80,0x00435C95,reviewed,PlayerEffectsView destructor complete 22-byte body; all instructions and following gap reviewed; no separate exact credit

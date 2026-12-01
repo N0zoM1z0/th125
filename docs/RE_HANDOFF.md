@@ -12,13 +12,21 @@ below; new candidates have no exact credit.
 - VC9 RTM 15.00.21022.08; immutable tool payloads are shared through symlinks.
   Wine prefix, compiler lock and Ghidra state belong to TH125. Use CPU 5 for
   native builds. Never modify another game's worktree/prefix or shared tools.
-- **65 exact owners, 15949 complete compared bytes, 533 resolved fields**.
-  Inventory: 2030 rows, including provisional/library entries. No authored-code
+- **66 exact owners, 16138 complete compared bytes, 541 resolved fields**.
+  Inventory: 2032 rows, including provisional/library entries. No authored-code
   denominator, whole-game build, original TU partition or runtime closure.
 - `config/match-units.toml` contains accepted recipes;
   `config/matches.csv` is the exact ledger; [PROGRESS.md](PROGRESS.md) is generated.
   Existing accepted producer recipes remain unchanged; new task/thread recipes
   have independent cold receipts.
+- Player construction at `0x435B70` is exact: all 189 bytes and eight fields.
+  Its 38-byte EH action/handler and 44-byte unwind/FuncInfo contribution also
+  compare exactly, with no auxiliary credit. Targeted cold replay and all
+  eight oracle controls pass. The destructor unwind establishes an embedded
+  effects object at +0x2484; its four VMs begin at +0x24CC. Two omitted small
+  construction helpers are inventoried without credit. Player initialization,
+  teardown, data loading and factory are the next connected source owners;
+  full player runtime remains unverified.
 - Latest accepted family: selection-counter save/restore/move at
   `0x463D40/0x463D80/0x463DB0` (61/48/121 complete bytes, no address fields).
   All three primary cold replays and 12 controls pass. The native fixture
@@ -160,8 +168,9 @@ cleanup and dispatch/removal sources support `create-callback-task` and
 new startup units. `RuntimeThreadStart.cpp`, `RuntimeWorker.*` and their probe
 affect those three startup units. Derive selectors from full input closures.
 `SelectionCounter.cpp/.hpp` and its probe affect only the three accepted
-counter units. The menu worker consumes the counter view but remains an
-unaccepted candidate; no previous accepted producer input changed here.
+counter units. `PlayerLifecycle.hpp` and its constructor probe affect only the new
+`construct-player-system` accepted recipe. The menu worker consumes the counter
+view but remains an unaccepted candidate; no previous accepted producer input changed here.
 
 ## Open source frontiers
 
@@ -250,6 +259,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Task owned-heap paths | `run-callback-task-heap-runtime.py` | `callback-task-heap-runtime-proof.json`; 4320 cases; read-only original code and CRT heap-mode-one success paths with guarded allocation adapters |
 | Worker / immediate / suspended thread start | Official five-unit replay; `build-runtime-thread-start.py`, `build-runtime-thread-create.py` | `check-runtime-thread-start.py`, `check-runtime-thread-create.py`, `runtime-thread-start-cold-acceptance.log`, `runtime-thread-start-oracle-controls.log`, `runtime-thread-start-runtime-proof.json` |
 | Menu loading worker candidate | `build-menu-load-worker.py` | `check-menu-load-worker.py`, `menu-load-worker-comparison.json`, `menu-load-worker.c`, `menu-load-worker-target.asm`, `menu-load-worker-candidate.asm` |
+| Player constructor | Official `--unit construct-player-system` replay; `build-player-construct.py` | `check-player-construct.py`, `check-player-construct-eh.py`, `player-construct-cold-acceptance.log`, `player-construct-oracle-controls.log`, `player-construct-eh-comparison.json` |
 | Selection counter | Official three-unit replay; `build-selection-counter.py`, `run-selection-counter-runtime.py` | `check-selection-counter.py`, `selection-counter-cold-acceptance.log`, `selection-counter-oracle-controls.log`, `selection-counter-runtime-proof.json`; 80865 terminating cases |
 | Primary menu worker candidate | `build-main-menu-worker.py` | `check-main-menu-worker.py`, `main-menu-worker-comparison.json`, `main-menu-worker.c`, `main-menu-worker-decompile.log` |
 
