@@ -1,4 +1,5 @@
 #include "BestShotData.hpp"
+#include "GameState.hpp"
 #include "AlignedChecksum.hpp"
 #include "ReplayCompression.hpp"
 #include "ByteCipher.hpp"
@@ -28,15 +29,15 @@ int SaveBestShotData()
     if (g_SelectedScene && g_PhotoCamera)
     {
         int scene = g_SelectedScene->index;
-        int character = g_ActiveCharacter;
+        int character = g_GameState.playerCharacter;
         int slot = character * 140 + scene;
         if (data->bestShots[slot].pendingSave)
         {
             if (data->bestShots[slot].photoIndex >= 0)
                 CaptureBestShotPixels(data->bestShots[slot].photoIndex, g_PhotoCamera);
-            g_ScoreData->scores[g_ActiveCharacter * 140 + g_CurrentScene].photoMetricC =
+            g_ScoreData->scores[g_GameState.playerCharacter * 140 + g_GameState.currentSceneIndex].photoMetricC =
                 CapturedPhotoAt(g_PhotoCamera, data->bestShots[slot].photoIndex)->header.metricC;
-            g_ScoreData->scores[g_ActiveCharacter * 140 + g_CurrentScene].capturedAt =
+            g_ScoreData->scores[g_GameState.playerCharacter * 140 + g_GameState.currentSceneIndex].capturedAt =
                 CapturedPhotoAt(g_PhotoCamera, data->bestShots[slot].photoIndex)->header.capturedAt;
             if (data->bestShots[slot].photoIndex < 0 || !CapturedPhotoAt(g_PhotoCamera, data->bestShots[slot].photoIndex)->hasPixels)
                 FixBestShotEdges(data->bestShots[slot].pixels, &data->bestShots[slot].header, data->bestShots[slot].header.width);

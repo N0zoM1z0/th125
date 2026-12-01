@@ -112,7 +112,6 @@ extern ScoreDataView *g_ScoreData;
 extern SelectedSceneView *g_SelectedScene;
 extern SelectedSceneView *g_SceneGroups[];
 extern PhotoCameraView *g_PhotoCamera;
-extern int g_ActiveCharacter, g_CurrentScene;
 extern char g_SaveWorkingDirectory[], g_ReturnWorkingDirectory[];
 
 int SaveBestShotData();

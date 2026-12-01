@@ -472,7 +472,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00433000,490,0x004331E9,FUN_00433000,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004332D0,1716,0x00433983,FUN_004332d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004339C0,129,0x00433A40,FUN_004339c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00433A50,350,0x00433BAD,FUN_00433a50,CaptureBestShotPixels,photo-storage,candidate,0.00,,,false,src/PhotoPixelReadback.cpp,TH125 complete target and actual callers reviewed; typed views and complete source candidate compile,,Source remains nonexact; no exact credit
+0x00433A50,350,0x00433BAD,FUN_00433a50,CaptureBestShotPixels,photo-storage,candidate,0.00,,,false,src/PhotoPixelReadback.cpp,Complete 350-byte target versus 351-byte support candidate; all twelve fields resolved; 314 differences,,3456 guarded native cases with deterministic COM/heap adapters and callback selection changes; shared GameState character/index fields; GPU and failure paths excluded; no exact credit
 0x00433BB0,104,0x00433C17,FUN_00433bb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00433C20,6340,0x004354E3,FUN_00433c20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004354F0,164,0x00435593,FUN_004354f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -545,7 +545,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0043D2B0,118,0x0043D325,FUN_0043d2b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043D330,96,0x0043D38F,FUN_0043d330,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043D3E0,367,0x0043D54E,FUN_0043d3e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0043D550,1440,0x0043DAEF,FUN_0043d550,SaveBestShotData,photo-storage,candidate,0.00,,,false,src/BestShotSave.cpp,TH125 complete target and actual callers reviewed; typed views and complete source candidate compile,,Source remains nonexact; no exact credit
+0x0043D550,1440,0x0043DAEF,FUN_0043d550,SaveBestShotData,photo-storage,candidate,0.00,,,false,src/BestShotSave.cpp,Complete 1440-byte target versus 1440-byte primary candidate; target 72 and source 70 fields resolved; 744 differences,,Character and current scene are shared GameState members; complete code mismatch retained; full save I/O remains unverified; no exact credit
 0x0043DAF0,720,0x0043DDBF,FUN_0043daf0,LoadBestShotData,photo-storage,candidate,0.00,,,false,src/BestShotLoad.cpp,Complete TH125 instructions and returns reviewed; shared photo header and full source candidate compile,,Complete target comparison remains nonexact; no exact credit
 0x0043DDC0,207,0x0043DE8E,FUN_0043ddc0,UploadBestShotPixels,photo-storage,candidate,0.00,,,false,src/BestShotUpload.cpp,Complete TH125 instructions and returns reviewed; shared photo header and full source candidate compile,,Complete target comparison remains nonexact; no exact credit
 0x0043DE90,316,0x0043DFCB,FUN_0043de90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

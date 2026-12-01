@@ -1908,3 +1908,24 @@ uses `scene-message-*`, `scene-startup.c` and `message-callback-*.asm`. Future
 work can follow the tick/alpha/shake and renderer relationships from these
 bodies rather than repeating inline/local-order experiments. The photo
 character/scene scalars still need unifying with GameState +0x34/+0x54.
+
+
+Photo character `0x4B308C` and current scene `0x4B30AC` are now reads of
+GameState +0x34/+0x54, sharing the player's actual state root. The obsolete
+`g_ActiveCharacter`/integer `g_CurrentScene` declarations are removed. The
+0xC0 root's initializer and offsets remain byte-identical; its 192 bytes plus
+the minimum-clock's eight loader-zero bytes compare exactly without credit.
+Only the eight best-shot/queue selectors and `refresh-scene-state` needed cold
+replay; all nine remain exact and 56 positive/negative controls pass.
+
+The new guarded readback fixture passes 3456 cases across finite dimensions,
+three pixel widths, padded pitch, both characters and texture indices. COM/
+heap adapters alter selection after allocation and selection/manager after
+LockRect, exercising cached manager versus reloaded global fields. Entire two
+score managers, state, camera/document/texture entries, buffers and event traces
+agree. Original CRT uses a minimum one-byte heap request and fifteen forward
+memcpy jump cells; only fixture data is initialized/rebased. No target code is
+changed. Real GPU, failures and actual heap ownership are excluded. Readback
+remains 351/350 bytes (twelve fields, 314 differences); save remains 1440/1440
+(72/70 fields, 744 differences). Neither receives exact credit. Reproduction
+and current proofs use `photo-state-*`; no full save-I/O claim is made.

@@ -19,6 +19,12 @@ below; new candidates have no exact credit.
   `config/matches.csv` is the exact ledger; [PROGRESS.md](PROGRESS.md) is generated.
   Existing accepted producer recipes remain unchanged; new task/thread recipes
   have independent cold receipts.
+- Photo save/readback now share GameState character +0x34 and scene index
+  +0x54 with player initialization; the two independent scalar declarations
+  are removed. Nine affected exact selectors pass cold replay and 56 controls.
+  A 3456-case guarded native readback fixture passes COM/heap adapters, pitch
+  and callback-driven selection/manager changes. The 192-byte root plus
+  minimum-clock data still match 200 bytes; no new exact credit.
 - Message initialization `0x4517D0` now covers the complete 1168-byte owner,
   including its nine-entry jump table: primary 348, all 54 target/37 source
   fields resolved, 1162 differences. Factory/replay startup are authored too.
@@ -350,6 +356,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Document contents destruction | Official `--unit destroy-animation-document-contents` replay; `build-animation-document-destroy.py` | `check-animation-document-destroy.py`, `animation-document-destroy-cold-acceptance.log`, `animation-document-destroy-oracle-controls.log` |
 | Ordinary log append | Official `--unit append-log-buffer` replay; `build-log-buffer.py` | `check-log-buffer.py`, `log-buffer-cold-acceptance.log`, `log-buffer-oracle-controls.log` |
 | Document VM marking | Official `--unit mark-animation-document-vms` replay; `build-animation-document-marks.py` | `check-animation-document-marks.py`, `animation-document-marks-cold-acceptance.log`, `animation-document-marks-oracle-controls.log`, `animation-document-marks-runtime-proof.json` |
+| Shared photo selection | Nine affected exact selectors; `run-photo-state-alias-runtime.py` | `photo-state-alias-cold-acceptance.log`, `photo-state-alias-oracle-controls.log`, `photo-state-alias-runtime-proof.json`, `photo-state-candidates-comparison.json`, `photo-state-data-comparison.json` |
 | Message / replay startup | `build-scene-message.py`, `run-scene-message-runtime.py` | `check-scene-message.py`, `scene-message-comparison.json`, `scene-message-in-scene-comparison.json`, `scene-message-runtime-proof.json`; read-only recovery `decompile-scene-startup.py`, `decompile-scene-message-callbacks.py` |
 | Stage animation initialization | Official `--unit initialize-stage-animations` replay; `build-stage-script.py` | `check-stage-script.py`, `stage-script-cold-acceptance.log`, `stage-script-oracle-controls.log`, `stage-script-runtime-proof.json`; runtime builder `run-stage-script-runtime.py` |
 | Scene clock | `build-scene-clock.py`; `run-scene-clock-runtime.py` | `check-scene-clock.py`, `scene-clock-comparison.json`, `scene-clock-runtime-proof.json`, `scene-clock.c`, `scene-clock-decompile.log`; recovered read-only by `decompile-scene-clock.py` |
