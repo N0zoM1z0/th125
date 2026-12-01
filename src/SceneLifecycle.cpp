@@ -5,6 +5,8 @@
 #include "AnimationRuntime.hpp"
 #include "StageTween.hpp"
 #include "SceneClock.hpp"
+#include "StageScript.hpp"
+#include "SceneInput.hpp"
 #include <string.h>
 
 const char g_SceneAppearScript[] = "Appear";
@@ -12,10 +14,7 @@ const char g_SceneAppearScript[] = "Appear";
 // These dependencies retain observed, ordinary caller-facing interfaces.
 void __stdcall DestroySceneLoadingContents(SceneLoadingView *loading);
 void __stdcall DestroySceneReplayContents(SceneReplayView *replay);
-void PrepareSceneInput41E2D0();
-void PrepareSceneReplay406190();
 void PrepareSceneReplay406290();
-void PrepareSceneReplay406330();
 void ResetMenuSystem407550();
 void ResetMenuSystem40D370();
 void __stdcall ResetMainMenuFile40D410(MainMenuFileView *file);
@@ -73,19 +72,19 @@ int __stdcall TickSceneLifecycle(SceneLifecycleView *scene)
     }
     if (!scene->time.current)
     {
-        if (!g_CurrentScene->mode74) g_GameState.sceneStartTime = ReadSceneClock();
+        if (!g_SceneController->mode74) g_GameState.sceneStartTime = ReadSceneClock();
         if (scene->flags & 8)
         {
             worker->Stop();
             runtime->nextScene = ((~(g_MainRuntime.flags >> 13)) & 1) | 2;
             return 1;
         }
-        PrepareSceneInput41E2D0();
-        PrepareSceneReplay406190();
+        ResetSceneInput();
+        InitializeStageAnimations();
         if (g_SceneReplay)
         {
             PrepareSceneReplay406290();
-            PrepareSceneReplay406330();
+            DelayStageScene();
             scene->flags |= 0x800;
         }
         else

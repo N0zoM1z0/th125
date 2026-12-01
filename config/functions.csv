@@ -35,9 +35,9 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00405160,722,0x00405431,FUN_00405160,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00405440,3017,0x00406008,FUN_00405440,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00406080,113,0x004060F0,FUN_00406080,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00406190,246,0x00406285,FUN_00406190,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00406190,246,0x00406285,FUN_00406190,InitializeStageAnimations,stage-script,exact,100.00,,,false,src/StageScript.cpp,Cold complete primary PE/MAP/PDB owner; all 246 bytes including four alignment bytes and three fields exact; eight oracle controls pass,,1440 guarded variable-stride object/record/VM/task native cases; actual VM initialization early returns; interpreter excluded
 0x00406290,159,0x0040632E,FUN_00406290,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00406330,103,0x00406396,FUN_00406330,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00406330,103,0x00406396,FUN_00406330,DelayStageScene,stage-script,candidate,0.00,,,false,src/StageScript.cpp,Complete 103-byte target versus 103-byte primary candidate; all three fields resolved; 26 differences,,Timer assignment to 60 then stage flag 4; native fixture covers both initialization flags; no exact credit
 0x004063A0,883,0x00406712,FUN_004063a0,StepStageVectorTween,stage-tween,exact,100.00,,,false,src/StageTween.cpp,Cold complete PE/MAP/PDB owner; 4 exhaustively bound fields; replay-exact-units.py --unit step-stage-vector-tween,,Reviewed complete target owner and natural VC9 LTCG caller context
 0x00406730,737,0x00406A10,FUN_00406730,StepStageFogTween,stage-tween,exact,100.00,,,false,src/StageTween.cpp,Cold complete PE/MAP/PDB owner; 16 exhaustively bound fields; replay-exact-units.py --unit step-stage-fog-tween,,Reviewed complete target owner and natural VC9 LTCG caller context
 0x00406AC0,39,0x00406AE6,FUN_00406ac0,StageVectorTweenFactor,stage-tween,exact,100.00,,,false,src/StageTween.cpp,Cold complete PE/MAP/PDB owner; 1 exhaustively bound fields; replay-exact-units.py --unit stage-vector-tween-factor,,Reviewed complete target owner and natural VC9 LTCG caller context
@@ -265,14 +265,14 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0041D580,955,0x0041D93A,FUN_0041d580,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041D940,111,0x0041D9AE,FUN_0041d940,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041D9B0,38,0x0041D9D5,FUN_0041d9b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0041DA00,1276,0x0041DEFB,FUN_0041da00,TickSceneLifecycle,scene-runtime,candidate,0.00,,,false,src/SceneLifecycle.cpp,Complete 1276-byte target versus 1223-byte primary candidate; all 94 fields resolved; 1191 differences,,11556 guarded passive/demo/early-return native cases with actual state refresh; startup/cleanup/spawn/audio excluded; no exact credit
+0x0041DA00,1276,0x0041DEFB,FUN_0041da00,TickSceneLifecycle,scene-runtime,candidate,0.00,,,false,src/SceneLifecycle.cpp,Complete 1276-byte target versus 1208-byte primary candidate; all 94 fields resolved; 1225 differences,,11556 guarded passive/demo/early-return native cases with actual state refresh; startup/cleanup/spawn/audio excluded; no exact credit
 0x0041DF70,35,0x0041DF92,FUN_0041df70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041DFA0,69,0x0041DFE4,FUN_0041dfa0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041E170,113,0x0041E1E0,FUN_0041e170,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041E1F0,29,0x0041E20C,FUN_0041e1f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041E230,86,0x0041E285,FUN_0041e230,RefreshSceneState,scene-runtime,exact,100.00,,,false,src/GameStateUpdate.cpp,Cold complete primary PE/MAP/PDB owner; all 86 bytes and three fields exact; eight oracle controls pass,,15972 complete guarded native state updates; finite scales and counter wrap; actual timer-add dependency; no whole-game runtime claim
 0x0041E2A0,38,0x0041E2C5,FUN_0041e2a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0041E2D0,67,0x0041E312,FUN_0041e2d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0041E2D0,67,0x0041E312,FUN_0041e2d0,ResetSceneInput,scene-runtime,candidate,0.00,,,false,src/SceneInput.cpp,Complete 67-byte target versus 51-byte candidate; all six address fields resolved; 49 differences,,Resets both 32-word arrays and nested saved edge/repeat masks; no exact credit
 0x0041E380,77,0x0041E3CC,FUN_0041e380,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041E3E0,84,0x0041E433,FUN_0041e3e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041E540,137,0x0041E5C8,FUN_0041e540,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

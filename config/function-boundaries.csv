@@ -146,3 +146,6 @@ address,span_end,state,evidence
 0x0041E230,0x0041E285,reviewed,RefreshSceneState complete 86-byte body; single call and conditional timer initialization/clamp plus sole return and ten following INT3 bytes reviewed; no EH/tables
 0x00463E60,0x00463EBF,reviewed,AddStageTimer complete 96-byte body; both threshold branches and float rounding stores/conversion calls/returns reviewed; following AdvanceStageTimer is adjacent; no EH/tables
 0x0044F5F0,0x0044F6F3,reviewed,ReadSceneClock complete 260-byte body; both clock branches and lock paths with two returns plus twelve following INT3 bytes reviewed in read-only Ghidra and pinned disassembly; no EH/tables
+0x00406190,0x00406285,reviewed,InitializeStageAnimations complete 246-byte body including four unreachable LEA alignment bytes; all record loops/calls and both returns plus ten following INT3 bytes reviewed in read-only Ghidra and pinned disassembly; no EH/tables
+0x00406330,0x00406396,reviewed,DelayStageScene complete 103-byte body; conditional timer initialization and sole return plus nine following INT3 bytes reviewed; no EH/tables; no exact credit
+0x0041E2D0,0x0041E312,reviewed,ResetSceneInput complete 67-byte body including eleven unreachable LEA alignment bytes; both 32-word arrays and sole return plus thirteen following INT3 bytes reviewed in read-only Ghidra; no EH/tables; no exact credit

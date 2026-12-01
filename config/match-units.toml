@@ -1605,3 +1605,21 @@ linkages = [
   { offset = 24, type = "REL32", symbol = "?AddStageTimer@@YGHPAUStageTimerView@@M@Z", target = 0x463e60 },
   { offset = 65, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b5308 },
 ]
+
+[units.initialize-stage-animations]
+artifact_kind = "linked-pe"
+source = "src/StageScript.cpp"
+inputs = []
+support_sources = ["src/SceneInput.cpp", "src/AnimationVmReset.cpp", "src/AnimationVmInitialize.cpp", "probes/stage-script-context.cpp"]
+output_dir = "build/match-linked/StageScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageScriptProbe"
+functions = ["InitializeStageAnimations"]
+symbol = "?InitializeStageAnimations@@YAXXZ"
+target_address = 0x406190
+size = 246
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_StageScript@@3PAUStageScriptView@@A", target = 0x4b6778 },
+  { offset = 135, type = "REL32", symbol = "?ResetCreatedAnimationVm@@YGXPAUCreatedAnimationVmView@@@Z", target = 0x402f50 },
+  { offset = 156, type = "REL32", symbol = "?InitializeDocumentAnimation@@YGXPAUCreatedAnimationVmView@@PAUAnimationDocumentView@@H@Z", target = 0x453a50 },
+]

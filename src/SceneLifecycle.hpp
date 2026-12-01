@@ -43,7 +43,7 @@ struct SceneRefreshView
     int suppressed;
 };
 
-extern SceneLifecycleView *g_CurrentScene;
+extern SceneLifecycleView *g_SceneController;
 extern SceneLoadingView *g_SceneLoading;
 extern SceneReplayView *g_SceneReplay;
 extern SceneSelectionView *g_SceneSelection;

@@ -1835,3 +1835,31 @@ loader-zero minimum adds an eight-byte uncredited data span: seven state/
 string spans now match 292 bytes. No accepted producer changed, so no cold
 replay was required for this clock checkpoint. Evidence uses `scene-clock-*`;
 full caller evidence remains `scene-lifecycle-*`.
+
+
+Stage animation initialization `0x406190..0x406285` is independently exact:
+246 complete bytes, including four LEA alignment bytes omitted by Ghidra's
+body, and all three fields. Only `initialize-stage-animations` needed cold
+replay; eight controls pass. The captured manager at `0x4B6778` is the stage
+script owner, distinct from replay at `0x4B6774`. It enables three task flags,
+marks each object at +3, traverses records from +0x1C until a negative opcode,
+resets/initializes consecutive 0x4BC VMs and stores their short indices.
+Record size and script are signed shorts. Script/document reads precede VM
+reset; width +0x4A5 is written before height +0x4A4. Current frame +0x4C is
+finally copied from +0x1C, even for a nonpositive object count.
+
+The 1440-case native fixture compares complete guarded stage/object/record/
+VM/task/document/script/input storage. It covers signed empty counts, variable
+record lengths, multiple objects, task aliases, timer flags and both actual VM
+initialization early returns. The interpreter page is inaccessible and source
+entry aborts. Script interpretation, invalid/cyclic strides and short VM-index
+wrap remain excluded. DelayStageScene is 103/103 bytes with three resolved
+fields and 26 differences; ResetSceneInput is 51/67, six fields, 49 differences,
+including both indexed absolute array bases. Neither receives exact credit.
+
+The real scene caller now links these implementations: 1208/1276 bytes, all
+94 fields resolved, 1225 differences; its 11556-case bounded fixture passes.
+The controller pointer is renamed `g_SceneController`, avoiding the older
+photo scene-index declaration's conflicting C++ identifier. Accepted coverage
+is 72 owners, 17148 bytes and 567 fields. Reproduction uses `stage-script-*`;
+`scene-startup.c` and its read-only recovery retain the wider dependency leads.
