@@ -1523,3 +1523,30 @@ symbol = "?MarkDocumentVms@@YGXPAUAnimationVmRemovalManagerView@@PAUAnimationDoc
 target_address = 4591152
 size = 78
 linkages = []
+
+[units.append-log-buffer]
+artifact_kind = "linked-pe"
+source = "src/LogBuffer.cpp"
+inputs = ["src/LogBuffer.hpp", "src/MainRuntime.hpp"]
+support_sources = ["probes/log-buffer-context.cpp"]
+output_dir = "build/match-linked/LogBuffer"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "LogBufferProbe@12"
+functions = ["AppendLog"]
+symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ"
+target_address = 4601440
+size = 211
+linkages = [
+  { offset = 6, type = "REL32", symbol = "__chkstk", target = 4753840, addend = 0 },
+  { offset = 11, type = "DIR32", symbol = "___security_cookie", target = 4899128, addend = 0 },
+  { offset = 26, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 5049552, addend = 1424 },
+  { offset = 41, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 5049552, addend = 2136 },
+  { offset = 47, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 4812936, addend = 0 },
+  { offset = 53, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 5049552, addend = 2355 },
+  { offset = 79, type = "REL32", symbol = "_vsprintf", target = 4634154, addend = 0 },
+  { offset = 154, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 5049552, addend = 1424 },
+  { offset = 167, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 5049552, addend = 2136 },
+  { offset = 173, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 4812940, addend = 0 },
+  { offset = 179, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 5049552, addend = 2355 },
+  { offset = 200, type = "REL32", symbol = "@__security_check_cookie@4", target = 4633732, addend = 0 },
+]

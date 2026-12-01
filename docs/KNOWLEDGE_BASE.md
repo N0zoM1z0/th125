@@ -935,8 +935,8 @@ clearing it; it also matches in context and receives no separate credit.
 The next gap contains six INT3 bytes, a previously omitted eight-byte flag
 initializer at `0x403470`, then eight INT3 bytes. Its complete AND/RET body is
 recorded separately in inventory/boundaries, with no source or exact credit.
-The inventory now has 2032 rows. Accepted coverage is 67 owners, 16216 bytes
-and 541 resolved fields, including the task/thread family below. VM heap,
+The inventory now has 2032 rows. Accepted coverage is 68 owners, 16427 bytes
+and 553 resolved fields, including the task/thread family below. VM heap,
 array-owner and collection-release runtime execution remain unverified;
 the bounded 3072 lifecycle, 90 free-slot, 360 registration and 720 removal cases pass.
 
@@ -1565,3 +1565,14 @@ pages are inaccessible, and the complete page/eight guarded VM buffers are
 compared. No target imports, heap/GPU calls or game entry point are executed.
 Reproduction/evidence uses `.analysis/*animation-document-marks*`. No previous
 accepted producer input changed; no unrelated units were replayed.
+
+
+The player initialization failure call is ordinary `AppendLog` at `0x463660`,
+not `AppendErrorLog` at `0x463740`. Its 8192-byte stack scratch contrasts with
+the error logger's 512 bytes, and it does not set the +0x2004 error flag.
+`LogBuffer.cpp` now reproduces the complete 211-byte owner and all 12 address
+fields from an independent primary TU. The stack probe, cookie check, both
+lock sections, internal loop alignment and sole return are included; no EH
+or jump tables were omitted. Targeted cold replay and eight oracle controls
+pass. Runtime formatting/locking is unverified. Reproduction and evidence use
+`.analysis/*log-buffer*`; only `append-log-buffer` required replay.

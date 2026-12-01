@@ -904,7 +904,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00463570,88,0x004635C7,FUN_00463570,WriteSharedFile,file-io,exact,100.00,,,false,src/SharedFile.cpp,Cold complete PE/MAP/PDB owner; 8 bound fields; replay-exact-units.py --unit write-shared-file,,Reviewed complete target instructions and all returns
 0x004635D0,69,0x00463614,FUN_004635d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00463620,49,0x00463650,FUN_00463620,CloseSharedFileForWrite,file-io,exact,100.00,,,false,src/SharedFile.cpp,Cold complete PE/MAP/PDB owner; 6 bound fields; replay-exact-units.py --unit close-shared-file-for-write,,Reviewed complete target instructions and all returns
-0x00463660,211,0x00463732,FUN_00463660,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00463660,211,0x00463732,FUN_00463660,AppendLog,log,exact,100.00,,,false,src/LogBuffer.cpp,Cold complete primary PE/MAP/PDB owner; 12 resolved fields; stack probe/cookie and both lock sections reviewed; eight oracle controls pass,,8192-byte format scratch; destination end check after formatting; does not set ErrorLog hasError; runtime unverified
 0x00463740,207,0x0046380E,FUN_00463740,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00463810,105,0x00463878,FUN_00463810,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00463880,153,0x00463918,FUN_00463880,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
