@@ -933,9 +933,10 @@ clearing it; it also matches in context and receives no separate credit.
 The next gap contains six INT3 bytes, a previously omitted eight-byte flag
 initializer at `0x403470`, then eight INT3 bytes. Its complete AND/RET body is
 recorded separately in inventory/boundaries, with no source or exact credit.
-The inventory now has 2011 rows. Accepted coverage is 51 owners, 11466 bytes
-and 356 resolved fields. Heap-path and array-owner runtime execution remain
-unverified; the bounded 3072 lifecycle and 90 free-slot cases pass.
+The inventory now has 2012 rows. Accepted coverage is 52 owners, 11697 bytes
+and 362 resolved fields, including the collection release below. Heap-path,
+array-owner and collection-release runtime execution remain unverified;
+the bounded 3072 lifecycle, 90 free-slot and 360 registration cases pass.
 
 Reset acceptance and controls are `.analysis/animation-vm-reset-cold-acceptance.log`,
 `.analysis/exact/reset-animation-vm.json` and
@@ -959,11 +960,35 @@ Reproduce with `.analysis/build-animation-creation.py` and
 are `.analysis/animation-creation-target-units.json` and
 `.analysis/animation-creation-comparison.json`; read-only decompiler evidence
 is `.analysis/document-animation-graph.c`. Changes to `AnimationCreation.hpp`
-now affect six accepted lifecycle/registration owners and require their targeted replays.
+now affect seven accepted lifecycle/registration/collection owners and require their targeted replays.
 The reset/pool/registration recipes bind the full creation/lifecycle graph.
 Creation, two prepend registrations and two script initializers remain candidates; support functions
 do not inherit lifecycle credit. No unrelated exact units were replayed.
-The preview consumer was also rebuilt with the complete array-callback graph.
+The preview consumer was also rebuilt with the current registration and array-callback graph.
 It remains 1281 bytes with 51 fields
 against target 1306/51, not exact. The current build log is
-`.analysis/scene-preview-vm-array-graph-build.log`.
+`.analysis/scene-preview-registration-graph-build.log`.
+
+## Animation ID collection release
+
+`ReleaseAnimationIdCollection @ 0x4032B0` passes a complete independent
+primary-TU cold comparison: 231 bytes, all six fields resolved, and eight
+positive/negative linked controls. The 0x18-byte prefix view frees and clears
+buffers +0x10/+0x14, processes the first `count - 1` ID slots, then frees and
+clears the ID array at +8 and buffer +0x0C. Count and unknown +4 remain intact.
+Each nonzero ID is searched in active then secondary lists. A matching VM
+gets flags bit 29; when its child-interrupt mode is zero, immediate children
+get the same flag. Each slot address is captured before those flag writes,
+then cleared through that address. Reloading the array pointer afterward
+produced 251 bytes; preserving the observed dataflow reproduces all 231 bytes
+without register annotations or padding. The nominal owning class is open.
+
+Reproduce with `.analysis/build-animation-id-collection.py`,
+`.analysis/check-animation-id-collection.py` and the official
+`--unit release-animation-id-collection` replay. Evidence is
+`.analysis/animation-id-collection-cold-acceptance.log` and
+`.analysis/animation-id-collection-oracle-controls.log`. Heap release has not
+been executed in a differential fixture. The following gap has nine INT3
+bytes, a previously omitted 12-byte getter at `0x4033A0` that tests bit zero
+at global-pointer +0x3C, then four INT3 bytes. The getter's complete body is
+recorded in inventory/boundaries with no source or exact credit.

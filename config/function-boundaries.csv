@@ -79,3 +79,5 @@ address,span_end,state,evidence
 0x00403140,0x00403161,reviewed,VM destructor callback complete 34-byte body; conditional free and final clear reviewed; no separate exact credit
 0x004033B0,0x00403469,reviewed,VM array owner complete 186-byte body; 98-byte EH code/data closure reviewed; six INT3 bytes then distinct helper at 0x403470
 0x00403470,0x00403477,reviewed,Previously omitted flag initializer; complete AND and RET between INT3 runs; no source or exact credit
+0x004032B0,0x00403396,reviewed,ReleaseAnimationIdCollection complete 231-byte body; all loops and returns; nine INT3 bytes then separate getter at 0x4033A0
+0x004033A0,0x004033AB,reviewed,Previously omitted 12-byte getter; two loads plus AND and RET between INT3 runs; no source or exact credit
