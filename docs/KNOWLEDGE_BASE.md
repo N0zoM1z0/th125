@@ -1863,3 +1863,48 @@ The controller pointer is renamed `g_SceneController`, avoiding the older
 photo scene-index declaration's conflicting C++ identifier. Accepted coverage
 is 72 owners, 17148 bytes and 567 fields. Reproduction uses `stage-script-*`;
 `scene-startup.c` and its read-only recovery retain the wider dependency leads.
+
+
+Message initialization `0x4517D0` includes 1129 code bytes, three LEA alignment
+bytes and nine jump entries at `0x451C3C`, ending at `0x451C5F` (1168 bytes).
+The initial inventory omitted the table. All cases create active tick tasks
+at priority 15; kinds 0/2/3/4/5/6/7 also create draw tasks at the last argument's
+priority. Kinds 1/8 retain the previous draw pointer. Kind 3 writes +0x18=255.
+The tick removal callback is then installed, time is assigned zero/previous
+-1 with conditional scale initialization, and shared argument fields are set.
+Invalid kinds retain the existing tick pointer and still execute that tail;
+a zeroed fresh message would fault. No extra validation was introduced.
+
+The primary source is 348/1168 bytes, all 54 target and 37 source fields
+resolved, 1162 differences. It uses the real task creation/registration graph;
+wrappers remain out of line unlike the target. One natural local-inline helper
+trial also stayed out of line and introduced eleven foreign calls; it was
+rejected. No forced ABI, padding or byte edits were used. The 0x44 factory
+`0x451720` returns its allocated pointer (73/80 bytes, three fields, 29
+differences); its timer flag clear before zero-fill is preserved. Replay
+startup `0x406290` captures its owner before creation, creates kind two with
+draw priority eleven, sets delay 30 and flag two (262/159 bytes, eleven/six
+fields, 259 differences). No owner in this family receives exact credit.
+
+The native fixture passes 15840 guarded initializer/factory/replay cases over
+all nine kinds, invalid direct kinds with a valid existing tick, signed
+priorities, timer flags, existing list shapes and three byte patterns. Both
+sides canonicalize callback/remove pointers by an explicit twelve-function
+identity map; callback execution is excluded, and this normalization supplies
+no byte-acceptance evidence. Whole message/replay storage, all allocation
+payloads/guards, lists, six existing tasks, runtime and allocation order agree.
+Original CRT normal-heap-mode-one and real registration execute using fixture
+allocation adapters. Globals/IAT/rebased jump cells are fixture-owned data;
+no target image/code is changed. Failure, actual heap ownership, locks and
+callbacks remain unverified. The wider scene is now 1211/1276, all 94 fields
+resolved, 1226 differences; its bounded 11556 cases still pass.
+
+Six absent callbacks at `0x450C50/0x451160/0x451240/0x451300/0x451400/0x451570`
+are recovered read-only with complete local branches and their following gaps.
+Two omitted neighbors are also reviewed: delete helper `0x451770` (19 bytes)
+and exit-mode/timer reset `0x451790` (59). All eight are inventoried without
+source/exact credit; callback bodies remain genuine declarations. Evidence
+uses `scene-message-*`, `scene-startup.c` and `message-callback-*.asm`. Future
+work can follow the tick/alpha/shake and renderer relationships from these
+bodies rather than repeating inline/local-order experiments. The photo
+character/scene scalars still need unifying with GameState +0x34/+0x54.

@@ -7,6 +7,7 @@
 #include "SceneClock.hpp"
 #include "StageScript.hpp"
 #include "SceneInput.hpp"
+#include "SceneMessage.hpp"
 #include <string.h>
 
 const char g_SceneAppearScript[] = "Appear";
@@ -14,7 +15,6 @@ const char g_SceneAppearScript[] = "Appear";
 // These dependencies retain observed, ordinary caller-facing interfaces.
 void __stdcall DestroySceneLoadingContents(SceneLoadingView *loading);
 void __stdcall DestroySceneReplayContents(SceneReplayView *replay);
-void PrepareSceneReplay406290();
 void ResetMenuSystem407550();
 void ResetMenuSystem40D370();
 void __stdcall ResetMainMenuFile40D410(MainMenuFileView *file);
@@ -26,7 +26,6 @@ void PrepareMainMenuAction40D4E0();
 void ResetSceneSystem430880();
 void StopSceneAudio();
 void __stdcall ConfigureSceneAudio(int flag, int value);
-void __stdcall StartSceneMessage(int kind, int duration, int value0, int value1, int value2);
 void __stdcall ChangeMainMenuState(MainRuntimeView *runtime, int state);
 
 struct SceneRuntimeModeView
@@ -83,7 +82,7 @@ int __stdcall TickSceneLifecycle(SceneLifecycleView *scene)
         InitializeStageAnimations();
         if (g_SceneReplay)
         {
-            PrepareSceneReplay406290();
+            BeginReplayScene();
             DelayStageScene();
             scene->flags |= 0x800;
         }

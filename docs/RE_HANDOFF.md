@@ -13,12 +13,19 @@ below; new candidates have no exact credit.
   Wine prefix, compiler lock and Ghidra state belong to TH125. Use CPU 5 for
   native builds. Never modify another game's worktree/prefix or shared tools.
 - **72 exact owners, 17148 complete compared bytes, 567 resolved fields**.
-  Inventory: 2035 rows, including provisional/library entries. No authored-code
+  Inventory: 2043 rows, including provisional/library entries. No authored-code
   denominator, whole-game build, original TU partition or runtime closure.
 - `config/match-units.toml` contains accepted recipes;
   `config/matches.csv` is the exact ledger; [PROGRESS.md](PROGRESS.md) is generated.
   Existing accepted producer recipes remain unchanged; new task/thread recipes
   have independent cold receipts.
+- Message initialization `0x4517D0` now covers the complete 1168-byte owner,
+  including its nine-entry jump table: primary 348, all 54 target/37 source
+  fields resolved, 1162 differences. Factory/replay startup are authored too.
+  The 15840-case native fixture covers all kinds, allocation payloads, task
+  insertion and replay timer writes; callback identities are canonicalized,
+  and callbacks are never executed. No exact credit. Eight omitted callback/
+  cleanup entries are inventoried without source or credit.
 - Stage animation initialization `0x406190` is exact: all 246 bytes,
   including four internal alignment bytes, and three fields. Only this new
   unit needed cold replay; eight controls and 1440 guarded native cases pass.
@@ -38,7 +45,7 @@ below; new candidates have no exact credit.
   wrap. The 96-byte timer-add owner remains a 106-byte/four-field candidate
   with 68 differences; no exact credit for it.
 - Scene lifecycle `0x41DA00` is authored across all 1276 target bytes:
-  primary candidate 1208, all 94 fields resolved, 1225 differences. A bounded
+  primary candidate 1211, all 94 fields resolved, 1226 differences. A bounded
   native fixture passes 11556 passive/demo/early-return cases. Startup, cleanup,
   spawning and audio remain excluded; actual state refresh and both clock
   paths are exercised, including the start-time write before early exit.
@@ -270,8 +277,10 @@ fresh full owners and all fields before making any acceptance claim.
 | Task list clear / locked removal / shutdown | `0x461AF0/0x461BF0/0x461B60` | 106/76/43 / 104/76/43 | All fields resolved; 40/2/4 byte differences in current support context; bounded native evidence |
 | Task creation/registration wrappers | `0x461CE0/0x461D00/0x461D20/0x461D40` | 31 each / 82/82/90/90 | Current compiler inlines the factory; no exact credit |
 | Menu loading worker | `0x43F7F0` | 277 / 275 | All ten fields resolved; 65 differing bytes; frame 0x108 versus 0x104 and constructor/counter scheduling |
+| Message initialization / factory | `0x4517D0/0x451720` | 1168/80 / 348/73 | All 54/3 target and 37/3 source fields resolved; 1162/29 differences; task creation wrappers remain out of line |
+| Replay scene startup | `0x406290` | 159 / 262 | All six target/eleven source fields resolved; 259 differences; real message setup inlines differently |
 | Scene clock | `0x44F5F0` | 260 / 272 | All 26 fields resolved; 260 differences; scene support 266 with 206 differences; 35280 guarded native cases |
-| Scene lifecycle | `0x41DA00` | 1276 / 1208 | All 94 fields resolved; 1225 differences; 11556 bounded native cases with real state refresh |
+| Scene lifecycle | `0x41DA00` | 1276 / 1211 | All 94 fields resolved; 1226 differences; 11556 bounded native cases with real state refresh |
 | Timer addition | `0x463E60` | 96 / 106 | All four fields resolved; 68 differences; 15972 guarded finite native cases |
 | Main menu Tick | `0x40D950` | 1196 / 1134 | All 77 fields resolved; 988 differences; 4608 bounded native navigation/passive cases |
 | Primary menu loading worker | `0x40D850` | 109 / 107 | All ten fields resolved; missing entry/exit push/pop ECX; actual escaping thread context did not resolve it |
@@ -341,6 +350,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Document contents destruction | Official `--unit destroy-animation-document-contents` replay; `build-animation-document-destroy.py` | `check-animation-document-destroy.py`, `animation-document-destroy-cold-acceptance.log`, `animation-document-destroy-oracle-controls.log` |
 | Ordinary log append | Official `--unit append-log-buffer` replay; `build-log-buffer.py` | `check-log-buffer.py`, `log-buffer-cold-acceptance.log`, `log-buffer-oracle-controls.log` |
 | Document VM marking | Official `--unit mark-animation-document-vms` replay; `build-animation-document-marks.py` | `check-animation-document-marks.py`, `animation-document-marks-cold-acceptance.log`, `animation-document-marks-oracle-controls.log`, `animation-document-marks-runtime-proof.json` |
+| Message / replay startup | `build-scene-message.py`, `run-scene-message-runtime.py` | `check-scene-message.py`, `scene-message-comparison.json`, `scene-message-in-scene-comparison.json`, `scene-message-runtime-proof.json`; read-only recovery `decompile-scene-startup.py`, `decompile-scene-message-callbacks.py` |
 | Stage animation initialization | Official `--unit initialize-stage-animations` replay; `build-stage-script.py` | `check-stage-script.py`, `stage-script-cold-acceptance.log`, `stage-script-oracle-controls.log`, `stage-script-runtime-proof.json`; runtime builder `run-stage-script-runtime.py` |
 | Scene clock | `build-scene-clock.py`; `run-scene-clock-runtime.py` | `check-scene-clock.py`, `scene-clock-comparison.json`, `scene-clock-runtime-proof.json`, `scene-clock.c`, `scene-clock-decompile.log`; recovered read-only by `decompile-scene-clock.py` |
 | Scene state refresh | Official `--unit refresh-scene-state` replay; `build-game-state-update.py` | `game-state-update-cold-acceptance.log`, `game-state-update-oracle-controls.log`, `scene-lifecycle-runtime-proof.json`; direct timer/state cases are in the scene fixture |

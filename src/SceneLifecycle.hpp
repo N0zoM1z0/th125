@@ -1,6 +1,7 @@
 #pragma once
 #include "StageTimer.hpp"
 #include "MainMenuTick.hpp"
+#include "ReplayScene.hpp"
 
 struct SceneLifecycleView
 {
@@ -16,12 +17,6 @@ struct SceneLoadingView
 {
     unsigned char unknown000[0x20];
     int age;
-};
-
-struct SceneReplayView
-{
-    unsigned char unknown000[0x3614];
-    unsigned int flags;
 };
 
 struct SceneSelectionView
@@ -45,7 +40,6 @@ struct SceneRefreshView
 
 extern SceneLifecycleView *g_SceneController;
 extern SceneLoadingView *g_SceneLoading;
-extern SceneReplayView *g_SceneReplay;
 extern SceneSelectionView *g_SceneSelection;
 extern SceneAnimationOwnerView *g_SceneAnimationOwner;
 extern SceneRefreshView *g_SceneRefresh;
