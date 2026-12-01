@@ -86,3 +86,6 @@ address,span_end,state,evidence
 0x004602D0,0x004603C3,reviewed,Complete 244-byte secondary update; 11 address fields; all branches and return; twelve INT3 bytes before layer drawing
 0x0045FD80,0x0045FDAD,reviewed,Previously omitted 46-byte active tick callback; both returns and two fields; two INT3 bytes before secondary callback
 0x0045FDB0,0x0045FDB9,reviewed,Previously omitted 10-byte secondary tick callback; call and return with one field; six INT3 bytes before layer-zero callback
+0x0045DC90,0x0045DD74,reviewed,Complete 229-byte manager destructor; nine fields; three EH actions and 158 code/data auxiliary bytes; eleven following INT3 bytes
+0x0045DC70,0x0045DC72,reviewed,Previously omitted 3-byte identity helper; MOV EAX ECX and RET; thirteen following INT3 bytes; no source or exact credit
+0x0045DC80,0x0045DC82,reviewed,Previously omitted 3-byte identity helper; MOV EAX ECX and RET; thirteen following INT3 bytes; no source or exact credit

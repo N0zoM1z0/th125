@@ -935,8 +935,8 @@ clearing it; it also matches in context and receives no separate credit.
 The next gap contains six INT3 bytes, a previously omitted eight-byte flag
 initializer at `0x403470`, then eight INT3 bytes. Its complete AND/RET body is
 recorded separately in inventory/boundaries, with no source or exact credit.
-The inventory now has 2014 rows. Accepted coverage is 53 owners, 12022 bytes
-and 365 resolved fields, including collection release and removal below. Heap-path,
+The inventory now has 2016 rows. Accepted coverage is 54 owners, 12251 bytes
+and 374 resolved fields, including the manager destructor below. Heap-path,
 array-owner and collection-release runtime execution remain unverified;
 the bounded 3072 lifecycle, 90 free-slot, 360 registration and 720 removal cases pass.
 
@@ -962,7 +962,7 @@ Reproduce with `.analysis/build-animation-creation.py` and
 are `.analysis/animation-creation-target-units.json` and
 `.analysis/animation-creation-comparison.json`; read-only decompiler evidence
 is `.analysis/document-animation-graph.c`. Changes to `AnimationCreation.hpp`
-now affect eight accepted lifecycle/registration/collection owners and require their targeted replays.
+now affect nine accepted lifecycle/registration/collection owners and require their targeted replays.
 The reset/pool/registration recipes bind the full creation/lifecycle graph.
 Creation, two prepend registrations and two script initializers remain candidates; support functions
 do not inherit lifecycle credit. No unrelated exact units were replayed.
@@ -1083,3 +1083,48 @@ accepted owners pass targeted cold replay and all 65 focused controls in
 `.analysis/animation-vm-update-layout-oracle-controls.log` (constructor controls
 remain separate). Existing VM native fixtures were rebuilt after the change.
 The array EH code/data closure remains exact and uncredited separately.
+
+## Manager destructor
+
+`AnimationVmRemovalManagerView::~AnimationVmRemovalManagerView @ 0x45DC90`
+passes independent primary-TU cold comparison: all 229 bytes and nine fields.
+Its body drains active then secondary lists using captured next nodes. Ordinary
+member destruction handles 33 layer VMs, one standalone VM at +0x4BD180, then
+4096 pool VMs. The standalone VM's owned-buffer field is +0x4BD600; the middle
+EH action calls the same VM destructor at +0x4BD180. This supplies direct type
+evidence beyond the normal-path free. The native constructor also constructs
+that VM and clears 0x897318 bytes; the authored manager view still covers only
+the required prefix ending at +0x89730C.
+
+The initial direct node-field spelling emitted 227 bytes. An ordinary inline
+node accessor preserves the observed callsite dataflow and reproduces all
+229 bytes under `/Ob2 /EHsc /GL`. The original nominal class/API and TU
+partition remain open. The accessor receives no separate exact credit.
+
+All three unwind actions compare completely: pool-array cleanup (30 bytes),
+standalone-VM cleanup (14), and layer-array cleanup (27), plus the 27-byte EH
+handler. The primary PDB contributes exactly 60 bytes of FuncInfo and unwind
+data. States 0/1/2 retain the pool/standalone/layer cleanup chain. Every code and
+data address is resolved; these 158 auxiliary bytes receive no extra credit.
+The preceding three-byte identity helpers at `0x45DC70` and `0x45DC80`, with
+their thirteen-byte INT3 gaps, are separately inventoried without source or
+exact credit. Eleven INT3 bytes follow the complete destructor.
+
+Reproduce with `.analysis/build-animation-manager-destroy.py`,
+`.analysis/check-animation-manager-destroy.py` and the official
+`--unit destroy-animation-manager` replay. Results are
+`.analysis/animation-manager-destroy-cold-acceptance.log`,
+`.analysis/animation-manager-destroy-oracle-controls.log` and
+`.analysis/animation-manager-destroy-comparison.json`. Only the new destructor
+and existing removal owner needed cold replay; their 16 controls pass.
+Seven unaffected VM cold contexts were revalidated without compilation after
+the disjoint manifest addition. Their producer contracts and hashes remain
+unchanged apart from the manifest's global metadata hash.
+
+Native manager teardown remains unverified. A private fixture exited before
+target execution when the original image's preferred address span could not
+be reserved, including in a small bootstrap before fixture CRT initialization.
+The iterator's absolute VM callback addresses require the original mapping.
+Existing removal/update native fixtures were rebuilt for the new standalone
+member; heap and exception
+unwinding are still outside their scope.
