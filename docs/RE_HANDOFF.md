@@ -12,13 +12,19 @@ below; new candidates have no exact credit.
 - VC9 RTM 15.00.21022.08; immutable tool payloads are shared through symlinks.
   Wine prefix, compiler lock and Ghidra state belong to TH125. Use CPU 5 for
   native builds. Never modify another game's worktree/prefix or shared tools.
-- **69 exact owners, 16670 complete compared bytes, 561 resolved fields**.
+- **70 exact owners, 16816 complete compared bytes, 561 resolved fields**.
   Inventory: 2035 rows, including provisional/library entries. No authored-code
   denominator, whole-game build, original TU partition or runtime closure.
 - `config/match-units.toml` contains accepted recipes;
   `config/matches.csv` is the exact ledger; [PROGRESS.md](PROGRESS.md) is generated.
   Existing accepted producer recipes remain unchanged; new task/thread recipes
   have independent cold receipts.
+- Menu input update at `0x40E170` is exact: all 146 bytes including the
+  three-byte internal alignment, with no address fields. Targeted cold replay
+  and four controls pass, as do 22032 full guarded native cases. It updates
+  32 unsigned key counters, held/repeat thresholds eight/26, and saved edge
+  masks in the same object's +0x218 subview. The view has its own narrow
+  header; menu/controller layout changes do not invalidate this recipe.
 - Player reset `0x43ABA0` is now a complete 912-byte primary candidate
   against 940 target bytes; all 19 fields resolve, with 890 raw differences.
   A guarded fixture executes all 940 original bytes and passes 3600 cases
@@ -296,6 +302,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Document contents destruction | Official `--unit destroy-animation-document-contents` replay; `build-animation-document-destroy.py` | `check-animation-document-destroy.py`, `animation-document-destroy-cold-acceptance.log`, `animation-document-destroy-oracle-controls.log` |
 | Ordinary log append | Official `--unit append-log-buffer` replay; `build-log-buffer.py` | `check-log-buffer.py`, `log-buffer-cold-acceptance.log`, `log-buffer-oracle-controls.log` |
 | Document VM marking | Official `--unit mark-animation-document-vms` replay; `build-animation-document-marks.py` | `check-animation-document-marks.py`, `animation-document-marks-cold-acceptance.log`, `animation-document-marks-oracle-controls.log`, `animation-document-marks-runtime-proof.json` |
+| Menu input update | Official `--unit advance-main-menu-input` replay; `build-main-menu-input.py` | `check-main-menu-input.py`, `main-menu-input-cold-acceptance.log`, `main-menu-input-oracle-controls.log`, `main-menu-input-runtime-proof.json` |
 | Player reset | `build-player-reset.py` (`/Ob1`); `relink-player-reset.py` is diagnostic only | `check-player-reset.py`, `player-reset-family-comparison.json`, `player-reset-runtime-proof.json`, `player-reset-layout-cold-acceptance.log`; runtime builder `run-player-reset-runtime.py` |
 | Player lifetime / resource candidates | `build-player-initialize.py`; real-menu `build-main-menu-worker.py` | `check-player-lifecycle.py`, `check-player-lifecycle-eh.py` (default `PlayerInitialize`, or `--build-name MainMenuWorker`); `player-initialize-family-comparison.json`, `player-initialize-family-eh-comparison.json`, `player-resource-data-comparison.json` |
 | Player constructor | Official `--unit construct-player-system` replay; `build-player-construct.py` | `check-player-construct.py`, `check-player-construct-eh.py`, `player-construct-cold-acceptance.log`, `player-construct-oracle-controls.log`, `player-construct-eh-comparison.json` |

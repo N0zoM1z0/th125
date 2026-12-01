@@ -139,3 +139,4 @@ address,span_end,state,evidence
 0x0043ABA0,0x0043AF4B,reviewed,ResetPlayerState complete 940-byte body; all branches/calls/return and internal alignment plus four following INT3 bytes reviewed in read-only Ghidra; no EH/tables
 0x00460C90,0x00460CD1,reviewed,RetireAnimationVm complete 66-byte body; both branches and child loop/return plus fourteen following INT3 bytes reviewed; no EH/tables
 0x0043AF50,0x0043AF6D,reviewed,Previously omitted complete 30-byte predicate; both returns plus two following INT3 bytes reviewed; no source or exact credit
+0x0040E170,0x0040E201,reviewed,AdvanceMainMenuInput complete 146-byte body including three-byte loop alignment; all branches and return plus fourteen following INT3 bytes reviewed in read-only Ghidra and pinned disassembly; no EH/tables

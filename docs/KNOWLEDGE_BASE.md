@@ -935,7 +935,7 @@ clearing it; it also matches in context and receives no separate credit.
 The next gap contains six INT3 bytes, a previously omitted eight-byte flag
 initializer at `0x403470`, then eight INT3 bytes. Its complete AND/RET body is
 recorded separately in inventory/boundaries, with no source or exact credit.
-The inventory now has 2035 rows. Accepted coverage is 69 owners, 16670 bytes
+The inventory now has 2035 rows. Accepted coverage is 70 owners, 16816 bytes
 and 561 resolved fields, including the task/thread family below. VM heap,
 array-owner and collection-release runtime execution remain unverified;
 the bounded 3072 lifecycle, 90 free-slot, 360 registration and 720 removal cases pass.
@@ -1679,3 +1679,26 @@ A structural reference scan finds four other reset call sites at `0x40D9E5`,
 `0x40DB45`, `0x41DAD3`, `0x41DC8B`, besides initialization, and no literal
 absolute pointer occurrences. These are leads for recovering real callers;
 the scan does not prove that no indirect call exists.
+
+
+The menu's real input update `0x40E170..0x40E201` is now independently exact:
+all 146 bytes, including three internal loop-alignment bytes, with no address
+fields, EH actions or jump tables. Cold primary replay and four oracle
+controls pass. Its +0x218 saved state belongs to the same 0x234-byte input
+view rooted at `0x4D8DA0`; treating `0x4D8FB8` as a separate source global
+would break the caller's data aliasing. Counters +0x94 and cached counters
++0x194 each have 32 unsigned words. Held bits start at count eight; repeated
+bits start at 26, then subtract eight. Releasing a key clears its current
+counter and preserves its cached value. Pressed/released masks use the XOR
+of saved current/previous masks. Primary input storage is not changed.
+
+The native fixture passes 22032 complete guarded cases over four alignments,
+all bit positions, differing primary/saved masks, threshold boundaries,
+unsigned wrap and stale cached counters. No imports, game entry point or
+code modifications are involved. The strict compare includes Ghidra's
+three-byte unreachable alignment hole rather than shrinking the owner.
+Reproduce with the explicit `advance-main-menu-input` selector and
+`.analysis/run-main-menu-input-runtime.py`; all evidence uses the
+`main-menu-input-*` prefix. Its isolated header avoids dependencies on the
+larger menu layout. Accepted coverage is now 70 owners and 16816 bytes;
+these local exact units still do not establish whole-product closure.
