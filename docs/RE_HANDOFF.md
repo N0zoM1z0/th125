@@ -15,7 +15,22 @@ See generated
 
 ## Next selected owner
 
-Continue `CompressReplayData @ 0x44ADD0`, a reviewed 795-byte owner with 240
+Continue `SaveBestShotData @ 0x43D550`, the complete 1,440-byte persistence
+owner in `src/BestShotSave.cpp`. The current recipe emits 1,440 bytes but
+fails exhaustive fields: 70 source versus 72 target. No save match unit or
+exact credit. `.analysis/save-best-shot-data-target-unit.json` independently
+binds all 72 target fields; `.analysis/check-best-shot-save.py` retains the
+strict diagnostic against `build/match-linked/BestShotSave`.
+The two missing global loads follow the first metadata write. Target then
+recomputes the current scene index before copying the 64-bit timestamp;
+source still reuses the scene address. Getters/copy variants did not fix it.
+The scene serialization loop now has the target checksum-pointer progression.
+Keep the dynamic cipher probe to prevent constant argument specialization.
+Do not equate equal owner lengths with a match.
+
+## Encoder dependency frontier
+
+`CompressReplayData @ 0x44ADD0` is a reviewed 795-byte owner with 240
 instructions and 27 independently decoded fields. The single source candidate
 is `src/ReplayCompressionEncoder.cpp`, sharing `ReplayCompression.hpp` with the
 now-exact search/tree family. Current complete PDB size is 793, so there is no
@@ -82,22 +97,23 @@ the unrelated interpolation and COFF cohorts need no automatic rebuild.
 `AlignedChecksum.hpp`, and `probes/best-shot-save-context.cpp` retain the real
 save-pipeline candidate and its TH125 views. The five accepted storage owners
 are in `BestShotSave` and `SharedFile` cold contexts. Their final replay log is
-`.analysis/storage-acceptance.log`; `.analysis/storage-oracle-controls.log`
+`.analysis/storage-timestamp-final-acceptance.log`; `.analysis/storage-timestamp-oracle-controls.log`
 records all 36 focused controls. Changing any support source in either recipe
 requires replaying those five explicit units. Earlier compression recipes do
 not include these new storage sources.
 
 The save/capture/edge targets remain 1440/350/809 bytes, with candidates
-1334/351/863 at this checkpoint. No exact credit. The capture target's local
+1440/351/863 at this checkpoint. No exact credit. The capture target's local
 frame is 16 bytes versus source 12; the row-copy body is much closer than its
 entry register/global-load ordering. Its actual large photo-update caller is
 `0x430AD0`, has an eight-byte-aligned frame and keeps the camera live after
 capture. An aligned small caller, `/Zi`, and ordinary fastcall encoder test
 failed to change the remaining gaps. No phantom arguments/padding were used.
 Read the persistence section in `KNOWLEDGE_BASE.md` before further changes.
-The save candidate caches scene/capture references across metric writes;
-recheck those alias-sensitive reloads against the target as a concrete next
-source correction. The target still performs metric reads for negative photo
+Scene metadata now uses a four-byte-aligned 64-bit timestamp, independently
+identified from the native time call. The save candidate still caches the
+current scene address across the first metadata write; recover the native
+alias-sensitive reloads next. The target still performs metric reads for negative photo
 indices before its repair guard. Preserve failure-path leaks/cwd behavior.
 
 ## Exact interpolation context

@@ -741,7 +741,7 @@ relocations = [
 artifact_kind = "linked-pe"
 source = "src/SharedFile.cpp"
 inputs = []
-support_sources = ["src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp", "src/BestShotSave.cpp", "src/ReplayCompressionEncoder.cpp", "src/PhotoPixelRepair.cpp", "src/PhotoPixelReadback.cpp", "src/ByteCipher.cpp", "probes/best-shot-save-context.cpp"]
+support_sources = ["src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp", "src/BestShotSave.cpp", "src/ReplayCompressionEncoder.cpp", "src/PhotoPixelRepair.cpp", "src/PhotoPixelReadback.cpp", "src/ByteCipher.cpp", "probes/byte-cipher-context.cpp", "probes/best-shot-save-context.cpp"]
 output_dir = "build/match-linked/SharedFile"
 profile = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
 entry = "BestShotSaveProbe@36"
@@ -773,7 +773,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/SharedFile.cpp"
 inputs = []
-support_sources = ["src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp", "src/BestShotSave.cpp", "src/ReplayCompressionEncoder.cpp", "src/PhotoPixelRepair.cpp", "src/PhotoPixelReadback.cpp", "src/ByteCipher.cpp", "probes/best-shot-save-context.cpp"]
+support_sources = ["src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp", "src/BestShotSave.cpp", "src/ReplayCompressionEncoder.cpp", "src/PhotoPixelRepair.cpp", "src/PhotoPixelReadback.cpp", "src/ByteCipher.cpp", "probes/byte-cipher-context.cpp", "probes/best-shot-save-context.cpp"]
 output_dir = "build/match-linked/SharedFile"
 profile = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
 entry = "BestShotSaveProbe@36"
@@ -810,7 +810,7 @@ linkages = [
 inputs = []
 profile = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
 entry = "BestShotSaveProbe@36"
-support_sources = ["src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp", "src/BestShotSave.cpp", "src/ReplayCompressionEncoder.cpp", "src/PhotoPixelRepair.cpp", "src/PhotoPixelReadback.cpp", "src/ByteCipher.cpp", "probes/best-shot-save-context.cpp"]
+support_sources = ["src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp", "src/BestShotSave.cpp", "src/ReplayCompressionEncoder.cpp", "src/PhotoPixelRepair.cpp", "src/PhotoPixelReadback.cpp", "src/ByteCipher.cpp", "probes/byte-cipher-context.cpp", "probes/best-shot-save-context.cpp"]
 output_dir = "build/match-linked/SharedFile"
 
 [units.release-best-shot]
@@ -827,7 +827,7 @@ functions = ["ScoreDataView::ReleaseBestShot"]
 inputs = []
 profile = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
 entry = "BestShotSaveProbe@36"
-support_sources = ["src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp", "src/PhotoPixelReadback.cpp", "src/ReplayCompressionEncoder.cpp", "src/PhotoPixelRepair.cpp", "src/SharedFile.cpp", "src/ByteCipher.cpp", "probes/best-shot-save-context.cpp"]
+support_sources = ["src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp", "src/PhotoPixelReadback.cpp", "src/ReplayCompressionEncoder.cpp", "src/PhotoPixelRepair.cpp", "src/SharedFile.cpp", "src/ByteCipher.cpp", "probes/byte-cipher-context.cpp", "probes/best-shot-save-context.cpp"]
 output_dir = "build/match-linked/BestShotSave"
 
 [units.sum-aligned-words]
@@ -842,5 +842,5 @@ linkages = [
 inputs = []
 profile = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
 entry = "BestShotSaveProbe@36"
-support_sources = ["src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp", "src/PhotoPixelReadback.cpp", "src/ReplayCompressionEncoder.cpp", "src/PhotoPixelRepair.cpp", "src/SharedFile.cpp", "src/ByteCipher.cpp", "probes/best-shot-save-context.cpp"]
+support_sources = ["src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp", "src/PhotoPixelReadback.cpp", "src/ReplayCompressionEncoder.cpp", "src/PhotoPixelRepair.cpp", "src/SharedFile.cpp", "src/ByteCipher.cpp", "probes/byte-cipher-context.cpp", "probes/best-shot-save-context.cpp"]
 output_dir = "build/match-linked/BestShotSave"

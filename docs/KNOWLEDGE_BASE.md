@@ -357,8 +357,8 @@ zeros them and clears both bytes at `+0xE4/+0xE5`. Meanings of unused fields
 remain opaque; TH095's names were not promoted into TH125 facts.
 
 `SaveBestShotData @ 0x43D550` has a complete 1,440-byte target and a nonexact
-source candidate. It conditionally reads back captured pixels, copies three
-capture metrics into a scene score, repairs transparent edges, sets half
+source candidate. It conditionally reads back captured pixels, copies
+capture metadata into a scene score, repairs transparent edges, sets half
 width/height fields, computes checksums, and writes the best-shot header,
 comment and compressed pixels. The edge operation is not image resizing.
 Paths distinguish `bs_`/`bs2_`, EX group 12 and SP group 13. It then serializes
@@ -387,3 +387,29 @@ Neither these two helpers nor the save/encoder candidates have exact credit.
 The real save graph, debug-information profile and ordinary fastcall encoder
 declaration all leave the encoder at 793 bytes. A forced-inline tree-delete
 helper also restores only 793; an ordinary inline helper stays out of line.
+
+
+The capture timestamp is now independently identified: `0x431723` calls the
+CRT `_time64 @ 0x46C594` with `camera + 0xA88 + photoIndex*0xEC + 0x1C`.
+The CRT reads GetSystemTimeAsFileTime and writes both low/high result words.
+The paired writes into scene-record `+0x2C/+0x30` therefore preserve a 64-bit
+timestamp, represented with four-byte alignment. The other copied DWORD at
+capture `+0x2C` / scene `+0x3C` remains semantically unresolved.
+
+Repeated indexed access, the complete checksum expression and native scene
+serialization loops now produce a 1,440-byte save candidate. The target has
+72 independently decoded address fields; source has 70 and fails the strict
+exhaustive-field check. Target reloads character/current-scene indices after
+the first metadata write; source still reuses its scene address. Equal owner
+length is not acceptance. Ordinary same-TU and cross-TU scene getters, a
+four-byte memcpy and its intrinsic form did not recover the native reloads.
+The separate getter remained a call; the memcpy form adds a real call under
+`/Oi-`. These are rejected diagnostics, not additional canonical candidates.
+
+Keep `probes/byte-cipher-context.cpp` in the storage recipes: without the
+existing dynamic transform caller, LTCG removes GatherXorBlocks' constant
+key/step/block inputs from the save path. Retaining it restores the native
+six-argument relationship. This does not prove the original caller/TU graph.
+Declaring readback as an ordinary camera member also leaves it at 351 bytes;
+no fictional parameters or stack padding were introduced. The best-shot
+storage/checksum exact owners were cold-replayed again after these changes.
