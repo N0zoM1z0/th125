@@ -270,3 +270,63 @@ The six resource/archive owners add 1,859 compared bytes and 59 resolved
 fields. Their independent primary-source cold contexts and all 48 focused
 positive/negative controls pass. No original source TU partition, complete
 archive object size or whole-game link has been inferred from those results.
+
+## Replay compression tree
+
+Six complete owners now pass: match search at `0x44B340` (416 bytes, 19 fields),
+delete/splice/replace/predecessor at `0x44B4E0` / `0x44B530` / `0x44B580` /
+`0x44B610` (79/80/134/49 bytes, 33 fields together), and reset at `0x44B300`
+(52 bytes, four fields). This adds 810 bytes and 56 bindings. The five linked
+owners pass 40 focused positive/negative controls. All four tree operations
+share one primary-TU cold context; reset also passes its complete normal COFF
+comparison. The declared profiles do not prove the original TU partition.
+
+`ReplayCompression.hpp` records the shared 12-byte parent/left/right node view.
+The node base is `0x4B68F0`; root at `0x4CE8F8` is the right field of sentinel
+node 8192, not independent storage. The shared 8 KiB window is at `0x4CE900`,
+four bytes after the 8193-node view. Reset clears the window with `memset @
+0x475B00`, then walks all node fields with the target's signed address limit.
+It clears the root through its node alias. `ArchiveDecompress.cpp` already
+provides the single window definition; future data definitions must preserve
+the node/root alias, adjacency and shared encoder/decoder state. Separate data
+ownership and a runnable link remain unproved.
+
+Search skips position zero, compares up to 18 wrapped bytes, keeps ties with
+`>=`, and replaces an existing node for a full-length match. Otherwise it
+descends by the signed byte difference and inserts at an empty child link.
+Delete takes the rightmost predecessor in the left subtree when both children
+exist. Splice and replacement preserve writes to node zero's parent; adding
+null-child guards would change native behavior. Delete's final JMP is an
+owned tail transfer to replacement, not an omitted return or shared body.
+
+## Replay encoder frontier
+
+`CompressReplayData @ 0x44ADD0` is a reviewed 795-byte owner with 240
+instructions, two returns and 27 independently decoded external address
+fields. `ReplayCompressionEncoder.cpp` is a single canonical candidate and
+an ordinary supporting caller for the accepted tree/search graph. It is not
+accepted itself: the current complete PDB contribution is 793 bytes and the
+strict oracle rejects its size. Equal-length earlier 795-byte candidates
+also differed in complete byte replay; owner length alone is insufficient.
+
+TH095's `Compress.cpp` supports the LZSS token/data-flow hypothesis: separate
+the saved next-match length from this token's dictionary-copy count, set the
+latter to one for literals, and assign it after writing a match token. No TH095
+VC7.1 profile, backing-name macros or variable-order pragmas were copied.
+Moving input-cursor initialization before reset agrees with target load
+ordering. Shared versus scoped bit iterators and ordinary local declarations
+did not close the current allocation differences. A counted/nonzero countdown
+variant emitted 783 bytes; the branch-specific copy count emits 793. Compiling
+reset as a normal support object instead of LTCG also leaves the encoder at
+793 bytes. Do not repeat those tests without new evidence.
+
+Target callers are `0x43BFC0` (1,727 provisional bytes), with a call at
+`0x43C30C`, and `0x43D550` (1,440 provisional bytes), with calls at `0x43D85D`
+and `0x43D9B2`. Those starts and call sites were checked by decoding from each
+inventory owner. Their Ghidra source hypotheses are private. Recover real
+caller/source relationships or the remaining live-variable differences before
+another source-shape experiment. No encoder bytes have entered the exact ledger.
+The second caller contains `bestshot/bs2_sp_%d.dat` and compresses captured
+pixel bytes plus a later serialized block. This makes it a camera-persistence
+lead as well as an encoder-context lead; the reconstruction's current replay
+name does not imply replay-exclusive use.

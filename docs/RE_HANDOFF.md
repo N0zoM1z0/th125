@@ -5,22 +5,42 @@ the operator; use local scripts/Ghidra and only target-attested IDA if needed.
 TH125 owns its Wine prefix, project and compiler lock. Other games' shared
 immutable tool payloads are read-only references.
 
-The current exact ledger has 28 complete owners, 8,091 compared bytes and 192
+The current exact ledger has 34 complete owners, 8,901 compared bytes and 248
 resolved address fields. The interpolation family, easing dispatch and seven
 ANM decoding/texture/sprite owners plus six resource/archive owners pass real
-VC9 LTCG contexts. See generated
+VC9 LTCG contexts. Six compression search/tree/reset owners have also passed.
+See generated
 `PROGRESS.md`; whole-game reconstruction and authored coverage remain open.
 
 ## Next selected owner
 
-Recover `FindReplayCompressionMatch @ 0x44B340` (416-byte structural lead).
-TH12's `replay-compression-match-search` recipe uses `ReplayCompressionSearch.cpp`,
-tree/tree-operations sources and two ordinary encoder/context files. Its source
-graph is reasonably small and follows the now-recovered archive/byte-transform
-chain. Inspect the complete TH125 owner and tree/window views, copy only the
-necessary declarations, compile early and bind every field independently.
-TH12's manifest supplies context hypotheses, never target addresses or credit.
-Keep one meaningful owner through complete comparison.
+Continue `CompressReplayData @ 0x44ADD0`, a reviewed 795-byte owner with 240
+instructions and 27 independently decoded fields. The single source candidate
+is `src/ReplayCompressionEncoder.cpp`, sharing `ReplayCompression.hpp` with the
+now-exact search/tree family. Current complete PDB size is 793, so there is no
+encoder match unit or exact credit. Keep the whole 795-byte target boundary.
+
+Private current candidate artifacts are in `build/match-linked/ReplayCompressionEncoder`.
+`.analysis/compress-replay-data-target-unit.json` has the independently derived
+target field positions/bindings; the `*-current-unit.json` diagnostic describes
+candidate positions, which may differ and cannot substitute for target fields.
+`.analysis/compare-replay-encoder-instructions.py` displays instruction-shape
+differences for diagnosis only. No masked score is an acceptance result.
+
+Target loads the input cursor before reset, keeps match length in ESI across
+the outer loop, and spills the output base. Current code instead retains the
+output base and uses different live slots/registers. TH095 confirms distinct
+next-match and current-token copy counts; its backing-name/var-order tricks
+and VC7.1 profile were not copied. The current ordinary branch-specific copy
+count emits 793 bytes. Nonzero countdown and normal-versus-LTCG reset support
+were tried without a match; see `KNOWLEDGE_BASE.md` before repeating them.
+
+Real callers are `0x43BFC0` (1,727 provisional bytes; call `0x43C30C`) and
+`0x43D550` (1,440; calls `0x43D85D` / `0x43D9B2`). The latter contains best-shot
+serialization and is a useful camera-persistence lead. Their target-attested
+Ghidra hypotheses are `.analysis/replay-encoder-game-callers.c`; caller scanning
+and instruction decoding are in `replay-encoder-callers-scan.json`. Recover real
+source relationships or a concrete remaining data-flow difference next.
 
 Resource loading now passes its complete 466-byte primary owner; the ANM-only
 259-byte specialized emission was never accepted. Archived-file reading,
@@ -28,6 +48,15 @@ Resource loading now passes its complete 466-byte primary owner; the ANM-only
 pass independent cold comparisons. The code binds an 8 KiB window at `0x4CE900`
 and cipher rules at `0x4AD210`; separate data ownership and runtime extraction
 remain open. The exact sources and recipes are already retained locally.
+
+Compression family acceptance uses `ReplayCompressionMatchSearch` and one
+`ReplayCompressionTreeOps` linked context, plus the normal 52-byte reset COFF
+owner. The node/root alias is important: `0x4CE8F8` equals node 8192's right
+field in the view at `0x4B68F0`. The existing decoder owns the sole source
+window definition at the observed `0x4CE900` binding. Independent data placement
+and product runtime closure remain open. Changing the shared compression header
+or encoder support requires selecting these six affected units, plus any other
+recipe that actually includes the changed input; do not rebuild unrelated cohorts.
 
 The transparent-pixel frontier is documented in `KNOWLEDGE_BASE.md`. Its
 complete extent is now correctly 1,866 bytes, including both sparse-switch
@@ -74,8 +103,10 @@ python3 scripts/replay-exact-units.py --unit step-stage-vector-tween --unit step
 python3 scripts/replay-exact-units.py --unit evaluate-stage-easing
 python3 scripts/replay-exact-units.py --unit decode-animation-chunk --unit advance-animation-document --unit store-animation-sprite --unit create-animation-file-texture --unit create-animation-embedded-texture --unit create-animation-empty-texture --unit create-animation-render-target
 python3 scripts/replay-exact-units.py --unit load-resource-file --unit read-archived-file --unit decompress-archive-data --unit scatter-xor-blocks --unit gather-xor-blocks --unit find-archive-entry
+python3 scripts/replay-exact-units.py --unit replay-compression-match-search --unit replay-compression-delete-private --unit replay-compression-splice-private --unit replay-compression-replace-private --unit replay-compression-predecessor --unit replay-compression-tree-reset
 python3 scripts/test-linked-oracle.py --unit step-stage-vector-tween --unit step-stage-fog-tween --unit evaluate-stage-easing
-python3 scripts/ghidra.py decompile .analysis/replay-compression-search-target.c 0x0044B340
+python3 scripts/test-linked-oracle.py --unit replay-compression-match-search --unit replay-compression-delete-private --unit replay-compression-splice-private --unit replay-compression-replace-private --unit replay-compression-predecessor
+python3 scripts/ghidra.py decompile .analysis/replay-compression-encoder-target.c 0x0044ADD0
 ```
 
 LTCG outputs are non-runnable diagnostic link contexts with unresolved-symbol
@@ -91,6 +122,10 @@ The next six owners' logs are `resource-file-acceptance.log`,
 focused controls passed. Their graph-local recipes use `ResourceFile`,
 `ReadArchivedFile`, `ArchiveDecompress`, `ByteCipher` and `ArchiveLookup`
 under `build/match-linked/`.
+The compression family's current source/header/caller graph was cold-replayed
+in `.analysis/replay-compression-final-acceptance.log`; all six owners pass.
+Its five linked owners pass 40 focused positive/negative controls. The encoder
+candidate remains outside both the manifest and exact ledger.
 Focused linked controls pass on the new external-field owners and fieldless
 sprite; the harness now skips inapplicable field mutations for fieldless
 owners. Original target

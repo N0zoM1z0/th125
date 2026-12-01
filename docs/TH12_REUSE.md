@@ -67,8 +67,12 @@ audio. Resource loading, archived-file reading, decompression, both block-XOR
 directions and archive lookup have subsequently passed six independent
 primary-source comparisons, adding 1,859 bytes with 59 bound address fields.
 
-Animation decoding, archive decompression, resource loading and byte-cipher
-helpers provide further engine reuse leads.
-Most of these use LTCG and need their caller contexts. Small STL instances
+Compression search, four tree operations and reset now add another 810 exact
+bytes and 56 bound fields in six complete owners. The actual 795-byte encoder
+remains an unaccepted candidate; the retained source emits 793 bytes. TH095
+helps identify token and dictionary-copy variable roles, while TH125 target
+instructions decide acceptance. Its best-shot serialization caller is also
+a camera-persistence lead. Most remaining shared owners use LTCG and need
+their caller contexts. Small STL instances
 in the scan must be classified as library/compiler code rather than counted
 as authored work.

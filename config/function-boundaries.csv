@@ -28,3 +28,10 @@ address,span_end,state,evidence
 0x00462E10,0x00462F2B,reviewed,scatter-xor-blocks complete target body; all instructions and returns
 0x00462F30,0x0046304B,reviewed,gather-xor-blocks complete target body; all instructions and returns
 0x0044A300,0x0044A334,reviewed,find-archive-entry complete target body; all instructions and returns
+0x0044B340,0x0044B4DF,reviewed,replay-compression-match-search complete target body; all instructions and returns
+0x0044B4E0,0x0044B52E,reviewed,replay-compression-delete-private complete target body; all instructions and returns
+0x0044B530,0x0044B57F,reviewed,replay-compression-splice-private complete target body; all instructions and returns
+0x0044B580,0x0044B605,reviewed,replay-compression-replace-private complete target body; all instructions and returns
+0x0044B610,0x0044B640,reviewed,replay-compression-predecessor complete target body; all instructions and returns
+0x0044B300,0x0044B333,reviewed,replay-compression-tree-reset complete target body; all instructions and returns
+0x0044ADD0,0x0044B0EA,reviewed,compress-replay-data complete 240 instructions; both returns and all token loops

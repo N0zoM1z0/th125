@@ -634,14 +634,14 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0044AB10,203,0x0044ABDA,FUN_0044ab10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0044AC10,218,0x0044ACE9,FUN_0044ac10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0044ACF0,202,0x0044ADB9,FUN_0044acf0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0044ADD0,795,0x0044B0EA,FUN_0044add0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0044ADD0,795,0x0044B0EA,FUN_0044add0,CompressReplayData,replay-compression,candidate,0.00,,,false,src/ReplayCompressionEncoder.cpp,Complete 795-byte target owner; 240 instructions; 27 independently decoded external fields,,Source and caller graph remain nonexact; no exact credit
 0x0044B0F0,472,0x0044B2C7,FUN_0044b0f0,DecompressArchiveData,archive,exact,100.00,,,false,src/ArchiveDecompress.cpp,Cold complete PE/MAP/PDB owner; 4 bound fields; replay-exact-units.py --unit decompress-archive-data,,Reviewed complete target instructions and all returns
-0x0044B300,52,0x0044B333,FUN_0044b300,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0044B340,416,0x0044B4DF,FUN_0044b340,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0044B4E0,79,0x0044B52E,FUN_0044b4e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0044B530,80,0x0044B57F,FUN_0044b530,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0044B580,134,0x0044B605,FUN_0044b580,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0044B610,49,0x0044B640,FUN_0044b610,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0044B300,52,0x0044B333,FUN_0044b300,ResetReplayCompressionTree,replay-compression,exact,100.00,,,false,src/ReplayCompressionTree.cpp,Cold complete COFF owner; 4 bound fields; replay-exact-units.py --unit replay-compression-tree-reset,,Reviewed complete target instructions and all returns/tail transfers
+0x0044B340,416,0x0044B4DF,FUN_0044b340,FindReplayCompressionMatch,replay-compression,exact,100.00,,,false,src/ReplayCompressionSearch.cpp,Cold complete PE/MAP/PDB owner; 19 bound fields; replay-exact-units.py --unit replay-compression-match-search,,Reviewed complete target instructions and all returns
+0x0044B4E0,79,0x0044B52E,FUN_0044b4e0,DeleteReplayCompressionNode,replay-compression,exact,100.00,,,false,src/ReplayCompressionTreeOps.cpp,Cold complete PE/MAP/PDB owner; 7 bound fields; replay-exact-units.py --unit replay-compression-delete-private,,Reviewed complete target instructions and all returns/tail transfers
+0x0044B530,80,0x0044B57F,FUN_0044b530,SpliceReplayCompressionNode,replay-compression,exact,100.00,,,false,src/ReplayCompressionTreeOps.cpp,Cold complete PE/MAP/PDB owner; 8 bound fields; replay-exact-units.py --unit replay-compression-splice-private,,Reviewed complete target instructions and all returns/tail transfers
+0x0044B580,134,0x0044B605,FUN_0044b580,ReplaceReplayCompressionNode,replay-compression,exact,100.00,,,false,src/ReplayCompressionTreeOps.cpp,Cold complete PE/MAP/PDB owner; 15 bound fields; replay-exact-units.py --unit replay-compression-replace-private,,Reviewed complete target instructions and all returns/tail transfers
+0x0044B610,49,0x0044B640,FUN_0044b610,FindReplayCompressionPredecessor,replay-compression,exact,100.00,,,false,src/ReplayCompressionTreeOps.cpp,Cold complete PE/MAP/PDB owner; 3 bound fields; replay-exact-units.py --unit replay-compression-predecessor,,Reviewed complete target instructions and all returns/tail transfers
 0x0044B650,5,0x0044B654,FUN_0044b650,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0044B680,69,0x0044B6C4,FUN_0044b680,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0044B6D0,49,0x0044B700,FUN_0044b6d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

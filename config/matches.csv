@@ -27,3 +27,9 @@ read-archived-file,0x0044A190,300,src/Archive.cpp,exact
 scatter-xor-blocks,0x00462E10,284,src/ByteCipher.cpp,exact
 gather-xor-blocks,0x00462F30,284,src/ByteCipher.cpp,exact
 find-archive-entry,0x0044A300,53,src/ArchiveLookup.cpp,exact
+replay-compression-match-search,0x0044B340,416,src/ReplayCompressionSearch.cpp,exact
+replay-compression-delete-private,0x0044B4E0,79,src/ReplayCompressionTreeOps.cpp,exact
+replay-compression-splice-private,0x0044B530,80,src/ReplayCompressionTreeOps.cpp,exact
+replay-compression-replace-private,0x0044B580,134,src/ReplayCompressionTreeOps.cpp,exact
+replay-compression-predecessor,0x0044B610,49,src/ReplayCompressionTreeOps.cpp,exact
+replay-compression-tree-reset,0x0044B300,52,src/ReplayCompressionTree.cpp,exact
