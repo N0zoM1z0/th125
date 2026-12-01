@@ -1383,4 +1383,49 @@ Read-only Ghidra reviews nine bodies totaling 332 bytes. Inventory gains the
 missing suspended start, resume, exit-request helper and two actual thread-entry
 wrappers at `0x40D840/0x43F7E0`; tiny helpers/wrappers remain uncredited.
 The entry wrappers call workers at `0x40D850` (109 bytes) and `0x43F7F0`
-(277 bytes). Those complete worker implementations are the next source frontier.
+(277 bytes). The latter is now authored below; the former remains open.
+
+## Menu loading worker candidate
+
+`MenuLoadWorker.cpp` authors the actual 277-byte worker at `0x43F7F0` and its
+eight-byte no-argument entry at `0x43F7E0`. The physical menu view is 0x2E4
+bytes, with filename table +0x34, selection +0x114, cursor/count +0x1EC/+0x1F4,
+parser +0x2D8, released resource +0x2DC and loaded buffer +0x2E0. It formats
+the selected filename, releases the previous object through slot +0x14, clears
+the old buffer, loads the new file and allocates a 0x1098-byte parser view.
+The observed parser table is `SptResourceInf::vftable @ 0x49EA78`; only its
+address/leading dispatch slot are bound, with no table-data or parser-method
+implementation credit.
+
+The parser construction sequence assigns that table and two trailing words,
+then clears the entire 0x1098 bytes. The worker subsequently loads its dispatch
+pointer from the cleared first word. This suspicious native sequence is
+preserved, not repaired; do not claim successful runtime behavior or replace
+the indirect call without stronger evidence. After the call, it stores parser
+count, initializes the cursor to zero (or count minus one for negative count)
+and sets state one. The source uses the two real arguments observed at each
+`__thiscall` dispatch, without dummy ABI inputs or synthetic virtual slots.
+
+The complete primary candidate is 275 bytes with all ten fields resolved;
+65 bytes differ. The target reserves 0x108 stack bytes versus 0x104, schedules
+the table store between argument pushes, and copies the final count through
+ECX before EAX. No frame padding or forced-register workaround was introduced.
+The first 247-byte spelling had an out-of-line constructor under the established
+resource `/Ob1` profile; the ordinary in-class constructor reproduces the
+observed inline allocation path. The eight-byte wrapper matches in context
+and receives no separate exact credit. Both remain outside the exact ledger.
+
+Reproduce with `.analysis/build-menu-load-worker.py` and
+`.analysis/check-menu-load-worker.py`; full fields/results are
+`.analysis/menu-load-worker-units.json` and `.analysis/menu-load-worker-comparison.json`.
+Target/candidate assembly and read-only decompile use the same prefix. No
+existing accepted producer input changed, so no unrelated cold replay is needed.
+
+The cursor is part of the larger counter used by actual callers at
+`0x40D850/0x43F9A0`, which call move at `0x463DB0`. That 121-byte body uses
+count +8, wrap +0xD0, a skipped-index list at +0x90 and skipped count +0xD4.
+Save/restore at `0x463D40/0x463D80` expose two sixteen-entry history arrays at
++0x0C/+0x4C and history depth +0x8C. Retained assembly is
+`.analysis/owner-context-00463db0.asm`; these are provisional source/layout
+leads, with no new inventory or exact credit. Follow this actual counter
+relationship when improving the worker; do not repeat local-order matrices.

@@ -27,6 +27,11 @@ below; new candidates have no exact credit.
   Field +0x18 is the procedure, not the parameter. Stop/heap/task fixtures were
   rebuilt for the corrected physical view. Resume and deleting helpers gain
   no separate exact credit.
+- The actual menu loading worker at `0x43F7F0` is now authored: complete target
+  277 bytes versus a 275-byte primary candidate, all ten fields resolved and
+  65 byte differences. Its eight-byte entry wrapper matches without extra
+  credit. Constructor/counter scheduling and stack size remain open; runtime
+  execution is unverified.
 - Task creation at `0x461B90` (82 bytes, one field)
   and thread stop at `0x4640F0` (101 bytes, three fields). Only these two units
   needed cold replay; all 16 controls pass. Thread stop also passes 72 guarded
@@ -172,6 +177,7 @@ fresh full owners and all fields before making any acceptance claim.
 | Task removal | `0x461C40` | 125 / 125 | Sole delete field resolved; ECX/EDX encoding differs in 19 bytes; 1008 bounded native cases |
 | Task list clear / locked removal / shutdown | `0x461AF0/0x461BF0/0x461B60` | 106/76/43 / 104/76/43 | All fields resolved; 40/2/4 byte differences in current support context; bounded native evidence |
 | Task creation/registration wrappers | `0x461CE0/0x461D00/0x461D20/0x461D40` | 31 each / 82/82/90/90 | Current compiler inlines the factory; no exact credit |
+| Menu loading worker | `0x43F7F0` | 277 / 275 | All ten fields resolved; 65 differing bytes; frame 0x108 versus 0x104 and constructor/counter scheduling |
 | Active/secondary VM updates | `0x4601E0/0x4602D0` | 228/244 / 223/247 | All 12/11 fields resolved; dynamic stack alignment and call scheduling differ |
 
 Text, preview and older photo/worker sizes are retained diagnostic observations;
@@ -228,6 +234,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Task creation / thread stop / cleanup family | Official two-unit replay; `build-callback-task-lifetime.py`, `build-runtime-thread-stop.py` | `check-callback-task-lifetime.py`, `check-runtime-thread-stop.py`, `callback-task-lifetime-cold-acceptance.log`, `callback-task-lifetime-oracle-controls.log`, `callback-task-lifetime-runtime-proof.json`, `runtime-thread-stop-runtime-proof.json` |
 | Task owned-heap paths | `run-callback-task-heap-runtime.py` | `callback-task-heap-runtime-proof.json`; 4320 cases; read-only original code and CRT heap-mode-one success paths with guarded allocation adapters |
 | Worker / immediate / suspended thread start | Official five-unit replay; `build-runtime-thread-start.py`, `build-runtime-thread-create.py` | `check-runtime-thread-start.py`, `check-runtime-thread-create.py`, `runtime-thread-start-cold-acceptance.log`, `runtime-thread-start-oracle-controls.log`, `runtime-thread-start-runtime-proof.json` |
+| Menu loading worker candidate | `build-menu-load-worker.py` | `check-menu-load-worker.py`, `menu-load-worker-comparison.json`, `menu-load-worker.c`, `menu-load-worker-target.asm`, `menu-load-worker-candidate.asm` |
 
 `decompile-scene-asset-worker.py` and `decompile-centered-text.py` recover the
 omitted functions in memory without saving analyzer changes. Target decompiles,

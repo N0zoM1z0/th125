@@ -1,4 +1,5 @@
 address,span_end,state,evidence
+0x0043F7F0,0x0043F904,reviewed,LoadMenuWorker complete 277-byte target body; all instructions and local branches/sole return plus following eleven INT3 bytes reviewed in read-only Ghidra
 0x00461870,0x004619CF,reviewed,DispatchTickTasks complete 313-byte body plus three alignment bytes and nine local switch pointers; all branches and returns reviewed
 0x004619D0,0x00461AE7,reviewed,DispatchDrawTasks complete 256-byte body plus six local switch pointers; eight following INT3 bytes reviewed
 0x00461C40,0x00461CBC,reviewed,RemoveTask complete 125-byte body; both returns and sole delete call plus three INT3 bytes before omitted helper reviewed

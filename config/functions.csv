@@ -561,8 +561,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0043F330,220,0x0043F40B,FUN_0043f330,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043F450,83,0x0043F4A2,FUN_0043f450,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043F5F0,439,0x0043F7A6,FUN_0043f5f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0043F7E0,8,0x0043F7E7,manual_0043f7e0,ThreadEntry_0043f7e0,runtime-thread,unclassified,0.00,,,false,,Complete target instructions and all returns plus following gap recovered in read-only Ghidra,,Nominal class/callback ABI remains provisional; no source owner or exact credit
-0x0043F7F0,277,0x0043F904,FUN_0043f7f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0043F7E0,8,0x0043F7E7,manual_0043f7e0,MenuLoadThreadEntry,menu-load,candidate,0.00,,,false,src/MenuLoadWorker.cpp,Complete primary body and sole call field match in menu worker context,,Thin no-argument entry wrapper; no separate exact credit
+0x0043F7F0,277,0x0043F904,FUN_0043f7f0,LoadMenuWorker,menu-load,candidate,0.00,,,false,src/MenuLoadWorker.cpp,Complete target body and all returns/branches plus following INT3 gap recovered in read-only Ghidra,,275-byte complete primary candidate; ten fields resolved; 65 differing bytes; frame and constructor/counter scheduling remain; runtime unverified
 0x0043F9A0,934,0x0043FD45,FUN_0043f9a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043FD50,549,0x0043FF74,FUN_0043fd50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043FF90,10,0x0043FF99,FUN_0043ff90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
