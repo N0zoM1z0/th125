@@ -1,13 +1,8 @@
 #include "SceneMessage.hpp"
 #include "CallbackTaskCreation.hpp"
 #include "SceneMessageCallbacks.hpp"
+#include "SceneMessageRendering.hpp"
 #include <string.h>
-
-int __fastcall DrawSceneMessageBase(void *message);
-int __fastcall DrawSceneMessage2(void *message);
-int __fastcall DrawSceneMessage4(void *message);
-int __fastcall DrawSceneMessage6(void *message);
-int __fastcall DrawSceneMessage7(void *message);
 
 void __stdcall InitializeSceneMessage(SceneMessageView *message, int kind,
     int duration, int value0, int value1, int drawPriority)

@@ -12,7 +12,7 @@ below; new candidates have no exact credit.
 - VC9 RTM 15.00.21022.08; immutable tool payloads are shared through symlinks.
   Wine prefix, compiler lock and Ghidra state belong to TH125. Use CPU 5 for
   native builds. Never modify another game's worktree/prefix or shared tools.
-- **77 exact owners, 17964 complete compared bytes, 600 resolved fields**.
+- **79 exact owners, 18676 complete compared bytes, 622 resolved fields**.
   Inventory: 2044 rows, including provisional/library entries. No authored-code
   denominator, whole-game build, original TU partition or runtime closure.
 - `config/match-units.toml` contains accepted recipes;
@@ -38,6 +38,18 @@ below; new candidates have no exact credit.
   and depth wrap. Original CRT normal free paths execute against guarded
   nonpoisoning fixture storage; actual heap ownership/rendering remain open.
   Genuine lifetime support is included in all five accepted tick/RNG selectors.
+- Rectangle rendering `0x450CB0` and animation batch submission `0x458ED0`
+  are independently exact primary owners: all 499/213 bytes and 14/eight
+  fields. Their real callbacks/initializer and independent batch-object input
+  are in the producer context. Both new units plus the five affected tick/RNG
+  selectors pass cold replay and 56 oracle controls. All five draw callbacks
+  are authored: base 132/132 with seven stack-layout differences; the other
+  74/81/64/74-byte owners each retain two stack-allocation differences.
+  The 17640-case native fixture compares complete D3D call/vertex traces,
+  six committed manager pages with inaccessible holes, runtime/viewport,
+  message and buffers; initial distinct manager, device/manager/data changes
+  during COM calls, draw counter wrap and ignored HRESULT errors are covered.
+  Actual GPU execution and unknown manager storage remain excluded.
 - Photo save/readback now share GameState character +0x34 and scene index
   +0x54 with player initialization; the two independent scalar declarations
   are removed. Nine affected exact selectors pass cold replay and 56 controls.
@@ -51,7 +63,8 @@ below; new candidates have no exact credit.
   insertion and replay timer writes; callback identities are canonicalized,
   and this factory fixture does not execute callbacks. All six actual tick
   bodies and genuine destruction are linked and separately tested. No
-  initializer/factory exact credit; remaining draw bodies are declarations only.
+  initializer/factory exact credit; all five draw bodies are now authored
+  and separately tested above.
 - Stage animation initialization `0x406190` is exact: all 246 bytes,
   including four internal alignment bytes, and three fields. Only this new
   unit needed cold replay; eight controls and 1440 guarded native cases pass.
@@ -378,6 +391,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Ordinary log append | Official `--unit append-log-buffer` replay; `build-log-buffer.py` | `check-log-buffer.py`, `log-buffer-cold-acceptance.log`, `log-buffer-oracle-controls.log` |
 | Document VM marking | Official `--unit mark-animation-document-vms` replay; `build-animation-document-marks.py` | `check-animation-document-marks.py`, `animation-document-marks-cold-acceptance.log`, `animation-document-marks-oracle-controls.log`, `animation-document-marks-runtime-proof.json` |
 | Shared photo selection | Nine affected exact selectors; `run-photo-state-alias-runtime.py` | `photo-state-alias-cold-acceptance.log`, `photo-state-alias-oracle-controls.log`, `photo-state-alias-runtime-proof.json`, `photo-state-candidates-comparison.json`, `photo-state-data-comparison.json` |
+| Message rectangle / batch | Official two-unit plus five affected-unit replay; `build-scene-message-render-context.py`, `run-scene-message-render-runtime.py` | `scene-message-render-cold-acceptance.log`, `scene-message-render-oracle-controls.log`, `scene-message-render-cold-family-comparison.json`, `animation-batch-primary-comparison.json`, `scene-message-render-runtime-proof.json`; read-only recovery `decompile-scene-message-render.py` |
 | Message lifetime / dispatch | `build-scene-message-lifetime.py`, `run-scene-message-lifetime-runtime.py` | `scene-message-lifetime-comparison.json`, `scene-message-lifetime-runtime-proof.json`; full six-tick primary diagnostic `scene-message-six-ticks-comparison.json`; affected exact replay `scene-message-lifetime-affected-cold.log` |
 | Message ticks / random | Five related-unit cold replay; `build-scene-message-tick.py`, `run-scene-message-tick-runtime.py` | `check-scene-message-tick.py`, `scene-message-tick-cold-acceptance.log`, `scene-message-tick-oracle-controls.log`, `scene-message-tick-runtime-proof.json`, `random-32-primary-comparison.json`, `scene-message-linear-shake-cold-comparison.json`, `scene-message-linear-shake-oracle-controls.log`, `scene-message-pulse-cold-acceptance.log`, `scene-message-pulse-oracle-controls.log`; random recovery `decompile-message-random.py` |
 | Message / replay startup | `build-scene-message.py`, `run-scene-message-runtime.py` | `check-scene-message.py`, `scene-message-comparison.json`, `scene-message-in-scene-comparison.json`, `scene-message-runtime-proof.json`; read-only recovery `decompile-scene-startup.py`, `decompile-scene-message-callbacks.py` |

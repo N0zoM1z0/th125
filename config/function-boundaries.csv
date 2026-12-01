@@ -166,3 +166,8 @@ address,span_end,state,evidence
 0x00451460,0x00451568,reviewed,TickSceneMessage1 complete 265-byte owner; all local branches and returns plus seven following INT3 bytes reviewed; no EH/tables
 0x004516E0,0x004516FA,reviewed,RemoveSceneMessage complete 27-byte null-safe delete callback; five following INT3 bytes reviewed; no EH/tables; no exact credit
 0x00451C60,0x00451D05,reviewed,SceneMessage destructor complete 166-byte owner; all local branches and sole return plus ten following INT3 bytes reviewed; no EH/tables
+0x00450CB0,0x00450EA2,reviewed,DrawSceneMessageRectangle complete 499-byte owner; all local branches and returns plus 13 following INT3 bytes reviewed; no EH/tables
+0x00458ED0,0x00458FA4,reviewed,AnimationDrawBatchView::Flush complete 213-byte owner; all local branches and returns plus 11 following INT3 bytes reviewed; no EH/tables
+0x004510D0,0x00451153,reviewed,DrawSceneMessageBase complete 132-byte owner; all local branches and returns plus 12 following INT3 bytes reviewed; no EH/tables
+0x004511F0,0x00451239,reviewed,DrawSceneMessage2 complete 74-byte owner; all local branches and returns plus 6 following INT3 bytes reviewed; no EH/tables
+0x004512C0,0x004512FF,reviewed,DrawSceneMessage6 complete 64-byte owner; all local branches and returns plus 0 following INT3 bytes reviewed; no EH/tables

@@ -2037,3 +2037,44 @@ repeat reset and x87 control-word preservation at three precisions. The 2160
 lifetime/dispatch cases pass again. Exact coverage is 77 owners, 17964 bytes
 and 600 fields; whole-product closure remains open. Evidence uses
 `scene-message-pulse-*` and the refreshed `scene-message-tick-runtime-proof.json`.
+
+
+The full rectangle renderer `0x450CB0..0x450EA2` and batch submission
+`0x458ED0..0x458FA4` now independently match as cold primary owners: 499/213
+bytes, fourteen/eight resolved fields. The first minimal call graph had
+incorrectly specialized Flush's real object input to g_AnimationManager.
+Retaining that independent object input and the real initializer's escaping
+TaskCallback addresses reproduces both complete owners naturally. Interfaces
+retain real rectangle/color/object inputs; no register assignments are forced.
+The same animation-manager root at 0x4D0CB4 is used, with a narrow physical
+view covering cache bytes +0x4BD648..4F, pending quads +0x4BD6A8 and batch
+base/begin pointers +0x83D6AC/B0. No duplicate manager state is introduced.
+
+Flush tests the captured object's pending count but uses the reloaded global
+manager for the stage-mode cache. It submits triangle lists with 28-byte
+vertices, increments captured-object drawCalls at +0xAC, reloads batchBase
+after the device call and clears pending quads. Rectangle construction occurs
+after flushing, uses a four-vertex XYZRHW/diffuse strip with 20-byte vertices,
+selects diffuse color/alpha, sets inverse-source-alpha destination blending,
+and invalidates the reloaded manager's cache before restoring texture-stage
+operations. Device pointers reload between COM calls. The base draw callback
+flushes before viewport setup, preserves viewport MinZ/MaxZ and reads message
+color after SetViewport. Other callbacks use the observed inset bounds;
+pulse masks value1's high color byte, while other draws OR value0 unmasked.
+All five are complete candidates: base 132 bytes/seven differences, the other
+74/81/64/74-byte owners each have two stack-allocation differences. None is
+credited. The separate 517-byte per-corner-color renderer at 0x450EC0 remains
+unimplemented; the intervening three-byte identity entry at 0x450EB0 remains
+unclassified and receives no credit.
+
+Seven related units pass cold replay and 56 positive/negative controls.
+The 17640-case native render fixture captures full D3D state/viewport/vertex
+traces, six complete committed manager pages with inaccessible holes,
+guarded message/rectangles/buffers and full runtime/device state. Cases cover
+an initial global manager distinct from Flush's object, empty/pending batches,
+cache modes, colors, callback-driven manager/device/data replacement, counter
+wrap and ignored HRESULT failures. Only fixture-owned constants, globals and
+COM data are bound; original code/image is read-only. Actual GPU output,
+unseen manager storage and whole-game closure remain open. Exact coverage is
+79 owners, 18676 bytes and 622 fields. Reproduce with `scene-message-render-*`
+and `animation-batch-primary-*` evidence; generated progress is updated.
