@@ -16,6 +16,13 @@ struct CreatedAnimationLinkView
     CreatedAnimationVmView *vm;
     CreatedAnimationLinkView *next, *previous;
 
+    __forceinline void Reset(CreatedAnimationVmView *owner)
+    {
+        next = 0;
+        previous = 0;
+        vm = owner;
+    }
+
     __forceinline void InsertAfter(CreatedAnimationLinkView *node)
     {
         if (next)

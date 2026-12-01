@@ -809,11 +809,9 @@ unit-valued float fields, an identity matrix at +0x304, the +0x3C4 sentinel,
 low flags word, script timer, ten duration fields and both embedded nodes.
 Opaque regions remain opaque; the duration names and other unreviewed field
 meanings remain provisional. The candidate is also 342 bytes with its one
-memset field resolved, but differs at 45 positions. Grouping timer/tween clears
-as ordinary inlined operations recovered the target's middle store schedule;
-the first restores and final node/flag scheduling remain different. Its source is a support
-TU in this diagnostic graph, so acceptance additionally needs an independent
-primary-TU cold context.
+memset field resolved. Ordinary inlined node `Reset` operations, alongside
+the timer/tween clears, recover the complete target store schedule: all 342
+bytes now agree. Independent primary-TU cold acceptance is described below.
 
 The isolated VC9 runtime fixture passed 3072 complete guarded-buffer comparisons
 against the unchanged original reset and constructor, 1536 cases each, using
@@ -836,20 +834,19 @@ occupancy bytes and signed cursor are at +0x4BC0BC/+0x4BD0BC. A free first
 slot is marked without reset. Otherwise it advances modulo 4096 and either
 resets/marks the second slot or constructs a heap VM and resets it. The final
 cursor advance occurs on every path. The heap-null path still calls reset
-with null, matching the unchecked original. The cold candidate is 191 bytes
+with null, matching the unchecked original. The current mixed-context candidate is 185 bytes
 with five resolved fields versus target six: it merges the two heap reset
 calls and differs in branch/prologue scheduling. All 200 bytes, local branches
 and following INT3 gap were reviewed. Pool/heap runtime behavior is not tested.
 
-## Exact VM constructor
+## Exact VM constructor and reset
 
 `AnimationVmConstruct.cpp` matches all 110 bytes at `0x403240` under normal
 VC9 COFF `/TP /O2 /Ob1 /Gy /MT /Isrc /EHsc`. The sole relocation at +89
 resolves to the original memset at `0x475B00`. An official cold
 `--unit construct-animation-vm` replay and nine focused positive/negative
 controls pass, including wrong call destination, missing/misbound relocation,
-wrong extent/entry and wrong target identity. Total accepted coverage is now
-46 owners, 10492 bytes and 338 fields.
+wrong extent/entry and wrong target identity.
 
 The constructor first clears bit zero of twelve timer flag words, then zeroes
 all 0x4BC bytes and sets sprite index +0x3EC to -1. These pre-memset member
@@ -857,8 +854,30 @@ actions are retained through ordinary timer constructors, including ten
 opaque tween payloads and the event timer at +0x3D0. No credit is assigned to
 the small generated helper constructors. Payload meanings and the nominal VM
 class remain open. The normal COFF owner does not establish the original TU
-partition: the creation graph's `/GL` variant is 106 bytes and uses a private
+partition: the earlier all-`/GL` variant was 106 bytes and used a private
 ESI input, whereas the target constructor takes ordinary ECX and preserves ESI.
+The canonical creation/reset graphs now compile this support TU as normal
+COFF and reproduce its complete 110-byte owner too.
+
+`ResetCreatedAnimationVm @ 0x402F50` passes an independent primary-TU cold
+`--unit reset-animation-vm` replay: 342 bytes, one resolved memset field at
++45, and eight focused linked oracle controls. The constructor was also
+replayed after the shared view changed. The runtime fixture was rebuilt
+and all 3072 lifecycle cases pass against current source. Accepted coverage
+is now 47 owners, 10834 bytes and 339 fields. The source/provenance rows for
+this family now distinguish the two accepted owners from eight candidates.
+
+The linked recipe uses the normal constructor and a pool TU without `/EHsc`.
+Keeping `/EHsc` for the pool with an external normal constructor generated a
+251-byte candidate with an EH registration and heap-construction cleanup,
+absent from the reviewed 200-byte native pool. This is a sufficient compiler
+context, not proof of original exception settings or TU partition. All support
+owners still receive only their own independently established credit.
+
+Reset acceptance and controls are `.analysis/animation-vm-reset-cold-acceptance.log`,
+`.analysis/exact/reset-animation-vm.json` and
+`.analysis/animation-vm-reset-oracle-controls.log`. Use the official targeted
+replay and `scripts/test-linked-oracle.py --unit reset-animation-vm` to reproduce.
 
 Acceptance and controls are retained in
 `.analysis/animation-vm-constructor-cold-acceptance.log`,
@@ -872,9 +891,10 @@ Reproduce with `.analysis/build-animation-creation.py` and
 are `.analysis/animation-creation-target-units.json` and
 `.analysis/animation-creation-comparison.json`; read-only decompiler evidence
 is `.analysis/document-animation-graph.c`. Changes to `AnimationCreation.hpp`
-now affect the accepted constructor and require its targeted replay. The
-remaining nine creation owners are candidates; support functions do not inherit
-constructor credit. No unrelated exact units were replayed.
+now affect both accepted lifecycle owners and require their targeted replays.
+The reset recipe also binds all creation/pool/initialization/registration and
+scene-caller sources. The remaining eight owners are candidates; support
+functions do not inherit lifecycle credit. No unrelated exact units were replayed.
 The preview consumer was also rebuilt with the by-value scene caller and all
 six creation/lifecycle support files. It remains 1281 bytes with 51 fields
 against target 1306/51, not exact. The current build log is

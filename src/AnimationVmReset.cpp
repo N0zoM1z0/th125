@@ -33,10 +33,6 @@ void __stdcall ResetCreatedAnimationVm(CreatedAnimationVmView *vm)
     vm->tween8.Clear();
     vm->tween9.Clear();
     vm->flags2 = (vm->flags2 & ~0x80u) | 0x40;
-    vm->link.next = 0;
-    vm->link.previous = 0;
-    vm->link.vm = vm;
-    vm->childLink.next = 0;
-    vm->childLink.previous = 0;
-    vm->childLink.vm = vm;
+    vm->link.Reset(vm);
+    vm->childLink.Reset(vm);
 }

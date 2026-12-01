@@ -15,9 +15,9 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00402C70,62,0x00402CAD,FUN_00402c70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00402CF0,59,0x00402D2A,FUN_00402cf0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00402E00,107,0x00402E6A,FUN_00402e00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00402F50,342,0x004030A5,FUN_00402f50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00402F50,342,0x004030A5,FUN_00402f50,ResetCreatedAnimationVm,animation-vm,exact,100.00,,,false,src/AnimationVmReset.cpp,Cold complete primary PE/MAP/PDB owner; one resolved field; replay-exact-units.py --unit reset-animation-vm,,Complete target owner; eight linked oracle controls and 1536 guarded reset behavior cases pass
 0x00403140,34,0x00403161,FUN_00403140,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00403240,110,0x004032AD,FUN_00403240,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00403240,110,0x004032AD,FUN_00403240,CreatedAnimationVmView::CreatedAnimationVmView,animation-vm,exact,100.00,,,false,src/AnimationVmConstruct.cpp,Cold complete normal COFF owner; one resolved field; replay-exact-units.py --unit construct-animation-vm,,Complete constructor including twelve timer member actions; original TU partition open
 0x004032B0,231,0x00403396,FUN_004032b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004033B0,186,0x00403469,FUN_004033b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00403480,630,0x004036F5,FUN_00403480,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -749,8 +749,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00453840,1,0x00453840,FUN_00453840,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00453870,80,0x004538BF,FUN_00453870,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004538C0,395,0x00453A4A,FUN_004538c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00453A50,270,0x00453B5D,FUN_00453a50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00453B60,298,0x00453C89,FUN_00453b60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00453A50,270,0x00453B5D,FUN_00453a50,InitializeDocumentAnimation,animation-vm,candidate,0.00,,,false,src/AnimationVmInitialize.cpp,Complete target owner; all native instructions and returns plus following gap reviewed,,Source candidate; no exact credit without cold primary-owner acceptance
+0x00453B60,298,0x00453C89,FUN_00453b60,InitializePositionedDocumentAnimation,animation-vm,candidate,0.00,,,false,src/AnimationVmInitialize.cpp,Complete target owner; all native instructions and returns plus following gap reviewed,,Source candidate; no exact credit without cold primary-owner acceptance
 0x00453C90,246,0x00453D85,FUN_00453c90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00453D90,300,0x00453EBB,FUN_00453d90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00453FB0,462,0x0045417D,FUN_00453fb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -839,12 +839,12 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004601E0,228,0x004602C3,FUN_004601e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004602D0,244,0x004603C3,FUN_004602d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004603D0,126,0x0046044D,FUN_004603d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00460450,123,0x004604CA,FUN_00460450,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004604D0,118,0x00460545,FUN_004604d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00460550,123,0x004605CA,FUN_00460550,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004605D0,118,0x00460645,FUN_004605d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00460450,123,0x004604CA,FUN_00460450,AppendActiveAnimation,animation-vm,candidate,0.00,,,false,src/AnimationVmRegistration.cpp,Complete target owner; all native instructions and returns plus following gap reviewed,,Source candidate; no exact credit without cold primary-owner acceptance
+0x004604D0,118,0x00460545,FUN_004604d0,PrependActiveAnimation,animation-vm,candidate,0.00,,,false,src/AnimationVmRegistration.cpp,Complete target owner; all native instructions and returns plus following gap reviewed,,Source candidate; no exact credit without cold primary-owner acceptance
+0x00460550,123,0x004605CA,FUN_00460550,AppendSecondaryAnimation,animation-vm,candidate,0.00,,,false,src/AnimationVmRegistration.cpp,Complete target owner; all native instructions and returns plus following gap reviewed,,Source candidate; no exact credit without cold primary-owner acceptance
+0x004605D0,118,0x00460645,FUN_004605d0,PrependSecondaryAnimation,animation-vm,candidate,0.00,,,false,src/AnimationVmRegistration.cpp,Complete target owner; all native instructions and returns plus following gap reviewed,,Source candidate; no exact credit without cold primary-owner acceptance
 0x00460650,325,0x00460794,FUN_00460650,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004607A0,386,0x00460921,FUN_004607a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004607A0,386,0x00460921,FUN_004607a0,CreateDocumentAnimation,animation-vm,candidate,0.00,,,false,src/AnimationCreation.cpp,Complete target owner; all native instructions and returns plus following gap reviewed,,Source candidate; no exact credit without cold primary-owner acceptance
 0x00460930,289,0x00460A50,FUN_00460930,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00460A60,228,0x00460B43,FUN_00460a60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00460B50,79,0x00460B9E,FUN_00460b50,AnimationManagerView::FindVm,animation-runtime,candidate,0.00,,,false,src/AnimationVmLookup.cpp,Complete native owner decoded; all branches and returns reviewed; real scene-preview dependency,,Source candidate only; no exact credit
@@ -861,7 +861,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004613D0,53,0x00461404,FUN_004613d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00461410,75,0x0046145A,FUN_00461410,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00461460,38,0x00461485,FUN_00461460,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00461570,200,0x00461637,FUN_00461570,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00461570,200,0x00461637,FUN_00461570,AllocateAnimationVm,animation-vm,candidate,0.00,,,false,src/AnimationVmPool.cpp,Complete target owner; all native instructions and returns plus following gap reviewed,,Source candidate; no exact credit without cold primary-owner acceptance
 0x00461690,1,0x00461690,FUN_00461690,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004616E0,12,0x004616EB,FUN_004616e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00461730,147,0x004617C2,FUN_00461730,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

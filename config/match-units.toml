@@ -14,6 +14,24 @@ relocations = [
   { offset = 89, type = "REL32", symbol = "_memset", target = 0x00475B00 },
 ]
 
+[units.reset-animation-vm]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmReset.cpp"
+inputs = ["src/AnimationCreation.hpp", "src/AnimationDocument.hpp", "src/AnimationRuntime.hpp", "src/MainRuntime.hpp", "src/CameraVector.hpp", "src/StageTimer.hpp"]
+support_sources = ["src/AnimationCreation.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmConstruct.cpp", "src/AnimationVmInitialize.cpp", "src/AnimationVmRegistration.cpp", "src/SceneAnimation.cpp", "probes/animation-creation-context.cpp"]
+normal_support_sources = ["src/AnimationVmConstruct.cpp"]
+support_profiles = { "src/AnimationVmPool.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/AnimationVmReset"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationCreationProbe@24"
+functions = ["ResetCreatedAnimationVm"]
+symbol = "?ResetCreatedAnimationVm@@YGXPAUCreatedAnimationVmView@@@Z"
+target_address = 0x00402F50
+size = 342
+linkages = [
+  { offset = 45, type = "REL32", symbol = "_memset", target = 0x00475B00 },
+]
+
 [units.file-exists]
 artifact_kind = "coff"
 source = "src/FileSystem.cpp"
