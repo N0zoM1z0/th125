@@ -1550,3 +1550,26 @@ linkages = [
   { offset = 179, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 5049552, addend = 2355 },
   { offset = 200, type = "REL32", symbol = "@__security_check_cookie@4", target = 4633732, addend = 0 },
 ]
+
+[units.destroy-animation-document-contents]
+artifact_kind = "linked-pe"
+source = "src/AnimationDocumentDestroy.cpp"
+inputs = ["src/AnimationDocumentLifetime.hpp", "src/AnimationRuntime.hpp", "src/AnimationDocumentMarks.hpp", "src/AnimationVmRemoval.hpp", "src/AnimationCreation.hpp", "src/AnimationDocument.hpp", "src/CameraVector.hpp", "src/StageTimer.hpp"]
+support_sources = ["src/AnimationDocumentMarks.cpp", "probes/animation-document-marks-context.cpp", "probes/animation-document-lifetime-context.cpp"]
+output_dir = "build/match-linked/AnimationDocumentDestroy"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationDocumentDestroyProbe@4"
+functions = ["DestroyAnimationDocumentContents"]
+symbol = "?DestroyAnimationDocumentContents@@YGXPAUAnimationDocumentView@@@Z"
+target_address = 4585008
+size = 243
+linkages = [
+  { offset = 19, type = "DIR32", symbol = "?g_AnimationManager@@3PAUAnimationManagerView@@A", target = 5049524 },
+  { offset = 26, type = "REL32", symbol = "?MarkDocumentVms@@YGXPAUAnimationVmRemovalManagerView@@PAUAnimationDocumentView@@@Z", target = 4591152 },
+  { offset = 86, type = "REL32", symbol = "_free", target = 4633747 },
+  { offset = 128, type = "REL32", symbol = "_free", target = 4633747 },
+  { offset = 153, type = "REL32", symbol = "_free", target = 4633747 },
+  { offset = 178, type = "REL32", symbol = "_free", target = 4633747 },
+  { offset = 203, type = "REL32", symbol = "_free", target = 4633747 },
+  { offset = 228, type = "REL32", symbol = "_free", target = 4633747 },
+]

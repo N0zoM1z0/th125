@@ -935,8 +935,8 @@ clearing it; it also matches in context and receives no separate credit.
 The next gap contains six INT3 bytes, a previously omitted eight-byte flag
 initializer at `0x403470`, then eight INT3 bytes. Its complete AND/RET body is
 recorded separately in inventory/boundaries, with no source or exact credit.
-The inventory now has 2032 rows. Accepted coverage is 68 owners, 16427 bytes
-and 553 resolved fields, including the task/thread family below. VM heap,
+The inventory now has 2032 rows. Accepted coverage is 69 owners, 16670 bytes
+and 561 resolved fields, including the task/thread family below. VM heap,
 array-owner and collection-release runtime execution remain unverified;
 the bounded 3072 lifecycle, 90 free-slot, 360 registration and 720 removal cases pass.
 
@@ -1576,3 +1576,17 @@ lock sections, internal loop alignment and sole return are included; no EH
 or jump tables were omitted. Targeted cold replay and eight oracle controls
 pass. Runtime formatting/locking is unverified. Reproduction and evidence use
 `.analysis/*log-buffer*`; only `append-log-buffer` required replay.
+
+
+Document contents destruction `0x45F630..0x45F722` is independently exact as
+all 243 bytes with eight resolved fields. It returns immediately for null
+data +0x108. Otherwise it marks document VMs, releases each COM texture and
+its source allocation, then frees/clears textures, sprites, scripts, the
+previously missing extra pointer +0x134, and chunk data. The physical storage
+view is 0x138 bytes. Its complete owner includes the six-byte loop alignment
+at `0x45F65A`; the read-only Ghidra body excludes this unreachable alignment,
+so instruction review explicitly includes it. No shared tail, EH action or
+jump table was omitted. Targeted cold replay and eight controls pass; heap/GPU
+execution remains unverified. Reproduction/evidence uses
+`.analysis/*animation-document-destroy*`. The existing marker recipe and other
+accepted producers were unchanged and did not require replay.

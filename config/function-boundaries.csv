@@ -126,3 +126,4 @@ address,span_end,state,evidence
 0x00435C80,0x00435C95,reviewed,PlayerEffectsView destructor complete 22-byte body; all instructions and following gap reviewed; no separate exact credit
 0x00460E30,0x00460E7D,reviewed,MarkDocumentVms complete 78-byte body; both loops and all branch targets/return plus two following INT3 bytes reviewed; no EH or jump tables
 0x00463660,0x00463732,reviewed,AppendLog complete 211-byte body; 57 instructions and all branch targets/return plus 13 following INT3 bytes reviewed; stack probe and security cookie are ordinary calls; no EH/tables
+0x0045F630,0x0045F722,reviewed,DestroyAnimationDocumentContents complete 243-byte body including six-byte internal alignment; all instructions and branches/sole return plus 13 following INT3 bytes reviewed in read-only Ghidra and pinned disassembly; no EH/tables
