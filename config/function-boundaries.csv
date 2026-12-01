@@ -116,3 +116,6 @@ address,span_end,state,evidence
 0x004640E0,0x004640E7,reviewed,ThreadInfRequestExit complete 8-byte body; all instructions and returns plus following gap reviewed in read-only Ghidra
 0x0040D840,0x0040D849,reviewed,ThreadEntry_0040d840 complete 10-byte body; all instructions and returns plus following gap reviewed in read-only Ghidra
 0x0043F7E0,0x0043F7E7,reviewed,ThreadEntry_0043f7e0 complete 8-byte body; all instructions and returns plus following gap reviewed in read-only Ghidra
+0x00463D40,0x00463D7C,reviewed,SelectionCounterView::Save complete 61-byte body; all instructions and local branches/return plus following gap reviewed in read-only Ghidra; no calls or EH/jump tables
+0x00463D80,0x00463DAF,reviewed,SelectionCounterView::Restore complete 48-byte body; all instructions and local branches/return plus following gap reviewed in read-only Ghidra; no calls or EH/jump tables
+0x00463DB0,0x00463E28,reviewed,SelectionCounterView::Move complete 121-byte body; all instructions and local branches/return plus following gap reviewed in read-only Ghidra; no calls or EH/jump tables

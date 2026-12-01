@@ -1,6 +1,7 @@
 #pragma once
 #include <stddef.h>
 #include <string.h>
+#include "SelectionCounter.hpp"
 
 struct MenuOwnedResourceView;
 struct MenuOwnedResourceVtableView
@@ -46,10 +47,8 @@ struct MenuLoadWorkerView
     unsigned char unknown038[0x114 - 0x38];
     int selected;
     unsigned char unknown118[0x1ec - 0x118];
-    int cursor;
-    unsigned char unknown1f0[4];
-    int count;
-    unsigned char unknown1f8[0x2d8 - 0x1f8];
+    SelectionCounterView counter;
+    unsigned char unknown2c4[0x2d8 - 0x2c4];
     MenuParserView *parser;
     MenuOwnedResourceView *resource;
     unsigned char *data;
@@ -62,6 +61,7 @@ unsigned int MenuLoadThreadEntry();
 typedef char MenuLoadWorkerSize[(sizeof(MenuLoadWorkerView) == 0x2e4) ? 1 : -1];
 typedef char MenuLoadWorkerParserOffset[(offsetof(MenuLoadWorkerView, parser) == 0x2d8) ? 1 : -1];
 typedef char MenuLoadWorkerSelectedOffset[(offsetof(MenuLoadWorkerView, selected) == 0x114) ? 1 : -1];
-typedef char MenuLoadWorkerCursorOffset[(offsetof(MenuLoadWorkerView, cursor) == 0x1ec) ? 1 : -1];
+typedef char MenuLoadWorkerCursorOffset[(offsetof(MenuLoadWorkerView, counter) == 0x1ec) ? 1 : -1];
+typedef char MenuLoadWorkerCountOffset[(offsetof(MenuLoadWorkerView, counter) + offsetof(SelectionCounterView, count) == 0x1f4) ? 1 : -1];
 typedef char MenuParserSize[(sizeof(MenuParserView) == 0x1098) ? 1 : -1];
 typedef char MenuResourceReleaseOffset[(offsetof(MenuOwnedResourceVtableView, release) == 0x14) ? 1 : -1];

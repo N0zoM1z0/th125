@@ -1444,3 +1444,45 @@ linkages = [
   { offset = 4, type = "REL32", symbol = "?Stop@RuntimeThreadView@@QAEXXZ", target = 4604144 },
   { offset = 42, type = "REL32", symbol = "__beginthreadex", target = 4640323 },
 ]
+
+[units.save-selection-counter]
+artifact_kind = "linked-pe"
+source = "src/SelectionCounter.cpp"
+inputs = ["src/SelectionCounter.hpp"]
+support_sources = ["probes/selection-counter-context.cpp"]
+output_dir = "build/match-linked/SelectionCounter"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SelectionCounterProbe@8"
+functions = ["SaveSelectionCounter"]
+symbol = "?Save@SelectionCounterView@@QAEXXZ"
+target_address = 4603200
+size = 61
+linkages = []
+
+[units.restore-selection-counter]
+artifact_kind = "linked-pe"
+source = "src/SelectionCounter.cpp"
+inputs = ["src/SelectionCounter.hpp"]
+support_sources = ["probes/selection-counter-context.cpp"]
+output_dir = "build/match-linked/SelectionCounter"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SelectionCounterProbe@8"
+functions = ["RestoreSelectionCounter"]
+symbol = "?Restore@SelectionCounterView@@QAEXXZ"
+target_address = 4603264
+size = 48
+linkages = []
+
+[units.move-selection-counter]
+artifact_kind = "linked-pe"
+source = "src/SelectionCounter.cpp"
+inputs = ["src/SelectionCounter.hpp"]
+support_sources = ["probes/selection-counter-context.cpp"]
+output_dir = "build/match-linked/SelectionCounter"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SelectionCounterProbe@8"
+functions = ["MoveSelectionCounter"]
+symbol = "?Move@SelectionCounterView@@QAEHH@Z"
+target_address = 4603312
+size = 121
+linkages = []

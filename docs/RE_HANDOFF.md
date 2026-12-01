@@ -12,14 +12,20 @@ below; new candidates have no exact credit.
 - VC9 RTM 15.00.21022.08; immutable tool payloads are shared through symlinks.
   Wine prefix, compiler lock and Ghidra state belong to TH125. Use CPU 5 for
   native builds. Never modify another game's worktree/prefix or shared tools.
-- **62 exact owners, 15719 complete compared bytes, 533 resolved fields**.
+- **65 exact owners, 15949 complete compared bytes, 533 resolved fields**.
   Inventory: 2030 rows, including provisional/library entries. No authored-code
   denominator, whole-game build, original TU partition or runtime closure.
 - `config/match-units.toml` contains accepted recipes;
   `config/matches.csv` is the exact ledger; [PROGRESS.md](PROGRESS.md) is generated.
   Existing accepted producer recipes remain unchanged; new task/thread recipes
   have independent cold receipts.
-- Latest accepted family: main worker restart at `0x42A1A0` (127 bytes,
+- Latest accepted family: selection-counter save/restore/move at
+  `0x463D40/0x463D80/0x463DB0` (61/48/121 complete bytes, no address fields).
+  All three primary cold replays and 12 controls pass. The native fixture
+  passes 80865 guarded terminating cases; 12630 cyclic move inputs are
+  classified without execution. The menu view now embeds the attested 0xD8
+  counter; its worker candidate remains 275/277 bytes with 65 differences.
+- Main worker restart at `0x42A1A0` (127 bytes,
   four fields) and immediate/suspended thread start at `0x464160/0x4641A0`
   (56 bytes, two fields each). All five affected units pass cold replay and
   40 controls. A 336-case native fixture uses a CRT-entry adapter with real
@@ -148,6 +154,9 @@ cleanup and dispatch/removal sources support `create-callback-task` and
 `stop-runtime-thread`. `RuntimeThread.cpp/.hpp` additionally affect all three
 new startup units. `RuntimeThreadStart.cpp`, `RuntimeWorker.*` and their probe
 affect those three startup units. Derive selectors from full input closures.
+`SelectionCounter.cpp/.hpp` and its probe affect only the three accepted
+counter units. The menu worker consumes the counter view but remains an
+unaccepted candidate; no previous accepted producer input changed here.
 
 ## Open source frontiers
 
@@ -235,6 +244,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Task owned-heap paths | `run-callback-task-heap-runtime.py` | `callback-task-heap-runtime-proof.json`; 4320 cases; read-only original code and CRT heap-mode-one success paths with guarded allocation adapters |
 | Worker / immediate / suspended thread start | Official five-unit replay; `build-runtime-thread-start.py`, `build-runtime-thread-create.py` | `check-runtime-thread-start.py`, `check-runtime-thread-create.py`, `runtime-thread-start-cold-acceptance.log`, `runtime-thread-start-oracle-controls.log`, `runtime-thread-start-runtime-proof.json` |
 | Menu loading worker candidate | `build-menu-load-worker.py` | `check-menu-load-worker.py`, `menu-load-worker-comparison.json`, `menu-load-worker.c`, `menu-load-worker-target.asm`, `menu-load-worker-candidate.asm` |
+| Selection counter | Official three-unit replay; `build-selection-counter.py`, `run-selection-counter-runtime.py` | `check-selection-counter.py`, `selection-counter-cold-acceptance.log`, `selection-counter-oracle-controls.log`, `selection-counter-runtime-proof.json`; 80865 terminating cases |
 
 `decompile-scene-asset-worker.py` and `decompile-centered-text.py` recover the
 omitted functions in memory without saving analyzer changes. Target decompiles,

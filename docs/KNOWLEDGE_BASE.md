@@ -935,7 +935,7 @@ clearing it; it also matches in context and receives no separate credit.
 The next gap contains six INT3 bytes, a previously omitted eight-byte flag
 initializer at `0x403470`, then eight INT3 bytes. Its complete AND/RET body is
 recorded separately in inventory/boundaries, with no source or exact credit.
-The inventory now has 2030 rows. Accepted coverage is 62 owners, 15719 bytes
+The inventory now has 2030 rows. Accepted coverage is 65 owners, 15949 bytes
 and 533 resolved fields, including the task/thread family below. VM heap,
 array-owner and collection-release runtime execution remain unverified;
 the bounded 3072 lifecycle, 90 free-slot, 360 registration and 720 removal cases pass.
@@ -1426,6 +1426,54 @@ The cursor is part of the larger counter used by actual callers at
 count +8, wrap +0xD0, a skipped-index list at +0x90 and skipped count +0xD4.
 Save/restore at `0x463D40/0x463D80` expose two sixteen-entry history arrays at
 +0x0C/+0x4C and history depth +0x8C. Retained assembly is
-`.analysis/owner-context-00463db0.asm`; these are provisional source/layout
-leads, with no new inventory or exact credit. Follow this actual counter
-relationship when improving the worker; do not repeat local-order matrices.
+`.analysis/owner-context-00463db0.asm`. The complete counter is now authored
+and compared below. The menu embeds that view at +0x1EC, retaining parser
++0x2D8 and total view size 0x2E4. Rebuilding the whole worker retains the same
+275-byte candidate and 65 differing bytes. Do not repeat local-order matrices.
+
+## Selection-counter movement and history
+
+`SelectionCounter.cpp` independently cold-matches complete save/restore/move
+owners at `0x463D40/0x463D80/0x463DB0`: 61/48/121 bytes. All instructions,
+local branch destinations, returns and adjacent gaps are reviewed; these
+owners have no external address fields, calls, tables or EH actions. The
+0xD8-byte physical view names index +0, count +8, sixteen-entry history arrays
++0x0C/+0x4C, history depth +0x8C, sixteen skipped indices +0x90, wrap +0xD0
+and skipped count +0xD4. Word +4 remains opaque.
+
+Move ignores nonpositive counts. Otherwise it applies the delta, repeatedly
+wraps or clamps into range, and retries the same delta if that index is in
+the skipped list. A nonzero wrap word, including negative values, enables wrap.
+There is no iteration limit or fallback. Some inputs cycle indefinitely; the
+source retains that behavior. Save writes the current index/count at history
+depth, increments and saturates depth at fifteen, then clears skipped count.
+Restore decrements depth, clamps it to zero, loads that history entry and clears
+skipped count. In particular, save at depth fifteen writes slot fifteen while
+leaving depth fifteen; the next restore selects slot fourteen. Empty restore
+still loads slot zero. No corrective stack policy was invented.
+
+The first save candidate was 63 bytes with an extra depth load. Completing the
+history-depth clamp before clearing skipped count emits the native 61-byte
+sequence under the same ordinary `/O2 /Ob2 /EHsc /GL` profile. Move and restore
+matched on their first complete comparison. No ABI, register or padding
+workaround is used. Three targeted cold replays and all 12 controls pass;
+no existing accepted producer input changed.
+
+The native fixture passes 80865 complete guarded comparisons at identical
+reused addresses: 76470 move cases, 1200 saves, 1275 restores and 1920 composed
+save/move/restore sequences. A separate modulo/clamp finite-state projection
+predicts terminating moves and identifies 12630 cycle inputs among 89100
+generated move states; those cycles are not executed. Cases cover negative
+and zero counts, multiple wraps, out-of-range starts, zero/positive/negative
+deltas, duplicate/out-of-range skipped entries, negative skipped counts,
+history saturation and integer boundary payloads in history. Arithmetic
+overflow and out-of-storage history accesses remain outside runtime coverage.
+Original code stays read-only and invokes no target imports or game entry.
+
+Reproduce with `.analysis/build-selection-counter.py`,
+`.analysis/check-selection-counter.py` and `.analysis/run-selection-counter-runtime.py`.
+Current hashes/output are `.analysis/selection-counter-runtime-proof.json`;
+cold/control logs use the same prefix. The accepted recipe has an isolated
+counter input closure. Future counter changes replay `save-selection-counter`,
+`restore-selection-counter` and `move-selection-counter`, and rebuild the
+dependent menu candidate when relevant.

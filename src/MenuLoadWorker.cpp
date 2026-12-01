@@ -27,9 +27,9 @@ unsigned int LoadMenuWorker()
     view->parser = new MenuParserView;
     view->parser->vtable->load(view->parser, view->data);
     int count = view->parser->count;
-    view->count = count;
+    view->counter.count = count;
     if (count && cursor >= count) cursor = count - 1;
-    view->cursor = cursor;
+    view->counter.index = cursor;
     view->state = 1;
     return 0;
 }
