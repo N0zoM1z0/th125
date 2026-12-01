@@ -12,14 +12,19 @@ below; new candidates have no exact credit.
 - VC9 RTM 15.00.21022.08; immutable tool payloads are shared through symlinks.
   Wine prefix, compiler lock and Ghidra state belong to TH125. Use CPU 5 for
   native builds. Never modify another game's worktree/prefix or shared tools.
-- **52 exact owners, 11697 complete compared bytes, 362 resolved fields**.
+- **53 exact owners, 12022 complete compared bytes, 365 resolved fields**.
   Inventory: 2012 rows, including provisional/library entries. No authored-code
   denominator, whole-game build, original TU partition or runtime closure.
 - `config/match-units.toml` contains accepted recipes;
   `config/matches.csv` is the exact ledger; [PROGRESS.md](PROGRESS.md) is generated.
-  The previous 17 linked receipts were checked during handoff cleanup; the six
+  The previous 17 linked receipts were checked during handoff cleanup; the seven
   new lifecycle/registration/collection receipts are bound to their cold graphs.
-- Latest accepted owner: animation ID collection release at `0x4032B0`, all
+- Latest accepted owner: VM removal at `0x460650`, all 325 bytes and three
+  resolved fields. All eight affected owners pass targeted cold replay;
+  56 linked and nine COFF controls pass. The new fixture passes 720 complete
+  guarded pool-removal cases, including callbacks that change links. Heap
+  release behavior remains untested.
+- Animation ID collection release at `0x4032B0`, all
   231 bytes and six resolved fields. Independent primary-TU cold replay and
   eight controls pass. Heap release behavior remains untested.
 - Active/secondary append registration, 123 bytes and
@@ -59,15 +64,15 @@ current; older experimental logs are historical snapshots.
 python3 scripts/verify-target.py
 # On bootstrap or changed tool inputs:
 python3 scripts/verify-toolchain.py
-# Targeted replay of the newest lifecycle family:
+# Example: reset/pool callback graph:
 taskset --cpu-list 5 python3 scripts/replay-exact-units.py \
   --unit construct-animation-vm --unit reset-animation-vm \
   --unit allocate-animation-vm --unit construct-animation-vm-array-owner
 python3 scripts/test-linked-oracle.py --unit reset-animation-vm \
   --unit allocate-animation-vm --unit construct-animation-vm-array-owner
-# Latest independent release owner:
+# Latest release/removal owners:
 taskset --cpu-list 5 python3 scripts/replay-exact-units.py \
-  --unit release-animation-id-collection
+  --unit release-animation-id-collection --unit remove-animation-vm
 ```
 
 Select units whose recipe input closure intersects changed files. Do not
@@ -78,8 +83,8 @@ requires replaying all three text-resource units. The accepted queue recipe
 includes scene worker/load/storage/archive support, but not preview/text code.
 Changes to `AnimationCreation.hpp` require targeted `construct-animation-vm`,
 `reset-animation-vm`, `allocate-animation-vm`, `construct-animation-vm-array-owner`,
-`append-active-animation`, `append-secondary-animation` and
-`release-animation-id-collection`
+`append-active-animation`, `append-secondary-animation`,
+`release-animation-id-collection` and `remove-animation-vm`
 replays. The reset/pool recipes include creation/initialization/registration,
 the scene caller, destructor and array owner. Their input closures determine
 the affected selectors; `.analysis/vm-view-affected-units.json` retains the
@@ -141,7 +146,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | --- | --- | --- |
 | Text methods / drawing | `build-animation-vm-text.py` | `check-animation-vm-text.py`, `check-format-family.py`, `check-text-pipeline.py` |
 | Accepted lifecycle | Official replay above | `text-resource-cold-acceptance.log`, `text-resource-oracle-controls.log`, `text-surface-data-comparison.json` |
-| Preview | `build-scene-preview.py` | `check-scene-preview.py`, `diff-scene-preview.py`, `scene-preview-registration-comparison.log` |
+| Preview | `build-scene-preview.py` | `check-scene-preview.py`, `diff-scene-preview.py`, `scene-preview-removal-comparison.log` |
 | Worker | `build-scene-assets.py` | `check-scene-assets.py`, `diff-scene-assets.py` |
 | Photo loader / upload | `build-best-shot-load.py`, `build-best-shot-upload.py` | `check-best-shot-load.py`, retained target-unit JSONs |
 | Photo save / capture | Official storage replay; `build-photo-pixel-readback.py` | `check-best-shot-save.py`, `check-photo-readback.py` |
@@ -154,6 +159,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | VM pool behavior | `run-animation-vm-pool-runtime.py` | `animation-vm-pool-runtime-proof.json`, 90 guarded free-slot cases; heap excluded |
 | Registration | Official append replay; `run-animation-registration-runtime.py` | `animation-registration-cold-acceptance.log`, `animation-registration-runtime-proof.json`, 360 cases |
 | ID collection release | Official `--unit release-animation-id-collection` replay | `check-animation-id-collection.py`, `animation-id-collection-cold-acceptance.log`, `animation-id-collection-oracle-controls.log` |
+| VM removal / current family | Official targeted replay; `run-animation-vm-removal-runtime.py` | `animation-vm-removal-family-cold-acceptance.log`, `animation-vm-removal-family-oracle-controls.log`, `animation-vm-removal-runtime-proof.json`, 720 cases |
 
 `decompile-scene-asset-worker.py` and `decompile-centered-text.py` recover the
 omitted functions in memory without saving analyzer changes. Target decompiles,

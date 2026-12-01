@@ -18,6 +18,7 @@ struct AnimationVmId
 };
 
 struct CreatedAnimationVmView;
+typedef void (__fastcall *AnimationVmRemovalCallback)(CreatedAnimationVmView *);
 struct CreatedAnimationLinkView
 {
     CreatedAnimationVmView *vm;
@@ -69,7 +70,8 @@ struct CreatedAnimationVmView
     CreatedAnimationLinkView childLink;
     unsigned char unknown01c[4];
     int layer;
-    unsigned char unknown024[0x40 - 0x24];
+    unsigned char unknown024[0x3c - 0x24];
+    CreatedAnimationVmView *parent;
     float scale040[2];
     float scaleX, scaleY;
     unsigned char unknown050[8];
@@ -106,7 +108,9 @@ struct CreatedAnimationVmView
         struct { unsigned short flagsLow, flagsHigh; };
     };
     unsigned int flags2;
-    unsigned char unknown48c[0x4bc - 0x48c];
+    unsigned char unknown48c[0x498 - 0x48c];
+    AnimationVmRemovalCallback removalCallback;
+    unsigned char unknown49c[0x4bc - 0x49c];
 
     CreatedAnimationVmView();
     ~CreatedAnimationVmView();
@@ -129,6 +133,8 @@ typedef char CreatedAnimationTween0DurationOffset[(offsetof(CreatedAnimationVmVi
 typedef char CreatedAnimationEventTimeOffset[(offsetof(CreatedAnimationVmView, eventTime) == 0x3d0) ? 1 : -1];
 typedef char CreatedAnimationSpriteIndexOffset[(offsetof(CreatedAnimationVmView, spriteIndex) == 0x3ec) ? 1 : -1];
 typedef char CreatedAnimationOwnedBufferOffset[(offsetof(CreatedAnimationVmView, ownedBuffer) == 0x480) ? 1 : -1];
+typedef char CreatedAnimationParentOffset[(offsetof(CreatedAnimationVmView, parent) == 0x3c) ? 1 : -1];
+typedef char CreatedAnimationRemovalCallbackOffset[(offsetof(CreatedAnimationVmView, removalCallback) == 0x498) ? 1 : -1];
 typedef char CreatedAnimationSize[(sizeof(CreatedAnimationVmView) == 0x4bc) ? 1 : -1];
 typedef char AnimationCreationCountOffset[(offsetof(AnimationCreationDocumentView, creationCount) == 0x130) ? 1 : -1];
 

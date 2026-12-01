@@ -128,6 +128,24 @@ linkages = [
   { offset = 219, type = "REL32", symbol = "_free", target = 4633747 },
 ]
 
+[units.remove-animation-vm]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmRemoval.cpp"
+inputs = ["src/AnimationVmRemoval.hpp", "src/AnimationCreation.hpp", "src/AnimationDocument.hpp", "src/CameraVector.hpp", "src/StageTimer.hpp"]
+support_sources = ["src/AnimationVmDestroy.cpp", "probes/animation-vm-removal-context.cpp"]
+output_dir = "build/match-linked/AnimationVmRemoval"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmRemovalProbe@8"
+functions = ["RemoveVm"]
+symbol = "?RemoveVm@AnimationVmRemovalManagerView@@QAEHPAUCreatedAnimationVmView@@@Z"
+target_address = 4589136
+size = 325
+linkages = [
+  { offset = 262, type = "REL32", symbol = "_free", target = 4633747 },
+  { offset = 295, type = "REL32", symbol = "_free", target = 4633747 },
+  { offset = 310, type = "REL32", symbol = "??3@YAXPAX@Z", target = 4634017 },
+]
+
 [units.file-exists]
 artifact_kind = "coff"
 source = "src/FileSystem.cpp"

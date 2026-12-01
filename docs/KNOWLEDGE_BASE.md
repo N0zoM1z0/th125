@@ -586,11 +586,12 @@ creation callee accepts a nullable position and remains unreconstructed.
 
 `AnimationVmLookup.cpp` and `AnimationVmInterrupt.cpp` implement the real
 lookup and both interrupt dispatch paths. Lookup rejects ID zero and searches
-manager lists at +0x88D6C0 and +0x88D6C8. A VM's child list/mode is +0x14/+0x18;
-its pending short interrupt is +0x3CC and callback +0x49C. Indirect native
+manager lists at +0x88D6C0 and +0x88D6C8. A VM's child-chain next/previous is
+`+0x14/+0x18`; the older source label `childInterruptMode` is provisional.
+Its pending short interrupt is +0x3CC and callback +0x49C. Indirect native
 callback calls establish VM in ECX and sign-extended interrupt in EDX, matching
 the ordinary fastcall callback type. Dispatch invokes the callback before
-storing the interrupt, and propagates to children only when the mode is zero.
+storing the interrupt, and propagates along the child chain when previous is zero.
 The immediate variant also advances each VM. The interpreter at 0x454430,
 document creation and photo-detail presentation remain external native
 dependencies; the text pipeline is now authored below. There is no runnable
@@ -868,10 +869,11 @@ observed head/tail offsets. Registration retains the target's owner/next/
 previous initialization order. No private register annotations are used.
 The nominal original ID/list types remain hypotheses.
 
-All six affected accepted units were cold-replayed after the shared view
-changed. Five linked units pass 40 positive/negative controls; the constructor
-passes nine COFF controls. Results are `.analysis/animation-registration-cold-acceptance.log`
-and `.analysis/animation-registration-oracle-controls.log`.
+All eight affected accepted units were cold-replayed after adding the removal
+fields below. Seven linked units pass 56 positive/negative controls; the
+constructor passes nine COFF controls. Results are
+`.analysis/animation-vm-removal-family-cold-acceptance.log` and
+`.analysis/animation-vm-removal-family-oracle-controls.log`.
 
 The four original registration entries also pass 360 complete guarded native
 comparisons against compiled source. These cover three byte patterns, five
@@ -933,10 +935,10 @@ clearing it; it also matches in context and receives no separate credit.
 The next gap contains six INT3 bytes, a previously omitted eight-byte flag
 initializer at `0x403470`, then eight INT3 bytes. Its complete AND/RET body is
 recorded separately in inventory/boundaries, with no source or exact credit.
-The inventory now has 2012 rows. Accepted coverage is 52 owners, 11697 bytes
-and 362 resolved fields, including the collection release below. Heap-path,
+The inventory now has 2012 rows. Accepted coverage is 53 owners, 12022 bytes
+and 365 resolved fields, including collection release and removal below. Heap-path,
 array-owner and collection-release runtime execution remain unverified;
-the bounded 3072 lifecycle, 90 free-slot and 360 registration cases pass.
+the bounded 3072 lifecycle, 90 free-slot, 360 registration and 720 removal cases pass.
 
 Reset acceptance and controls are `.analysis/animation-vm-reset-cold-acceptance.log`,
 `.analysis/exact/reset-animation-vm.json` and
@@ -960,14 +962,14 @@ Reproduce with `.analysis/build-animation-creation.py` and
 are `.analysis/animation-creation-target-units.json` and
 `.analysis/animation-creation-comparison.json`; read-only decompiler evidence
 is `.analysis/document-animation-graph.c`. Changes to `AnimationCreation.hpp`
-now affect seven accepted lifecycle/registration/collection owners and require their targeted replays.
+now affect eight accepted lifecycle/registration/collection owners and require their targeted replays.
 The reset/pool/registration recipes bind the full creation/lifecycle graph.
 Creation, two prepend registrations and two script initializers remain candidates; support functions
 do not inherit lifecycle credit. No unrelated exact units were replayed.
 The preview consumer was also rebuilt with the current registration and array-callback graph.
 It remains 1281 bytes with 51 fields
 against target 1306/51, not exact. The current build log is
-`.analysis/scene-preview-registration-graph-build.log`.
+`.analysis/scene-preview-removal-graph-build.log`.
 
 ## Animation ID collection release
 
@@ -977,8 +979,8 @@ positive/negative linked controls. The 0x18-byte prefix view frees and clears
 buffers +0x10/+0x14, processes the first `count - 1` ID slots, then frees and
 clears the ID array at +8 and buffer +0x0C. Count and unknown +4 remain intact.
 Each nonzero ID is searched in active then secondary lists. A matching VM
-gets flags bit 29; when its child-interrupt mode is zero, immediate children
-get the same flag. Each slot address is captured before those flag writes,
+gets flags bit 29; when its child-chain previous pointer is zero, following
+chain nodes get the same flag. Each slot address is captured before those flag writes,
 then cleared through that address. Reloading the array pointer afterward
 produced 251 bytes; preserving the observed dataflow reproduces all 231 bytes
 without register annotations or padding. The nominal owning class is open.
@@ -992,3 +994,38 @@ been executed in a differential fixture. The following gap has nine INT3
 bytes, a previously omitted 12-byte getter at `0x4033A0` that tests bit zero
 at global-pointer +0x3C, then four INT3 bytes. The getter's complete body is
 recorded in inventory/boundaries with no source or exact credit.
+
+## VM removal
+
+`AnimationVmRemovalManagerView::RemoveVm @ 0x460650` matches its complete
+325-byte owner, 108 instructions and three resolved calls. Both pool and heap
+returns and all local branches were reviewed; eleven INT3 bytes separate it
+from creation. A minimal primary-TU `/O2 /Ob2 /EHsc /GL` graph with the real
+destructor naturally reproduces the inline release and private ESI input.
+`/Ob1` left destructor calls and emitted 289 bytes. No private-register annotations, code
+padding or target modifications were needed; the original TU partition stays open.
+
+Removal updates all four list endpoints before calling VM callback +0x498,
+then unlinks the global node using the callback's current links. If child-link
+previous +0x18 is null, it walks the following chain, clears parent +0x3C and
+marks flags bit 29. It then unlinks that node. Pointers inside the 4096-slot
+pool clear their occupied byte and run the destructor; external pointers use
+ordinary C++ delete. The shared VM view now names parent and removal callback.
+The older runtime-view `childInterruptMode` name at +0x18 denotes the physical
+previous pointer; nominal types and broader hierarchy semantics remain open.
+
+The new fixture passes 720 complete guarded comparisons: three initial byte
+patterns, slots 0/1/17/4094/4095, eight list shapes, three child-chain states,
+and callback absent/present. The callback observes endpoint changes and mutates
+links. The complete manager prefix, five extra VMs, guards, return and callback
+count compare at identical reused addresses without pointer normalization.
+Owned buffers are null and VMs are pooled, excluding heap/import execution.
+Reproduce with `.analysis/run-animation-vm-removal-runtime.py`; current source
+and artifact hashes are in `.analysis/animation-vm-removal-runtime-proof.json`.
+All three earlier VM native fixtures were rebuilt after the shared view changed.
+
+Builders/checkers are `.analysis/build-animation-vm-removal.py` and
+`.analysis/check-animation-vm-removal.py`. The official
+`--unit remove-animation-vm` cold result and eight controls are also included
+in the eight-owner family logs above. The array EH closure was rechecked in
+full; its auxiliary code/data and destructor still receive no separate credit.

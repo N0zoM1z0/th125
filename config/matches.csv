@@ -51,3 +51,4 @@ construct-animation-vm-array-owner,0x004033B0,186,src/AnimationVmArrayOwner.cpp,
 append-active-animation,0x00460450,123,src/AnimationVmRegistration.cpp,exact
 append-secondary-animation,0x00460550,123,src/AnimationVmRegistration.cpp,exact
 release-animation-id-collection,0x004032B0,231,src/AnimationIdCollection.cpp,exact
+remove-animation-vm,0x00460650,325,src/AnimationVmRemoval.cpp,exact

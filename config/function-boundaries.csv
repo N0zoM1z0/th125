@@ -81,3 +81,4 @@ address,span_end,state,evidence
 0x00403470,0x00403477,reviewed,Previously omitted flag initializer; complete AND and RET between INT3 runs; no source or exact credit
 0x004032B0,0x00403396,reviewed,ReleaseAnimationIdCollection complete 231-byte body; all loops and returns; nine INT3 bytes then separate getter at 0x4033A0
 0x004033A0,0x004033AB,reviewed,Previously omitted 12-byte getter; two loads plus AND and RET between INT3 runs; no source or exact credit
+0x00460650,0x00460794,reviewed,Complete 325-byte VM removal; both pooled and heap returns; 108 instructions; eleven INT3 bytes before creation owner
