@@ -1,10 +1,10 @@
 #include "MainMenuWorker.hpp"
+#include "PlayerLifecycle.hpp"
 
 MainMenuWorkerView *g_MainMenuWorker;
 MainMenuFileView *g_MainMenuFile;
 
-// Actual factory entries; implementations and nominal API names remain open.
-void *CreateMenuSystem436010();
+// Remaining factory entries have caller-facing declarations only.
 void *CreateMenuSystem407710();
 void *CreateMenuSystem41F2D0();
 void *CreateMenuSystem43EE20();
@@ -14,7 +14,7 @@ void *CreateMenuSystem41B780();
 unsigned int LoadMainMenuWorker()
 {
     MainMenuWorkerView *view = g_MainMenuWorker;
-    CreateMenuSystem436010();
+    CreatePlayerSystem();
     CreateMenuSystem407710();
     CreateMenuSystem41F2D0();
     CreateMenuSystem43EE20();

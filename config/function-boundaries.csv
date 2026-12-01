@@ -127,3 +127,12 @@ address,span_end,state,evidence
 0x00460E30,0x00460E7D,reviewed,MarkDocumentVms complete 78-byte body; both loops and all branch targets/return plus two following INT3 bytes reviewed; no EH or jump tables
 0x00463660,0x00463732,reviewed,AppendLog complete 211-byte body; 57 instructions and all branch targets/return plus 13 following INT3 bytes reviewed; stack probe and security cookie are ordinary calls; no EH/tables
 0x0045F630,0x0045F722,reviewed,DestroyAnimationDocumentContents complete 243-byte body including six-byte internal alignment; all instructions and branches/sole return plus 13 following INT3 bytes reviewed in read-only Ghidra and pinned disassembly; no EH/tables
+0x00435CA0,0x00435E04,reviewed,PlayerSystemView Initialize complete 357-byte body; all branches/calls and return plus eleven following INT3 bytes reviewed in read-only Ghidra; no owner EH/tables
+0x00435E30,0x00436000,reviewed,PlayerSystemView destructor complete 465-byte body; all branches/calls and return plus fifteen following INT3 bytes reviewed; 103-byte EH code/data closure separately zero-difference compared
+0x00436010,0x004360A7,reviewed,CreatePlayerSystem complete 152-byte body; all branches/calls and both returns plus eight following INT3 bytes reviewed; all EH actions/handler/data compared with two code differences retained
+0x00436A90,0x00436B30,reviewed,LoadPlayerData complete 161-byte body; all branches/returns and sentinel/pointer loops plus fifteen following INT3 bytes reviewed; no EH/tables
+0x0045EDE0,0x0045EFA5,reviewed,CreateAnimationDocument complete 454-byte body including both internal three-byte alignments; all branches/returns plus ten following INT3 bytes reviewed in read-only Ghidra; no EH/tables
+0x0045EFB0,0x0045F02B,reviewed,LoadAnimationDocumentSlot complete 124-byte body including six-byte internal alignment; cached return and complete wait loop plus four following INT3 bytes reviewed in read-only Ghidra; no EH/tables
+0x00461690,0x00461690,reviewed,TraceAnimationLoad complete one-byte RET plus fifteen following INT3 bytes reviewed; actual no-op receives no exact credit
+0x00435E10,0x00435E12,reviewed,Previously omitted complete three-byte XOR EAX/EAX and RET; thirteen following INT3 bytes reviewed; no source or exact credit
+0x00435E20,0x00435E22,reviewed,Previously omitted complete three-byte XOR EAX/EAX and RET; thirteen following INT3 bytes reviewed; no source or exact credit

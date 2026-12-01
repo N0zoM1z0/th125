@@ -13,7 +13,7 @@ below; new candidates have no exact credit.
   Wine prefix, compiler lock and Ghidra state belong to TH125. Use CPU 5 for
   native builds. Never modify another game's worktree/prefix or shared tools.
 - **69 exact owners, 16670 complete compared bytes, 561 resolved fields**.
-  Inventory: 2032 rows, including provisional/library entries. No authored-code
+  Inventory: 2034 rows, including provisional/library entries. No authored-code
   denominator, whole-game build, original TU partition or runtime closure.
 - `config/match-units.toml` contains accepted recipes;
   `config/matches.csv` is the exact ledger; [PROGRESS.md](PROGRESS.md) is generated.
@@ -41,9 +41,10 @@ below; new candidates have no exact credit.
   eight oracle controls pass. The destructor unwind establishes an embedded
   effects object at +0x2484; its four VMs begin at +0x24CC. Two omitted small
   construction helpers are inventoried without credit. Player initialization,
-  teardown, data loading and factory are the next connected source owners;
-  full player runtime remains unverified.
-- Latest accepted family: selection-counter save/restore/move at
+  teardown, data loading, factory and document loading are now complete
+  candidates; the destructor retains eight byte differences with exact EH.
+  Full player runtime remains unverified.
+- Selection-counter family: save/restore/move at
   `0x463D40/0x463D80/0x463DB0` (61/48/121 complete bytes, no address fields).
   All three primary cold replays and 12 controls pass. The native fixture
   passes 80865 guarded terminating cases; 12630 cyclic move inputs are
@@ -52,8 +53,9 @@ below; new candidates have no exact credit.
 - The companion worker at `0x40D850` is now authored as a complete 107-byte
   candidate against all 109 target bytes. All ten fields resolve; missing
   entry/exit `push/pop ecx` shifts the other bytes (99 differences). Its actual
-  thread-launch context and embedded thread at +0x10 are retained. The counter
-  support bodies also match in this graph, with no duplicate exact credit.
+  thread-launch context and embedded thread at +0x10 are retained. The actual
+  player factory and its real resource/lifetime graph are now linked too; the
+  worker mismatch remains. Counter support retains exact bytes without credit.
 - Main worker restart at `0x42A1A0` (127 bytes,
   four fields) and immediate/suspended thread start at `0x464160/0x4641A0`
   (56 bytes, two fields each). All five affected units pass cold replay and
@@ -185,7 +187,9 @@ new startup units. `RuntimeThreadStart.cpp`, `RuntimeWorker.*` and their probe
 affect those three startup units. Derive selectors from full input closures.
 `SelectionCounter.cpp/.hpp` and its probe affect only the three accepted
 counter units. `PlayerLifecycle.hpp` and its constructor probe affect only the new
-`construct-player-system` accepted recipe. The menu worker consumes the counter
+`construct-player-system` accepted recipe. `AnimationDocumentLifetime.hpp`
+affects `destroy-animation-document-contents`; its marker support inputs also
+require that destructor replay if changed. The menu worker consumes the counter
 view but remains an unaccepted candidate; no previous accepted producer input changed here.
 
 ## Open source frontiers
@@ -218,6 +222,11 @@ fresh full owners and all fields before making any acceptance claim.
 | Task creation/registration wrappers | `0x461CE0/0x461D00/0x461D20/0x461D40` | 31 each / 82/82/90/90 | Current compiler inlines the factory; no exact credit |
 | Menu loading worker | `0x43F7F0` | 277 / 275 | All ten fields resolved; 65 differing bytes; frame 0x108 versus 0x104 and constructor/counter scheduling |
 | Primary menu loading worker | `0x40D850` | 109 / 107 | All ten fields resolved; missing entry/exit push/pop ECX; actual escaping thread context did not resolve it |
+| Player initialization | `0x435CA0` | 357 / 363 | All 18 fields resolved; 343 differences; private call/branch layout |
+| Player destruction | `0x435E30` | 465 / 465 | All 40 fields resolved; eight register-encoding differences; 103-byte EH closure exact |
+| Player factory | `0x436010` | 152 / 150 | All seven fields resolved; 126 differences; frame differs; EH code retains two differences |
+| Player data loading | `0x436A90` | 161 / 157 | All four fields resolved; stack alignment and branch placement differ |
+| Document creation / slot loading | `0x45EDE0/0x45EFB0` | 454/124 / 450/128 | 20 and 8/9 fields resolved; 94/70 differences; frame and loop layout |
 | Active/secondary VM updates | `0x4601E0/0x4602D0` | 228/244 / 223/247 | All 12/11 fields resolved; dynamic stack alignment and call scheduling differ |
 
 Text, preview and older photo/worker sizes are retained diagnostic observations;
@@ -278,6 +287,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Document contents destruction | Official `--unit destroy-animation-document-contents` replay; `build-animation-document-destroy.py` | `check-animation-document-destroy.py`, `animation-document-destroy-cold-acceptance.log`, `animation-document-destroy-oracle-controls.log` |
 | Ordinary log append | Official `--unit append-log-buffer` replay; `build-log-buffer.py` | `check-log-buffer.py`, `log-buffer-cold-acceptance.log`, `log-buffer-oracle-controls.log` |
 | Document VM marking | Official `--unit mark-animation-document-vms` replay; `build-animation-document-marks.py` | `check-animation-document-marks.py`, `animation-document-marks-cold-acceptance.log`, `animation-document-marks-oracle-controls.log`, `animation-document-marks-runtime-proof.json` |
+| Player lifetime / resource candidates | `build-player-initialize.py`; real-menu `build-main-menu-worker.py` | `check-player-lifecycle.py`, `check-player-lifecycle-eh.py` (default `PlayerInitialize`, or `--build-name MainMenuWorker`); `player-initialize-family-comparison.json`, `player-initialize-family-eh-comparison.json`, `player-resource-data-comparison.json` |
 | Player constructor | Official `--unit construct-player-system` replay; `build-player-construct.py` | `check-player-construct.py`, `check-player-construct-eh.py`, `player-construct-cold-acceptance.log`, `player-construct-oracle-controls.log`, `player-construct-eh-comparison.json` |
 | Selection counter | Official three-unit replay; `build-selection-counter.py`, `run-selection-counter-runtime.py` | `check-selection-counter.py`, `selection-counter-cold-acceptance.log`, `selection-counter-oracle-controls.log`, `selection-counter-runtime-proof.json`; 80865 terminating cases |
 | Primary menu worker candidate | `build-main-menu-worker.py` | `check-main-menu-worker.py`, `main-menu-worker-comparison.json`, `main-menu-worker.c`, `main-menu-worker-decompile.log` |

@@ -935,7 +935,7 @@ clearing it; it also matches in context and receives no separate credit.
 The next gap contains six INT3 bytes, a previously omitted eight-byte flag
 initializer at `0x403470`, then eight INT3 bytes. Its complete AND/RET body is
 recorded separately in inventory/boundaries, with no source or exact credit.
-The inventory now has 2032 rows. Accepted coverage is 69 owners, 16670 bytes
+The inventory now has 2034 rows. Accepted coverage is 69 owners, 16670 bytes
 and 561 resolved fields, including the task/thread family below. VM heap,
 array-owner and collection-release runtime execution remain unverified;
 the bounded 3072 lifecycle, 90 free-slot, 360 registration and 720 removal cases pass.
@@ -1486,8 +1486,9 @@ passes the selected filename to factory `0x410A20`, then calls `0x41B780`.
 Factory return values are ignored. It reads the current file global
 `0x4B678C`, follows its +0x9C count-descriptor pointer, copies descriptor +8
 into the menu counter, moves by one then minus one, sets state one and returns
-zero. Factories only have observed caller-facing declarations; their bodies,
-constructor layouts and EH actions remain unreconstructed and uncredited.
+zero. The player factory at `0x436010` is now connected to its authored lifetime
+family below. The other five factories retain caller-facing declarations;
+their bodies and EH actions remain unreconstructed and uncredited.
 
 The menu prefix retains thread +0x10, state +0x30, filename table +0x34,
 selected filename +0x114 and counter +0x1EC. It covers only 0x2C4 bytes of the
@@ -1590,3 +1591,49 @@ jump table was omitted. Targeted cold replay and eight controls pass; heap/GPU
 execution remains unverified. Reproduction/evidence uses
 `.analysis/*animation-document-destroy*`. The existing marker recipe and other
 accepted producers were unchanged and did not require replay.
+
+
+The connected player lifetime and document loaders are now authored as full
+natural C++ candidates. The current primary initialization context uses
+`.analysis/build-player-initialize.py`; comparisons in
+`player-initialize-family-comparison.json` resolve every target and candidate
+field. Initialization is 363 versus 357 bytes (18 fields; 343 differences),
+destruction 465/465 (40; eight differences), factory 150/152 (seven; 126),
+and shot-data loading 157/161 (four; 157). Document creation is 450/454
+(20; 94) and slot loading 128/124 (nine/eight; 70). No candidate is credited.
+The eight destructor differences are six call-register encodings at the three
+actual task-removal calls, plus two register encodings for the VM array
+argument. No ABI parameters, register constraints or padding were introduced.
+
+Destructor EH actions `0x495AC0/0x495ACB`, handler `0x495AD8` and FuncInfo
+`0x4AA4E0` plus its two-state unwind table compare exactly: 51 code and 52
+data bytes. Factory unwind/handler `0x495F90/0x495F9B` retain two code-byte
+differences; its 44 data bytes at FuncInfo `0x4AA888` and preceding table match.
+Every auxiliary field is resolved; these results grant no exact owner credit.
+Two omitted three-byte zero-return neighbors at `0x435E10/0x435E20` and their
+13-byte INT3 gaps are inventoried without source or exact credit.
+
+Shot data has a 0x24-byte header, count at +2, two axis speeds +0x14/+0x18 and
+computed diagonal speeds +0x1C/+0x20. The cosine argument is float-rounded
+PI/4 widened to double. Eight-byte slots from +0x24 are rebased in place, then
+0x38-byte shot records are scanned until a negative signed-short sentinel.
+The source preserves the apparently unused scan. Player filenames, CP932
+failure text and the loader-zero character selector match five data spans
+(89 uncredited bytes). This is data comparison, not resource execution.
+
+Document creation rejects indices >=32, loads raw data, allocates/caches a
+zeroed 0x138 object before testing the data result, counts linked chunks and
+allocates texture/sprite/script arrays. Its partial failure cleanup is retained.
+Slot loading returns an existing cached pointer or marks a newly loaded file
+busy and waits with Sleep until clear/runtime flags allow exit. The trace
+callee at `0x461690` is an actual one-byte RET, implemented without credit.
+No logger stub substitutes for a missing body. The player's three callbacks
+and reset `0x43ABA0` still have genuine declarations only; full resource,
+heap, GPU and player runtime remain unverified.
+
+`MainMenuWorker.cpp` now calls the authored `CreatePlayerSystem` and its full
+resource graph. The complete worker remains 107/109 bytes with all ten fields
+resolved and 99 raw differences; thread entry remains 8/10. Its real escaping
+launch and counter support are retained. The independent accepted constructor,
+marker, ordinary logger and document destructor recipes are unchanged by this
+caller-context work. Rebuild only affected selectors when their inputs change.
