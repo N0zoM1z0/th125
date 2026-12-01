@@ -41,3 +41,6 @@ sum-aligned-words,0x00464030,77,src/BestShotSave.cpp,exact
 pop-scene-asset-queue,0x00449B00,106,src/SceneAssetQueue.cpp,exact
 push-scene-asset-pointer,0x00449A80,22,src/SceneAssetQueue.cpp,exact
 push-scene-asset-word,0x00449AD0,22,src/SceneAssetQueue.cpp,exact
+release-text-surface,0x0044BF90,105,src/TextSurface.cpp,exact
+create-text-surface,0x0044C020,396,src/TextSurface.cpp,exact
+initialize-text-resources,0x0044CEB0,346,src/TextResources.cpp,exact

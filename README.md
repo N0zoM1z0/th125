@@ -1,6 +1,6 @@
 # Double Spoiler ～ 東方文花帖 (TH125)
 
-Exact reconstruction of the Japanese TH125 v1.00a executable supplied by the
+Source reconstruction of the Japanese TH125 v1.00a executable supplied by the
 operator. The executable is 743,424 bytes, SHA-256
 `4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c`.
 The Chinese-patched executable is a separate input and is not the target.
@@ -10,7 +10,9 @@ arithmetic, input repeat state and capture geometry, plus native LTCG matches
 for vector/fog interpolation, the complete easing dispatch, and animation
 chunk decoding, texture creation, load advancement, sprite setup and the
 resource/archive decoding chain, compression match/tree operations and five
-best-shot storage/checksum owners. See
+best-shot storage/checksum owners, three scene queues and three text-resource
+lifecycle owners. The current ledger has **45 exact owners and 10,382 compared
+bytes**. See
 [progress](docs/PROGRESS.md),
 [current work](docs/RE_HANDOFF.md) and [findings](docs/KNOWLEDGE_BASE.md).
 The full game has not been rebuilt or runtime-validated.
@@ -49,7 +51,9 @@ bindings in `config/match-units.toml`. Only strict results enter
 The bootstrap adapts local TH10 comparison utilities and TH12 VC9 wrappers and
 source leads. [TH12 reuse leads](docs/TH12_REUSE.md) identify the next larger
 owners. TH095 informs photo-system hypotheses. See [AGENTS.md](AGENTS.md)
-for the reconstruction and evidence rules.
+for the reconstruction and evidence rules. Start with `docs/RE_HANDOFF.md` when
+continuing in this workspace; it lists the current candidates and retained
+private reproducers. Rejected build caches have been cleaned.
 
 The LTCG link contexts recover private compiler calling conventions using
 ordinary C++ declarations and real caller code. Their unresolved references

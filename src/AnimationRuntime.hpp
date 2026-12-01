@@ -31,7 +31,11 @@ struct AnimationVmView
     unsigned char textHeight;
 
     void Advance();
+    void __cdecl FormatText(COLORREF foreground, COLORREF shadow, int x,
+        int font, unsigned int spacing, const char *format, ...);
     void __cdecl FormatRightAlignedText(COLORREF foreground, COLORREF shadow,
+        int font, unsigned int spacing, const char *format, ...);
+    void __cdecl FormatCenteredText(COLORREF foreground, COLORREF shadow,
         int font, unsigned int spacing, const char *format, ...);
 };
 

@@ -663,8 +663,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0044BCF0,33,0x0044BD10,FUN_0044bcf0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0044BD20,33,0x0044BD40,FUN_0044bd20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0044BE00,111,0x0044BE6E,FUN_0044be00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0044BF90,105,0x0044BFF8,FUN_0044bf90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0044C020,396,0x0044C1AB,FUN_0044c020,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0044BF90,105,0x0044BFF8,FUN_0044bf90,ReleaseTextSurface,animation-text,exact,100.00,,,false,src/TextSurface.cpp,Cold complete primary PE/MAP/PDB owner; 14 bound fields; replay-exact-units.py --unit release-text-surface,,Complete target owner and all return paths reviewed
+0x0044C020,396,0x0044C1AB,FUN_0044c020,CreateTextSurface,animation-text,exact,100.00,,,false,src/TextSurface.cpp,Cold complete primary PE/MAP/PDB owner; 18 bound fields; replay-exact-units.py --unit create-text-surface,,Complete target owner and all return paths reviewed
 0x0044C290,872,0x0044C5F7,FUN_0044c290,FillTextSurfaceTransparentColors,animation-text,candidate,0.00,,,false,src/TextSurfacePixels.cpp,Complete native owner and all returns/branches reviewed; 11 independently bound address fields,,Native pixel differential passed bounded fixtures
 0x0044C600,165,0x0044C6A4,FUN_0044c600,InvertTextSurfaceAlpha,animation-text,candidate,0.00,,,false,src/TextSurfacePixels.cpp,Complete native owner and all returns/branches reviewed; 3 independently bound address fields,,Native pixel differential passed bounded fixtures
 0x0044C750,222,0x0044C82D,FUN_0044c750,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -672,7 +672,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0044CA40,201,0x0044CB08,FUN_0044ca40,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0044CB10,217,0x0044CBE8,FUN_0044cb10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0044CBF0,657,0x0044CE80,FUN_0044cbf0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0044CEB0,346,0x0044D009,FUN_0044ceb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0044CEB0,346,0x0044D009,FUN_0044ceb0,InitializeTextResources,animation-text,exact,100.00,,,false,src/TextResources.cpp,Cold complete primary PE/MAP/PDB owner; 24 bound fields; replay-exact-units.py --unit initialize-text-resources,,Complete target owner and all return paths reviewed
 0x0044D040,631,0x0044D2B6,FUN_0044d040,RenderOutlinedTextSurface,animation-text,candidate,0.00,,,false,src/TextSurfaceRendering.cpp,Complete native owner and all returns/branches reviewed; 25 independently bound address fields,,Complete source candidate; no exact credit
 0x0044D2C0,523,0x0044D4CA,FUN_0044d2c0,RenderSolidTextSurface,animation-text,candidate,0.00,,,false,src/TextSurfaceRendering.cpp,Complete native owner and all returns/branches reviewed; 22 independently bound address fields,,Complete source candidate; no exact credit
 0x0044D4E0,38,0x0044D505,FUN_0044d4e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -831,8 +831,9 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0045F630,243,0x0045F722,FUN_0045f630,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0045F760,149,0x0045F7F4,FUN_0045f760,StoreAnimationSprite,animation-document,exact,100.00,,,false,src/AnimationSprite.cpp,Cold complete PE/MAP/PDB owner; 0 bound fields; replay-exact-units.py --unit store-animation-sprite,,Reviewed complete target instructions and all returns
 0x0045F800,173,0x0045F8AC,FUN_0045f800,RenderSpriteText,animation-text,candidate,0.00,,,false,src/SpriteText.cpp,Complete native owner and all returns/branches reviewed; 6 independently bound address fields,,Complete source candidate; no exact credit
-0x0045F8B0,148,0x0045F943,FUN_0045f8b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0045F8B0,148,0x0045F943,FUN_0045f8b0,AnimationVmView::FormatText,animation-text,candidate,0.00,,,false,src/AnimationVmText.cpp,Complete target body reviewed; all local branches and returns checked,,Source candidate pending cold primary-owner acceptance
 0x0045F950,225,0x0045FA30,FUN_0045f950,AnimationVmView::FormatRightAlignedText,animation-text,candidate,0.00,,,false,src/AnimationVmText.cpp,Complete native owner and all returns/branches reviewed; 6 independently bound address fields,,Complete source candidate; no exact credit
+0x0045FA40,213,0x0045FB14,manual_0045fa40,AnimationVmView::FormatCenteredText,animation-text,candidate,0.00,,,false,src/AnimationVmText.cpp,Complete target body reviewed; all local branches and returns checked,,Missing from bootstrap inventory; read-only recovery discarded project changes
 0x0045FB20,313,0x0045FC58,FUN_0045fb20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0045FFE0,138,0x00460069,FUN_0045ffe0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004601E0,228,0x004602C3,FUN_004601e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

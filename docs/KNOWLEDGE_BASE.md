@@ -1,5 +1,10 @@
 # TH125 findings
 
+Current checkpoint totals and canonical reproduction commands are in
+[RE_HANDOFF.md](RE_HANDOFF.md). This file preserves target facts and selected
+failed approaches; older candidate sizes are observations from their stated
+contexts, not acceptance results. Retired experiment files are archived locally.
+
 ## Target and compiler
 
 The supplied RAR contains both `th125.exe` and `th125c.exe`. The selected
@@ -63,10 +68,11 @@ TH125 additionally names both Aya and Hatate in shipped data and references
 `bs_` and `bs2_` families. Character-specific capture and scoring rules still
 need instruction and resource evidence before implementing them.
 
-`0x430AD0` is an 8,051-byte photo update/capture owner. It dispatches on
+The inventory reports an 8,051-byte photo update/capture span at `0x430AD0`;
+its complete boundary is not yet independently reviewed. It dispatches on
 `+0xA3F0`, tests flags `+0xA3EC`, computes capture clipping, calls geometric
-helpers, and processes captured surface pixels. `0x433C20` is a 6,340-byte
-score-breakdown presentation owner, not a charge update: it tests many bonus
+helpers, and processes captured surface pixels. The inventory reports 6,340 bytes at `0x433C20`; its observed
+behavior is score-breakdown presentation: it tests many bonus
 bits and emits corresponding animation/text entries. Its decompiler's
 inferred EAX/stack parameters are provisional. Do not name a function from
 size or location alone.
@@ -100,14 +106,15 @@ Ghidra inventory. Review its callers and function boundary before adding it.
 Ghidra also infers implausible return/argument types for several LTCG owners;
 assembly and callers decide the ABI.
 
-The initial Ghidra inventory contains 2,008 provisional candidates, including
-CRT/library functions and overlapping spans. The largest anonymous row is
-not automatically authored. Do not use that count as an authored denominator.
+The initial Ghidra inventory had 2,008 provisional candidates, including
+CRT/library functions and overlapping spans. The current 2,010 rows additionally
+include the manually recovered scene worker and centered-text owner. Other
+omissions may remain. Do not use inventory size as an authored denominator.
 
 ## Broader TH12 reuse
 
 See [TH12_REUSE.md](TH12_REUSE.md) for target-pinned complete-extent structural
-leads and the next 883-byte vector-tween owner. The scan does not add exact
+leads and the now-accepted 883-byte vector-tween owner. The scan does not add exact
 credit or supply target bindings.
 
 ## Native LTCG interpolation family
@@ -349,8 +356,8 @@ no exact credit.
 `BestShotData.hpp` records independently observed partial views. The score
 manager holds its file-header pointer at zero, profile at `+8` (0x474 bytes),
 280 scene records at `+0x47C` (0x48 stride), and 280 best-shot records at
-`+0x533C` (0xF4 stride). Best-shot width/height are at `+0xC/+0xE`, component
-count at `+5`, half dimensions at `+0x18/+0x1A`, checksum at `+0x90`, comment
+`+0x533C` (0xF4 stride). Best-shot width/height are at `+0xC/+0xE`, byte
+width at `+5` (two or four), half dimensions at `+0x18/+0x1A`, checksum at `+0x90`, comment
 at `+0x94` (0x50 bytes), pending-save flag at `+0xE4`, photo index at `+0xE8`,
 and owned raw/pixel pointers at `+0xEC/+0xF0`. Release frees both pointers,
 zeros them and clears both bytes at `+0xE4/+0xE5`. Meanings of unused fields
@@ -369,7 +376,7 @@ directory; the candidate preserves that behavior. Negative photo indices
 still reach the metric reads before the later edge-repair guard.
 
 `CaptureBestShotPixels @ 0x433A50` has a complete 350-byte target; its candidate
-currently emits 351 bytes. It allocates width*height*components, locks an
+currently emits 351 bytes. It allocates width*height*bytesPerPixel, locks an
 animation texture surface, copies rows using the D3D pitch, then unlocks and
 releases it. The real caller `0x430AD0` passes the texture index in EAX and a
 live camera on the stack. Explicit texture/surface locals and conservative
@@ -599,10 +606,11 @@ without runtime definitions and 1293/50 with over-specialized dependencies.
 Neither passed. Supplying the real photo consumer still leaves upload's full
 207-byte body with the same 13 frame/stack-offset differences (20-byte local
 frame versus native 24); changing the caller alone did not solve it.
-The final consumer keeps the primary queue reference across freeing and popping
-and places the idle photo return after its positive branch. Its cold result is
-1280 bytes/51 fields against 1306/51; it remains rejected, with local frame
-12 versus 16 and different callee argument placement/branch scheduling. The
+The consumer keeps the primary queue reference across freeing and popping
+and places the idle photo return after its positive branch. With the complete
+text/resource graph, the handoff cold result is 1281 bytes/51 fields against
+1306/51; it remains rejected, with local frame 12 versus 16 and different
+callee argument placement/branch scheduling. The
 native consumer strength-reduces division by 1000 using 0x10624DD3, while the
 worker uses IDIV for 255. Constant-division behavior is therefore not uniformly
 disabled across this target; recover the local source/link context instead of
@@ -632,8 +640,9 @@ and uses y=0. Preserve this real version difference.
 
 The partial workspace at 0x4B3180 has format/width/height/imageBytes/pitch/DC/
 pixels at +0x100/+0x104/+0x108/+0x10C/+0x110/+0x114/+0x120. Four independently
-located HFONT globals are bound as numbered fonts; their family names remain
-unproven. Upload uses level zero, filter four, a source width of twice the
+located HFONT globals retain numbered source aliases. Initialization now
+identifies fonts zero/two as MS Gothic and one/default as MS Mincho, using the
+original CP932 face-name strings. Upload uses level zero, filter four, a source width of twice the
 destination width plus 22 capped to 1024, and height twice the glyph height
 plus two. It preserves unchecked GDI/D3D results and restores the selected
 font twice. Source font selection and upload helpers inline into each owner;
@@ -669,4 +678,69 @@ are at 154/161 versus source 141/148, despite six fields on both sides. The
 others also remain unaccepted. A logical argument-order/branch-order experiment
 did not fix the text owner and was removed; do not infer original signatures
 from private LTCG stack order. The complete consumer with the real variadic
-method now emits 1281 bytes/51 fields versus 1306/51. No new exact credit.
+method emits 1281 bytes/51 fields versus 1306/51. These rendering candidates
+have no exact credit; the separate lifecycle family below is now exact.
+
+
+## Positioned and centered text
+
+`FormatText @ 0x45F8B0..0x45F943` is the reviewed 148-byte positioned formatter
+(40 instructions, no branches). It passes the VM's raw text-height byte to
+the renderer, which supplies the default for zero. Its x coordinate is an
+explicit input. The current complete source emits 144 bytes and is not exact.
+
+`FormatCenteredText @ 0x45FA40..0x45FB14` was omitted from the initial inventory.
+Its full 213 bytes contain 66 instructions and two local branches, followed
+by eleven INT3 bytes before 0x45FB20. A read-only recovery created the function
+in memory, asserted this complete extent and discarded analyzer changes.
+It defaults height to 17, truncates sprite width to int, divides that signed
+integer by two, then subtracts the unsigned quarter advance
+`((height-1)*byteLength)>>2`. This differs from right alignment's float
+subtraction followed by truncation. All three methods use 128-byte variadic
+buffers and set the visible bit after the renderer call.
+
+The centered candidate emits 213 bytes with five fields but fails their exact
+positions. Supplying these real additional callers did not fix the existing
+right-aligned method's field schedule. All three have independently bound
+contracts in `.analysis/format-family-target-units.json`; none is exact.
+
+## Exact text-resource lifecycle and data
+
+`ReleaseTextSurface @ 0x44BF90`, `CreateTextSurface @ 0x44C020`, and
+`InitializeTextResources @ 0x44CEB0` pass complete independent cold primary-TU
+comparisons: 105/396/346 bytes and 14/18/24 resolved fields. All 24 focused
+positive/negative controls pass. Source is `TextSurface.cpp`, `TextResources.cpp`
+and `TextSurfaceData.cpp`. This adds 847 exact bytes and 56 fields; the total
+is 45 owners, 10382 bytes and 337 fields. Whole-product closure remains open.
+
+Creation first releases the old DC/bitmap, searches the six-format table plus
+sentinel, builds a 108-byte BITMAPV4HEADER, and creates a 1024 by -65 top-down
+DIB. Its published height and cleared byte count use 64 rows. Format 22/24 uses
+BI_RGB; the others use the observed bit masks. Release only clears the known
+fields when the DC is nonzero and leaves pitch/imageBytes unchanged. Preserve
+the unchecked DC/selection results and the unsupported-format sentinel path.
+
+Initialization tries A4R4G4B4 then A8R8G8B8, fills the 256-byte noise prefix,
+and creates four SHIFTJIS fonts: MS Gothic 32/normal, MS Mincho 32/semibold,
+MS Gothic 15/bold and MS Mincho 15/bold. The RNG state is at 0x4D091C, with a
+16-bit seed and count at +4. Its inline XOR/subtract/rotate operation uses
+critical-section index ten when runtime flag 0x8000 is set. The source retains
+the post-unlock seed reload. Font destruction belongs to other unreconstructed
+shutdown code; releasing the DIB does not delete the fonts.
+
+The data provider compiles as normal COFF in these accepted recipes. Making
+it LTCG specialized the creator to 381 bytes; normal data initially produced
+392. Preserving pixel/byte-count lifetimes before publishing the previous
+bitmap/format recovers the full 396-byte owner. This is a sufficient compiler
+context, not proof of the original TU partition. The initialized workspace
+prefix, format table, CP932 names, RNG and font zero-initialized storage match
+nine target spans totaling 508 bytes. Original complete data ownership and
+product address placement remain separate questions.
+
+After the shared header changed, the isolated native pixel test was rebuilt
+and all 864 comparisons passed again. `.analysis/text-pixels-runtime-proof.json`
+binds the current source, header, harness, log and artifacts. No GDI or game
+entry point was exercised by this test. Accepted lifecycle logs are
+`.analysis/text-resource-cold-acceptance.log` and
+`.analysis/text-resource-oracle-controls.log`; the data check is
+`.analysis/text-surface-data-comparison.json`.

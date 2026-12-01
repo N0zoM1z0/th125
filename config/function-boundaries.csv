@@ -61,3 +61,8 @@ address,span_end,state,evidence
 0x0044D2C0,0x0044D4CA,reviewed,render-solid-text-surface complete native instructions; all local branches and returns reviewed
 0x0044C600,0x0044C6A4,reviewed,invert-text-surface-alpha complete native instructions; all local branches and returns reviewed
 0x0044C290,0x0044C5F7,reviewed,fill-text-surface-transparent-colors complete native instructions; all local branches and returns reviewed
+0x0045F8B0,0x0045F943,reviewed,AnimationVmView::FormatText complete native body; all branches and returns reviewed
+0x0045FA40,0x0045FB14,reviewed,AnimationVmView::FormatCenteredText complete native body; all branches and returns reviewed
+0x0044BF90,0x0044BFF8,reviewed,ReleaseTextSurface complete native body; all branches and returns reviewed
+0x0044C020,0x0044C1AB,reviewed,CreateTextSurface complete native body; all branches and returns reviewed
+0x0044CEB0,0x0044D009,reviewed,InitializeTextResources complete native body; all branches and returns reviewed

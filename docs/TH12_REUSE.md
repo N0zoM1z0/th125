@@ -15,7 +15,11 @@ Run `python3 scripts/scan-th12.py`. This read-only analysis helper additionally
 requires the already installed `pefile` package. Full results stay in the
 ignored `.analysis/th12-structural-leads.json`.
 
-The bootstrap scan examined 285 reference owners and found 199 structural leads at 153 distinct target entry addresses. Repeated aliases and overlapping extents are not additive coverage.
+The preserved bootstrap snapshot examined 285 reference owners and found 199
+structural leads at 153 distinct target entry addresses. It is historical;
+TH12 may have progressed since that scan. Repeated aliases and overlapping
+extents are not additive coverage. Current TH125 acceptance is in
+`config/matches.csv`, not in this table.
 
 | TH125 address | Reference bytes | Lead | Source |
 | --- | ---: | --- | --- |
@@ -61,9 +65,12 @@ seven owners add 2,098 compared bytes and 53 resolved address fields.
 The transparent-pixel owner at `0x45E050` illustrates why original-code reuse
 is insufficient: its complete 1,866 bytes agree with the TH12 executable
 outside seven local address fields, but the current candidate source does
-not reproduce either binary. It remains unaccepted. The largest outstanding
-structural leads now include window handling, replay compression, text and
-audio. Resource loading, archived-file reading, decompression, both block-XOR
+not reproduce either binary. It remains unaccepted. Outstanding structural
+leads include window handling, the replay encoder,
+text drawing and audio. Text surface release/create/initialization now pass
+105/396/346 bytes with 56 independently bound fields; text drawing remains
+unaccepted. Resource loading, archived-file reading, decompression, both
+block-XOR
 directions and archive lookup have subsequently passed six independent
 primary-source comparisons, adding 1,859 bytes with 59 bound address fields.
 
@@ -76,3 +83,7 @@ a camera-persistence lead. Most remaining shared owners use LTCG and need
 their caller contexts. Small STL instances
 in the scan must be classified as library/compiler code rather than counted
 as authored work.
+
+The positioned and centered formatters are also now authored. The centered
+owner at `0x45FA40` was recovered from a gap in the bootstrap inventory. Read
+`RE_HANDOFF.md` for the current 45-owner checkpoint and remaining differences.
