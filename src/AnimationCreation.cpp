@@ -1,7 +1,7 @@
 #include "AnimationCreation.hpp"
 #include "MainRuntime.hpp"
 
-int *__stdcall CreateDocumentAnimation(AnimationDocumentView *document, int *id,
+AnimationVmId __stdcall CreateDocumentAnimation(AnimationDocumentView *document,
     int script, int layer, unsigned int flags, const CameraVector *position)
 {
     if (g_MainRuntime.flags & 0x8000)
@@ -29,22 +29,20 @@ int *__stdcall CreateDocumentAnimation(AnimationDocumentView *document, int *id,
     if (!(flags & 8)) InitializeDocumentAnimation(vm, document, script);
     else InitializePositionedDocumentAnimation(vm, document, script, position);
 
-    int registeredId;
+    AnimationVmId id(0);
     if ((flags & 4) && (flags & 2))
     {
-        int value = *PrependSecondaryAnimation(&registeredId, vm);
+        id = PrependSecondaryAnimation(vm);
         vm->flags2 &= ~0xc0u;
-        *id = value;
     }
     else if (flags & 4)
     {
-        int value = *AppendSecondaryAnimation(&registeredId, vm);
+        id = AppendSecondaryAnimation(vm);
         vm->flags2 &= ~0xc0u;
-        *id = value;
     }
     else if (flags & 2)
-        *id = *PrependActiveAnimation(&registeredId, vm);
-    else *id = *AppendActiveAnimation(&registeredId, vm);
+        id = PrependActiveAnimation(vm);
+    else id = AppendActiveAnimation(vm);
 
     if (g_MainRuntime.flags & 0x8000)
     {

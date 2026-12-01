@@ -44,3 +44,4 @@ push-scene-asset-word,0x00449AD0,22,src/SceneAssetQueue.cpp,exact
 release-text-surface,0x0044BF90,105,src/TextSurface.cpp,exact
 create-text-surface,0x0044C020,396,src/TextSurface.cpp,exact
 initialize-text-resources,0x0044CEB0,346,src/TextResources.cpp,exact
+construct-animation-vm,0x00403240,110,src/AnimationVmConstruct.cpp,exact

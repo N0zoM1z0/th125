@@ -759,6 +759,11 @@ to y. A missing position is zeroed only when flag eight is clear; the other
 paths retain the target's unchecked pointer use. Flag eight selects the
 positioned initializer. Flags two/four select prepend/secondary registration;
 secondary creation clears flags2 bits six/seven after registration.
+Creation and registration now return a four-byte `AnimationVmId` by value.
+This expresses the observed result-buffer use through VC9's ordinary class
+return mechanism; the former explicit primitive-output arguments are gone.
+The nominal original class remains a hypothesis. No private register ABI is
+declared in source, and the real `CreateSceneAnimation` caller uses this API.
 
 `AnimationVmRegistration.cpp` authors all four complete list owners at
 `0x460450/0x4604D0/0x460550/0x4605D0` (123/118/123/118 bytes). The embedded
@@ -770,13 +775,13 @@ ID and reloads the counter for the output, retaining possible alias effects.
 
 All five extents, local branches, returns and following INT3 gaps were reviewed
 against the pinned target. No switch tables or EH actions occur in these
-owners. The cold creation graph currently emits 396/116/93/116/93 bytes.
+owners. The cold creation graph currently emits 390/116/93/116/93 bytes.
 All 18 creation fields and each registration's one global field resolve;
-the complete comparisons fail (136/47/77/47/77 differing or missing bytes).
+the complete comparisons fail (143/47/77/47/77 differing or missing bytes).
 No owner is exact. Prepend loses the target's redundant next-node check;
-counter update and private register choices also differ. The allocator remains
-an ordinary unresolved declaration in this diagnostic link, not a reconstructed
-callee or runnable code.
+counter update and private register choices also differ. The graph now includes
+the real pool allocator, constructor and reset. The interpreter and other
+unresolved diagnostic anchors still prevent running this linked image.
 
 `AnimationVmInitialize.cpp` supplies the real initializers at `0x453A50` and
 `0x453B60` (270/298 complete bytes, five fields each). Invalid script pointers
@@ -804,12 +809,15 @@ unit-valued float fields, an identity matrix at +0x304, the +0x3C4 sentinel,
 low flags word, script timer, ten duration fields and both embedded nodes.
 Opaque regions remain opaque; the duration names and other unreviewed field
 meanings remain provisional. The candidate is also 342 bytes with its one
-memset field resolved, but differs at 141 positions. Its source is a support
+memset field resolved, but differs at 45 positions. Grouping timer/tween clears
+as ordinary inlined operations recovered the target's middle store schedule;
+the first restores and final node/flag scheduling remain different. Its source is a support
 TU in this diagnostic graph, so acceptance additionally needs an independent
 primary-TU cold context.
 
-The isolated VC9 runtime fixture passed 1536 complete guarded-buffer comparisons
-against the unchanged original reset and its reviewed scalar memset path.
+The isolated VC9 runtime fixture passed 3072 complete guarded-buffer comparisons
+against the unchanged original reset and constructor, 1536 cases each, using
+their reviewed scalar memset path.
 It covers eight initial patterns, six layers, eight coordinate bit patterns
 (including signed zero, infinities and NaNs) and four word-aligned positions.
 Both implementations operate on the same fixture address in successive runs,
@@ -822,9 +830,52 @@ execute from the target. Reproduce with
 `.analysis/animation-vm-reset-runtime-proof.json`. This is bounded behavior
 evidence, not byte equality or whole-game execution.
 
+`AnimationVmPool.cpp` authors the complete 200-byte allocator at `0x461570`.
+Target pool slots start at manager +0xBC with 4096 entries of 0x4BC bytes;
+occupancy bytes and signed cursor are at +0x4BC0BC/+0x4BD0BC. A free first
+slot is marked without reset. Otherwise it advances modulo 4096 and either
+resets/marks the second slot or constructs a heap VM and resets it. The final
+cursor advance occurs on every path. The heap-null path still calls reset
+with null, matching the unchecked original. The cold candidate is 191 bytes
+with five resolved fields versus target six: it merges the two heap reset
+calls and differs in branch/prologue scheduling. All 200 bytes, local branches
+and following INT3 gap were reviewed. Pool/heap runtime behavior is not tested.
+
+## Exact VM constructor
+
+`AnimationVmConstruct.cpp` matches all 110 bytes at `0x403240` under normal
+VC9 COFF `/TP /O2 /Ob1 /Gy /MT /Isrc /EHsc`. The sole relocation at +89
+resolves to the original memset at `0x475B00`. An official cold
+`--unit construct-animation-vm` replay and nine focused positive/negative
+controls pass, including wrong call destination, missing/misbound relocation,
+wrong extent/entry and wrong target identity. Total accepted coverage is now
+46 owners, 10492 bytes and 338 fields.
+
+The constructor first clears bit zero of twelve timer flag words, then zeroes
+all 0x4BC bytes and sets sprite index +0x3EC to -1. These pre-memset member
+actions are retained through ordinary timer constructors, including ten
+opaque tween payloads and the event timer at +0x3D0. No credit is assigned to
+the small generated helper constructors. Payload meanings and the nominal VM
+class remain open. The normal COFF owner does not establish the original TU
+partition: the creation graph's `/GL` variant is 106 bytes and uses a private
+ESI input, whereas the target constructor takes ordinary ECX and preserves ESI.
+
+Acceptance and controls are retained in
+`.analysis/animation-vm-constructor-cold-acceptance.log`,
+`.analysis/exact/construct-animation-vm.json` and
+`.analysis/vm-constructor-oracle-controls.json`. Reproduce the negative controls
+with `.analysis/check-vm-constructor-controls.py`; they change only private
+descriptor data, never target or compiled code.
+
 Reproduce with `.analysis/build-animation-creation.py` and
 `.analysis/check-animation-creation.py`. Full contracts and comparison output
 are `.analysis/animation-creation-target-units.json` and
 `.analysis/animation-creation-comparison.json`; read-only decompiler evidence
-is `.analysis/document-animation-graph.c`. These eight candidates do not intersect any
-accepted recipe, so no unrelated exact units were replayed.
+is `.analysis/document-animation-graph.c`. Changes to `AnimationCreation.hpp`
+now affect the accepted constructor and require its targeted replay. The
+remaining nine creation owners are candidates; support functions do not inherit
+constructor credit. No unrelated exact units were replayed.
+The preview consumer was also rebuilt with the by-value scene caller and all
+six creation/lifecycle support files. It remains 1281 bytes with 51 fields
+against target 1306/51, not exact. The current build log is
+`.analysis/scene-preview-creation-graph-build.log`.

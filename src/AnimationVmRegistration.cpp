@@ -12,7 +12,16 @@ struct AnimationRegistrationManagerView
 
 typedef char AnimationRegistrationCounterOffset[(offsetof(AnimationRegistrationManagerView, nextId) == 0x89730c) ? 1 : -1];
 
-static inline int *RegisterAnimation(int *id, CreatedAnimationVmView *vm,
+static __forceinline AnimationVmId IdentifyAnimation(AnimationRegistrationManagerView *manager,
+    CreatedAnimationVmView *vm)
+{
+    ++manager->nextId;
+    if (!manager->nextId) ++manager->nextId;
+    vm->id = manager->nextId;
+    return AnimationVmId(manager->nextId);
+}
+
+static inline AnimationVmId RegisterAnimation(CreatedAnimationVmView *vm,
     bool secondary, bool prepend)
 {
     AnimationRegistrationManagerView *manager =
@@ -29,13 +38,7 @@ static inline int *RegisterAnimation(int *id, CreatedAnimationVmView *vm,
         if (!first) *tail = node;
         else
         {
-            if (node->next)
-            {
-                first->next = node->next;
-                node->next->previous = first;
-            }
-            node->next = first;
-            first->previous = node;
+            node->InsertAfter(first);
         }
         *head = node;
     }
@@ -45,39 +48,29 @@ static inline int *RegisterAnimation(int *id, CreatedAnimationVmView *vm,
         else
         {
             CreatedAnimationLinkView *last = *tail;
-            if (last->next)
-            {
-                node->next = last->next;
-                last->next->previous = node;
-            }
-            last->next = node;
-            node->previous = last;
+            last->InsertAfter(node);
         }
         *tail = node;
     }
-    ++manager->nextId;
-    if (!manager->nextId) ++manager->nextId;
-    vm->id = manager->nextId;
-    *id = manager->nextId;
-    return id;
+    return IdentifyAnimation(manager, vm);
 }
 
-int *__stdcall AppendActiveAnimation(int *id, CreatedAnimationVmView *vm)
+AnimationVmId __stdcall AppendActiveAnimation(CreatedAnimationVmView *vm)
 {
-    return RegisterAnimation(id, vm, false, false);
+    return RegisterAnimation(vm, false, false);
 }
 
-int *__stdcall PrependActiveAnimation(int *id, CreatedAnimationVmView *vm)
+AnimationVmId __stdcall PrependActiveAnimation(CreatedAnimationVmView *vm)
 {
-    return RegisterAnimation(id, vm, false, true);
+    return RegisterAnimation(vm, false, true);
 }
 
-int *__stdcall AppendSecondaryAnimation(int *id, CreatedAnimationVmView *vm)
+AnimationVmId __stdcall AppendSecondaryAnimation(CreatedAnimationVmView *vm)
 {
-    return RegisterAnimation(id, vm, true, false);
+    return RegisterAnimation(vm, true, false);
 }
 
-int *__stdcall PrependSecondaryAnimation(int *id, CreatedAnimationVmView *vm)
+AnimationVmId __stdcall PrependSecondaryAnimation(CreatedAnimationVmView *vm)
 {
-    return RegisterAnimation(id, vm, true, true);
+    return RegisterAnimation(vm, true, true);
 }

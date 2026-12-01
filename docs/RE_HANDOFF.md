@@ -12,13 +12,17 @@ below; new candidates have no exact credit.
 - VC9 RTM 15.00.21022.08; immutable tool payloads are shared through symlinks.
   Wine prefix, compiler lock and Ghidra state belong to TH125. Use CPU 5 for
   native builds. Never modify another game's worktree/prefix or shared tools.
-- **45 exact owners, 10382 complete compared bytes, 337 resolved fields**.
+- **46 exact owners, 10492 complete compared bytes, 338 resolved fields**.
   Inventory: 2010 rows, including provisional/library entries. No authored-code
   denominator, whole-game build, original TU partition or runtime closure.
 - `config/match-units.toml` contains accepted recipes;
   `config/matches.csv` is the exact ledger; [PROGRESS.md](PROGRESS.md) is generated.
   All 17 distinct linked receipts were checked during handoff cleanup.
-- Latest accepted family: release/create text surface and initialize text
+- Latest accepted owner: VM constructor, 110 bytes and one resolved field,
+  cold-reproduced as normal COFF. All nine focused oracle controls pass.
+  This does not establish the original TU partition. Reset/constructor behavior
+  also passes 3072 guarded native comparisons (1536 each).
+- Previously accepted family: release/create text surface and initialize text
   resources (105/396/346 bytes; 14/18/24 fields). Independent cold primary-TU
   comparisons and all 24 focused controls pass. Data definitions also match
   nine initialized/BSS spans totaling 508 bytes.
@@ -49,6 +53,8 @@ accepted units, including the three new text-resource owners. Changing
 `TextSurface.hpp`, `TextSurfaceData.cpp` or their lifecycle support graph
 requires replaying all three text-resource units. The accepted queue recipe
 includes scene worker/load/storage/archive support, but not preview/text code.
+Changes to `AnimationCreation.hpp` or its included views require the targeted
+`construct-animation-vm` replay. Other creation sources are still candidates.
 
 ## Open source frontiers
 
@@ -71,10 +77,11 @@ fresh full owners and all fields before making any acceptance claim.
 | Capture / edge repair | `0x433A50` / `0x43E2C0` | 350 / 351; 809 / 863 | Frame and data-flow differences |
 | Replay encoder | `0x44ADD0` | 795 / 793 | Cursor/match-length lifetimes |
 | ANM transparent pixels | `0x45E050` | 1866 / nonexact | Frame/helper lifetimes; includes both tables |
-| Document animation creation | `0x4607A0` | 386 / 396 | All 18 fields resolved; first 234 bytes agree; remaining owner differs |
+| Document animation creation | `0x4607A0` | 386 / 390 | All 18 fields resolved; first 234 bytes agree; remaining owner differs |
 | Active/secondary registration | `0x460450/0x4604D0/0x460550/0x4605D0` | 123/118/123/118 / 116/93/116/93 | Counter update and list/register scheduling |
 | Normal/positioned VM initialization | `0x453A50/0x453B60` | 270/298 / 257/286 | All five fields each resolved; frames and private calls differ |
-| VM reset | `0x402F50` | 342 / 342 | One field resolved; 141 byte differences; 1536 native behavior cases pass |
+| VM reset | `0x402F50` | 342 / 342 | One field resolved; 45 byte differences; 1536 native behavior cases pass |
+| VM pool allocation | `0x461570` | 200 / 191 | Six versus five fields; heap reset call merging and scheduling differ |
 
 The text family and preview were rebuilt against the current source for this
 handoff. Older photo/worker sizes are retained diagnostic observations; their
@@ -114,7 +121,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Encoder | `build-replay-compression-encoder.py` | `compare-replay-encoder.py`, `compare-replay-encoder-instructions.py` |
 | ANM pixel repair | `build-animation-pixels.py` | Target extent/binding records; findings in knowledge base |
 | Document animation creation | `build-animation-creation.py` | `check-animation-creation.py`, `animation-creation-comparison.json` |
-| VM reset behavior | `run-animation-vm-reset-runtime.py` | `animation-vm-reset-runtime-proof.json`, 1536 guarded cases |
+| VM reset/constructor behavior | `run-animation-vm-reset-runtime.py` | `animation-vm-reset-runtime-proof.json`, 3072 guarded cases |
 
 `decompile-scene-asset-worker.py` and `decompile-centered-text.py` recover the
 omitted functions in memory without saving analyzer changes. Target decompiles,

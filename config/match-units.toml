@@ -1,6 +1,19 @@
 schema_version = 1
 target_sha256 = "4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c"
 
+[units.construct-animation-vm]
+artifact_kind = "coff"
+source = "src/AnimationVmConstruct.cpp"
+inputs = ["src/AnimationCreation.hpp", "src/AnimationDocument.hpp", "src/CameraVector.hpp", "src/StageTimer.hpp"]
+object = "build/match/AnimationVmConstruct.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+symbol = "??0CreatedAnimationVmView@@QAE@XZ"
+target_address = 0x00403240
+size = 110
+relocations = [
+  { offset = 89, type = "REL32", symbol = "_memset", target = 0x00475B00 },
+]
+
 [units.file-exists]
 artifact_kind = "coff"
 source = "src/FileSystem.cpp"
