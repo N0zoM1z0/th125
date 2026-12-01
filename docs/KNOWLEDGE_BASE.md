@@ -159,3 +159,65 @@ source returns through LEA/EAX, while the target increments EDX and copies it
 to EAX. Simple field-increment spellings did not improve the complete match.
 Do not give it exact credit from the already exact callers. Original whole
 translation units, runnable link closure and runtime validation remain open.
+
+## Animation chunks and textures
+
+Seven complete ANM owners pass cold VC9 LTCG comparison with
+`/TP /O2 /Ob1 /Gy /MT /Isrc /GL`: chunk decoding at `0x45F1F0` (811 bytes),
+file/embedded/empty/render-target texture creation at `0x45E9D0` / `0x45EBD0` /
+`0x45ECF0` / `0x45ED40` (503/287/67/69 bytes), load advancement at `0x45F110`
+(212 bytes), and sprite setup at `0x45F760` (149 bytes). All 53 address fields
+are bound; each owner is the complete primary-TU PDB contribution in its
+declared context. Ordinary declarations and callers reproduce the native
+private register conventions. The sprite helper has no address fields.
+
+The chunk header is 0x40 bytes, version 7, with ushort sprite/script counts
+at +4/+6, width/height/format at +A/+C/+E, texture data offset +1C, has-data
+byte +20, and continuation offset +24. The document view observes data +108,
+sprites/scripts/textures +118/+11C/+120, load state +124 and texture bytes
++12C. It is a partial view, not a recovered full manager layout. Texture
+records are 20 bytes and sprites 72 bytes. Sprite setup copies the whole
+record, divides rectangle coordinates by texture dimensions for UVs, and
+divides rectangle extents by the incoming scale for width/height.
+
+Texture creation uses the runtime at `0x4D0CD0`, D3D device at +8 and the
+16-bit format-selection flag at +200. The observed format table at `0x49F998`
+is `(0,21,25,23,20,26)` and bytes-per-pixel table at `0x49F9BC` is
+`(4,4,2,2,3,2)`. These are independently read target bindings, not yet defined
+or claimed as reconstructed data owners. The four D3DX call destinations
+were checked through their FF25 import thunks against the named PE imports.
+The log buffer is at `0x4B3300`, append helper at `0x463740`, and postload
+trace format at `0x4A1F84` is `::postloadAnim : %d, %d\n`.
+
+`ResourceFile.cpp`, `ErrorLog.cpp` and their unaccepted dependency views are
+provisional TH12-derived support code. Their presence in exact caller graphs
+does not establish their own implementation, layout or runtime correctness.
+Unrelated TH12 document-manager offsets and the full-document size assertion
+were deliberately omitted. None of these diagnostic links is a runnable game.
+
+## Transparent-pixel frontier
+
+`FixAnimationTextureTransparentPixels @ 0x45E050` owns 1,866 bytes: a
+1,813-byte body, three alignment bytes, five 32-bit destinations at `0x45E768`,
+and a 30-byte sparse index table at `0x45E77C`. The original analyzer omitted
+the last 53 bytes. All table destinations are owned instruction starts, and
+all index values select one of the five destinations. There are seven local
+address fields. No exact credit has been given to this owner.
+
+The original TH12 and TH125 bodies and tables agree outside those seven
+address fields. Current source nevertheless differs: the helper-based
+candidate uses a 0x4C frame versus target 0x44, with different accumulator
+slots and case positions. Explicit ordinary locals reduce the frame but
+still fail the complete comparison. Chained accumulator initialization and
+struct/scalar scope variations did not close it. A8R3G3B2 alpha must be tested
+as a byte before the packed ushort load; merely replacing it with a word
+mask changes code generation. Private experiments are hypotheses only.
+
+The actual TH125 direct callers are `0x45E890`, `0x45E930`, and the accepted
+file-texture creator. `AnimationTextureUpload.cpp` recovers the first two as
+unaccepted candidates; do not transplant TH12's different loading trio.
+Their instruction differences currently reduce to stack-alignment/frame
+choices: first upload is 140 versus target 147 bytes; region upload is 154
+versus target 149. Target caller evidence identifies `0x41EA80` and `0x443290`
+for the first, and `0x443290` for the second. Recover those real source
+relationships before changing profiles or attempting further source shapes.

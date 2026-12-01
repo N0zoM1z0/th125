@@ -1,8 +1,8 @@
 # TH125 reconstruction progress
 
 - Function inventory rows: 2,008 (includes provisional and runtime/library entries).
-- Reviewed exact source owners: 15.
-- Complete compared owner bytes: 4,134.
+- Reviewed exact source owners: 22.
+- Complete compared owner bytes: 6,232.
 - Authored-code denominator and whole-product closure: not established.
 
 | Unit | Target | Bytes |
@@ -22,3 +22,10 @@
 | scale-stage-fog | `0x00406B70` | 64 |
 | add-stage-fog | `0x00406BB0` | 61 |
 | pack-stage-fog | `0x00406CC0` | 171 |
+| decode-animation-chunk | `0x0045F1F0` | 811 |
+| create-animation-file-texture | `0x0045E9D0` | 503 |
+| create-animation-embedded-texture | `0x0045EBD0` | 287 |
+| create-animation-empty-texture | `0x0045ECF0` | 67 |
+| create-animation-render-target | `0x0045ED40` | 69 |
+| advance-animation-document | `0x0045F110` | 212 |
+| store-animation-sprite | `0x0045F760` | 149 |

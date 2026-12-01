@@ -53,10 +53,17 @@ code/alignment plus a 64-byte table. The original Ghidra row described only its
 starts, and all 35 fields passed strict replay. `config/functions.csv` and the
 reviewed boundary row now contain the complete extent.
 
-The next selected owner is `DecodeAnimationChunk @ 0x45F1F0` (811 bytes).
-Its TH12 source/context is a structural lead and still needs target bindings,
-layout/callee review and a complete cold comparison. The pinned private
-TH125 decompilation is `.analysis/animation-chunk-target.c`.
+`DecodeAnimationChunk @ 0x45F1F0` now passes all 811 bytes and 15 bound fields.
+Four texture-creation owners, document load advancement and sprite setup also
+pass cold complete comparisons in the same ordinary C++ caller graph. These
+seven owners add 2,098 compared bytes and 53 resolved address fields.
+
+The transparent-pixel owner at `0x45E050` illustrates why original-code reuse
+is insufficient: its complete 1,866 bytes agree with the TH12 executable
+outside seven local address fields, but the current candidate source does
+not reproduce either binary. It remains unaccepted. The largest outstanding
+structural leads include archive decompression and resource loading; the
+resource-loading source is already present as an unaccepted ANM dependency.
 
 Animation decoding, archive decompression, resource loading and byte-cipher
 helpers provide further engine reuse leads.

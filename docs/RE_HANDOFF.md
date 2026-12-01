@@ -5,30 +5,39 @@ the operator; use local scripts/Ghidra and only target-attested IDA if needed.
 TH125 owns its Wine prefix, project and compiler lock. Other games' shared
 immutable tool payloads are read-only references.
 
-The current exact ledger has 15 complete owners, 4,134 compared bytes and 80
-resolved address fields. The vector/fog interpolation family and the complete
-easing dispatch are closed through real VC9 LTCG contexts. See generated
+The current exact ledger has 22 complete owners, 6,232 compared bytes and 133
+resolved address fields. The interpolation family, easing dispatch and seven
+ANM decoding/texture/sprite owners pass real VC9 LTCG contexts. See generated
 `PROGRESS.md`; whole-game reconstruction and authored coverage remain open.
 
 ## Next selected owner
 
-Recover `DecodeAnimationChunk @ 0x45F1F0` (811 bytes), the largest remaining
-complete structural lead in the TH12 scan. Use TH12's `decode-animation-chunk`
-recipe in `~/coding/codex_ida/th12-reconsctruction/th12/config/match-units.toml`.
-Its primary source is `AnimationChunk.cpp`; supports include transparent-pixel,
-texture and sprite sources, `animation-texture-context.cpp`, error logging and
-resource loading. Copy only the necessary declared inputs, review TH125 layouts
-and callees, and derive bindings from this target before acceptance.
+Review `LoadResourceFile @ 0x463050` (466-byte structural lead). Its source is
+already present as unaccepted ANM support. Inspect its complete target owner,
+callers, archive/runtime views and bindings before a primary-source cold replay.
+TH12's manifest supplies context hypotheses, never target addresses or credit.
+The ANM-only graph emits a 259-byte resource helper because its callers pass
+the disk flag as constant 1; preserve the real archive path in a full caller
+graph before comparing the 466-byte target. This smaller support emission is
+not a candidate boundary.
+Continue with archive decompression at `0x44B0F0` if the resource-loading graph
+needs it. Keep one meaningful owner through complete comparison.
 
-The target hypothesis is `.analysis/animation-chunk-target.c`. It checks chunk
-version 7, dispatches to render-target/empty/file/embedded texture helpers at
-`0x45ED40` / `0x45ECF0` / `0x45E9D0` / `0x45EBD0`, and registers sprites at
-`0x45F760`. Logging is at `0x463740`; decompiler register/parameter guesses
-still need assembly and caller review. The structural
-scan (`scripts/scan-th12.py`) supplies leads, never exact credit. Start with the
-first complete source/context and compare early. Reuse the working local LTCG
-lane; do not add another build system or force private registers through a fake
-calling convention.
+The transparent-pixel frontier is documented in `KNOWLEDGE_BASE.md`. Its
+complete extent is now correctly 1,866 bytes, including both sparse-switch
+tables. Current source is nonexact despite original TH12/TH125 binary reuse.
+Do not repeat the broad private local-variable matrices: helper escape,
+frame allocation and A8 byte-load scheduling remain open. The two provisional
+upload sources differ only in frame/alignment decisions; real target callers
+are `0x41EA80` (1,042 provisional bytes) and `0x443290` (1,306). Their source
+graph is a more grounded next experiment than forcing compiler/register knobs.
+
+ANM exact contexts are `AnimationChunkDecode`, `AnimationTexture`, and
+`AnimationSprite` under `build/match-linked/`. The first also owns the accepted
+load-advancement function. `AnimationTransparentPixels.cpp`, resource/error
+helpers and upload sources remain unaccepted dependencies/candidates. Changing
+any shared supporting source requires replaying the seven affected ANM units;
+the unrelated interpolation and COFF cohorts need no automatic rebuild.
 
 ## Exact interpolation context
 
@@ -57,8 +66,9 @@ python3 scripts/verify-target.py
 python3 scripts/verify-toolchain.py
 python3 scripts/replay-exact-units.py --unit step-stage-vector-tween --unit step-stage-fog-tween --unit stage-vector-tween-factor --unit stage-fog-tween-factor --unit subtract-stage-fog --unit scale-stage-fog --unit add-stage-fog --unit pack-stage-fog
 python3 scripts/replay-exact-units.py --unit evaluate-stage-easing
+python3 scripts/replay-exact-units.py --unit decode-animation-chunk --unit advance-animation-document --unit store-animation-sprite --unit create-animation-file-texture --unit create-animation-embedded-texture --unit create-animation-empty-texture --unit create-animation-render-target
 python3 scripts/test-linked-oracle.py --unit step-stage-vector-tween --unit step-stage-fog-tween --unit evaluate-stage-easing
-python3 scripts/ghidra.py decompile .analysis/owner.c 0x0045F1F0
+python3 scripts/ghidra.py decompile .analysis/resource-file-target.c 0x00463050
 ```
 
 LTCG outputs are non-runnable diagnostic link contexts with unresolved-symbol
@@ -67,9 +77,11 @@ primary-TU PDB ownership, all fields and exact local destinations. Shared
 `winbind`/NTLM tooling is selected through `.tools/winbind`; no other game's
 Wine state is used. `bootstrap-local-tools.py` selects it on a fresh checkout.
 
-Private current results are in `.analysis/exact/`, `stage-family-acceptance.log`
-and `linked-oracle-checks.log`. Twenty-five linked positive/negative controls
-and the affected two-owner COFF orchestration smoke passed. Original target
+Private current results are in `.analysis/exact/`, `animation-chunk-acceptance.log`,
+`animation-texture-acceptance.log`, and `animation-leaves-acceptance.log`.
+Focused linked controls pass on the new external-field owners and fieldless
+sprite; the harness now skips inapplicable field mutations for fieldless
+owners. Original target
 files, Ghidra project and current `build/match-linked/` contexts must be kept.
 The large photo capture owner `0x430AD0` and score presentation `0x433C20`
 remain future work; TH095 supplies gameplay leads, while TH12 is the closer

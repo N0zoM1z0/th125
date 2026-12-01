@@ -40,21 +40,23 @@ for name in a.unit:
     bad = copy.deepcopy(u)
     bad['size'] -= 1
     count += rejects('truncated owner', lambda: replay(bad))
-    bad = copy.deepcopy(u)
-    bad['linkages'].pop()
-    count += rejects('omitted address field', lambda: replay(bad))
-    bad = copy.deepcopy(u)
-    bad['linkages'].append(copy.deepcopy(bad['linkages'][0]))
-    count += rejects('overlapping address fields', lambda: replay(bad))
-    bad = copy.deepcopy(u)
-    external = next(f for f in bad['linkages'] if not f.get('local'))
-    external['symbol'] = '?UnboundSourceSymbol@@YAXXZ'
-    count += rejects('unbound real symbol', lambda: replay(bad))
-    bad = copy.deepcopy(u)
-    external = next(f for f in bad['linkages'] if not f.get('local'))
-    external['target'] += 4
-    assert replay(bad)['result'] == 'mismatch'
-    count += 1
+    if u['linkages']:
+        bad = copy.deepcopy(u)
+        bad['linkages'].pop()
+        count += rejects('omitted address field', lambda: replay(bad))
+        bad = copy.deepcopy(u)
+        bad['linkages'].append(copy.deepcopy(bad['linkages'][0]))
+        count += rejects('overlapping address fields', lambda: replay(bad))
+    if any(not f.get('local') for f in u['linkages']):
+        bad = copy.deepcopy(u)
+        external = next(f for f in bad['linkages'] if not f.get('local'))
+        external['symbol'] = '?UnboundSourceSymbol@@YAXXZ'
+        count += rejects('unbound real symbol', lambda: replay(bad))
+        bad = copy.deepcopy(u)
+        external = next(f for f in bad['linkages'] if not f.get('local'))
+        external['target'] += 4
+        assert replay(bad)['result'] == 'mismatch'
+        count += 1
     bad = copy.deepcopy(u)
     bad['profile'].append('/DSTALE_CONTEXT_TEST')
     count += rejects('stale producer context', lambda: verify_receipt(bad))

@@ -14,3 +14,10 @@ subtract-stage-fog,0x00406B30,61,src/StageTween.cpp,exact
 scale-stage-fog,0x00406B70,64,src/StageTween.cpp,exact
 add-stage-fog,0x00406BB0,61,src/StageTween.cpp,exact
 pack-stage-fog,0x00406CC0,171,src/StageTween.cpp,exact
+decode-animation-chunk,0x0045F1F0,811,src/AnimationChunk.cpp,exact
+create-animation-file-texture,0x0045E9D0,503,src/AnimationTexture.cpp,exact
+create-animation-embedded-texture,0x0045EBD0,287,src/AnimationTexture.cpp,exact
+create-animation-empty-texture,0x0045ECF0,67,src/AnimationTexture.cpp,exact
+create-animation-render-target,0x0045ED40,69,src/AnimationTexture.cpp,exact
+advance-animation-document,0x0045F110,212,src/AnimationChunk.cpp,exact
+store-animation-sprite,0x0045F760,149,src/AnimationSprite.cpp,exact
