@@ -74,3 +74,4 @@ initialize-stage-animations,0x00406190,246,src/StageScript.cpp,exact
 tick-scene-message-base,0x00450C50,93,src/SceneMessageCallbacks.cpp,exact
 tick-scene-message-fade-in,0x00451160,130,src/SceneMessageCallbacks.cpp,exact
 next-random-32,0x00463880,153,src/Random.cpp,exact
+tick-scene-message-linear-shake,0x00451460,265,src/SceneMessageCallbacks.cpp,exact

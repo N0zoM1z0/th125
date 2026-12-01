@@ -12,23 +12,23 @@ below; new candidates have no exact credit.
 - VC9 RTM 15.00.21022.08; immutable tool payloads are shared through symlinks.
   Wine prefix, compiler lock and Ghidra state belong to TH125. Use CPU 5 for
   native builds. Never modify another game's worktree/prefix or shared tools.
-- **75 exact owners, 17524 complete compared bytes, 584 resolved fields**.
+- **76 exact owners, 17789 complete compared bytes, 595 resolved fields**.
   Inventory: 2044 rows, including provisional/library entries. No authored-code
   denominator, whole-game build, original TU partition or runtime closure.
 - `config/match-units.toml` contains accepted recipes;
   `config/matches.csv` is the exact ledger; [PROGRESS.md](PROGRESS.md) is generated.
-  Existing accepted producer recipes remain unchanged; new task/thread recipes
-  have independent cold receipts.
-- Message fade-out/fade-in ticks `0x450C50/0x451160` are exact across all
-  93/130 bytes and four/five fields. Shared random generation `0x463880` is
-  independently exact: 153 bytes, eight fields. Only these three new selectors
-  needed cold replay; 24 controls pass. The six authored ticks pass 280368
-  guarded cases over three x87 precisions; random generation passes 197376
-  cases including all 65536 seeds and actual locking. The new kind-one shake
-  has a complete 265-byte zero-difference primary diagnostic; official cold
-  acceptance is pending. Exit-mode, pulse and phased shake remain nonexact.
-  The identical `0x463920` entry is inventoried without source/credit pending
-  its distinct caller/API role.
+  Each accepted selector binds its cold producer context. Select affected
+  replays through the recursive source/include inputs.
+- Message fade-out/fade-in `0x450C50/0x451160`, kind-one linear shake
+  `0x451460` and shared random `0x463880` are exact across 93/130/265/153
+  bytes and four/five/eleven/eight fields. The three affected selectors pass
+  cold replay and 24 controls with genuine lifetime support; kind-one shares
+  that unchanged cold primary producer receipt and passes its own full owner
+  comparison plus eight controls without another compile. Six authored ticks
+  pass 280368 guarded cases over three x87 precisions; random generation
+  passes 197376 cases including all 65536 seeds and actual Win32 locking.
+  Exit-mode, pulse and phased shake remain nonexact. Identical random entry
+  `0x463920` remains uncredited pending its distinct caller/API role.
 - Message destruction `0x451C60` removes tick and draw tasks through the real
   locked manager routine, reloading the manager between removals. Its complete
   166-byte primary has all 19 fields resolved and four call-register differences.
@@ -382,7 +382,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Document VM marking | Official `--unit mark-animation-document-vms` replay; `build-animation-document-marks.py` | `check-animation-document-marks.py`, `animation-document-marks-cold-acceptance.log`, `animation-document-marks-oracle-controls.log`, `animation-document-marks-runtime-proof.json` |
 | Shared photo selection | Nine affected exact selectors; `run-photo-state-alias-runtime.py` | `photo-state-alias-cold-acceptance.log`, `photo-state-alias-oracle-controls.log`, `photo-state-alias-runtime-proof.json`, `photo-state-candidates-comparison.json`, `photo-state-data-comparison.json` |
 | Message lifetime / dispatch | `build-scene-message-lifetime.py`, `run-scene-message-lifetime-runtime.py` | `scene-message-lifetime-comparison.json`, `scene-message-lifetime-runtime-proof.json`; full six-tick primary diagnostic `scene-message-six-ticks-comparison.json`; affected exact replay `scene-message-lifetime-affected-cold.log` |
-| Message ticks / random | Official three-unit replay; `build-scene-message-tick.py`, `run-scene-message-tick-runtime.py` | `check-scene-message-tick.py`, `scene-message-tick-cold-acceptance.log`, `scene-message-tick-oracle-controls.log`, `scene-message-tick-runtime-proof.json`, `random-32-primary-comparison.json`; random recovery `decompile-message-random.py` |
+| Message ticks / random | Three affected-unit cold replay plus unchanged-receipt kind-one comparison; `build-scene-message-tick.py`, `run-scene-message-tick-runtime.py` | `check-scene-message-tick.py`, `scene-message-tick-cold-acceptance.log`, `scene-message-tick-oracle-controls.log`, `scene-message-tick-runtime-proof.json`, `random-32-primary-comparison.json`, `scene-message-linear-shake-cold-comparison.json`, `scene-message-linear-shake-oracle-controls.log`; random recovery `decompile-message-random.py` |
 | Message / replay startup | `build-scene-message.py`, `run-scene-message-runtime.py` | `check-scene-message.py`, `scene-message-comparison.json`, `scene-message-in-scene-comparison.json`, `scene-message-runtime-proof.json`; read-only recovery `decompile-scene-startup.py`, `decompile-scene-message-callbacks.py` |
 | Stage animation initialization | Official `--unit initialize-stage-animations` replay; `build-stage-script.py` | `check-stage-script.py`, `stage-script-cold-acceptance.log`, `stage-script-oracle-controls.log`, `stage-script-runtime-proof.json`; runtime builder `run-stage-script-runtime.py` |
 | Scene clock | `build-scene-clock.py`; `run-scene-clock-runtime.py` | `check-scene-clock.py`, `scene-clock-comparison.json`, `scene-clock-runtime-proof.json`, `scene-clock.c`, `scene-clock-decompile.log`; recovered read-only by `decompile-scene-clock.py` |

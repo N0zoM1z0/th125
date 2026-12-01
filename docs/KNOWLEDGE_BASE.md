@@ -2012,3 +2012,16 @@ entries: `0x451700..0x451712` (delete-and-return-pointer, thirteen following
 INT3 bytes) and an isolated RET at `0x451D10` (fifteen following INT3 bytes).
 Their caller/API roles remain unresolved; neither is folded into a neighboring
 owner or implemented for trivial match credit.
+
+
+Kind-one linear shake `0x451460` is now accepted across all 265 bytes and
+all eleven fields as a complete public primary PE/MAP/PDB owner. Its Ob1
+producer contract is identical to the fade ticks' just-replayed context:
+same source, recursively hashed inputs, profiles, supports, entry, tools and
+linked artifact family. The official comparator validates that cold receipt;
+no redundant compile or source change was needed. Eight positive/negative
+oracle controls pass. No helper or neighboring RET receives credit. Current
+coverage is 76 exact owners, 17789 bytes and 595 fields; the authored-code
+denominator, original TU partition and whole-product closure remain open.
+Evidence: `scene-message-linear-shake-cold-comparison.json` and
+`scene-message-linear-shake-oracle-controls.log`.
