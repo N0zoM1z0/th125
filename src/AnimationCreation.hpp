@@ -19,6 +19,7 @@ struct AnimationVmId
 
 struct CreatedAnimationVmView;
 typedef void (__fastcall *AnimationVmRemovalCallback)(CreatedAnimationVmView *);
+typedef int (__fastcall *AnimationVmUpdateCallback)(CreatedAnimationVmView *);
 struct CreatedAnimationLinkView
 {
     CreatedAnimationVmView *vm;
@@ -68,7 +69,7 @@ struct CreatedAnimationVmView
     int id;
     CreatedAnimationLinkView link;
     CreatedAnimationLinkView childLink;
-    unsigned char unknown01c[4];
+    CreatedAnimationVmView *renderNext;
     int layer;
     unsigned char unknown024[0x3c - 0x24];
     CreatedAnimationVmView *parent;
@@ -108,12 +109,15 @@ struct CreatedAnimationVmView
         struct { unsigned short flagsLow, flagsHigh; };
     };
     unsigned int flags2;
-    unsigned char unknown48c[0x498 - 0x48c];
+    unsigned char unknown48c[4];
+    AnimationVmUpdateCallback updateCallback;
+    unsigned char unknown494[4];
     AnimationVmRemovalCallback removalCallback;
     unsigned char unknown49c[0x4bc - 0x49c];
 
     CreatedAnimationVmView();
     ~CreatedAnimationVmView();
+    int Advance();
 };
 
 struct AnimationCreationDocumentView
@@ -134,6 +138,8 @@ typedef char CreatedAnimationEventTimeOffset[(offsetof(CreatedAnimationVmView, e
 typedef char CreatedAnimationSpriteIndexOffset[(offsetof(CreatedAnimationVmView, spriteIndex) == 0x3ec) ? 1 : -1];
 typedef char CreatedAnimationOwnedBufferOffset[(offsetof(CreatedAnimationVmView, ownedBuffer) == 0x480) ? 1 : -1];
 typedef char CreatedAnimationParentOffset[(offsetof(CreatedAnimationVmView, parent) == 0x3c) ? 1 : -1];
+typedef char CreatedAnimationRenderNextOffset[(offsetof(CreatedAnimationVmView, renderNext) == 0x1c) ? 1 : -1];
+typedef char CreatedAnimationUpdateCallbackOffset[(offsetof(CreatedAnimationVmView, updateCallback) == 0x490) ? 1 : -1];
 typedef char CreatedAnimationRemovalCallbackOffset[(offsetof(CreatedAnimationVmView, removalCallback) == 0x498) ? 1 : -1];
 typedef char CreatedAnimationSize[(sizeof(CreatedAnimationVmView) == 0x4bc) ? 1 : -1];
 typedef char AnimationCreationCountOffset[(offsetof(AnimationCreationDocumentView, creationCount) == 0x130) ? 1 : -1];

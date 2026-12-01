@@ -82,3 +82,7 @@ address,span_end,state,evidence
 0x004032B0,0x00403396,reviewed,ReleaseAnimationIdCollection complete 231-byte body; all loops and returns; nine INT3 bytes then separate getter at 0x4033A0
 0x004033A0,0x004033AB,reviewed,Previously omitted 12-byte getter; two loads plus AND and RET between INT3 runs; no source or exact credit
 0x00460650,0x00460794,reviewed,Complete 325-byte VM removal; both pooled and heap returns; 108 instructions; eleven INT3 bytes before creation owner
+0x004601E0,0x004602C3,reviewed,Complete 228-byte active update; 12 address fields; all branches and return; twelve INT3 bytes before secondary update
+0x004602D0,0x004603C3,reviewed,Complete 244-byte secondary update; 11 address fields; all branches and return; twelve INT3 bytes before layer drawing
+0x0045FD80,0x0045FDAD,reviewed,Previously omitted 46-byte active tick callback; both returns and two fields; two INT3 bytes before secondary callback
+0x0045FDB0,0x0045FDB9,reviewed,Previously omitted 10-byte secondary tick callback; call and return with one field; six INT3 bytes before layer-zero callback

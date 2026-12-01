@@ -935,7 +935,7 @@ clearing it; it also matches in context and receives no separate credit.
 The next gap contains six INT3 bytes, a previously omitted eight-byte flag
 initializer at `0x403470`, then eight INT3 bytes. Its complete AND/RET body is
 recorded separately in inventory/boundaries, with no source or exact credit.
-The inventory now has 2012 rows. Accepted coverage is 53 owners, 12022 bytes
+The inventory now has 2014 rows. Accepted coverage is 53 owners, 12022 bytes
 and 365 resolved fields, including collection release and removal below. Heap-path,
 array-owner and collection-release runtime execution remain unverified;
 the bounded 3072 lifecycle, 90 free-slot, 360 registration and 720 removal cases pass.
@@ -966,9 +966,9 @@ now affect eight accepted lifecycle/registration/collection owners and require t
 The reset/pool/registration recipes bind the full creation/lifecycle graph.
 Creation, two prepend registrations and two script initializers remain candidates; support functions
 do not inherit lifecycle credit. No unrelated exact units were replayed.
-The preview consumer was also rebuilt with the current registration and array-callback graph.
-It remains 1281 bytes with 51 fields
-against target 1306/51, not exact. The current build log is
+The preview consumer's last rebuild used the registration and array-callback
+graph before the update-view expansion below. That diagnostic emitted 1281
+bytes with 51 fields against target 1306/51, not exact. Its build log is
 `.analysis/scene-preview-removal-graph-build.log`.
 
 ## Animation ID collection release
@@ -1029,3 +1029,57 @@ Builders/checkers are `.analysis/build-animation-vm-removal.py` and
 `--unit remove-animation-vm` cold result and eight controls are also included
 in the eight-owner family logs above. The array EH closure was rechecked in
 full; its auxiliary code/data and destructor still receive no separate credit.
+
+## VM update lists and tick callbacks
+
+`UpdateActive @ 0x4601E0` and `UpdateSecondary @ 0x4602D0` now have complete
+source candidates. Each has 68 decoded target instructions, one return and
+a twelve-byte INT3 gap. All 12/11 address fields resolve independently;
+the current `/Ob2 /EHsc /GL` primary-TU graph emits 223/247 bytes against
+228/244. Complete comparisons remain nonexact. A separate primary-only `/Oy-`
+trial with unchanged support profiles emits 226/256 bytes and still lacks
+the target's dynamic eight-byte stack alignment. It was not adopted. No local
+padding, fabricated arguments or private-register annotations were added.
+
+The manager has update count +0xB8 and 33 real VM layer sentinels at
++0x88D6D0, corroborated by the native manager destructor's array count.
+Active update clears the first 31 draw chains; secondary clears the last two
+and resets the shared count. Every visited VM increments that count, including
+removed VMs. Both capture the next global node before dispatch and append
+survivors through VM render-next +0x1C. Active removes on flags bit 29, a
+nonzero update callback +0x490 result, or a nonzero interpreter result.
+Secondary ignores the callback result and normalizes surviving layers to
+31/32. Callback mutations can change which layer receives a survivor.
+The shared view now names these fields and declares the interpreter's tested
+integer result; the older text/interrupt view still ignores that result.
+
+The initial inventory omitted the real callbacks at `0x45FD80` (46 bytes,
+two fields, two returns) and `0x45FDB0` (10 bytes, one field). Read-only Ghidra
+recovery checked their complete extents and discarded analyzer changes. The
+active callback skips update when the optional pointer at `0x4B6898` leads to
+flags +0x60 with bit one and either bit zero or bit two set. Secondary always runs.
+`AnimationVmUpdateCallbacks.cpp` authors both; their support contributions are
+31/5 bytes and receive no primary-owner exact credit. Other functions in this
+large inventory gap remain open.
+
+The new native fixture passes 1944 full guarded manager comparisons across
+three initial byte patterns, four direct/tick entries, six empty/single/mixed
+lists, three callback modes and null/all eight low-bit gate combinations.
+It covers live, retired and null-script VMs, callback return differences,
+callbacks that change next links/layers, and preserved traversal of the
+previously captured next node. Pool slots include 0/17/4094/4095. Source and
+target reuse identical addresses; return values and callback counts compare
+alongside every manager byte and guards without pointer normalization.
+The source fixture reuses unchanged native interpreter null-script and frozen
+early returns. Locks stay disabled, owned buffers stay null and VMs are pooled;
+script opcodes, heap, imports and game entry are outside this fixture.
+
+Reproduce with `.analysis/build-animation-vm-update.py`,
+`.analysis/check-animation-vm-update.py` and
+`.analysis/run-animation-vm-update-runtime.py`; hashes/output are retained in
+`.analysis/animation-vm-update-runtime-proof.json`. The shared layout's eight
+accepted owners pass targeted cold replay and all 65 focused controls in
+`.analysis/animation-vm-update-layout-cold-acceptance.log` and
+`.analysis/animation-vm-update-layout-oracle-controls.log` (constructor controls
+remain separate). Existing VM native fixtures were rebuilt after the change.
+The array EH code/data closure remains exact and uncredited separately.

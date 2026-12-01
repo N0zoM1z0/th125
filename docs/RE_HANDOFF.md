@@ -13,7 +13,7 @@ below; new candidates have no exact credit.
   Wine prefix, compiler lock and Ghidra state belong to TH125. Use CPU 5 for
   native builds. Never modify another game's worktree/prefix or shared tools.
 - **53 exact owners, 12022 complete compared bytes, 365 resolved fields**.
-  Inventory: 2012 rows, including provisional/library entries. No authored-code
+  Inventory: 2014 rows, including provisional/library entries. No authored-code
   denominator, whole-game build, original TU partition or runtime closure.
 - `config/match-units.toml` contains accepted recipes;
   `config/matches.csv` is the exact ledger; [PROGRESS.md](PROGRESS.md) is generated.
@@ -24,6 +24,11 @@ below; new candidates have no exact credit.
   56 linked and nine COFF controls pass. The new fixture passes 720 complete
   guarded pool-removal cases, including callbacks that change links. Heap
   release behavior remains untested.
+- Active/secondary VM updates and their two actual tick callbacks are now
+  authored candidates. All 26 address fields are resolved in complete
+  comparisons; none receives exact credit. Their guarded native fixture
+  passes 1944 cases using the original interpreter's early returns. The shared
+  layout change preserves all eight accepted VM owners and 65 oracle controls.
 - Animation ID collection release at `0x4032B0`, all
   231 bytes and six resolved fields. Independent primary-TU cold replay and
   eight controls pass. Heap release behavior remains untested.
@@ -89,6 +94,7 @@ replays. The reset/pool recipes include creation/initialization/registration,
 the scene caller, destructor and array owner. Their input closures determine
 the affected selectors; `.analysis/vm-view-affected-units.json` retains the
 current header-specific lists. Support owners do not inherit exact credit.
+`AnimationVmRemoval.hpp` affects the accepted `remove-animation-vm` recipe.
 
 ## Open source frontiers
 
@@ -114,10 +120,12 @@ fresh full owners and all fields before making any acceptance claim.
 | Document animation creation | `0x4607A0` | 386 / 390 | All 18 fields resolved; first 234 bytes agree; remaining owner differs |
 | Active/secondary prepend | `0x4604D0/0x4605D0` | 118/118 / 100/100 | Target retains next-node check; private registers differ |
 | Normal/positioned VM initialization | `0x453A50/0x453B60` | 270/298 / 257/286 | All five fields each resolved; frames and private calls differ |
+| Active/secondary VM updates | `0x4601E0/0x4602D0` | 228/244 / 223/247 | All 12/11 fields resolved; dynamic stack alignment and call scheduling differ |
 
-The text family and preview were rebuilt against the current source for this
-handoff. Older photo/worker sizes are retained diagnostic observations; their
-canonical builders are kept. Do not use equal lengths as proof of equality.
+Text, preview and older photo/worker sizes are retained diagnostic observations;
+their canonical builders are kept. Text/preview were last rebuilt at the VM
+removal checkpoint, before the new update-view fields. Do not use equal lengths
+as proof of equality.
 
 The formerly provisional centered-text call at `0x45F950` is **right aligned**.
 The actual centered owner at `0x45FA40..0x45FB14` was absent from the initial
@@ -160,6 +168,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | Registration | Official append replay; `run-animation-registration-runtime.py` | `animation-registration-cold-acceptance.log`, `animation-registration-runtime-proof.json`, 360 cases |
 | ID collection release | Official `--unit release-animation-id-collection` replay | `check-animation-id-collection.py`, `animation-id-collection-cold-acceptance.log`, `animation-id-collection-oracle-controls.log` |
 | VM removal / current family | Official targeted replay; `run-animation-vm-removal-runtime.py` | `animation-vm-removal-family-cold-acceptance.log`, `animation-vm-removal-family-oracle-controls.log`, `animation-vm-removal-runtime-proof.json`, 720 cases |
+| VM update candidates / current layout | `build-animation-vm-update.py`, `run-animation-vm-update-runtime.py` | `check-animation-vm-update.py`, `animation-vm-update-runtime-proof.json`, `animation-vm-update-layout-cold-acceptance.log`, `animation-vm-update-layout-oracle-controls.log` |
 
 `decompile-scene-asset-worker.py` and `decompile-centered-text.py` recover the
 omitted functions in memory without saving analyzer changes. Target decompiles,
