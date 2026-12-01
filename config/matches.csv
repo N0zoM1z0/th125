@@ -46,3 +46,5 @@ create-text-surface,0x0044C020,396,src/TextSurface.cpp,exact
 initialize-text-resources,0x0044CEB0,346,src/TextResources.cpp,exact
 construct-animation-vm,0x00403240,110,src/AnimationVmConstruct.cpp,exact
 reset-animation-vm,0x00402F50,342,src/AnimationVmReset.cpp,exact
+allocate-animation-vm,0x00461570,200,src/AnimationVmPool.cpp,exact
+construct-animation-vm-array-owner,0x004033B0,186,src/AnimationVmArrayOwner.cpp,exact

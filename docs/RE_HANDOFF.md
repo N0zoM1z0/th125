@@ -12,17 +12,22 @@ below; new candidates have no exact credit.
 - VC9 RTM 15.00.21022.08; immutable tool payloads are shared through symlinks.
   Wine prefix, compiler lock and Ghidra state belong to TH125. Use CPU 5 for
   native builds. Never modify another game's worktree/prefix or shared tools.
-- **47 exact owners, 10834 complete compared bytes, 339 resolved fields**.
-  Inventory: 2010 rows, including provisional/library entries. No authored-code
+- **49 exact owners, 11220 complete compared bytes, 354 resolved fields**.
+  Inventory: 2011 rows, including provisional/library entries. No authored-code
   denominator, whole-game build, original TU partition or runtime closure.
 - `config/match-units.toml` contains accepted recipes;
   `config/matches.csv` is the exact ledger; [PROGRESS.md](PROGRESS.md) is generated.
-  The previous 17 linked receipts were checked during handoff cleanup; the new
-  reset receipt is bound to its current cold graph.
-- Latest accepted owner: VM reset, all 342 bytes and its one memset field.
-  Independent primary-TU cold replay and eight linked oracle controls pass.
-  Source uses ordinary inlined timer/tween/node operations. The context combines
-  a normal COFF constructor and a pool TU without `/EHsc`.
+  The previous 17 linked receipts were checked during handoff cleanup; the three
+  new lifecycle receipts are bound to current cold graphs.
+- Latest accepted owners: VM pool allocation (200 bytes, six fields) and the
+  VM array owner (186 bytes, nine fields). Independent primary-TU cold replay
+  passes; all three linked lifecycle units pass 24 focused oracle controls.
+  The array owner's 98-byte EH code/data closure is separately resolved and
+  compared, without additional ledger credit.
+- VM reset: all 342 bytes and its one memset field. The real array owner takes
+  constructor/destructor callbacks, preserving their standard ABI naturally
+  in the all-LTCG graph. No normal-support or exception-profile workaround is
+  needed in the reset/pool recipes.
 - VM constructor: 110 bytes and one resolved field,
   cold-reproduced as normal COFF. All nine focused oracle controls pass.
   This does not establish the original TU partition. Reset/constructor behavior
@@ -47,21 +52,26 @@ current; older experimental logs are historical snapshots.
 python3 scripts/verify-target.py
 # On bootstrap or changed tool inputs:
 python3 scripts/verify-toolchain.py
-# Example targeted replay of the newest accepted family:
-taskset --cpu-list 5 python3 scripts/replay-exact-units.py --unit release-text-surface --unit create-text-surface --unit initialize-text-resources
-python3 scripts/test-linked-oracle.py --unit release-text-surface --unit create-text-surface --unit initialize-text-resources
+# Targeted replay of the newest lifecycle family:
+taskset --cpu-list 5 python3 scripts/replay-exact-units.py \
+  --unit construct-animation-vm --unit reset-animation-vm \
+  --unit allocate-animation-vm --unit construct-animation-vm-array-owner
+python3 scripts/test-linked-oracle.py --unit reset-animation-vm \
+  --unit allocate-animation-vm --unit construct-animation-vm-array-owner
 ```
 
 Select units whose recipe input closure intersects changed files. Do not
-rebuild unrelated cohorts by default. `MainRuntime.hpp` now affects eighteen
+rebuild unrelated cohorts by default. `MainRuntime.hpp` now affects twenty-two
 accepted units, including the three new text-resource owners. Changing
 `TextSurface.hpp`, `TextSurfaceData.cpp` or their lifecycle support graph
 requires replaying all three text-resource units. The accepted queue recipe
 includes scene worker/load/storage/archive support, but not preview/text code.
-Changes to `AnimationCreation.hpp` or its included views require targeted
-`construct-animation-vm` and `reset-animation-vm` replays. The reset recipe also
-includes creation/pool/initialization/registration and the scene caller; their
-changes require the reset replay. Those support owners remain candidates.
+Changes to `AnimationCreation.hpp` require targeted `construct-animation-vm`,
+`reset-animation-vm`, `allocate-animation-vm` and `construct-animation-vm-array-owner`
+replays. The reset/pool recipes include creation/initialization/registration,
+the scene caller, destructor and array owner. Their input closures determine
+the affected selectors; `.analysis/vm-view-affected-units.json` retains the
+current header-specific lists. Support owners do not inherit exact credit.
 
 ## Open source frontiers
 
@@ -87,7 +97,6 @@ fresh full owners and all fields before making any acceptance claim.
 | Document animation creation | `0x4607A0` | 386 / 390 | All 18 fields resolved; first 234 bytes agree; remaining owner differs |
 | Active/secondary registration | `0x460450/0x4604D0/0x460550/0x4605D0` | 123/118/123/118 / 116/93/116/93 | Counter update and list/register scheduling |
 | Normal/positioned VM initialization | `0x453A50/0x453B60` | 270/298 / 257/286 | All five fields each resolved; frames and private calls differ |
-| VM pool allocation | `0x461570` | 200 / 190 | All six fields resolved; object-pointer lifetimes; 90 native free-slot cases pass |
 
 The text family and preview were rebuilt against the current source for this
 handoff. Older photo/worker sizes are retained diagnostic observations; their
@@ -128,6 +137,7 @@ Run builders from the repository root using `taskset --cpu-list 5 python3`.
 | ANM pixel repair | `build-animation-pixels.py` | Target extent/binding records; findings in knowledge base |
 | Document animation creation | `build-animation-creation.py` | `check-animation-creation.py`, `animation-creation-comparison.json` |
 | Accepted VM reset | Official `--unit reset-animation-vm` replay | `animation-vm-reset-cold-acceptance.log`, `animation-vm-reset-oracle-controls.log` |
+| Accepted pool / array owner | Official targeted replay | `vm-creation-family-cold-acceptance.log`, `vm-creation-family-oracle-controls.log`, `animation-vm-array-eh-comparison.json` |
 | VM reset/constructor behavior | `run-animation-vm-reset-runtime.py` | `animation-vm-reset-runtime-proof.json`, 3072 guarded cases |
 | VM pool behavior | `run-animation-vm-pool-runtime.py` | `animation-vm-pool-runtime-proof.json`, 90 guarded free-slot cases; heap excluded |
 
@@ -150,8 +160,9 @@ diagnostic images; their unresolved references use non-executable data anchors.
 
 Original resources, the attested EXE, tool links/prefix, Ghidra project, all
 accepted build/receipt families and current canonical candidate builds remain.
-Rejected `build/probes/` variants and superseded linked variants were removed;
-only the verified pixel runtime fixture remains under `build/probes/`.
+Rejected `build/probes/` variants and superseded linked variants were removed
+during cleanup. The verified pixel, VM lifecycle and pool native fixtures are
+now retained under `build/probes/`.
 Retired root-level analysis experiments are compressed into
 `.analysis/retired-experiments.tar.gz`; the summary is `.analysis/cleanup-summary.txt`.
 Those archived scripts are historical and may reference deleted build caches.

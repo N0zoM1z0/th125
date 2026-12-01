@@ -16,10 +16,11 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00402CF0,59,0x00402D2A,FUN_00402cf0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00402E00,107,0x00402E6A,FUN_00402e00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00402F50,342,0x004030A5,FUN_00402f50,ResetCreatedAnimationVm,animation-vm,exact,100.00,,,false,src/AnimationVmReset.cpp,Cold complete primary PE/MAP/PDB owner; one resolved field; replay-exact-units.py --unit reset-animation-vm,,Complete target owner; eight linked oracle controls and 1536 guarded reset behavior cases pass
-0x00403140,34,0x00403161,FUN_00403140,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00403140,34,0x00403161,FUN_00403140,CreatedAnimationVmView::~CreatedAnimationVmView,animation-vm,candidate,0.00,,,false,src/AnimationVmDestroy.cpp,Complete 34-byte callback; conditional free and clear at +0x480 reviewed,,Support candidate; no separate exact ledger credit
 0x00403240,110,0x004032AD,FUN_00403240,CreatedAnimationVmView::CreatedAnimationVmView,animation-vm,exact,100.00,,,false,src/AnimationVmConstruct.cpp,Cold complete normal COFF owner; one resolved field; replay-exact-units.py --unit construct-animation-vm,,Complete constructor including twelve timer member actions; original TU partition open
 0x004032B0,231,0x00403396,FUN_004032b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004033B0,186,0x00403469,FUN_004033b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004033B0,186,0x00403469,FUN_004033b0,AnimationVmArrayOwnerView::AnimationVmArrayOwnerView,animation-vm,exact,100.00,,,false,src/AnimationVmArrayOwner.cpp,Cold complete primary PE/MAP/PDB owner; nine resolved fields; 98-byte EH code/data closure reviewed,,Nominal gameplay class open; callback destructor and omitted 8-byte neighbor receive no separate credit
+0x00403470,8,0x00403477,FUN_00403470,,,unclassified,0.00,,,false,,Previously omitted native body between INT3 runs; AND at object +0x80 and RET reviewed,,Generated-initializer hypothesis only; no source or exact credit
 0x00403480,630,0x004036F5,FUN_00403480,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00403700,603,0x0040395A,FUN_00403700,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00403960,21,0x00403974,FUN_00403960,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -861,7 +862,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004613D0,53,0x00461404,FUN_004613d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00461410,75,0x0046145A,FUN_00461410,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00461460,38,0x00461485,FUN_00461460,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00461570,200,0x00461637,FUN_00461570,AllocateAnimationVm,animation-vm,candidate,0.00,,,false,src/AnimationVmPool.cpp,Complete target owner; all native instructions and returns plus following gap reviewed,,Source candidate; no exact credit without cold primary-owner acceptance
+0x00461570,200,0x00461637,FUN_00461570,AllocateAnimationVm,animation-vm,exact,100.00,,,false,src/AnimationVmPool.cpp,Cold complete primary PE/MAP/PDB owner; six resolved fields; real array-callback graph,,Complete pool owner including heap/null paths; 90 native free-slot behavior cases pass
 0x00461690,1,0x00461690,FUN_00461690,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004616E0,12,0x004616EB,FUN_004616e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00461730,147,0x004617C2,FUN_00461730,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

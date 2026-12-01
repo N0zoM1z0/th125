@@ -76,3 +76,6 @@ address,span_end,state,evidence
 0x00402F50,0x004030A5,reviewed,ResetCreatedAnimationVm complete 342-byte body; sole call and return plus following INT3 gap reviewed
 0x00403240,0x004032AD,reviewed,CreatedAnimationVmView constructor complete 110-byte owner; all twelve timer actions and sole call/return reviewed
 0x00461570,0x00461637,reviewed,AllocateAnimationVm complete 200-byte owner; both pool probes and heap/null branches plus following INT3 gap reviewed
+0x00403140,0x00403161,reviewed,VM destructor callback complete 34-byte body; conditional free and final clear reviewed; no separate exact credit
+0x004033B0,0x00403469,reviewed,VM array owner complete 186-byte body; 98-byte EH code/data closure reviewed; six INT3 bytes then distinct helper at 0x403470
+0x00403470,0x00403477,reviewed,Previously omitted flag initializer; complete AND and RET between INT3 runs; no source or exact credit

@@ -18,18 +18,61 @@ relocations = [
 artifact_kind = "linked-pe"
 source = "src/AnimationVmReset.cpp"
 inputs = ["src/AnimationCreation.hpp", "src/AnimationDocument.hpp", "src/AnimationRuntime.hpp", "src/MainRuntime.hpp", "src/CameraVector.hpp", "src/StageTimer.hpp"]
-support_sources = ["src/AnimationCreation.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmConstruct.cpp", "src/AnimationVmInitialize.cpp", "src/AnimationVmRegistration.cpp", "src/SceneAnimation.cpp", "probes/animation-creation-context.cpp"]
-normal_support_sources = ["src/AnimationVmConstruct.cpp"]
-support_profiles = { "src/AnimationVmPool.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"] }
+support_sources = ["src/AnimationCreation.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmConstruct.cpp", "src/AnimationVmInitialize.cpp", "src/AnimationVmRegistration.cpp", "src/SceneAnimation.cpp", "src/AnimationVmDestroy.cpp", "src/AnimationVmArrayOwner.cpp", "probes/animation-vm-array-context.cpp", "probes/animation-creation-context.cpp"]
 output_dir = "build/match-linked/AnimationVmReset"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "AnimationCreationProbe@24"
 functions = ["ResetCreatedAnimationVm"]
 symbol = "?ResetCreatedAnimationVm@@YGXPAUCreatedAnimationVmView@@@Z"
-target_address = 0x00402F50
+target_address = 4206416
 size = 342
 linkages = [
-  { offset = 45, type = "REL32", symbol = "_memset", target = 0x00475B00 },
+  { offset = 45, type = "REL32", symbol = "_memset", target = 4676352, addend = 0 },
+]
+
+[units.allocate-animation-vm]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmPool.cpp"
+inputs = ["src/AnimationCreation.hpp", "src/AnimationDocument.hpp", "src/AnimationRuntime.hpp", "src/MainRuntime.hpp", "src/CameraVector.hpp", "src/StageTimer.hpp"]
+support_sources = ["src/AnimationCreation.cpp", "src/AnimationVmReset.cpp", "src/AnimationVmConstruct.cpp", "src/AnimationVmInitialize.cpp", "src/AnimationVmRegistration.cpp", "src/SceneAnimation.cpp", "src/AnimationVmDestroy.cpp", "src/AnimationVmArrayOwner.cpp", "probes/animation-vm-array-context.cpp", "probes/animation-creation-context.cpp"]
+output_dir = "build/match-linked/AnimationVmPool"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationCreationProbe@24"
+functions = ["AllocateAnimationVm"]
+symbol = "?AllocateAnimationVm@@YAPAUCreatedAnimationVmView@@XZ"
+target_address = 4593008
+size = 200
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_AnimationManager@@3PAUAnimationManagerView@@A", target = 5049524, addend = 0 },
+  { offset = 92, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4633916, addend = 0 },
+  { offset = 106, type = "REL32", symbol = "??0CreatedAnimationVmView@@QAE@XZ", target = 4207168, addend = 0 },
+  { offset = 115, type = "REL32", symbol = "?ResetCreatedAnimationVm@@YGXPAUCreatedAnimationVmView@@@Z", target = 4206416, addend = 0 },
+  { offset = 128, type = "REL32", symbol = "?ResetCreatedAnimationVm@@YGXPAUCreatedAnimationVmView@@@Z", target = 4206416, addend = 0 },
+  { offset = 137, type = "REL32", symbol = "?ResetCreatedAnimationVm@@YGXPAUCreatedAnimationVmView@@@Z", target = 4206416, addend = 0 },
+]
+
+[units.construct-animation-vm-array-owner]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmArrayOwner.cpp"
+inputs = ["src/AnimationVmArrayOwner.hpp", "src/AnimationCreation.hpp", "src/AnimationDocument.hpp", "src/CameraVector.hpp", "src/StageTimer.hpp"]
+support_sources = ["src/AnimationVmConstruct.cpp", "src/AnimationVmDestroy.cpp", "probes/animation-vm-array-context.cpp"]
+output_dir = "build/match-linked/AnimationVmArrayOwner"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ConstructAnimationVmArrayProbe@4"
+functions = ["ConstructAnimationVmArrayOwner"]
+symbol = "??0AnimationVmArrayOwnerView@@QAE@XZ"
+target_address = 4207536
+size = 186
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__ehhandler$??0AnimationVmArrayOwnerView@@QAE@XZ", target = 4807211, eh_static = true },
+  { offset = 17, type = "DIR32", symbol = "___security_cookie", target = 4899128 },
+  { offset = 39, type = "DIR32", symbol = "??1CreatedAnimationVmView@@QAE@XZ", target = 4206912 },
+  { offset = 79, type = "DIR32", symbol = "??0CreatedAnimationVmView@@QAE@XZ", target = 4207168 },
+  { offset = 98, type = "REL32", symbol = "??_L@YGXPAXIHP6EX0@Z1@Z", target = 4635035 },
+  { offset = 103, type = "DIR32", symbol = "??1CreatedAnimationVmView@@QAE@XZ", target = 4206912 },
+  { offset = 108, type = "DIR32", symbol = "??0CreatedAnimationVmView@@QAE@XZ", target = 4207168 },
+  { offset = 135, type = "REL32", symbol = "??_L@YGXPAXIHP6EX0@Z1@Z", target = 4635035 },
+  { offset = 154, type = "REL32", symbol = "_memset", target = 4676352 },
 ]
 
 [units.file-exists]

@@ -91,7 +91,8 @@ struct CreatedAnimationVmView
     unsigned char unknown404[0x42c - 0x404];
     CameraVector origin;
     CameraVector position;
-    unsigned char unknown444[0x484 - 0x444];
+    unsigned char unknown444[0x480 - 0x444];
+    void *ownedBuffer;
     union
     {
         unsigned int flags;
@@ -101,6 +102,7 @@ struct CreatedAnimationVmView
     unsigned char unknown48c[0x4bc - 0x48c];
 
     CreatedAnimationVmView();
+    ~CreatedAnimationVmView();
 };
 
 struct AnimationCreationDocumentView
@@ -119,6 +121,7 @@ typedef char CreatedAnimationDefaultOffset[(offsetof(CreatedAnimationVmView, def
 typedef char CreatedAnimationTween0DurationOffset[(offsetof(CreatedAnimationVmView, tween0) + offsetof(CreatedAnimationTweenView<0x30>, duration) == 0xe8) ? 1 : -1];
 typedef char CreatedAnimationEventTimeOffset[(offsetof(CreatedAnimationVmView, eventTime) == 0x3d0) ? 1 : -1];
 typedef char CreatedAnimationSpriteIndexOffset[(offsetof(CreatedAnimationVmView, spriteIndex) == 0x3ec) ? 1 : -1];
+typedef char CreatedAnimationOwnedBufferOffset[(offsetof(CreatedAnimationVmView, ownedBuffer) == 0x480) ? 1 : -1];
 typedef char CreatedAnimationSize[(sizeof(CreatedAnimationVmView) == 0x4bc) ? 1 : -1];
 typedef char AnimationCreationCountOffset[(offsetof(AnimationCreationDocumentView, creationCount) == 0x130) ? 1 : -1];
 

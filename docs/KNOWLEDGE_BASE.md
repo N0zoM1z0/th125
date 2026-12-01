@@ -808,7 +808,7 @@ retained in `.analysis/animation-vm-reset.c` and `owner-00402f50.asm`.
 unit-valued float fields, an identity matrix at +0x304, the +0x3C4 sentinel,
 low flags word, script timer, ten duration fields and both embedded nodes.
 Opaque regions remain opaque; the duration names and other unreviewed field
-meanings remain provisional. The candidate is also 342 bytes with its one
+meanings remain provisional. The source emits 342 bytes with its one
 memset field resolved. Ordinary inlined node `Reset` operations, alongside
 the timer/tween clears, recover the complete target store schedule: all 342
 bytes now agree. Independent primary-TU cold acceptance is described below.
@@ -836,12 +836,13 @@ resets/marks the second slot or constructs a heap VM and resets it. The final
 cursor advance occurs on every path. The heap-null path still calls reset
 with null, matching the unchecked original. Expressing both occupied-slot
 branches positively recovers the target's branch order and three separate
-reset calls. The current mixed-context candidate is 190 bytes with all six
-fields resolved, against target 200/6; its complete comparison still fails at
-183 differing or missing bytes. The remaining length gap corresponds to the
-target retaining the VM in EBP while using ESI for reset, including prologue
-and null-path moves. All 200 bytes, local branches and following INT3 gap were
-reviewed. The accepted reset was cold-replayed after this support source changed.
+reset calls. The former 190-byte candidate still missed the target's EBP/ESI
+pointer lifetimes. A member-reset form and an explicit nonthrowing constructor
+did not fix that gap and were discarded. Recovering the real array-owner
+callbacks below reproduces all 200 bytes and six fields under ordinary
+`/EHsc /GL`, including heap/null paths. Independent primary-TU cold replay
+and eight linked oracle controls pass. No register or exception-contract
+annotations are needed.
 
 A separate native fixture passes 90 complete guarded-pool comparisons of the
 first/second free-slot paths, including returned pointers and every byte of
@@ -854,7 +855,7 @@ allocation, construction, target imports and game entry. Heap-path behavior
 remains untested. Reproduce with `.analysis/run-animation-vm-pool-runtime.py`;
 source/artifact hashes and output are `.analysis/animation-vm-pool-runtime-proof.json`.
 
-## Exact VM constructor and reset
+## Exact VM lifecycle
 
 `AnimationVmConstruct.cpp` matches all 110 bytes at `0x403240` under normal
 VC9 COFF `/TP /O2 /Ob1 /Gy /MT /Isrc /EHsc`. The sole relocation at +89
@@ -871,28 +872,52 @@ the small generated helper constructors. Payload meanings and the nominal VM
 class remain open. The normal COFF owner does not establish the original TU
 partition: the earlier all-`/GL` variant was 106 bytes and used a private
 ESI input, whereas the target constructor takes ordinary ECX and preserves ESI.
-The canonical creation/reset graphs now compile this support TU as normal
-COFF and reproduce its complete 110-byte owner too.
+The real array owner passes constructor/destructor addresses to the compiler's
+array-construction helper. That address escape preserves the standard callback
+ABI naturally: the all-LTCG creation/reset/pool graphs now also emit the full
+110-byte constructor. The separate COFF acceptance remains valid; neither
+recipe establishes the original TU partition.
 
 `ResetCreatedAnimationVm @ 0x402F50` passes an independent primary-TU cold
 `--unit reset-animation-vm` replay: 342 bytes, one resolved memset field at
 +45, and eight focused linked oracle controls. The constructor was also
 replayed after the shared view changed. The runtime fixture was rebuilt
-and all 3072 lifecycle cases pass against current source. Accepted coverage
-is now 47 owners, 10834 bytes and 339 fields. The source/provenance rows for
-this family now distinguish the two accepted owners from eight candidates.
+and all 3072 lifecycle cases pass against current source. The current reset/pool
+recipes include the real array owner and use one all-LTCG `/EHsc` profile,
+replacing the earlier normal-constructor/pool-without-EH workaround. That
+underspecified graph had produced a spurious 251-byte EH pool candidate.
 
-The linked recipe uses the normal constructor and a pool TU without `/EHsc`.
-Keeping `/EHsc` for the pool with an external normal constructor generated a
-251-byte candidate with an EH registration and heap-construction cleanup,
-absent from the reviewed 200-byte native pool. This is a sufficient compiler
-context, not proof of original exception settings or TU partition. All support
-owners still receive only their own independently established credit.
+`AnimationVmArrayOwner.cpp @ 0x4033B0` passes its complete independent cold
+186-byte comparison with nine fields, including its compiler-generated EH
+handler. The physical view has seven timer member initializers, eight VMs at
++0x1CC, three VMs at +0x27D4, and a 0x377C-byte final clear followed by flags
+bit one. Its nominal gameplay type and opaque fields remain open.
+
+The EH review resolves and compares all 27 bytes of the cleanup funclet,
+27 bytes of its security-check/frame-handler thunk, and 44 bytes of FuncInfo
+and unwind-map data. The sole unwind state destroys the first eight VMs when
+construction of the second array fails; partial second-array cleanup belongs
+to the runtime iterator. No EH action was omitted. These 98 auxiliary bytes
+receive no additional ledger credit. `AnimationVmDestroy.cpp` supplies the
+34-byte callback at `0x403140`, conditionally freeing owned buffer +0x480 and
+clearing it; it also matches in context and receives no separate credit.
+
+The next gap contains six INT3 bytes, a previously omitted eight-byte flag
+initializer at `0x403470`, then eight INT3 bytes. Its complete AND/RET body is
+recorded separately in inventory/boundaries, with no source or exact credit.
+The inventory now has 2011 rows. Accepted coverage is 49 owners, 11220 bytes
+and 354 resolved fields. Heap-path and array-owner runtime execution remain
+unverified; the bounded 3072 lifecycle and 90 free-slot cases pass.
 
 Reset acceptance and controls are `.analysis/animation-vm-reset-cold-acceptance.log`,
 `.analysis/exact/reset-animation-vm.json` and
 `.analysis/animation-vm-reset-oracle-controls.log`. Use the official targeted
 replay and `scripts/test-linked-oracle.py --unit reset-animation-vm` to reproduce.
+Current four-unit cold results and all 24 linked controls are in
+`.analysis/vm-creation-family-cold-acceptance.log` and
+`.analysis/vm-creation-family-oracle-controls.log`. The array EH closure is
+`.analysis/animation-vm-array-eh-comparison.json`; reproduce its strict resolved
+comparison with `.analysis/check-animation-vm-array-owner.py`.
 
 Acceptance and controls are retained in
 `.analysis/animation-vm-constructor-cold-acceptance.log`,
@@ -906,11 +931,11 @@ Reproduce with `.analysis/build-animation-creation.py` and
 are `.analysis/animation-creation-target-units.json` and
 `.analysis/animation-creation-comparison.json`; read-only decompiler evidence
 is `.analysis/document-animation-graph.c`. Changes to `AnimationCreation.hpp`
-now affect both accepted lifecycle owners and require their targeted replays.
-The reset recipe also binds all creation/pool/initialization/registration and
-scene-caller sources. The remaining eight owners are candidates; support
-functions do not inherit lifecycle credit. No unrelated exact units were replayed.
-The preview consumer was also rebuilt with the by-value scene caller and all
-six creation/lifecycle support files. It remains 1281 bytes with 51 fields
+now affect four accepted lifecycle owners and require their targeted replays.
+The reset/pool recipes bind the full creation/lifecycle graph. Creation, four
+registrations and two script initializers remain candidates; support functions
+do not inherit lifecycle credit. No unrelated exact units were replayed.
+The preview consumer was also rebuilt with the complete array-callback graph.
+It remains 1281 bytes with 51 fields
 against target 1306/51, not exact. The current build log is
-`.analysis/scene-preview-creation-graph-build.log`.
+`.analysis/scene-preview-vm-array-graph-build.log`.
