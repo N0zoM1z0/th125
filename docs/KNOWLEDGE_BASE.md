@@ -539,3 +539,70 @@ separate-translation-unit constant-divisor helpers still strength-reduced the
 remainder; neither was retained. Generic lock helpers are also nonexact (one
 commuted SIB byte in an earlier 37-byte candidate). No padding, register ABI
 changes, masked acceptance or shortened owner is used.
+
+## Scene preview consumer and animation interrupts
+
+`ConsumeSceneAssets @ 0x443290..0x4437A9` is a complete 1306-byte owner:
+355 decoded instructions, 55 internal branches, four RET 4 paths, and INT3
+padding after the last return. All 51 address fields have independent target
+bindings in `.analysis/consume-scene-assets-unit.json`. The complete source
+candidate is `ScenePreview.cpp`; it has no exact credit.
+
+The consumer prioritizes completed faces, then missions, then photos. Each
+pass consumes one item and returns one, or returns zero when idle. Only a
+queue containing exactly one item uploads; earlier completed items are freed
+and discarded. Faces upload to texture three with format one and preload it.
+Nonnegative missions upload both images to texture two, overlaying the second
+starting at row 32; negative missions upload only the primary image. Both
+paths consume all five mission/data/size queues. These are observed TH125
+paths, not copies of TH095's larger combined menu-update function.
+
+Face data and sizes are shifted together under lock four. Its unlock calls
+the generic runtime helper; mission/photo unlocks inline. The face buffer is
+freed before locking. When the last face/mission is consumed, animation IDs
+at +0xF4C/+0xF48 receive immediate interrupt four. The shared scene view now
+exposes the document at +0x10, selected scene index at +0xE9C and the observed
+animation-ID prefix at +0xEA0 through index 0x6A; all previous offsets remain
+unchanged. The complete ID-array and scene-object extents remain open.
+
+For the last photo, native code clears prior detail animations before testing
+the completion code. Failure sends immediate interrupt three. Success splits
+the code into character/scene using division/remainder by 1000, uploads texture
+one, sets comment animation interrupt one, creates script 0x6A on layer 0x17,
+draws its stored comment using color 0x008FDFEF, then sends preview interrupt
+two. Flag 0x40 draws metrics at (396,96,0), using the queued character and the
+view's selected scene index. The native comment is the variadic format string;
+the candidate preserves that call rather than inserting a format conversion.
+`GetBestShotRecord @ 0x43D1A0` confirms the 140-slot banks and 0xF4 stride.
+`SceneAnimation.cpp` retains the real script/ID helper at 0x4400E0; its document
+creation callee accepts a nullable position and remains unreconstructed.
+
+`AnimationVmLookup.cpp` and `AnimationVmInterrupt.cpp` implement the real
+lookup and both interrupt dispatch paths. Lookup rejects ID zero and searches
+manager lists at +0x88D6C0 and +0x88D6C8. A VM's child list/mode is +0x14/+0x18;
+its pending short interrupt is +0x3CC and callback +0x49C. Indirect native
+callback calls establish VM in ECX and sign-extended interrupt in EDX, matching
+the ordinary fastcall callback type. Dispatch invokes the callback before
+storing the interrupt, and propagates to children only when the mode is zero.
+The immediate variant also advances each VM. The interpreter at 0x454430,
+document creation, centered text and photo-detail presentation remain external
+native dependencies; there is no runnable product closure.
+
+Ghidra reports 34 callers of interrupt setting and nine of immediate dispatch.
+Dynamic compile-only probes preserve varying interrupt codes, manager pointers
+and script indices. With only the preview caller, LTCG wrongly specializes
+interrupt one, the global manager and script 0x6A. Free-function/member lookup
+forms generated the same body; no artificial parameters or forced register
+conventions were retained. Initial consumer builds emitted 1301 bytes/51 fields
+without runtime definitions and 1293/50 with over-specialized dependencies.
+Neither passed. Supplying the real photo consumer still leaves upload's full
+207-byte body with the same 13 frame/stack-offset differences (20-byte local
+frame versus native 24); changing the caller alone did not solve it.
+The final consumer keeps the primary queue reference across freeing and popping
+and places the idle photo return after its positive branch. Its cold result is
+1280 bytes/51 fields against 1306/51; it remains rejected, with local frame
+12 versus 16 and different callee argument placement/branch scheduling. The
+native consumer strength-reduces division by 1000 using 0x10624DD3, while the
+worker uses IDIV for 255. Constant-division behavior is therefore not uniformly
+disabled across this target; recover the local source/link context instead of
+assuming a global optimization switch will fix the worker.

@@ -16,6 +16,46 @@ See generated
 
 ## Next selected owner
 
+The worker's real main-thread consumer is now fully authored in
+`src/ScenePreview.cpp`, with real lookup/interrupt and scene-script dependencies
+in `AnimationRuntime.hpp`, `AnimationVmLookup.cpp`, `AnimationVmInterrupt.cpp`,
+`SceneAnimation.cpp`, and `BestShotAccess.cpp`. The reviewed consumer at
+`0x443290..0x4437A9` has 1306 bytes, 355 instructions, 55 internal branches,
+four returns, and 51 independently bound address fields. It remains nonexact;
+the final cold candidate is 1280 bytes with 51 fields and a 12-byte local
+frame, versus the target's 16-byte frame. None of these new owners is in the
+exact ledger. Read the preview/interrupt
+section of `KNOWLEDGE_BASE.md` before changing the graph.
+
+Reproduce with `.analysis/build-scene-preview.py`, then
+`.analysis/check-scene-preview.py` and `.analysis/diff-scene-preview.py`.
+Full diagnostic artifacts are `build/match-linked/ScenePreview`; the target
+contract is `.analysis/consume-scene-assets-unit.json` and private input/artifact
+bindings are `.analysis/scene-preview-candidate-receipt.json`. Final comparison
+and instruction-shape diagnostics are `scene-preview-final-comparison.log` and
+`scene-preview-final-instruction-diff.txt` under `.analysis/`. Incremental relinks
+in `build/probes/ScenePreviewDiagnostic` are diagnostics only, never acceptance.
+
+The actual consumer context still emits the best-shot upload's 207-byte body
+with the same thirteen frame/stack-offset mismatches. Target generic VM lookup
+keeps the ID on the stack; the current 73-byte source promotes it to a register
+versus native 79. Immediate interrupt dispatch's native 128-byte owner aligns
+ESP to eight, while its current source does not. The interpreter at 0x454430
+is still external. Recover source/callee relationships rather than adding frame
+padding, extra arguments or forced registers. Centered text also remains an
+external variadic call with ordinary source parameters; its real 225-byte body
+at 0x45F950 is a concrete next dependency for the consumer.
+
+The shared scene header now exposes document/selection/animation-ID fields
+without changing any previous offsets. Its three affected exact queue owners
+cold-replayed in `.analysis/scene-preview-queue-acceptance.log`; all twelve
+focused checks passed in `.analysis/scene-preview-queue-oracle-controls.log`.
+The older ANM/archive/storage contexts do not include this scene header, so no
+unrelated replay was needed. New preview sources are not yet dependencies of
+the accepted queue recipe.
+
+## Scene asset worker frontier
+
 Continue the complete source worker `src/SceneAssets.cpp` against
 `0x445FF0..0x446622` (1587 bytes), registered as `ProcessSceneAssetQueue`.
 It was completely absent from the

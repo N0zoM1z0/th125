@@ -532,7 +532,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0043CCC0,82,0x0043CD11,FUN_0043ccc0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043CF40,150,0x0043CFD5,FUN_0043cf40,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043D060,95,0x0043D0BE,FUN_0043d060,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0043D1A0,32,0x0043D1BF,FUN_0043d1a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0043D1A0,32,0x0043D1BF,FUN_0043d1a0,GetBestShotRecord,photo-storage,candidate,0.00,,,false,src/BestShotAccess.cpp,Native 32-byte accessor reviewed; shared 0xF4 stride and 140-slot character banks,,No exact credit; dependency of real preview consumer
 0x0043D1C0,240,0x0043D2AF,FUN_0043d1c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043D2B0,118,0x0043D325,FUN_0043d2b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043D330,96,0x0043D38F,FUN_0043d330,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -565,7 +565,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0043FFC0,124,0x0044003B,FUN_0043ffc0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00440050,76,0x0044009B,FUN_00440050,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004400A0,58,0x004400D9,FUN_004400a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004400E0,33,0x00440100,FUN_004400e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004400E0,33,0x00440100,FUN_004400e0,CreateSceneAnimation,photo-assets,candidate,0.00,,,false,src/SceneAnimation.cpp,Complete native owner decoded; all branches and returns reviewed; real scene-preview dependency,,Source candidate only; no exact credit
 0x00440270,83,0x004402C2,FUN_00440270,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00440330,60,0x0044036B,FUN_00440330,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00440370,60,0x004403AB,FUN_00440370,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -582,7 +582,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00441080,1905,0x004417F0,FUN_00441080,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00441830,1146,0x00441CA9,FUN_00441830,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00441CE0,5544,0x00443287,FUN_00441ce0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00443290,1306,0x004437A9,FUN_00443290,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00443290,1306,0x004437A9,FUN_00443290,ConsumeSceneAssets,photo-assets,candidate,0.00,,,false,src/ScenePreview.cpp,Complete native 355 instructions and 55 local branches reviewed; four RET 4 paths; photo upload call at 0x00443624,,Complete source candidate; no exact credit
 0x004437B0,5096,0x00444B97,FUN_004437b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00444BA0,2604,0x004455CB,FUN_00444ba0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004455D0,868,0x00445933,FUN_004455d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -846,9 +846,9 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004607A0,386,0x00460921,FUN_004607a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00460930,289,0x00460A50,FUN_00460930,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00460A60,228,0x00460B43,FUN_00460a60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00460B50,79,0x00460B9E,FUN_00460b50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00460BA0,102,0x00460C05,FUN_00460ba0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00460C10,128,0x00460C8F,FUN_00460c10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00460B50,79,0x00460B9E,FUN_00460b50,AnimationManagerView::FindVm,animation-runtime,candidate,0.00,,,false,src/AnimationVmLookup.cpp,Complete native owner decoded; all branches and returns reviewed; real scene-preview dependency,,Source candidate only; no exact credit
+0x00460BA0,102,0x00460C05,FUN_00460ba0,SetAnimationInterrupt,animation-runtime,candidate,0.00,,,false,src/AnimationVmInterrupt.cpp,Complete native owner decoded; all branches and returns reviewed; real scene-preview dependency,,Source candidate only; no exact credit
+0x00460C10,128,0x00460C8F,FUN_00460c10,RunAnimationInterrupt,animation-runtime,candidate,0.00,,,false,src/AnimationVmInterrupt.cpp,Complete native owner decoded; all branches and returns reviewed; real scene-preview dependency,,Source candidate only; no exact credit
 0x00460C90,66,0x00460CD1,FUN_00460c90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00460CE0,49,0x00460D10,FUN_00460ce0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00460E30,78,0x00460E7D,FUN_00460e30,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

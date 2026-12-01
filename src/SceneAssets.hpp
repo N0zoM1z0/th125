@@ -1,6 +1,8 @@
 #pragma once
 #include <stddef.h>
 
+struct AnimationDocumentView;
+
 union SceneAssetValue
 {
     unsigned int word;
@@ -21,7 +23,13 @@ struct SceneAssetQueueView
 // Partial scene-menu view; later members and allocation size remain open.
 struct SceneAssetsView
 {
-    unsigned char unknown000[0x65e0];
+    unsigned char unknown000[0x10];
+    AnimationDocumentView *document;
+    unsigned char unknown014[0xe9c - 0x14];
+    int selectedSceneIndex;
+    // Observed prefix through the comment animation at index 0x6A.
+    int animationIds[0x6b];
+    unsigned char unknown104c[0x65e0 - 0x104c];
     unsigned int flags;
     unsigned char unknown65e4[8];
     SceneAssetQueueView photoRequests;
@@ -46,6 +54,9 @@ extern SceneAssetsView *g_SceneAssets;
 void ProcessSceneAssetQueue();
 
 typedef char SceneAssetQueueSize[(sizeof(SceneAssetQueueView) == 0x48) ? 1 : -1];
+typedef char SceneDocumentOffset[(offsetof(SceneAssetsView, document) == 0x10) ? 1 : -1];
+typedef char SceneSelectedIndexOffset[(offsetof(SceneAssetsView, selectedSceneIndex) == 0xe9c) ? 1 : -1];
+typedef char SceneAnimationIdsOffset[(offsetof(SceneAssetsView, animationIds) == 0xea0) ? 1 : -1];
 typedef char ScenePhotoRequestOffset[(offsetof(SceneAssetsView, photoRequests) == 0x65ec) ? 1 : -1];
 typedef char ScenePhotoEvictionOffset[(offsetof(SceneAssetsView, photoEvictions) == 0x6634) ? 1 : -1];
 typedef char ScenePhotoReadyOffset[(offsetof(SceneAssetsView, readyPhotos) == 0x6680) ? 1 : -1];

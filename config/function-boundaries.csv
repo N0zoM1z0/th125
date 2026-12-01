@@ -49,3 +49,9 @@ address,span_end,state,evidence
 0x00449B00,0x00449B69,reviewed,pop-scene-asset-queue complete native body; all branches and returns reviewed
 0x00449A80,0x00449A95,reviewed,push-scene-asset-pointer complete native body; all branches and returns reviewed
 0x00449AD0,0x00449AE5,reviewed,push-scene-asset-word complete native body; all branches and returns reviewed
+0x00443290,0x004437A9,reviewed,scene preview consumer; 355 instructions and 55 internal branches; four RET 4 paths and following INT3 gap reviewed
+0x0043D1A0,0x0043D1BF,reviewed,best-shot record accessor complete 32-byte body and sole return reviewed
+0x004400E0,0x00440100,reviewed,CreateSceneAnimation complete native instructions; all branches and returns reviewed
+0x00460B50,0x00460B9E,reviewed,AnimationManagerView::FindVm complete native instructions; all branches and returns reviewed
+0x00460BA0,0x00460C05,reviewed,SetAnimationInterrupt complete native instructions; all branches and returns reviewed
+0x00460C10,0x00460C8F,reviewed,RunAnimationInterrupt complete native instructions; all branches and returns reviewed
