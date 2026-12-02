@@ -9,7 +9,7 @@ Latest source frontier: camera update, animation update and charging in
 `PlayerCameraLaserNearby.cpp`, `PlayerPhotoUpdate.cpp`, `PlayerPhotoLifecycle.cpp`,
 `PlayerPhotoStorage.cpp`, `PlayerPhotoTasks.cpp`, `PlayerPhotoDraw.cpp`,
 `PhotoFrameRectangle.cpp`, `AnimationVmDraw.cpp`, `AnimationVmMode8.cpp`,
-`AnimationVmMode6.cpp` and `AnimationVmMode7.cpp`.
+`AnimationVmMode6.cpp`, `AnimationVmMode7.cpp` and `AnimationVertexDraw.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
@@ -20,7 +20,7 @@ owners. Register/pixel/local-order grinding is parked.
 | --- | ---: |
 | Complete exact owners | **120** |
 | Compared owner bytes / bound fields | **28006 / 951** |
-| Origin and boundary reviewed | **274 / 2056 provisional candidates (13.33%)** |
+| Origin and boundary reviewed | **276 / 2056 provisional candidates (13.42%)** |
 | Retained manifest-linked producer families | **70**, all receipts current |
 | Runtime proof records | **82 recorded-hash current / 25 historical** |
 
@@ -887,6 +887,18 @@ are current; earlier proof families remain untouched. Fog/distance arithmetic
 is finite; nonfinite coverage is limited to raw matrix-copy slots. Arbitrary
 programs/callbacks, full FP exceptions, GPU/Windows and product/link closure
 remain open. The shared helper's native mode-five caller remains native.
+
+Strip/fan submit owners `0x45B3C0`/`0x45B820` now have complete source in
+`AnimationVertexDraw.cpp`. Cold primary is **294/301 bytes, 298 differences,
+11/11 fields bound** and **246/234, 239 differences, 10/10 fields bound**;
+all native field multiplicities agree. Both full boundaries/instruction starts,
+returns, ten following INT3 and two observed callers each were reviewed; no
+observed interior entry/table/shared tail/EH. Both are nonexact. New inputs
+have no accepted selector. Evidence: `.analysis/animation-vm-vertices/`.
+Runtime verification is pending. UV candidates `0x45B170/0x45B280` and adjacent
+code at `0x45B390/0x45B4F0/0x45B580/0x45B6D0` have no observed entry xrefs;
+keep their origin/extents provisional, with no new source/exact credit. Read
+`unreferenced-neighbors.txt` in that private analysis directory.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.
