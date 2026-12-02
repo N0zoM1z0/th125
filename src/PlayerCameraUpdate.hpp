@@ -40,7 +40,7 @@ float __stdcall PlayerCameraDistance(const CameraVector *a, const CameraVector *
 void __stdcall PlayerCameraVectorPolar(CameraVector *vector, float angle, float magnitude);
 void __stdcall PlayerCameraVectorLength(CameraVector *vector, float magnitude);
 void __stdcall MovePlayerCamera(PlayerCameraUpdateView *camera);
-void __stdcall ReleasePlayerCamera(PlayerCameraUpdateView *camera);
+unsigned int __stdcall ReleasePlayerCamera(PlayerCameraUpdateView *camera);
 void __stdcall ExhaustPlayerCamera(PlayerCameraUpdateView *camera);
 void __stdcall ChargePlayerCamera(PlayerCameraUpdateView *camera);
 void __stdcall BeginPlayerCameraShot(PlayerCameraUpdateView *camera);

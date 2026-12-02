@@ -910,3 +910,37 @@ compare; native code remains read-only. Finite inputs/null scripts, arbitrary
 programs, GPU and pointer swaps remain limits. Previous camera proofs remain
 current without replay. The read-only audit finds 67 current manifest-linked
 receipts, 38 current-hash proofs and 18 historical records.
+
+
+### Camera release and exhaustion: complete sources, nonexact
+
+`PlayerCameraShotRelease.cpp` reconstructs the complete 1005-byte release
+`0x438C00` and 298-byte exhaustion `0x438FF0`. Release retires five frame VMs,
+counts nearby points, strictly snaps within float-rounded 0.03 of zero/half-pi/
+pi, captures lasers/enemies/bullets in that order, scores a 0x60-byte report,
+submits the photo, adjusts counters/charge, selects states two/four and resets
+player/camera timers and sound/time scale. Native returns flags bit one; the
+shared declaration is corrected to unsigned int. This makes the five earlier
+camera proof hash sets historical; their old runs are retained, not replayed as
+unrelated checks. Exhaustion submits a zeroed 0x60-byte report at 64x48/slot ten,
+sets charge 0.5, clears flag one and enters state two, ending with the real sound
+stop tail. Neither owner clears the five retired IDs. Timer flag one preserves
+an existing scale pointer; first initialization supplies the global scale.
+
+All 272/75 instruction starts, 19/two internal branches, release RET4, exhaustion
+external tail and three/six following INT3 bytes are reviewed. No local tables,
+EH or observed external interior xrefs. Cold `/Ob1` comparisons are **1005/898
+bytes, 45 bound fields, 966 differences** and **298/292, 12 fields, 287
+differences**. Source conversions share two ftol calls where the native release
+has four; one pi reference and the native double-one subtraction literal are
+also absent from this schedule. All candidate fields are bound. No exact
+credit. Evidence and complete comparisons are `.analysis/player-camera-release/`.
+
+The new shot-summary payload/dependency declarations are in
+`PlayerCameraShotResult.hpp`; the 0x10 nearby-point field is preserved while
+native score clears/rebuilds the other fields. Scoring, laser/enemy selection
+and HUD creation are still original dependencies. A native/source runtime
+fixture is in progress, with original code read-only and native stack reports
+recovered after return; successful target fixtures require both a registered
+VM/sprite and the scene-kind pointer at global 0x4B68E0. No exact manifest
+selector includes the source/header changes, so unrelated replay is unnecessary.

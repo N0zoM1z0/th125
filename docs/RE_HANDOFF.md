@@ -2,7 +2,8 @@
 
 Latest source frontier: camera update, animation update and charging in
 `PlayerCameraUpdate.cpp`, `PlayerCameraAnimations.cpp`, `PlayerCameraCharge.cpp`
-`PlayerCameraMove.cpp` and `PlayerCameraShotStart.cpp`.
+`PlayerCameraMove.cpp`, `PlayerCameraShotStart.cpp` and
+`PlayerCameraShotRelease.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
@@ -13,9 +14,9 @@ owners. Register/pixel/local-order grinding is parked.
 | --- | ---: |
 | Complete exact owners | **116** |
 | Compared owner bytes / bound fields | **27521 / 932** |
-| Origin and boundary reviewed | **253 / 2056 provisional candidates (12.31%)** |
+| Origin and boundary reviewed | **255 / 2056 provisional candidates (12.40%)** |
 | Retained manifest-linked producer families | **67**, all receipts current |
-| Runtime proof records | **38 recorded-hash current / 18 historical** |
+| Runtime proof records | **33 recorded-hash current / 23 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -71,7 +72,7 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
 is renamed `handoff-evidence-status-web.json`. Fifty-six retained proof records
-have **38 matching explicit hash sets, 18 changed-input histories, zero missing
+have **33 matching explicit hash sets, 23 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -125,7 +126,7 @@ bytes, all 164 fields bound, 3336 differences, including its full five-way
 table. It remains nonexact. Evidence and the fresh decompile
 are in `.analysis/player-camera/`; target disassembly is
 `.analysis/review-437260.asm` (the old reuse decompile lacks this owner).
-Runtime proof `.analysis/player-camera/runtime-proof.json` passes 5712 paired
+Recorded proof `.analysis/player-camera/runtime-proof.json` passed 5712 paired
 cases across three x87 precisions/four rounding modes, using real original
 VM/registry/null-script interpreter, geometry, charge/move/shot/animation,
 timer, sound and math dependencies. Full players, animation/bullet managers,
@@ -144,12 +145,12 @@ entry call and no external interior references. No tables or EH. Cold primary
 comparison: 628 target /688 source bytes, 26 fields bound, 640 differences;
 nonexact. The independent producer also includes real source VM lookup and
 the camera caller. The combined proof
-`.analysis/player-camera-animations/runtime-proof.json` passes **8784** paired
+`.analysis/player-camera-animations/runtime-proof.json` passed **8784** paired
 cases: the 5712 camera cases plus 3072 direct animation cases. Camera caller,
 animation update and VM lookup all use authored source; full storage and every
 interrupt callback payload compare. Direct cases include digit boundaries,
 missing/aliased IDs, and callbacks changing charge/center/HUD flags after
-position capture. The older 5712-case proof remains current but uses the native
+position capture. The older 5712-case proof uses the native
 animation helper. Both retain null scripts, finite input values and the earlier
 empty-projectile/busy-HUD release scope; arbitrary programs, player-pointer
 swaps, GPU output and whole-game proof remain open. No exact selectors depend
@@ -160,15 +161,14 @@ Its 867-byte boundary, all 206 instruction starts, 31 internal jumps, three
 returns and following gap are reviewed; no tables, EH or observed external
 interior references. Cold primary: 867 target /828 source bytes, 40 fields
 bound, 761 differences. Source generic animation creation inlines in this
-`/Ob2` producer; it remains nonexact. The current cumulative proof is
+`/Ob2` producer; it remains nonexact. The recorded cumulative proof is
 `.analysis/player-camera-charge/runtime-proof.json`: **18000** paired cases in
 three 6000-case precision shards, including **9216** direct charge cases. It
 runs authored charge, camera/animation/lookup, generic creation (flags zero/one)
 and registration. Direct cases add five/60/70-frame boundaries, four time
 scales, signed ready-timer parity, suppression, full-charge clamp and real
 critical-section nine on/off. Full storage and prior callback payloads compare.
-All recorded hashes are current; older camera proofs remain current and retain
-their original dependency scope. Earlier null-script/finite-input, empty-world
+These older camera proofs retain their original dependency scope. Earlier null-script/finite-input, empty-world
 release and GPU/program/pointer-swap limits still apply. No exact selector
 includes the new file, so no unrelated cold replay was required.
 
@@ -178,13 +178,13 @@ and gap are reviewed, with no local table/EH or observed external interior
 references. The separate 72-byte direction table also compares equal. Cold
 `/Ob1` primary: 1698 target /1577 source bytes, 41 fields bound and 1635
 differences; `/Ob2` inlined ten real VM-lookup calls and is retained only as a
-negative diagnostic. No exact credit. The current proof is
+negative diagnostic. No exact credit. The recorded proof is
 `.analysis/player-camera-move/runtime-proof.json`: **13248** paired cases in
 six 2208-case math/precision shards. Legacy and SSE2 pinned-CRT sin/cos paths
 both run under all three x87 precisions/four rounding modes. Each math path
 compares 6144 direct movement cases (all input masks, two character speeds,
 bounds/extents/angles/charge and missing/aliased IDs) plus only the 480 affected
-state-one/release/exhaust callers. Full storage and recorded inputs agree.
+state-one/release/exhaust callers. Full storage compared in that recorded run.
 The unchanged 18000-case proof is retained, not replayed. Finite-value,
 null-script, empty-projectile/busy-HUD, GPU and player-pointer-swap limits
 remain. Exact selectors are unaffected.
@@ -199,16 +199,37 @@ with matching external multiplicities, 355 differences. No tables/EH and no
 exact credit. The independent producer includes authored camera, animation,
 charge, VM lookup, generic creation and retirement. No exact selector depends
 on the new file. Evidence: `.analysis/player-camera-start/`; its focused
-runtime proof passes **7776 paired cases** in three 2592-case precision shards,
+runtime proof passed **7776 paired cases** in three 2592-case precision shards,
 with all four rounding modes: 4608 direct start cases and 3168 affected
 state-zero/three/radius/input/charge cases. Authored retirement and generic
 creation/registration run alongside the camera family. State guards, lazy timer
 initialization/preservation, missing/aliased ready IDs, child retirement modes,
 scene sound gate, busy documents, critical section nine and HUD callbacks after
 cleanup all compare with complete storage/trace bytes. Null scripts, finite
-values, GPU/program/pointer-swap limits remain; no exact credit. Older camera
-proof hashes remain current without replay. Release `0x438C00` and exhaustion `0x438FF0`
-remain the next substantive dependencies; keep the camera family together.
+values, GPU/program/pointer-swap limits remain; no exact credit. The five older camera proof hash sets are now historical because the shared
+release declaration was corrected from void to unsigned int. Their original
+runs remain evidence for their recorded sources and dependency scopes.
+
+Camera release `0x438C00` and exhaustion `0x438FF0` now have complete source in
+`PlayerCameraShotRelease.cpp`. Boundary review includes all 272/75 instruction
+starts, 19/two internal branches, sole release RET4 and the exhaustion sound-stop
+tail JMP; following gaps are three/six INT3 bytes. No tables/EH or observed
+external interior references. Cold `/Ob1` primary comparisons: **1005 target
+/898 source, 45 bound fields, 966 differences** and **298 /292, 12 fields, 287
+differences**. All fields are bound; neither is exact. The release return really
+is flags bit one, even though the camera caller discards it. The 0x60-byte shot
+summary preserves its preseeded nearby-point count through the native scoring
+dependency. `PlayerCameraShotResult.hpp` contains the observed payload and
+ordinary dependency declarations. No existing exact selector includes the
+changed files/header; no unrelated cold replay was needed.
+
+Evidence is `.analysis/player-camera-release/`; a focused native/source runtime
+fixture is in progress. It exercises real target scoring and captures the
+native 96-byte stack report after return without writing original code. HUD
+photo/resource creation is still gated busy; hit targets have a real registered
+VM/sprite. Summarize `0x439120` (2627 bytes), HUD photo submission `0x4332D0`
+(1716 bytes), enemy capture `0x4129C0` and laser capture `0x420620` remain native
+dependencies and subsequent source work. Keep the camera family together.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.

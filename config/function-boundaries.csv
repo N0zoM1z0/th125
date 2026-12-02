@@ -272,3 +272,5 @@ address,span_end,state,evidence
 0x00439DC0,0x0043A122,reviewed,"Complete 867-byte owner; 206 instructions, 31 internal branches, three RET exits and 13 following INT3; no tables, external tail or EH"
 0x00438550,0x00438BF1,reviewed,"Complete 1698-byte owner; 480 instructions, 41 internal branches, sole RET and 14 following INT3; no local tables/tails or EH; external nine-pair direction data at 0x49F9F0 reviewed separately"
 0x004383D0,0x0043854B,reviewed,"Complete 380-byte owner; 111 instructions, 5 internal branches, one inactive RET and final active JMP to HUD notification 0x432A50; four following INT3; no local tables or EH; all instruction xrefs reviewed"
+0x00438C00,0x00438FEC,reviewed,"Complete 1005-byte owner; 272 instructions, 19 internal branches, sole RET4 returning flags bit one; 3 following INT3; no local tables or EH; every instruction xref reviewed"
+0x00438FF0,0x00439119,reviewed,"Complete 298-byte owner; 75 instructions, 2 internal branches, final sound-stop JMP to 0x452C50 with no RET; 6 following INT3; no local tables or EH; every instruction xref reviewed"
