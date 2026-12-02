@@ -9,7 +9,7 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 - Source checkpoint: `2f8aeed` (`gpt-6.1-sol: match rectangle rendering and animation batch submission`).
 - Japanese v1.00a target: 743424 bytes, SHA-256
   `4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c`.
-- **80 exact owners, 19193 complete compared bytes, 636 resolved fields**.
+- **81 exact owners, 20780 complete compared bytes, 747 resolved fields**.
   Inventory has 2044 rows, including provisional and library entries.
   Authored-code denominator, 100% exactness and whole-product closure are open.
 - `config/matches.csv` is the ledger; `config/match-units.toml` contains the
@@ -22,6 +22,12 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   when connected to this exact target. No Factory receipts are required.
 
 ## Latest completed work
+
+The scene asset worker at `0x445FF0` is exact across 1587 bytes and 111
+resolved fields; two queue push leaves share its primary translation unit
+and independently replay exact. The compiler-selected ABI and exit store
+order are reproduced with ordinary C++ and class-inline noinline methods.
+Original source partition and whole-game runtime behavior remain open.
 
 The four-corner gradient rectangle at `0x450EC0` is exact: 517 bytes,
 14 resolved fields, eight positive/negative oracle checks. The natural C++
@@ -123,7 +129,6 @@ technical findings are consolidated in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md).
 | Outlined / solid GDI text | `0x44D040` / `0x44D2C0` | 631 / 637; 523 / 512 | Complete code/field mismatch |
 | Alpha inversion / color repair | `0x44C600` / `0x44C290` | 165 / 152; 872 / 847 | Behavior tested; code nonexact |
 | Preview consumer | `0x443290` | 1306 / 1281 | 51 fields each; frame 16 versus 12 |
-| Scene asset worker | `0x445FF0` | 1587 / 1585 | Photo-success block matches; two-byte residual in mission zero pushes and worker exit/security-cookie scheduling; VC9 C2 COM trace begun; no exact credit |
 | Scene asset queue leaves | `0x449B00` / `0x449A80` / `0x449AD0` | 106/106, 22/22, 22/22 | All three complete linked-PE cold replays exact with complete PDB owner receipts |
 | Photo loader | `0x43DAF0` | 720 / 705 | Complete owner mismatch |
 | Photo upload | `0x43DDC0` | 207 / 207 | Last recorded 13 frame/stack-byte differences |

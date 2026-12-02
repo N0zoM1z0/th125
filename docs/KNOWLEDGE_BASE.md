@@ -499,3 +499,16 @@ The selected full cold replay matched 517/517 bytes with all 14 address fields
 resolved and zero differences; eight linked oracle controls passed. There
 is no claim that the probe is an original caller or that the original TU
 partition or runtime behavior of the full game has been recovered.
+
+## Scene asset worker complete match (2026-12-02)
+
+The previous 1585-byte candidate is superseded. Moving the push methods into
+the class definition with inline and noinline preserves their real source
+semantics while changing VC9 LTCG's call-clobber treatment. Both independently
+match the original 22-byte leaves with the worker as their primary TU. The
+ordinary nonvolatile exit assignments in reverse source order compile into
+the observed target store order, following the security-cookie setup. The
+complete 1587-byte worker cold replay resolves all 111 address fields and
+has zero differences; eight oracle controls passed. Both push leaves passed
+four controls each. The original source spelling and thread synchronization
+semantics beyond this machine-code match are not established.

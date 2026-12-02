@@ -39,8 +39,8 @@ close-shared-file-for-write,0x00463620,49,src/SharedFile.cpp,exact
 release-best-shot,0x0042B7D0,90,src/BestShotSave.cpp,exact
 sum-aligned-words,0x00464030,77,src/BestShotSave.cpp,exact
 pop-scene-asset-queue,0x00449B00,106,src/SceneAssetQueue.cpp,exact
-push-scene-asset-pointer,0x00449A80,22,src/SceneAssetQueue.cpp,exact
-push-scene-asset-word,0x00449AD0,22,src/SceneAssetQueue.cpp,exact
+push-scene-asset-pointer,0x00449A80,22,src/SceneAssets.cpp,exact
+push-scene-asset-word,0x00449AD0,22,src/SceneAssets.cpp,exact
 release-text-surface,0x0044BF90,105,src/TextSurface.cpp,exact
 create-text-surface,0x0044C020,396,src/TextSurface.cpp,exact
 initialize-text-resources,0x0044CEB0,346,src/TextResources.cpp,exact
@@ -79,3 +79,4 @@ tick-scene-message-pulse,0x00451350,175,src/SceneMessageCallbacks.cpp,exact
 draw-scene-message-rectangle,0x00450CB0,499,src/SceneMessageRendering.cpp,exact
 flush-animation-draw-batch,0x00458ED0,213,src/AnimationBatchRendering.cpp,exact
 draw-scene-message-gradient-rectangle,0x00450EC0,517,src/SceneMessageGradient.cpp,exact
+process-scene-asset-queue,0x00445FF0,1587,src/SceneAssets.cpp,exact
