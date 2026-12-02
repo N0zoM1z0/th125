@@ -2,8 +2,13 @@
 
 Read-only diagnostic tooling added through Web checkpoint `b8085b7`. Use
 `scripts/repo-python` for the hash-pinned decoder and the existing TH125 Wine
-runner for serialized CPU-5 work. Cleanup preserved the trace directories and
-`build/ghidra-c2-project`; no compiler tracing is needed for ordinary doc edits.
+runner for serialized CPU-5 work. Trace sources/logs/JSONL remain. The optional
+compiler-Ghidra project/cache is byte-verified in
+`.analysis/archives/compiler-ghidra-c2.tar.gz`; its expanded directories were
+removed. Restore from the repository root with
+`tar -xzf .analysis/archives/compiler-ghidra-c2.tar.gz`. Ordinary compiler
+tracing uses the retained linked objects and does not require this database.
+This is a parked investigation; no compiler tracing is needed for doc edits.
 
 ## Current per-function tracing
 
@@ -65,8 +70,9 @@ Independent candidate builds with a local signature snapshot, separate
 index variable, bank pointer, pointer subscript rearrangement, or commuted
 addition all retain the same 17 parser residual bytes. SDK allocation
 annotations, /Oi, /EHsc, and /Ob2 controls likewise leave the residual.
-None is adopted. Prioritize the decompression argument lifetimes and
-request order before attempting to change the later comparison register.
+None is adopted. The operator currently prioritizes boundary review and
+larger TH095-family owners. If this parser frontier is reopened, investigate
+real decompression argument lifetimes/request order rather than local matrices.
 
 The 197-byte scene-attempt summation is a second verified trace: omitting
 PDB generation moves four real global references by one page, while all

@@ -1,5 +1,8 @@
 # TH12 code reuse leads
 
+Historical lead list. Current acceptance and priorities are in the ledgers and
+[RE_HANDOFF.md](RE_HANDOFF.md); this scan is not a work queue or a match ledger.
+
 TH12 is the stronger engine-code reference for this target. Both executables
 use VC9 RTM, and complete target-code scans find many shared code shapes.
 TH095 remains useful for camera/gameplay vocabulary; its structures and

@@ -15,7 +15,6 @@ The selected executable is 743,424 bytes, SHA-256
 `4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c`.
 The Chinese-patched executable is a separate input.
 
-Start with [AGENTS.md](AGENTS.md) and [the handoff](docs/RE_HANDOFF.md).
 [PROGRESS.md](docs/PROGRESS.md) is the generated exact-owner ledger summary;
 [KNOWLEDGE_BASE.md](docs/KNOWLEDGE_BASE.md) contains technical findings.
 The full game has not been rebuilt, and 100% exactness is not established.
@@ -25,7 +24,7 @@ The full game has not been rebuilt, and 100% exactness is not established.
 ```bash
 git status --short
 scripts/repo-python scripts/verify-target.py
-scripts/repo-python scripts/compare-linked-function.py --unit draw-scene-message-rectangle
+scripts/repo-python scripts/compare-linked-function.py --unit draw-bullet-reward-callback
 ```
 
 `scripts/repo-python` selects an interpreter with the hash-pinned Capstone
@@ -72,10 +71,12 @@ The opt-in [VC9 compiler tracer](docs/VC9_TRACE.md) compares debugger output
 to an ordinary linked owner; it is separate from target exactness acceptance.
 
 Private inputs, tools, `.analysis/`, `build/` and `ghidra-project/` are ignored.
-Accepted cold artifact families and runtime evidence are retained locally;
-unaccepted diagnostic builds may be regenerated. See the handoff for cleanup
-and evidence freshness details. [TH12_REUSE.md](docs/TH12_REUSE.md) contains
-historical cross-game leads, which do not establish TH125 layouts or exactness.
+All 66 manifest-linked artifact families and runtime evidence remain locally.
+Superseded nonmanifest builds were cleaned; compiler-Ghidra scratch is archived.
+The handoff lists the current code map, next owner, evidence freshness and
+cleanup/restore details. Full chronological findings remain at Git `f095757`.
+[TH12_REUSE.md](docs/TH12_REUSE.md) contains historical cross-game leads,
+which do not establish TH125 layouts or exactness.
 
 ## Project map
 
