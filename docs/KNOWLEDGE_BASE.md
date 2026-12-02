@@ -1156,12 +1156,23 @@ keeps squared distance and sqrt result as floats; VC9 emits FIDIV for the
 integer maximum-health divisor. Ordinary C++ source conventions stay separate
 from the original EBX owner register.
 
-Initial 1152 pairs compare full buffers with all 256 presence masks, all sixteen
-null-output masks, edge/suppression/rotated/zero/negative extents, large/zero/
-signed health denominators, duplicate IDs/slots, last-hit/min/max disagreements
-and output aliases. Aliases include position/size sharing storage, final scalar
-overlap and camera/other-enemy position writes during scanning. Real field/frame/
-health/sqrt bodies and source VM lookup run. Expanded FP-mode/caller proof is
-pending. Valid live sprite IDs and bounded initialized data remain the fixture
-domain; arbitrary dirty-stack scoring errno/FP exceptions and whole-game/GPU
-fidelity remain open.
+Current proofs pass **60480** full-buffer pairs: main **56256** (27648 direct
+query, 9216 direct score and 19392 affected release/exhaust/state-one callers),
+callback **3840**, and finite aggregation **384**. Main/aggregation each use 24
+fresh math/precision/rounding shards; callbacks use twelve legacy-math shards.
+Every x87 precision/rounding pair runs. Unchanged direct photo/bonus cases were
+retained without replay. All recorded hashes are current; the read-only audit
+finds 67 current manifest-linked receipts and 41 current /25 historical records.
+
+Direct cases cover all 256 presence masks, all sixteen null-output masks,
+edge/suppression/rotated/zero/negative extents, large/zero/signed health divisors,
+duplicate slots, scalar/vector output overlap and camera/other-enemy position
+writes during scanning. Aggregation adds nonmonotonic finite positive health
+ratios rotated through all eight slots in forward/reverse order, separating the
+nearest, healthiest and final target. Full results, eight enemies, VM/world
+buffers and native CRT TLS/locks/heap/allocation-free traces compare without
+masks. Real field/frame/health/sqrt bodies and source VM lookup run. The retained
+source mutant which keeps first-hit position fails source case 37 on result
++0xF, confirming the last-hit regression is exercised. Tests use valid live
+sprite IDs and bounded initialized inputs. Arbitrary dirty-stack scoring errno,
+full FP exceptions, arbitrary ANM programs and whole-game/GPU fidelity remain open.

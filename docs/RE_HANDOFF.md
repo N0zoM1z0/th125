@@ -17,7 +17,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **27521 / 932** |
 | Origin and boundary reviewed | **258 / 2056 provisional candidates (12.55%)** |
 | Retained manifest-linked producer families | **67**, all receipts current |
-| Runtime proof records | **38 recorded-hash current / 25 historical** |
+| Runtime proof records | **41 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -72,8 +72,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Sixty-three retained proof records
-have **38 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Sixty-six retained proof records
+have **41 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -373,12 +373,27 @@ never written. Both VM lookups and missing-ID clears remain; invalid live IDs
 still lead to the native null dereference. Float squared-distance/sqrt/ratio
 stores and the original repeated health query are preserved.
 
-Evidence is `.analysis/player-camera-target/`. Initial **1152** full-storage
-pairs pass: all 256 presence masks, boundary/suppression/geometry/health cases,
-all null-output combinations, aliased outputs and outputs overlapping camera or
-enemy positions. Real field/frame/health/sqrt dependencies and authored VM lookup
-run. Expanded precision/rounding and affected score/camera/laser-callback checks
-are in progress; unchanged direct bonus/photo proofs are retained without replay.
+Current proofs pass **60480** paired cases: `.analysis/player-camera-target/`
+contains **56256** in 24 math/precision/rounding shards (27648 direct query,
+9216 direct score and 19392 affected release/exhaust/state-one callers); its
+callback sibling adds **3840** in twelve shards and aggregation sibling **384**
+in 24 shards. All recorded hashes are current. Both CRT math paths and every
+x87 precision/rounding pair run in fresh processes; laser callbacks retain the
+prior legacy-math domain. Unchanged direct bonus/photo proofs were not replayed.
+
+Coverage includes all 256 presence masks, all sixteen null-output masks,
+field/suppression/rotated/zero/negative-extent geometry, signed/large/zero health
+denominators, duplicate targets, and outputs aliasing each other or camera/enemy
+positions. The small aggregation proof rotates finite health maxima across all
+eight targets and reverses scan order, distinguishing nearest/highest-health/
+last-hit enemies. Full results, eight enemy buffers, VM/world storage and native
+CRT TLS/locks/heap/trace compare without masks. Real field/frame/health/sqrt
+bodies and authored VM lookup run. A source mutant keeping the first hit's
+position fails source case 37; the detector exercises the final-position rule.
+Evidence and controls are retained under `.analysis/player-camera-target*`.
+Tests use valid live sprite IDs and bounded initialized inputs. Arbitrary dirty-
+stack scoring errno, complete FP exceptions, arbitrary ANM programs and whole-
+game/GPU fidelity remain open.
 
 Next dependencies are enemy capture `0x4129C0` and laser capture `0x420620`.
 Actual photo-pixel/resource creation remains in the later update path, not this
