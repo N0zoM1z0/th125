@@ -859,8 +859,18 @@ The retained `/Ob1` context preserves those real call boundaries: **1698 target
 native references to a double-zero depth literal remain absent in this source
 schedule; no padding or depth operations were inserted to hide the mismatch.
 Original TU partition and exactness remain open. Evidence lives under
-`.analysis/player-camera-move/`. The first 2048 direct movement cases pass at
-24-bit x87 precision/four rounding modes; affected caller and wider-precision
-checks are pending. Only 480 existing state-one/release/exhaust caller cases
-are affected by substituting this helper; the other camera fixture banks are
-retained unchanged rather than replayed. No exact selector uses the new file.
+`.analysis/player-camera-move/`. The current
+`.analysis/player-camera-move/runtime-proof.json` passes **13248 paired cases**
+in six 2208-case shards: legacy and SSE2 pinned-CRT sin/cos paths each cover
+three x87 precisions/four rounding modes. Each math backend runs 6144 direct
+cases across all direction masks/priority conflicts, both character speeds,
+clamps, nonzero extents, charge/angles and missing/aliased VM IDs, plus 480
+existing state-one/release/exhaust cases affected by replacing movement.
+Complete player/manager/HUD/enemy/scene/stage/document/global/empty-laser
+storage compares without masks; all recursive recorded hashes are current.
+Native code stays read-only. The other camera banks and the earlier 18000-case
+proof are unchanged and retained without replay. Finite inputs/null scripts,
+empty-projectile release with busy HUD, actual GPU output and player-pointer
+swaps remain scope limits. No exact selector uses the new file. The read-only
+audit finds 67 current linked receipts and 37 current-hash /18 historical
+runtime records.
