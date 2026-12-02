@@ -150,6 +150,7 @@ technical findings are consolidated in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md).
 | Preview consumer | `0x443290` | 1306 / 1281 | 51 fields each; frame 16 versus 12 |
 | Scene asset queue leaves | `0x449B00` / `0x449A80` / `0x449AD0` | 106/106, 22/22, 22/22 | All three complete linked-PE cold replays exact with complete PDB owner receipts |
 | Transparent-pixel fixer | `0x45E050` | 1866 / 1866 | Switch-index table and two switch-table bases align; five local case targets drift after first case; target frame `0x44`, primary candidate `0x4C`; no exact credit |
+| Score record parser | `0x43D3E0` | 367 / 367 | All seven call fields resolved; 30 remaining byte differences in call scheduling and register allocation |
 | Photo loader | `0x43DAF0` | 720 / 705 | Complete owner mismatch |
 | Photo upload | `0x43DDC0` | 207 / 207 | Last recorded 13 frame/stack-byte differences |
 | Photo save | `0x43D550` | 1440 / 1440 | 72 versus 70 fields; last 744 differences |

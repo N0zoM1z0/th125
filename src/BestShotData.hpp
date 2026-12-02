@@ -4,9 +4,9 @@
 
 struct ScoreFileHeaderView
 {
-    unsigned char unknown000[4];
-    unsigned int fileSize;
-    unsigned char unknown008[8];
+    unsigned int magic, fileSize;
+    unsigned short version, unknown00a;
+    unsigned int unknown00c;
     int compressedSize, uncompressedSize;
 };
 
@@ -122,6 +122,8 @@ void __stdcall FixBestShotEdges(unsigned char *pixels, PhotoFileHeaderView *head
 int __cdecl CloseSharedFileForWrite();
 
 typedef char ScoreFileHeaderSize[(sizeof(ScoreFileHeaderView) == 0x18) ? 1 : -1];
+typedef char ScoreFileVersionOffset[(offsetof(ScoreFileHeaderView, version) == 8) ? 1 : -1];
+typedef char ScoreFileCompressedSizeOffset[(offsetof(ScoreFileHeaderView, compressedSize) == 0x10) ? 1 : -1];
 typedef char ScoreProfileSize[(sizeof(ScoreProfileView) == 0x474) ? 1 : -1];
 typedef char SceneScoreRecordSize[(sizeof(SceneScoreRecordView) == 0x48) ? 1 : -1];
 typedef char SceneScoreTimeOffset[(offsetof(SceneScoreRecordView, capturedAt) == 0x2c) ? 1 : -1];

@@ -619,3 +619,33 @@ record indexing into an ESI pointer with stride 0xf4, while preserving both
 loop counters. Complete cold replay resolves all four free calls and all
 118 bytes; eight oracle controls pass. The containing-object deletion
 wrapper and original C++ destructor identity are not claimed.
+
+## Score-file record parser (2026-12-02)
+
+The complete 367-byte target owner at `0x43D3E0` has 122 instructions,
+14 local branches, two RET4 paths, and seven direct call fields. The new
+`ScoreRecordLoad.cpp` reconstructs the T125/version-2 header check, in-place
+cipher transform, allocation of four times the decoded length, decompression,
+SC/version-0 and ST/version-1 record checksums and copies, stream-length
+accounting, and shared invalid-header replacement path. It preserves the
+observed absence of additional bounds, allocation, and zero-length checks;
+the whole-game runtime is not yet validated.
+
+The first linked candidate measured 354 bytes. Under the pinned VC9 profile,
+enabling intrinsic clearing produced 363 bytes. The separately checked common
+header-free path and ordinary fixed-size value initialization produced 367
+bytes. Both typed record cursor and explicit checksum forms retain that size;
+switch dispatch reorders the cases and is worse. The maintained source has
+30 differing bytes after independently replaying all seven named call fields
+in the full 367-byte primary owner. Remaining differences concentrate on
+decompression-argument scheduling, the next header load, signature compare
+registers, checksum argument scheduling, and the record-copy address register.
+The diagnostic uses freshly rebuilt existing scene-assets support objects with
+distinct linker input filenames; it is not a cold acceptance of the parser.
+Keep the parser outside the exact-only manifest and ledger.
+
+The shared 0x18-byte score-file header now names its observed magic and
+version fields and asserts their offsets. All eleven previously accepted
+units that transitively include this header were selectively cold-replayed
+and remain exact, including the 1587-byte scene-assets worker. The full
+repository replay was not run.
