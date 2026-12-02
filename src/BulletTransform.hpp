@@ -74,7 +74,8 @@ struct BulletTransformView
     int animationActivated;
     unsigned char unknown410[0x48c - 0x410];
     unsigned int vmFlags;
-    unsigned char unknown490[0x4bc - 0x490];
+    unsigned int vmFlags2;
+    unsigned char unknown494[0x4bc - 0x494];
     void (__fastcall *vmCallback)(CreatedAnimationVmView *);
     BulletTransformView *vmCallbackOwner;
     BulletVectorView position, velocity;
@@ -146,7 +147,7 @@ struct BulletTransformView
     StageTimerView despawnTime, lifetime;
     BulletSpriteMetadata *spriteMetadata;
     short type, color;
-    unsigned int unknowna30;
+    BulletTransformView *nextCaptured;
 
     void AdvanceTransformProgram();
 };
@@ -156,7 +157,9 @@ struct BulletManagerTransformView
 {
     unsigned char unknown000[0x10];
     BulletTransformView *bulletCursor;
-    unsigned char unknown014[0x60 - 0x14];
+    unsigned char unknown014[0x44 - 0x14];
+    BulletVectorView capturePosition, captureSize;
+    int activeBulletCount;
     float spawnExclusionDistanceSquared;
     BulletTransformView bullets[2001];
     AnimationDocumentView *document;

@@ -1,14 +1,39 @@
 # TH125 handoff
 
-Updated after complete remaining bullet-motion owners and three exact acceptances. The earlier cleanup
+Updated after complete cancellation/capture owners and callback-boundary correction. The earlier cleanup
 baseline is Web checkpoint `b8085b7`.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
 ## Authoritative state
 
-- Current totals: **109 exact owners / 26638 compared bytes / 907 bound
-  fields**. Origin/boundary review covers **224 / 2053 candidates (10.91%)**;
+- Current totals: **110 exact owners / 26756 compared bytes / 908 bound
+  fields**. Origin/boundary review covers **236 / 2054 candidates (11.49%)**;
   the full authored-code denominator and whole-product closure remain open.
+- `src/BulletCancel.cpp` adds seven complete owners totaling **3307 target
+  bytes**: despawn/capture restore, two radial cancellations, rotated rectangle
+  cancellation, captured-list selection and proximity points. Restore at
+  `0x40B340` is **118 bytes / one field** exact after cold replay and eight
+  controls. The other six remain complete nonexact candidates.
+- **3528** direct native cases pass with full manager storage, document, five
+  guarded VM pages, sound, returns, critical depths and callback side effects.
+  Actual allocation/registration/tween and rotated-circle dependencies run;
+  source despawn now uses authored `AnimationManagerView::FindVm`. Prior
+  17640 motion, 37500 extra-motion, 37278 update and 2100 spawn cases also pass.
+- Capture position/size +0x44/+0x50, active count +0x5C, VM flags2 +0x490 and
+  captured-next +0xA30 are named without changing physical layout. The five
+  affected exact selectors were cold-replayed and controlled; no full replay.
+- Manager tick/draw/captured-clear owners gain boundary/origin review. The
+  registered tick callback starts at **0x408950**, not provisional 0x40896E;
+  that old entry is its internal block. Missing registered draw callback
+  **0x408980** is restored. Their complete sizes are 40/44 bytes, with no
+  source or exact credit. This changes the provisional inventory to 2054.
+- Current graph/evidence: `.analysis/bullet-cancel/`. Despawn is **522 / 495
+  bytes, 21 fields, 474 differences**. Captured selection is **334 / 334,
+  six fields, six initial-publication scheduling differences**; keep it parked
+  rather than repeating local-order experiments. Update/transform support
+  remain 3636/3444 and 3284/3364 bytes, with 3426/3075 differences. The new capture-restore and
+  all four affected prior receipts are current; older candidate graphs and
+  proof hashes are historical after the view-name changes.
 - Operator priority remains origin/boundary review and easier substantial
   owners reusable from TH095. Keep pixel/register micro-grinding parked.
   TH095 supplies algorithms, never TH125 layout, bytes or VC9 profiles.
@@ -42,10 +67,10 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   fixture-owned data changes; the mapped original instructions stay read-only.
   FP exceptions are masked. Scripts/callbacks remain disabled/null, player
   death protected and reward storage full; whole-game fidelity is unproven.
-- Latest cold graph/evidence: `.analysis/bullet-motion-extra/`. Update support
+- Previous cold graph/evidence: `.analysis/bullet-motion-extra/`. Update support
   is **3636 / 3444 bytes, 154 fields, 3426 differences**; transform support
-  is **3284 / 3364, 83 fields, 3085 differences**. Its receipt and the canonical
-  polar receipt are current. Earlier standalone candidate receipts/proof hashes
+  is **3284 / 3364, 83 fields, 3085 differences**. That prior diagnostic receipt is historical after the view
+  changes. Earlier standalone candidate receipts/proof hashes
   are historical after the shared-header rename; the prior 39984-case direct
   transform suite was not repeated for that name-only change.
 - `src/BulletSpawn.cpp` retains complete single/pattern spawning: **2124 / 2068

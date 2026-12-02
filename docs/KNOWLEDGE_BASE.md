@@ -1432,3 +1432,85 @@ differences) and 3284 / 3364 (83 fields; 3085 differences). Older standalone
 receipts/direct transform hashes are historical after the name-only shared
 header change. Totals are **109 exact owners / 26638 bytes / 907 fields**;
 origin/boundary review is **224 / 2053 (10.91%)**.
+
+
+## Cancellation, capture selection and callback boundaries
+
+`src/BulletCancel.cpp` reconstructs seven complete target owners, **3307
+bytes**, using TH095's capture/despawn algorithms as reference. TH125 adds
+rotated rectangle/circle checks, distinct delay filters, real effect VM
+allocation/registration and a different proximity score. Every branch, RET
+exit, literal/call field and following gap was reviewed; none owns a local
+table or EH actions. All candidate address fields resolve.
+
+| Owner | Address | Target/candidate bytes | Fields | Differences |
+| --- | --- | ---: | ---: | ---: |
+| Begin despawn | `0x40B130` | 522 / 495 | 21 | 474 |
+| Begin capture restore | `0x40B340` | 118 / 118 | 1 | **0, accepted** |
+| Select captured list | `0x40B3C0` | 334 / 334 | 6 | 6 |
+| Radial cancel | `0x40B510` | 638 / 608 | 21 | 443 |
+| Radial cancel, delay filter | `0x40B790` | 651 / 621 | 21 | 445 |
+| Rotated rectangle cancel | `0x40BA20` | 757 / 727 | 24 | 448 |
+| Proximity points | `0x40C010` | 287 / 299 | 7 | 174 |
+
+The restore entry accepts states 1/2, publishes state 5 and resets the despawn
+timer; canonical cold replay and eight Oracle controls pass. Despawn instead
+publishes state 3 before interrupt callback 1, then optionally creates an effect
+and installs a thirty-frame velocity-based tween. The authored existing
+`AnimationManagerView::FindVm` now supplies source despawn's actual lookup.
+LTCG still contracts its manager argument: the target's explicit animation
+manager field is missing in this caller candidate, so no exact credit.
+
+Radial cancellation uses unscaled half-radius plus the caller radius. Its
+native predicate is **not greater**, so unordered distance/radius also selects
+a bullet; replacing it with `<=` changes NaN behavior. Rectangle cancellation
+uses scale times radius, first against the requested rotated rectangle, then
+against the playfield. The filtered radial and rectangle entries exclude
+nonzero cull delay. Selection instead excludes flag 0x20, preserves pool order
+in the +0xA30 list and clears VM flags2 bits 0xC0. It has six instruction-
+scheduling differences confined to initial capture-size publication and pool
+pointer setup; further register/local-order grinding remains parked.
+
+Cancellation callbacks run before effect creation and the half-step movement;
+state 4 and the reset timer follow movement. Radial/rectangular addition order
+is retained. Callback tests mutate Z and Y velocity and record the state seen
+at callback time. Proximity scoring excludes states 0/3, uses strict radius
+comparison, weights sprite width 1/1/2/4 and applies 4/3/2 multipliers at the
+inner 2/4/8-radius bands. TH095's corner-based count is a different algorithm.
+
+**3528 native cases** compare all 0x4FD000 manager bytes, document creation
+count, five guarded animation-manager pages, sound, returns, callbacks and
+critical-depth counters across three x87 precisions. Cases sample all states,
+flags/delay filters, finite/nonfinite query fields, first/middle/last pool slots,
+effect scripts, initialization flags and both locking settings. Original
+allocation, registration, tween and collision helpers execute; source FindVm
+runs for source despawn. Scripts remain disabled/null and effect allocations
+are bounded to three selected bullets; this does not establish whole-game
+closure. Existing 17640 motion, 37500 extra-motion, 37278 update and 2100 spawn
+cases also pass in the new fixture. Original instructions stay read-only.
+
+Capture position/size at manager +0x44/+0x50, active count +0x5C, bullet VM
+flags2 +0x490 and captured-next +0xA30 are now named. The manager update
+`0x408740` (283 bytes), bucket draw `0x408880` (194) and captured-clear
+`0x40BD20` (687) gain origin/boundary review without authored source credit.
+The update groups six draw buckets, counts retained bullets and advances the
+despawn timer after per-bullet update; it remains a useful next actual caller.
+Captured-clear still uses the stored axis-aligned capture rectangle, unlike
+the rotated list selector.
+
+Registration at `0x4074D5` proves tick callback entry **0x408950**, whose full
+40 bytes include the old provisional 0x40896E ten-byte internal block. That
+block has no absolute or near-call/jump references, only the callback's local
+branches; the inventory row is corrected rather than counted twice. Draw
+callback **0x408980**, registered at `0x40752A`, owns 44 bytes and all six
+bucket calls under the scene-flag guard. The separate unreferenced six-bucket
+code island at 0x408860 remains unclaimed. No callback receives exact credit.
+
+Reproduction is `.analysis/bullet-cancel/`: pinned Ghidra log/output,
+address-named disassemblies, `boundaries.json`, `build.py`, `unit.json`,
+`compare.py`, `comparison.json`, `runtime.cpp`, `run-runtime.py`,
+`runtime-proof.json`, `replay.log` and `lookup-replay.log`. The new restore plus
+four affected accepted selectors pass selective cold replay and controls;
+only the new producer was replayed again after connecting authored lookup.
+Totals are **110 exact owners / 26756 bytes / 908 fields**. Corrected inventory
+has 2054 candidates, with **236 / 2054 (11.49%)** origin/boundary reviewed.

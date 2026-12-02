@@ -108,3 +108,4 @@ step-bullet-polar-acceleration,0x0040A220,155,src/BulletMotion.cpp,exact
 reflect-bullet-top,0x0040A760,61,src/BulletMotionExtra.cpp,exact
 reflect-bullet-bottom,0x0040A7A0,81,src/BulletMotionExtra.cpp,exact
 step-bullet-extra-displacement,0x0040AC30,207,src/BulletMotionExtra.cpp,exact
+begin-bullet-capture-restore,0x0040B340,118,src/BulletCancel.cpp,exact
