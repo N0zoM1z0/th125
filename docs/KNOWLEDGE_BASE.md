@@ -1001,6 +1001,23 @@ external interior references. No tables, shared tail or EH. The complete cold
 unbound, 2534 differences**. Exact coverage is unchanged. A natural array/loop
 implements seven color counts where the target expands the tests; no register
 or padding adjustments were made. Evidence is `.analysis/player-camera-score/`.
-No exact manifest selector depends on the changed files. Direct native/source
-cases with real hit targets and captured-bullet chains, plus related callers,
-are in progress; old successes are not current-source passes.
+No exact manifest selector depends on the changed files. The current proof
+`.analysis/player-camera-score/runtime-proof.json` passes **28608 pairs** in 24
+math/precision/rounding shards: **9216** direct scoring plus 19392 affected
+release/exhaust/state-one cases. Legacy/SSE2 CRT math both run. Direct cases
+include real hit targets/VM/sprites, up to 700 linked captured bullets, age
+seven/eight/fifteen/sixteen boundaries, speed two/six and adjacent floats,
+signed points, blocked/clear target regions, all seven color groups and
+19/20/99/100/101 count boundaries, nearby thresholds and stored multipliers.
+Full 96-byte reports/returns, restored bullets, native CRT TLS and world buffers
+compare. The current callback sibling proof passes **3840 pairs** with authored
+scoring, real laser callbacks mutating camera angle/center/extent/blocked state,
+actual enemy/bullet entry angles, full HUD packets and successful continuation.
+All recorded hashes are current. Older shot proofs are historical after header
+corrections; their old successes are not current-source passes. The source does
+not imitate the native 64-byte frame alignment or expand color counting just
+to alter scheduling. Finite/null-script inputs and process-isolated FP modes
+remain the runtime domain. Busy HUD excludes actual photo/GPU resources;
+arbitrary dirty-stack miss errno and whole-product closure remain unproved.
+The read-only audit retains 67 current manifest-linked receipts and 35 current /
+25 historical runtime hash records.

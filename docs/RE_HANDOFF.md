@@ -16,7 +16,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **27521 / 932** |
 | Origin and boundary reviewed | **256 / 2056 provisional candidates (12.45%)** |
 | Retained manifest-linked producer families | **67**, all receipts current |
-| Runtime proof records | **33 recorded-hash current / 25 historical** |
+| Runtime proof records | **35 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -71,8 +71,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Fifty-eight retained proof records
-have **33 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Sixty retained proof records
+have **35 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -257,8 +257,22 @@ differences. It remains nonexact. The output view now names its observed
 integer bonuses/float multipliers; the target query declaration correctly uses
 float distance/health and vector position/size outputs. Scoring's return is
 zero, with a corrected int declaration. No exact selector depends on the edits.
-Evidence is `.analysis/player-camera-score/`; direct captured-bullet and related
-caller validation is in progress. The two prior shot proofs remain historical.
+Current proofs are `.analysis/player-camera-score/runtime-proof.json`
+(**28608** pairs, 24 math/precision/rounding shards) and
+`.analysis/player-camera-score-callback/runtime-proof.json` (**3840** pairs,
+twelve precision/rounding shards). Their recorded hashes are current. The first
+adds **9216** direct score cases to the 19392 affected release/exhaust/caller
+cases. Both legacy/SSE2 CRT math paths run. Real hit targets, registered
+VM/sprites, up to 700 captured bullets, lifetime/speed thresholds, signed point
+values, clear/blocked target geometry, all seven color groups, 19/20/99/100/101
+counts, nearby thresholds and character/health/distance/angle multipliers are
+covered. Full 96-byte report/return, restored bullets, CRT TLS and all world
+buffers compare. The callback proof now runs authored scoring too, retaining
+actual laser-vtable mutations, frozen enemy/bullet angles and full HUD packets.
+These tests retain finite/null-script inputs, process-isolated FP modes and
+busy-HUD exclusion of photo/GPU resources. Arbitrary dirty-stack miss errno and
+whole-product fidelity remain open. The two prior shot proofs remain historical.
+All evidence is in `.analysis/player-camera-score/` and its callback sibling.
 
 Next dependencies are HUD photo submission `0x4332D0` (1716 bytes), target query
 `0x439B70` (589), enemy capture `0x4129C0` and laser capture `0x420620`. Keep the
