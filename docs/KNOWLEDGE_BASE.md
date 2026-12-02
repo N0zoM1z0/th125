@@ -524,6 +524,11 @@ needed to retain its private EDI receiver and the batch's ESI receiver; the
 minimal singleton-only graph specializes those inputs differently. No custom
 ABI is used. Diagnostics and the complete camera report are retained under
 `.analysis/runtime-camera/`.
+A scalar-temporary cross-product control shrinks to 353 bytes and a 0x20
+frame, changing both evaluation and store scheduling. It is not adopted;
+the retained vector-temporary source keeps the native 0x28 frame. The private
+control and full twelve-field comparison are `scalar-cross.cpp` and
+`scalar-cross-comparison.json` in that directory.
 
 Camera storage and the text entry renderer at `0x401A10` remain open owners.
 Exact queue-pass code does not accept its nonexact camera callee, establish
