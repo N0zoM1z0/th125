@@ -586,14 +586,14 @@ position store; an intermediate float width would round too soon. Preserve
 font-8 A/E alignment widths separately from rendering widths, previous-glyph
 space advance, numeric-font Y resets and the half-alpha black shadow.
 
-The complete linked candidate is 3028 bytes. Its 68 external fields all bind
+With the real quad source linked, the complete renderer candidate is 3064 bytes. Its 68 external fields all bind
 through source symbols/addends, and their identities/multiplicities agree
 with an independent native scan. All 39 owner-relative fields, including
 35 table entries, are decoded and retain their actual offsets during
 rebasing; no local differences are masked. Both owners include all four
-tables. Full-span comparison has 2867 differing byte positions and no
-unbound fields. It is not exact or runtime-validated: real quad generation
-`0x459080` and drawing `0x458850` bodies/private conventions remain open.
+tables. Full-span comparison has 2838 differing byte positions and no
+unbound fields. The renderer is not exact or runtime-validated. Quad generation
+is now authored separately; drawing `0x458850` remains an unresolved body.
 The ordinary source declarations deliberately do not force those registers.
 Reproduction and reports remain private in `.analysis/debug-text-entry/`.
 
@@ -603,6 +603,42 @@ three following INT3 bytes reviewed. It sets the sprite and eight UV-cache
 values; chained assignments recover the native float materialization and
 store order. One cold primary context and four positive/negative Oracle
 checks pass. This gives no acceptance credit to the parent renderer.
+
+### Complete axis-aligned quad calculation
+
+`CalculateDebugTextQuad` at `0x459080` has a complete **1181-byte** owner:
+299 instructions, fifteen local jumps, one RET8 and three following INT3
+bytes; no tables, shared tails or EH actions. The source in `AnimationQuad.cpp`
+retains VM metrics at `+0x60/+0x64`, three-factor local scaling, optional
+parent scaling, two independent alignment switches and the extra position
+at `+0x444`. Centered coordinates use `floorf` with explicit single-precision
+half-width/half-height materialization. Alignment value three preserves the
+old coordinate. Parent positions are recomputed for each output vertex;
+the final local Z replaces the parent-translated Z, including under aliases.
+
+The ordinary /GL source naturally recovers VM in ESI, bottom vertices in
+EBX/EDI and two stack arguments. It does not force registers. Complete
+comparison is **1181/1199**, with all three fields bound (two `_floor` calls
+to `0x48CEC0` and the double half constant at `0x4A27C0`), no omitted fields,
+and **1089 differing byte positions**. The original aligns its stack to 64
+bytes; this candidate uses an ordinary frame and differs in float/register
+scheduling. No artificial alignment or padding was introduced. An initially
+outlined parent-vector helper was replaced by explicit inline vector arithmetic
+to retain the four actual operations within this owner.
+
+The private differential fixture passes **12288 finite cases** against the
+original SEC_IMAGE code: all sixteen alignment combinations, absent/active/
+disabled/self parent, eight samples and eight vertex-alias arrangements,
+with all three x87 precisions. It checks complete VM, parent, vertex and
+guard bytes; aliases include local-origin, local-position, parent-offset and
+parent-metrics fields. Original non-executable data sections are mirrored in
+fixture-owned storage at native addresses; read-only constants stay read-only.
+No original file or code is changed. Sources, runner, hashes and comparison
+remain in `.analysis/animation-quad/`. NaN/infinity payloads, arbitrary
+memory overlap, D3D/GPU and whole-game behavior remain outside this fixture.
+This is behavior evidence, not exact-code acceptance. Only the affected
+`set-animation-vm-sprite` selector was cold-replayed; it remains 93/93 exact
+with all four Oracle controls passing in the expanded real-source context.
 
 A shared MainRuntime camera-storage control emits the same nonexact 806-byte
 initializer as the separate-root view. Neither that control nor vector-value

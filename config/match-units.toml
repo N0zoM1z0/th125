@@ -2357,7 +2357,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/AnimationVmSprite.cpp"
 inputs = []
-support_sources = ["src/DebugTextEntry.cpp", "probes/debug-text-entry-context.cpp"]
+support_sources = ["src/DebugTextEntry.cpp", "src/AnimationQuad.cpp", "probes/debug-text-entry-context.cpp"]
 output_dir = "build/match-linked/AnimationVmSprite"
 profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
 entry = "DebugTextEntryProbe@8"

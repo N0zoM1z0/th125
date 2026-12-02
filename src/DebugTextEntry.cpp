@@ -1,5 +1,6 @@
 #include "DebugTextRendering.hpp"
 #include "AnimationVmSprite.hpp"
+#include "AnimationQuad.hpp"
 #include "AnimationRuntime.hpp"
 #include <string.h>
 
@@ -17,26 +18,12 @@ struct DebugTextVmMetricsView
     unsigned char unknown000[0x60];
     float width, height;
 };
-struct DebugTextVertexView
-{
-    CameraVector position;
-    float rhw;
-    unsigned int color;
-    float u, v;
-};
-struct DebugTextQuadView { DebugTextVertexView vertices[4]; };
-extern DebugTextQuadView g_DebugTextQuad;
-
-// Ordinary source interfaces; the two geometry/draw bodies remain open.
-void __stdcall CalculateDebugTextQuad(CreatedAnimationVmView *vm,
-    DebugTextVertexView *a, DebugTextVertexView *b, DebugTextVertexView *c,
-    DebugTextVertexView *d);
+// Ordinary source interface; the drawing body remains open.
 void __stdcall DrawDebugTextVm(AnimationManagerView *manager,
     CreatedAnimationVmView *vm, int mode);
 
 typedef char DebugTextRenderVmOffset[(offsetof(DebugTextRenderManagerView, vm) == 0x14) ? 1 : -1];
 typedef char DebugTextRenderDocumentOffset[(offsetof(DebugTextRenderManagerView, fontDocument) == 0x1c83c) ? 1 : -1];
-typedef char DebugTextVertexSize[(sizeof(DebugTextVertexView) == 0x1c) ? 1 : -1];
 
 inline void DrawDebugGlyph(CreatedAnimationVmView *vm)
 {

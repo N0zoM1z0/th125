@@ -195,3 +195,4 @@ address,span_end,state,evidence
 0x0042A850,0x0042AB76,reviewed,Complete 807-byte camera initializer; 173 instructions and three local branches plus both RET exits and nine following INT3 reviewed; all 69 absolute operands accounted; no EH or tables
 0x00401A10,0x00402643,reviewed,Complete renderer owner: 2983 instruction bytes and one NOP plus four tables of 9/8/8/10 entries; 778 instructions and all 35 local table destinations reviewed; twelve following INT3; no EH
 0x00402BC0,0x00402C1C,reviewed,Complete 93-byte VM sprite/UV setter; all instructions and final RET plus three following INT3 reviewed; zero fields and no EH/tables
+0x00459080,0x0045951C,reviewed,Complete 1181-byte quad calculation; all 299 instructions and 15 direct local jumps plus sole RET8 and three following INT3 reviewed; two floor calls and one half constant; no EH or tables
