@@ -1,0 +1,270 @@
+#include "PlayerCameraUpdate.hpp"
+#include "BulletSoundQueue.hpp"
+#include "BulletUpdate.hpp"
+#include "AnimationVmRetire.hpp"
+#include "AngleMath.hpp"
+#include "StageTween.hpp"
+#include "GameState.hpp"
+
+static __forceinline CameraVector Difference(const CameraVector &a,const CameraVector &b)
+{
+    CameraVector v={a.x-b.x,a.y-b.y,a.z-b.z};return v;
+}
+static __forceinline CameraVector Sum(const CameraVector &a,const CameraVector &b)
+{
+    CameraVector v={a.x+b.x,a.y+b.y,a.z+b.z};return v;
+}
+static __forceinline void FollowCameraPosition(PlayerCameraUpdateView *camera)
+{
+    CameraVector delta=Difference(camera->position,camera->center);
+    CameraVector step={static_cast<float>(delta.x*static_cast<double>(0.4f)),
+        static_cast<float>(delta.y*static_cast<double>(0.4f)),
+        static_cast<float>(delta.z*static_cast<double>(0.4f))};
+    camera->center=Sum(step,camera->center);
+}
+static __forceinline void InterruptCameraVms(PlayerCameraUpdateView *camera,short interrupt)
+{
+    SignalBulletAnimation(reinterpret_cast<CreatedAnimationVmView *>(camera->animations[0]),interrupt);
+    SignalBulletAnimation(reinterpret_cast<CreatedAnimationVmView *>(camera->animations[1]),interrupt);
+    SignalBulletAnimation(reinterpret_cast<CreatedAnimationVmView *>(camera->animations[2]),interrupt);
+    SignalBulletAnimation(reinterpret_cast<CreatedAnimationVmView *>(camera->animations[3]),interrupt);
+}
+static __forceinline CreatedAnimationVmView *ResolveCameraVm(unsigned int *id)
+{
+    return reinterpret_cast<CreatedAnimationVmView *>(ResolveBulletEffect(reinterpret_cast<AnimationVmId *>(id)));
+}
+static __forceinline void TintCameraVm(unsigned int *id,unsigned char color)
+{
+    CreatedAnimationVmView *vm=ResolveCameraVm(id);
+    unsigned char *rgb=reinterpret_cast<unsigned char *>(&vm->default3c4);
+    rgb[2]=255;rgb[1]=color;rgb[0]=color;
+}
+
+void __stdcall UpdatePlayerCamera(PlayerCameraUpdateView *camera)
+{
+    camera->previousAngle=camera->angle;
+    if(g_PlayerCameraInput.pressed&2)
+    {
+        int sound;
+        if(camera->angleOffset<static_cast<double>(-1.7671459f) || camera->angleOffset>2.9452431f)
+        { camera->angleOffset=NormalizeAngle(-1.5707964f);sound=0x41; }
+        else if(camera->angleOffset<static_cast<double>(-0.19634955f))
+        { camera->angleOffset=NormalizeAngle(0.0f);sound=0x40; }
+        else if(camera->angleOffset<1.3744469f)
+        { camera->angleOffset=NormalizeAngle(1.5707964f);sound=0x41; }
+        else { camera->angleOffset=NormalizeAngle(-3.1415927f);sound=0x40; }
+        g_BulletSoundPlayer.Play(sound);
+    }
+    else if(camera->flags&0x100)
+    {
+        StopPlayerCameraSound(0x42);camera->flags&=~0x100u;
+    }
+    camera->angle=NormalizeAngle(camera->angleOffset+camera->heading);
+    switch(camera->state)
+    {
+    case 0:
+        if(camera->flags&2)
+        {
+            camera->position=g_PlayerSystem->position;
+            FollowCameraPosition(camera);
+            if(g_PlayerCameraEnemies->target)
+                camera->heading=PlayerCameraAngleToPlayer(&g_PlayerCameraEnemies->target->position);
+        }
+        else
+        {
+            PlayerSystemView *player=g_PlayerSystem;
+            if(!g_PlayerCameraEnemies->target)
+            {
+                camera->position=player->position;
+                camera->position.y=static_cast<float>(camera->position.y-64.0);
+                camera->offset.x=0.0f;camera->offset.y=-64.0f;camera->offset.z=0.0f;
+            }
+            else
+            {
+                int focus=*reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(player)+0x247c);
+                if(focus==2)camera->radius=56.0f;
+                else if(focus==1)
+                {
+                    float distance=PlayerCameraDistance(&player->position,&camera->center);
+                    float targetDistance=PlayerCameraDistance(&g_PlayerCameraEnemies->target->position,&player->position);
+                    if(targetDistance>distance)camera->radius=static_cast<float>(distance+2.0);
+                    else if(targetDistance<distance)camera->radius=static_cast<float>(distance-2.0);
+                    if(camera->radius<56.0)camera->radius=56.0f;
+                    if(camera->radius>88.0f)camera->radius=88.0f;
+                }
+                else if(camera->radius>48.0f)camera->radius=static_cast<float>(camera->radius-1.0);
+                else if(camera->radius<44.0f)camera->radius=static_cast<float>(camera->radius+1.0);
+                if(*reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(player)+0x247c)==0 && g_GameState.playerCharacter!=1)
+                {
+                    CameraVector movement=Difference(player->position,camera->previousPlayerPosition);
+                    float length2=movement.y*movement.y+movement.x*movement.x;
+                    float heading;
+                    if(length2<static_cast<double>(0.1f))heading=PlayerCameraAngleToPlayer(&g_PlayerCameraEnemies->target->position);
+                    else heading=PlayerCameraVectorAngle(&movement);
+                    float delta=NormalizeAngle(heading-camera->heading);
+                    float absolute=PlayerCameraAbsolute(delta);
+                    double weight;
+                    if(absolute>=static_cast<double>(0.98174775f))weight=static_cast<double>(0.06f);
+                    else if(absolute>=static_cast<double>(0.7853982f))weight=static_cast<double>(0.08f);
+                    else if(absolute>0.5890486f)weight=static_cast<double>(0.12f);
+                    else if(absolute>=static_cast<double>(0.3926991f))weight=static_cast<double>(0.15f);
+                    else weight=static_cast<double>(0.23f);
+                    camera->heading=static_cast<float>(delta*weight+camera->heading);
+                    PlayerCameraVectorPolar(&camera->offset,camera->heading,camera->radius);
+                }
+                else
+                {
+                    camera->offset=Difference(g_PlayerCameraEnemies->target->position,player->position);
+                    PlayerCameraVectorLength(&camera->offset,camera->radius);
+                    camera->heading=PlayerCameraAngleToPlayer(&g_PlayerCameraEnemies->target->position);
+                }
+                camera->position=Sum(camera->offset,g_PlayerSystem->position);
+                camera->previousPlayerPosition=g_PlayerSystem->position;
+            }
+            FollowCameraPosition(camera);
+            if(*reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(g_PlayerSystem)+0x247c)!=0)
+            {
+                CameraVector relative=Difference(camera->center,g_PlayerSystem->position);
+                camera->heading=PlayerCameraVectorAngle(&relative);
+            }
+        }
+        if(camera->center.x<-176.0f)camera->center.x=-176.0f;
+        else if(camera->center.x>176.0f)camera->center.x=176.0f;
+        if(camera->center.y<16.0f)camera->center.y=16.0f;
+        else if(camera->center.y>432.0)camera->center.y=432.0f;
+        goto charge;
+    case 1:
+        MovePlayerCamera(camera);
+        if(!(g_PlayerCameraInput.current&1)){ReleasePlayerCamera(camera);break;}
+        if(camera->stateTime.current>=4)camera->charge=static_cast<float>(camera->charge-static_cast<double>(0.023809524f));
+        if(camera->charge<=0.0f){ExhaustPlayerCamera(camera);break;}
+        if(g_SceneController->flags&0x200)StopPlayerCameraSound(0x3d);
+        goto aiming;
+    case 2:
+        if(camera->stateTime.current!=camera->stateTime.previous && camera->stateTime.current==20)
+        {
+            PlayerSystemView *player=g_PlayerSystem;
+            int state=*reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(player)+0x4d4);
+            if(state==0 || state==1 || state==2)
+            {
+                ResetPlayerCameraAnimation(&player->vm,player->document,0);
+                player=g_PlayerSystem;
+            }
+            int script;
+            if(camera->flags&1){if(!(g_SceneController->flags&0x200))PlayPositionedBulletSound(0x0f,camera->center.x);script=0x22;}
+            else {if(!(g_SceneController->flags&0x200))PlayPositionedBulletSound(0x11,camera->center.x);script=0x23;}
+            AnimationVmId id=CreateDocumentAnimation(g_PlayerCameraHud->document,script,0,0,0);
+            CameraVector position;
+            PlayerCameraScreenPosition(&position,&player->position);
+            PositionPlayerCameraAnimation(id.value,&position);
+        }
+        if(camera->stateTime.current>=60){camera->state=3;SetStageTimer(&camera->stateTime,0);}
+        break;
+    case 3:
+        if(camera->stateTime.current>=20)camera->state=0;
+charge:
+        ChargePlayerCamera(camera);
+        if(camera->readyTime.current>=60)
+        {
+            if(camera->charge>=1.0f)
+            {
+                if((camera->flags&0x18)!=8)
+                {
+                    camera->flags=(camera->flags&~0x10u)|8;
+                    if(!(g_SceneController->flags&0x200))g_BulletSoundPlayer.Play(0x20);
+                    if(HasPlayerCameraAnimation(&camera->animationIds[10])){RetireAnimationVm(camera->animationIds[10]);camera->animationIds[10]=0;}
+                    if(!camera->animationIds[9])camera->animationIds[9]=CreateDocumentAnimation(g_PlayerCameraHud->document,0x20,0,0,0).value;
+                    SetAnimationInterrupt(camera->animationIds[0],(camera->flags&0x80)?7:2);
+                    SetAnimationInterrupt(camera->animationIds[1],2);
+                    InterruptCameraVms(camera,2);
+                }
+                camera->extent.x=192.0f;camera->extent.y=256.0f;camera->extent.z=0.0f;
+                TintCameraVm(&camera->animationIds[0],PlayerCameraHasTarget(camera,0,0,0,0)?0x20:0xff);
+            }
+            else if(camera->flags&0x18)
+            {
+                if(HasPlayerCameraAnimation(&camera->animationIds[9])){RetireAnimationVm(camera->animationIds[9]);camera->animationIds[9]=0;}
+                if(!camera->animationIds[10])camera->animationIds[10]=CreateDocumentAnimation(g_PlayerCameraHud->document,0x21,0,0,0).value;
+                SetAnimationInterrupt(camera->animationIds[0],(camera->flags&0x80)?8:3);
+                SetAnimationInterrupt(camera->animationIds[1],3);
+                camera->flags&=~0x18u;
+                InterruptCameraVms(camera,3);
+                TintCameraVm(&camera->animationIds[0],0xff);
+            }
+        }
+        if(g_SceneRefresh->suppressed)break;
+        if(g_PlayerCameraInput.pressed&1)camera->shutterArmed=1;
+        else if(!(g_PlayerCameraInput.current&1))camera->shutterArmed=0;
+        else if(g_PlayerCameraInput.current&4)camera->shutterArmed=1;
+        if(camera->flags&2)break;
+        if(!(camera->charge>=1.0f))break;
+        {
+            unsigned char input=static_cast<unsigned char>(g_PlayerCameraInput.current);
+            if(!(input&1) && PlayerCameraInputDirection()>8)break;
+            if(input&4 || !camera->shutterArmed)break;
+            if(camera->shotCount<=4 && !(g_PlayerCameraInput.pressed&1) && PlayerCameraInputDirection()>8)break;
+        }
+        BeginPlayerCameraShot(camera);camera->flags|=4;
+aiming:
+        {
+            float angle=static_cast<float>(PlayerCameraAngleToPlayer(&camera->center)+static_cast<double>(0.3926991f));
+            if(angle<0.0f)angle=static_cast<float>(angle+static_cast<double>(6.2831855f));
+            InitializeDocumentAnimation(&g_PlayerSystem->vm,g_PlayerSystem->document,5);
+            int sprite=24-static_cast<int>(angle/static_cast<double>(-0.7853982f));
+            SelectPlayerCameraSprite(&g_PlayerSystem->vm,g_PlayerSystem->document,sprite);
+            if(PlayerCameraHasTarget(camera,0,0,0,0))
+            {
+                if(!(camera->flags&0x40))
+                {
+                    if(!(g_SceneController->flags&0x200))g_BulletSoundPlayer.Play(0x3f);
+                    camera->flags|=0x40;
+                }
+                if(!(camera->flags&4))
+                {
+                    TintCameraVm(&camera->animationIds[0],0x20);
+                    SetAnimationInterrupt(camera->animationIds[2],2);
+                    SetAnimationInterrupt(camera->animationIds[3],2);
+                    SetAnimationInterrupt(camera->animationIds[4],2);
+                    SetAnimationInterrupt(camera->animationIds[5],2);
+                    SetAnimationInterrupt(camera->animationIds[6],2);
+                    camera->flags|=4;
+                }
+            }
+            else
+            {
+                camera->flags&=~0x40u;
+                if(camera->flags&4)
+                {
+                    TintCameraVm(&camera->animationIds[0],0xff);
+                    SetAnimationInterrupt(camera->animationIds[2],3);
+                    SetAnimationInterrupt(camera->animationIds[3],3);
+                    SetAnimationInterrupt(camera->animationIds[4],3);
+                    SetAnimationInterrupt(camera->animationIds[5],3);
+                    SetAnimationInterrupt(camera->animationIds[6],3);
+                    camera->flags&=~4u;
+                }
+            }
+            if(camera->charge>0.35f)g_AnimationTimeScale=0.25f;
+            else
+            {
+                float fraction=static_cast<float>((static_cast<double>(0.35f)-camera->charge)/static_cast<double>(0.35f));
+                g_AnimationTimeScale=static_cast<float>(fraction*0.75+0.25);
+            }
+            *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(g_StageScript)+0x27b4)=-1;
+        }
+        break;
+    case 4:
+        camera->charge=0.0f;
+        if(g_AnimationManager->FindVm(camera->animationIds[0]))
+        {
+            SetAnimationInterrupt(camera->animationIds[0],1);
+            SetAnimationInterrupt(camera->animationIds[1],1);
+            camera->animationIds[1]=0;
+        }
+        camera->animationIds[0]=0;
+        break;
+    }
+    UpdatePlayerCameraAnimations(camera);
+    AdvanceStageTimer(&camera->stateTime);
+    AdvanceStageTimer(&camera->readyTime);
+}

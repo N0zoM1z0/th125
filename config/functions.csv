@@ -506,7 +506,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00436BB0,106,0x00436C19,FUN_00436bb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00436C20,548,0x00436E43,FUN_00436c20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00436E50,1031,0x00437256,FUN_00436e50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00437260,3656,0x004380A7,FUN_00437260,UpdatePlayerCamera,player-camera,reviewed,0.00,,,false,,Pinned instruction/table review and TH095 source-family routing; docs/KNOWLEDGE_BASE.md,,Complete owner reviewed; no source or exact credit
+0x00437260,3656,0x004380A7,FUN_00437260,UpdatePlayerCamera,player-camera,candidate,0.00,,,false,src/PlayerCameraUpdate.cpp,Complete cold primary owner 3656 target / 3544 source bytes including five-state table; all 164 fields bound; 3336 differences,,Full five-state camera update source; target-pinned globals/literals and local table bound; provisional dependency interfaces; no runtime or exact credit
 0x004380B0,628,0x00438323,FUN_004380b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00438330,146,0x004383C1,FUN_00438330,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004383D0,380,0x0043854B,FUN_004383d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

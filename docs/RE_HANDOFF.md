@@ -1,7 +1,7 @@
 # TH125 handoff
 
-Lifecycle source checkpoint: **`3aaa408`**; subsequent acceptance adds the
-complete create owner. Read [AGENTS.md](../AGENTS.md) first.
+Latest substantial source frontier: `PlayerCameraUpdate.cpp`; the lifecycle
+create owner remains accepted and lifecycle runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
 
@@ -117,11 +117,16 @@ Unreferenced `0x41F3A0` remains provisional; do not count decoded dead code.
 
 Adding the real task-dispatch/thread callers in an independent diagnostic
 (`.analysis/reward-lifecycle-context/`) leaves all four comparisons unchanged.
-Keep lifecycle register scheduling parked. Next substantial source frontier:
-player camera update `0x437260` /3656 bytes, or photo capture `0x430AD0` /8051;
-both have complete reviewed target boundaries indexed in the knowledge base.
-Camera evidence starts at `.analysis/review-437260.asm` and the corresponding
-function in `.analysis/th095-reuse-review.c`.
+Keep lifecycle register scheduling parked. Player camera update `0x437260`
+now has complete source in `PlayerCameraUpdate.cpp`: 3656 target /3544 source
+bytes, all 164 fields bound, 3336 differences, including its full five-way
+table. No runtime proof or exact credit yet. Evidence and the fresh decompile
+are in `.analysis/player-camera/`; target disassembly is
+`.analysis/review-437260.asm` (the old reuse decompile lacks this owner).
+Next work: native/source storage and dependency-event comparison across all
+five states, float/charge boundaries and pointer reloads. No existing exact
+selector includes the new files. Photo capture `0x430AD0` /8051 remains a later
+reviewed source frontier; finish the camera comparison first.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.

@@ -719,3 +719,33 @@ All fields and both EH graphs still bind. Evidence is retained under
 not an additional accepted family. Keep the ECX/EDX mismatch parked and move
 next to a substantial reviewed photo/camera owner rather than repeat this
 context-only experiment.
+
+## Player camera update source
+
+`PlayerCameraUpdate.cpp` now authors the complete five-state owner `0x437260`,
+including rotation input, player/enemy tracking, angle/radius smoothing, charge
+and shutter gates, readiness/tint/interrupt transitions, shot effects, player
+sprite selection, time-scale publication and the final two timer advances.
+The new storage-only view is rooted at player +0x2484: charge +0x134C maps to
+player +0x37D0, flags +0x13C0 to +0x3844. Eleven animation-ID slots precede four
+embedded 0x4BC VMs; ready/not-ready IDs are +0x40/+0x44. Existing gameplay and
+player lifecycle headers are preserved.
+
+Target boundaries remain 3635 code bytes, one NOP and five pointers through
+`0x4380A7`; 114 direct jumps, all table targets, the RET4 and eight following
+INT3 bytes are reviewed, with no EH. A fresh local Ghidra decompile is retained
+at `.analysis/player-camera/target.c`; the older reuse decompile did not contain
+this function. Private registers in those prototypes are not source ABIs.
+
+The cold `/Ob1` primary comparison is **3656 target /3544 source bytes**, with
+**164 bound fields, zero unbound and 3336 differences**, including the full
+local table. Native has 173 fields; source common tails merge some repeated
+creation/position/lookup/global references. The retained producer, receipt,
+comparison and runner are under `.analysis/player-camera/` and
+`build/match-linked/PlayerCameraUpdate`. This is a nonexact candidate, with no
+runtime proof. No existing exact selector depends on the added files; no cold
+replay of unrelated owners was needed. Next: compare full camera/player/VM
+storage and dependency events against the original, especially float boundaries,
+charge transitions, pointer reloads after player animation reset, and all five
+states. Dependencies declared in the new header are provisional interfaces,
+not independently reconstructed owners or exact credit.
