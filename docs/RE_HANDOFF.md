@@ -1,18 +1,24 @@
 # TH125 handoff
 
-Updated after reconstructing complete quad geometry with native alias checks. The earlier cleanup
+Updated after reconstructing the complete quad draw owner and checking pixel rounding. The earlier cleanup
 baseline is Web checkpoint `b8085b7`.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
 ## Authoritative state
 
-- Latest source work: complete text-entry renderer, 3124 target / 3064
-  candidate bytes including all four tables; 68 external and 39 local
+- Latest source work: complete text-entry renderer, 3124 target / 3048
+  candidate bytes including all four tables; 66 external and 39 local
   fields accounted, not exact. Its real 93-byte sprite/UV setter cold-matches
   with four Oracle controls after selective replay in the expanded context.
 - Quad calculation `0x459080`: complete 1181/1199 bytes; all three fields
-  bound, 1089 byte positions differ; 12288 guarded finite native cases pass.
-  Natural /GL inputs agree with the observed ESI/EBX/EDI plus two stack slots.
+  bound, 576 byte positions differ in the real draw context; 12288 guarded
+  finite native cases pass.
+  Natural /GL inputs agree with the observed ESI/EBX/EDI plus two stack slots;
+  linking the real draw body also recovers native 64-byte stack alignment.
+- Quad draw `0x458850`: complete 1592/1688 generic-context candidate including
+  its four-entry table; 98 external/five local fields bind, four source-only
+  rounding calls remain unbound. 1536 pre-submission finite cases and all
+  65536 channel-input pairs pass; full draw/GPU behavior remains open.
 - Camera Apply remains 361/361 with four residual bytes; initialization
   remains 807/806 with all 69 fields bound and 5328 native cases passing.
 - Japanese v1.00a target: 743424 bytes, SHA-256
@@ -119,6 +125,7 @@ input-hash status is recorded in `handoff-evidence-status.json`.
 | `scene-message-tick` | 280368 + 294912 pulse + 197376 RNG | Current; six ticks, all alpha bytes, three x87 precisions, all seeds and real RNG locking |
 | `scene-message-lifetime` | 2160 | Current; destructor/delete/all-six-tick dispatch, ownership, alias/null/unlisted tasks, manager replacement, recursive locks; fixture release preserves storage |
 | `photo-state-alias` | 3456 | Historical: recorded `BestShotData.hpp` hash changed; original scope was guarded COM/heap readback, not actual GPU output |
+| `animation-quad-draw` | 1536 + 65536 channel pairs | Current; pre-submission cull paths at three x87 precisions/four rounding modes; independent exhaustive channel helper; full draw/GPU excluded |
 | `animation-quad` | 12288 | Current new private proof; all alignment/parent modes and eight finite/alias patterns, three x87 precisions; complete VM/parent/vertex/guard bytes; NaNs/infinities and GPU excluded |
 | `camera-initialize` | 5328 | Current new private proof; whole 807-byte original vs ordinary COFF source, three camera/guard regions, all aligned flag aliases and three x87 precisions; Apply/GPU excluded |
 | `stage-script` | 1440 | Current recorded hashes; signed records and VM initialization early returns; interpreter excluded |
@@ -185,9 +192,10 @@ technical findings are consolidated in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md).
 Prioritize the parser's decompression argument lifetimes and register-request
 order. The new text-queue pass is exact; remaining camera frontier
 `0x42A6E0` differs in four multiplication operand bytes, with entry renderer
-`0x401A10` now a complete 3124/3064-byte candidate. Its geometry callee
+`0x401A10` now a complete 3124/3048-byte candidate. Its geometry callee
 `0x459080` is complete and behavior-tested but nonexact; drawing callee
-`0x458850` is the next real body to reconstruct. See the knowledge base.
+`0x458850` is also authored but nonexact. Its real state/append dependencies
+`0x4586A0/0x458FB0` and current-mode rounding lowering are the next frontier. See the knowledge base.
 Other remaining relationships include original gradient callers,
 message lifecycle, player/scene actions
 and interpreter `0x454430`. Main/window/audio startup, large provisional

@@ -1,6 +1,7 @@
 #include "DebugTextRendering.hpp"
 #include "AnimationVmSprite.hpp"
 #include "AnimationQuad.hpp"
+#include "AnimationQuadDraw.hpp"
 #include "AnimationRuntime.hpp"
 #include <string.h>
 
@@ -18,10 +19,6 @@ struct DebugTextVmMetricsView
     unsigned char unknown000[0x60];
     float width, height;
 };
-// Ordinary source interface; the drawing body remains open.
-void __stdcall DrawDebugTextVm(AnimationManagerView *manager,
-    CreatedAnimationVmView *vm, int mode);
-
 typedef char DebugTextRenderVmOffset[(offsetof(DebugTextRenderManagerView, vm) == 0x14) ? 1 : -1];
 typedef char DebugTextRenderDocumentOffset[(offsetof(DebugTextRenderManagerView, fontDocument) == 0x1c83c) ? 1 : -1];
 

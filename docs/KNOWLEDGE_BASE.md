@@ -586,14 +586,15 @@ position store; an intermediate float width would round too soon. Preserve
 font-8 A/E alignment widths separately from rendering widths, previous-glyph
 space advance, numeric-font Y resets and the half-alpha black shadow.
 
-With the real quad source linked, the complete renderer candidate is 3064 bytes. Its 68 external fields all bind
-through source symbols/addends, and their identities/multiplicities agree
-with an independent native scan. All 39 owner-relative fields, including
+With the real quad and draw sources linked, the complete renderer candidate
+is 3048 bytes. Its 66 external fields all bind
+through source symbols/addends; the native owner has 68, so multiplicities
+remain different. All 39 owner-relative fields, including
 35 table entries, are decoded and retain their actual offsets during
 rebasing; no local differences are masked. Both owners include all four
-tables. Full-span comparison has 2838 differing byte positions and no
+tables. Full-span comparison has 2852 differing byte positions and no
 unbound fields. The renderer is not exact or runtime-validated. Quad generation
-is now authored separately; drawing `0x458850` remains an unresolved body.
+and drawing are now authored separately, with their own remaining differences.
 The ordinary source declarations deliberately do not force those registers.
 Reproduction and reports remain private in `.analysis/debug-text-entry/`.
 
@@ -620,9 +621,11 @@ The ordinary /GL source naturally recovers VM in ESI, bottom vertices in
 EBX/EDI and two stack arguments. It does not force registers. Complete
 comparison is **1181/1199**, with all three fields bound (two `_floor` calls
 to `0x48CEC0` and the double half constant at `0x4A27C0`), no omitted fields,
-and **1089 differing byte positions**. The original aligns its stack to 64
-bytes; this candidate uses an ordinary frame and differs in float/register
-scheduling. No artificial alignment or padding was introduced. An initially
+and **576 differing byte positions** in the real draw context. Linking the
+actual draw body naturally recovers the native 64-byte stack-alignment
+prologue; the earlier unresolved-draw context had 1089 differences and an
+ordinary frame. No alignment declaration or padding was added. Float/local
+scheduling and the repeated parent-vector loads still differ. An initially
 outlined parent-vector helper was replaced by explicit inline vector arithmetic
 to retain the four actual operations within this owner.
 
@@ -639,6 +642,40 @@ memory overlap, D3D/GPU and whole-game behavior remain outside this fixture.
 This is behavior evidence, not exact-code acceptance. Only the affected
 `set-animation-vm-sprite` selector was cold-replayed; it remains 93/93 exact
 with all four Oracle controls passing in the expanded real-source context.
+
+### Complete quad draw owner and pixel rounding
+
+`DrawDebugTextVm` at `0x458850` owns **1592 bytes**, including the previously
+omitted three-byte LEA alignment and four-entry color-mode table after its
+1573 instruction bytes. All 385 instructions, forty direct local jumps,
+four table destinations and the sole RET4 are reviewed; eight INT3 bytes
+follow. There are no EH actions. The typed source retains manager XY offsets,
+current-rounding-mode pixel snapping, four VM corner caches, UV repetition,
+viewport rejection, texture/vertex-mode flush order, uniform/gradient color
+selection, channel saturation and the real state/append call sites.
+
+The generic-manager /GL diagnostic candidate is **1688 bytes**. All 107
+address fields are decoded: **98 external** bind through actual MAP symbols
+and addends, **five local** fields retain their genuine owner offsets, and
+**four source-only rounding calls** have no corresponding native function
+boundary. The latter are explicitly unbound; normalization is incomplete,
+and no exactness credit is claimed. The native uses four FRNDINT instructions.
+The current ordinary C++ helper implements finite current-mode rounding with
+floor/ceil and tie-to-even handling; it does not impose an x87 register ABI.
+An `/fp:fast` floor/ceil control still emits calls, so that flag alone is not
+a solution. State application `0x4586A0` and batch append `0x458FB0` remain
+ordinary unresolved dependencies. The full renderer remains nonexact.
+
+The private `.analysis/animation-quad-draw/` fixture passes **1536 finite
+pre-submission cases** through all four viewport rejection planes, three
+x87 precisions and all four rounding modes. It compares all VM, global quad
+and manager bytes after offsets, snapping, corner caches and UV writes.
+A separate **65536-pair** check covers every byte input/factor of the actual
+25-byte channel helper. These checks do not execute texture changes, color
+placement, render-state application, append or GPU submission. Special NaN/
+infinity behavior is also open. The source-only rounding helper and linked
+artifacts are diagnostic, not acceptance evidence. Only the affected sprite
+setter was cold-replayed; it remains 93/93 exact with four Oracle controls.
 
 A shared MainRuntime camera-storage control emits the same nonexact 806-byte
 initializer as the separate-root view. Neither that control nor vector-value
