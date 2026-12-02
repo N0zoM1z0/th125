@@ -4,7 +4,8 @@ Latest source frontier: camera update, animation update and charging in
 `PlayerCameraUpdate.cpp`, `PlayerCameraAnimations.cpp`, `PlayerCameraCharge.cpp`,
 `PlayerCameraMove.cpp`, `PlayerCameraShotStart.cpp` and
 `PlayerCameraShotRelease.cpp`, `PlayerCameraShotScore.cpp` and
-`PlayerCameraPhoto.cpp`, `PlayerCameraPhotoBonuses.cpp` and `PlayerCameraTarget.cpp`.
+`PlayerCameraPhoto.cpp`, `PlayerCameraPhotoBonuses.cpp`, `PlayerCameraTarget.cpp`
+and `PlayerCameraEnemyCapture.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
@@ -15,7 +16,7 @@ owners. Register/pixel/local-order grinding is parked.
 | --- | ---: |
 | Complete exact owners | **116** |
 | Compared owner bytes / bound fields | **27521 / 932** |
-| Origin and boundary reviewed | **258 / 2056 provisional candidates (12.55%)** |
+| Origin and boundary reviewed | **259 / 2056 provisional candidates (12.60%)** |
 | Retained manifest-linked producer families | **67**, all receipts current |
 | Runtime proof records | **41 recorded-hash current / 25 historical** |
 
@@ -395,7 +396,30 @@ Tests use valid live sprite IDs and bounded initialized inputs. Arbitrary dirty-
 stack scoring errno, complete FP exceptions, arbitrary ANM programs and whole-
 game/GPU fidelity remain open.
 
-Next dependencies are enemy capture `0x4129C0` and laser capture `0x420620`.
+Enemy photo selection `0x4129C0` has complete source in
+`PlayerCameraEnemyCapture.cpp`. The 641-byte owner includes all 178 instructions,
+22 internal branches, both RET16 exits, its compiler loop alignment and fifteen
+following INT3. One observed external entry call from release, no interior
+references/tables/tails/EH. Cold `/Ob1` primary: **641 target /623 source bytes**,
+all **14 fields bound**, **560 differences**. Native has one additional global
+animation-manager load. This remains nonexact; no accepted selector is affected.
+
+The function counts photo hits and accumulates manager+0x20 points; it does not
+remove enemies. It saves each next node before processing. A sprite overlap
+against the current target sets blocked before the rotated circle/frame test.
+Six real VM queries, first-miss ID clear, float-rounded 0.75 sprite dimensions,
+captured/reloaded manager pointers and post-block flags/points are preserved.
+Count exclusion flags and point accumulation are independent: every circle hit
+adds enemy+0x3A78 points, including enemies excluded from the count.
+
+Evidence is `.analysis/player-camera-enemy-capture/`. Initial **1152** paired
+cases pass: all 256 combinations of the eight semantic flag bits, missing enemy
+VM/target/sprite gates, preset blocking, rotated/boundary/negative geometry,
+duplicate nodes, populations through 64 and blocked/geometry aliases. Live
+release and all math/precision/rounding/callback validation are in progress.
+Standalone score/target/photo/bonus proofs are retained without unrelated replay.
+
+Next dependency is laser capture `0x420620` (136 bytes).
 Actual photo-pixel/resource creation remains in the later update path, not this
 submission owner. Keep the camera family together.
 

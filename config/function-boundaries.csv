@@ -277,3 +277,4 @@ address,span_end,state,evidence
 0x00439120,0x00439B62,reviewed,"Complete 2627-byte owner; 744 instructions, 114 internal branches, two RET8 exits with EAX zero and 13 following INT3; no tables, shared tails or EH; all instruction xrefs reviewed"
 0x004332D0,0x00433983,reviewed,"Complete 1716-byte owner; 466 instructions, 32 internal branches, busy minus-one and successful zero RET28 exits, 12 following INT3; no tables, shared tails or EH; all instruction xrefs reviewed"
 0x00439B70,0x00439DBC,reviewed,"Complete 589-byte owner; 162 instructions, 20 internal branches, sole RET16 exit, three following INT3; no tables, shared tails or EH; all instruction xrefs reviewed"
+0x004129C0,0x00412C40,reviewed,"Complete 641-byte owner; 178 instructions, 22 internal branches, two RET16 exits, fifteen following INT3; no tables, shared tails or EH; all instruction xrefs reviewed"

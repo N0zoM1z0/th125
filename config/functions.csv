@@ -195,7 +195,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00412370,356,0x004124D3,FUN_00412370,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004124E0,374,0x00412655,FUN_004124e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00412660,852,0x004129B3,FUN_00412660,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004129C0,641,0x00412C40,FUN_004129c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004129C0,641,0x00412C40,FUN_004129c0,CapturePlayerCameraEnemies,player-camera,candidate,0.00,,,false,src/PlayerCameraEnemyCapture.cpp,Complete cold primary owner 641 target / 623 source bytes; all 14 fields bound; 560 differences,,"Enemy photo counts and points, not destruction; saved next node, six sprite VM queries, overlap blocking, count flags independent from point accumulation; 1152 direct flag/geometry/alias cases pass; live-release/FP/callback expansion pending; nonexact"
 0x00413100,11,0x0041310A,FUN_00413100,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00413110,17800,0x00417697,FUN_00413110,DispatchEnemyScriptHigh,enemy-script,reviewed,0.00,,,false,,Target instruction/call/data review; docs/KNOWLEDGE_BASE.md origin and TH095 reuse review,,Source-family lead only; no source or exact credit
 0x004176A0,1451,0x00417C4A,FUN_004176a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

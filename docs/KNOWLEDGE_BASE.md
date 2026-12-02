@@ -1176,3 +1176,37 @@ source mutant which keeps first-hit position fails source case 37 on result
 +0xF, confirming the last-hit regression is exercised. Tests use valid live
 sprite IDs and bounded initialized inputs. Arbitrary dirty-stack scoring errno,
 full FP exceptions, arbitrary ANM programs and whole-game/GPU fidelity remain open.
+
+## Enemy photo count and point selection
+
+`PlayerCameraEnemyCapture.cpp` reconstructs complete `0x4129C0` (641 bytes).
+All 178 instructions, 22 local branches, both RET16 exits, internal loop
+alignment and fifteen following INT3 are reviewed. Release has the only observed
+external entry reference; no interior references, tables, tails or EH. Cold
+`/Ob1` primary: 623 source bytes, fourteen bound fields and 560 differences.
+Native reloads the animation manager one additional time. No exact credit or
+affected exact selector. Evidence is `.analysis/player-camera-enemy-capture/`.
+
+The manager stores points +0x20, target +0x54 and linked head +0xA0. Links hold
+enemy/next, and next is saved before processing. Enemy position/radius/VM ID/flags/
+photo points are +0x11F4/+0x1290/+0x12A0/+0x39C4/+0x3A78; do not use old 0x3A00
+fixture allocations for live linked enemies. Count/points selection does not
+destroy or unlink enemies. Points start at zero even for an empty list.
+
+When flags 0x20/0x800000 are clear and blocked is zero, first VM lookup may clear
+a missing ID and fall through safely. A second lookup checks its sprite and the
+current target, then four more lookups fetch both sprite dimensions from the
+enemy/target. Target VMs/sprites must be live on that deeper path; the original
+dereferences missing ones. Dimensions scale by double 0.75 and round to float
+before the real axis-aligned overlap helper at 0x41A810. Overlap sets blocked
+before actual rotated frame/circle testing at 0x464920, using enemy radius.
+
+For a circle hit, count increments when flag 0x1000000 is clear and either no
+0xC014A0 exclusion bit is set, or 0x100 overrides with 0x1000 clear. Every hit
+adds its signed photo points regardless of count exclusion. Blocked aliases can
+change flags/points during scanning; preserve post-block reads and manager
+reload after overlap. Initial 1152 full-buffer pairs cover all 256 relevant
+flag combinations, blocking/VM/target/sprite gates, geometry, up to 64 links,
+duplicate enemies and scalar/vector aliases. Expanded live-release/FP/callback
+proof remains pending. Bounded valid-target/null-script inputs and whole-game/
+GPU/FP-exception/dirty-stack scoring errno limits remain explicit.
