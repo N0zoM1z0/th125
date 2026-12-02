@@ -1102,3 +1102,56 @@ Private reproduction and evidence are under `.analysis/bullet-transform/`:
 `build/match-linked/BulletTransform/linked.receipt.json`. Only these new source
 files and their diagnostic caller changed; no accepted selector consumes
 them, so unrelated exact units were not replayed.
+
+### Exact pending-sound queue and source dependency integration
+
+`BulletSoundPlayerView::Play` at `0x452AE0` is cold exact across all 123 bytes
+and its single metadata field. The `queue-bullet-sound` primary-TU recipe and
+eight Oracle controls establish complete acceptance. The positioned variant
+at `0x452B60` remains a full 164 / 167-byte candidate, with all thirteen
+fields resolved and 141 differing positions. Both bodies share the natural
+queue algorithm in `src/BulletSoundQueue.cpp`.
+
+The partial sound view contains twelve pending IDs, twelve signed counts,
+and twelve 128-element pan queues. Priority metadata has 20-byte stride and
+a signed short at +0xA. The loader at `0x451E70` iterates 69 metadata records;
+release at `0x452250` walks the 69 voice entries from `0x4D5258` through
+`0x4D58D0` with 24-byte stride. Voice priority is +4 in each record. These
+facts establish the 0x2000-byte queue/voice view, not the full sound object.
+
+A negative ID selects a free channel before searching later duplicates.
+An existing channel appends only while its signed count is below 128. A new
+channel writes its first pan value and increments the old count rather than
+resetting it. Priority sign extension is part of the exact result: keeping
+the promoted priority as an `int` reproduces the initial MOVSX and its lifetime.
+The positioned pan conversion is `int(x * 1000.0 / 192.0)`. A pointer-loop
+trial does not recover its complete owner; retain the integer-loop source
+and visible differences instead of inventing signed pointer comparisons.
+
+Direct native comparison passes **103488 cases** across separate and global
+receivers, first/last holes and duplicates, full queues, counts -1/0/1/126/127/
+128/129, signed priority extremes, twenty finite/exceptional float payloads,
+three x87 precisions, four rounding modes and both CRT SSE2 conversion paths.
+Every queue/voice byte and local guard is compared. The original CRT flag at
+`0x4D9774` must agree with the fixture CRT's `__sse2_available`: comparing an
+initialized source CRT against a zeroed native mirror produces out-of-range
+pan differences. The test sets both flags to zero or one explicitly. FP
+exception flags and unmasked traps are outside this result.
+
+The integrated **39984-case** transform comparison now executes the source
+sound queues, retaining original bridges for the other dependencies. Its
+bounded child/despawn/script domains remain as documented above. Fresh cold
+comparison of the transform with these real bodies is **3284 / 3356 bytes**,
+**3092 differing positions**, and all **80 candidate fields** bound, including
+23 owner-relative fields; native has 88. This supersedes the earlier context's
+3364-byte candidate. The changed reference multiplicities remain visible.
+Generic receiver specialization and the actual per-bullet caller are still
+open context questions; exact sound bytes alone do not establish the original
+TU partition or repair the transform owner's register allocation.
+
+Evidence is under `.analysis/bullet-sound/` (`replay.log`, `oracle.log`,
+`comparison.json`) and `.analysis/bullet-transform/` (`runtime-proof.json`,
+`comparison.json`, refreshed cold receipt under its build directory). The
+native proof checks the current source hashes. Only `queue-bullet-sound` was
+replayed for acceptance; no older accepted selector consumes these new files.
+Current totals are 105 exact owners, 26134 compared bytes and 899 fields.

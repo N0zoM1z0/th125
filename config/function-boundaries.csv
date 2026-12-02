@@ -221,3 +221,5 @@ address,span_end,state,evidence
 0x0042E740,0x0042E7C1,reviewed,Complete 130-byte helper; all 31 instructions and both local branches plus sole RET and fourteen following INT3 reviewed; independently called entry after result dispatch tables; no local data/EH
 0x0042F9D0,0x0042F9EA,reviewed,Complete 27-byte global-state predicate; all ten instructions and both local branches plus two RET exits and five following INT3 reviewed; distinct entry after result dispatch tables
 0x0042F9F0,0x0042FA0A,reviewed,Complete 27-byte global-state predicate; all ten instructions and both local branches plus two RET exits and five following INT3 reviewed; distinct entry before 0x42fa10
+0x00452AE0,0x00452B5A,reviewed,Complete 123-byte sound queue; all 45 instructions and five local direct jumps plus three RET exits and 5 following INT3 bytes reviewed; no local table/EH; priority metadata has 20-byte stride
+0x00452B60,0x00452C03,reviewed,Complete 164-byte sound queue; all 51 instructions and five local direct jumps plus three RET exits and 12 following INT3 bytes reviewed; no local table/EH; priority metadata has 20-byte stride

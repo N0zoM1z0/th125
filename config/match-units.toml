@@ -2438,3 +2438,19 @@ linkages = [
   { offset = 30, type = "REL32", symbol = "?CalculateUnsnappedAnimationQuad@@YGXPAUCreatedAnimationVmView@@PAUDebugTextVertexView@@111@Z", target = 0x459560 },
   { offset = 43, type = "REL32", symbol = "?DrawDebugTextVm@@YGHPAUAnimationManagerView@@PAUCreatedAnimationVmView@@H@Z", target = 0x458850 },
 ]
+
+[units.queue-bullet-sound]
+artifact_kind = "linked-pe"
+source = "src/BulletSoundQueue.cpp"
+inputs = ["src/BulletSoundQueue.hpp"]
+support_sources = ["probes/bullet-sound-context.cpp"]
+output_dir = "build/match-linked/BulletSoundQueue"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletSoundProbe@12"
+functions = ["BulletSoundPlayerView::Play"]
+symbol = "?Play@BulletSoundPlayerView@@QAEXH@Z"
+target_address = 0x00452AE0
+size = 123
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_BulletSoundMetadata@@3QBUBulletSoundMetadata@@B", target = 0x004AD280, addend = 10 },
+]

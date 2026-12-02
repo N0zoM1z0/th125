@@ -103,3 +103,4 @@ set-animation-vm-sprite,0x00402BC0,93,src/AnimationVmSprite.cpp,exact
 apply-animation-quad-state,0x004586A0,416,src/AnimationQuadSubmission.cpp,exact
 append-animation-quad,0x00458FB0,142,src/AnimationQuadSubmission.cpp,exact
 draw-unsnapped-animation-vm,0x004599A0,54,src/AnimationQuadUnsnapped.cpp,exact
+queue-bullet-sound,0x00452AE0,123,src/BulletSoundQueue.cpp,exact

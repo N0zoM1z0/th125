@@ -1,6 +1,6 @@
 # TH125 handoff
 
-Updated after the complete bullet-transform source and native comparison. The earlier cleanup
+Updated after exact sound-queue recovery and expanded native comparisons. The earlier cleanup
 baseline is Web checkpoint `b8085b7`.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
@@ -15,18 +15,27 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 - The next review adds six large gameplay/result owners, 344 more table and
   alignment bytes, and three omitted result helpers. A previously reviewed
   five-byte ANM forwarder is restored to the inventory with origin unknown.
-  Origin/boundary coverage is now 202 / 2053 candidates (9.84%).
+  Origin/boundary coverage is now 204 / 2053 candidates (9.94%).
+- New exact dependency: ordinary sound queue `0x452AE0`, 123 bytes and
+  one bound metadata field. `queue-bullet-sound` passes selective cold replay
+  and eight Oracle controls. Positioned queue `0x452B60` remains a complete
+  164 / 167-byte candidate with thirteen bound fields and 141 differences.
+- Both queue bodies pass 103488 direct native cases, including signed
+  priorities, first-hole/duplicate selection, negative and saturated counts,
+  finite/extreme/NaN pan values, three x87 precisions, four rounding modes
+  and both CRT SSE2 conversion paths. The 39984-case transform proof now
+  uses these real source queue bodies rather than original sound bridges.
 - Current substantial owner: `AdvanceBulletTransformProgram`, `0x409200`.
   The complete natural C++ candidate is now in `src/BulletTransform.cpp`,
   using the TH095 scheduling algorithm with TH125's real layout, sentinel
   bands and added operations. Cold primary PE/MAP/PDB comparison is
-  3284 / 3364 bytes, all 81 candidate fields bound (23 owner-relative),
-  3058 differing positions. Native has 88 fields; differing multiplicities
+  3284 / 3356 bytes, all 80 candidate fields bound (23 owner-relative),
+  3092 differing positions. Native has 88 fields; differing multiplicities
   and owner offsets remain visible. No match-ledger credit.
 - 39984 native cases compare full bullet/guard and sound-queue bytes against
   original read-only code across all tested operations, flags, timer states,
-  index boundaries and three x87 precisions. Real dependencies run through
-  fixture ABI bridges; child patterns have zero counts, despawn takes its
+  index boundaries and three x87 precisions. Source sound dependencies and
+  original remaining helpers run; child patterns have zero counts, despawn takes its
   inactive-state guard and animation scripts are null. This establishes the
   tested interpreter behavior rather than whole-game fidelity.
 - Resume this owner through its real dependency/caller context. Current
@@ -90,7 +99,7 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   remains 807/806 with all 69 fields bound and 5328 native cases passing.
 - Japanese v1.00a target: 743424 bytes, SHA-256
   `4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c`.
-- **104 exact owners, 26011 complete compared bytes, 898 resolved fields**.
+- **105 exact owners, 26134 complete compared bytes, 899 resolved fields**.
   Inventory has 2053 rows, including provisional and library entries.
   Authored-code denominator, 100% exactness and whole-product closure are open.
 - `config/matches.csv` is the ledger; `config/match-units.toml` contains the

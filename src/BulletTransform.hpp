@@ -1,5 +1,6 @@
 #pragma once
 #include "StageTimer.hpp"
+#include "BulletSoundQueue.hpp"
 #include <stddef.h>
 
 struct CreatedAnimationVmView;
@@ -143,9 +144,7 @@ struct BulletManagerTransformView
     unsigned char unknown000[0x4fc0d8];
     AnimationDocumentView *document;
 };
-struct BulletSoundPlayerView { void Play(int index); };
 extern BulletManagerTransformView *g_BulletManager;
-extern BulletSoundPlayerView g_BulletSoundPlayer;
 extern BulletSpriteMetadata g_BulletSprites[];
 extern int g_BulletDespawnScripts[];
 extern BulletVectorView g_BulletTweenZero;
@@ -157,7 +156,6 @@ int __stdcall BeginBulletDespawn(BulletTransformView *bullet);
 void __stdcall InterruptBulletAnimation(CreatedAnimationVmView *vm);
 void __fastcall SynchronizeBulletAnimation(CreatedAnimationVmView *vm);
 int __stdcall SpawnBulletPattern(BulletSpawnPattern *pattern);
-void __stdcall PlayPositionedBulletSound(int index, float x);
 
 typedef char BulletTransformRecordSize[(sizeof(BulletTransformRecord) == 24) ? 1 : -1];
 typedef char BulletSpriteMetadataSize[(sizeof(BulletSpriteMetadata) == 0x114) ? 1 : -1];
