@@ -38,6 +38,11 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   table entries and 21 fields; append `0x458FB0` is 142/142 with zero fields.
   Nine/four Oracle controls, 31104 state and 639 append native cases pass.
   Only these selectors and the affected sprite setter were cold-replayed.
+- Next pixel candidate is private: batched x87 operation yields a complete
+  1592/1616-byte draw comparison, all 102 fields resolved and no unmatched
+  rounding calls; 1507 differences remain. It is not adopted or native-tested.
+  See `.analysis/pixel-rounding/quad-batch-comparison.json`; verify native
+  behavior and the affected accepted closures before any source replacement.
 - Latest negative controls: `/fp:fast` plus `/QIfist` and explicit floor
   intrinsic declarations do not generate FRNDINT in VC9 /GL output. A
   constructor-based quad vector worsens the full owner to 1479 bytes and

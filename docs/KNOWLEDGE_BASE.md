@@ -861,3 +861,19 @@ actual GPU output remain excluded. Current source/runner hashes and results
 are in `.analysis/animation-transformed-quad/chain-runtime-proof.json`.
 This extends behavior evidence without changing source or exactness credit;
 no additional compiler replay was needed.
+
+
+A further pixel-rounding control uses a normal MSVC float-return numerical
+primitive with FRNDINT. It compiles without an invented parameter ABI, but
+the COFF caller still spills/reloads its scalar arguments and results.
+A separate diagnostic batched pixel operation accesses only the real quad,
+typed vertex offsets and a public read-only half-pixel constant (payload
+checked against `0x4A1D60`). Its complete /GL draw owner is **1592/1616**, with
+**102 decoded/resolved fields** (97 external, five local), no unmatched
+rounding calls, and **1507 differing byte positions**. It is not exact and
+has not replaced the maintained source or passed the native draw suite.
+Sources, compiler output and complete comparison remain private under
+`.analysis/pixel-rounding/x87-return-control*`, `quad-batch-control*`,
+`build-batch-control.py` and `compare-batch-control.py`. This identifies a
+field-complete next candidate; adoption still requires relevant native
+checks and selective replay of the affected accepted input closures.
