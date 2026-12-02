@@ -8,7 +8,7 @@ Latest source frontier: camera update, animation update and charging in
 `PlayerCameraEnemyCapture.cpp`, `PlayerCameraLaserCapture.cpp` and
 `PlayerCameraLaserNearby.cpp`, `PlayerPhotoUpdate.cpp`, `PlayerPhotoLifecycle.cpp`
 and `PlayerPhotoStorage.cpp`, `PlayerPhotoTasks.cpp`, `PlayerPhotoDraw.cpp` and
-`PhotoFrameRectangle.cpp`.
+`PhotoFrameRectangle.cpp` and `AnimationVmDraw.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
@@ -747,6 +747,27 @@ no accepted exact recipe consumes the changed files, so none were replayed.
 Direct arbitrary rectangle dimensions, stage-callback cursor/root swaps, nonfinite/
 full FP exceptions, actual GPU and product closure remain open. Evidence is
 `.analysis/photo-frame-rectangle/` and the coupled drawing runtime directory.
+
+The complete main VM draw dispatcher **0x45B920** now has source in
+`AnimationVmDraw.cpp` as integer-returning `RenderAnimationVm`. Cold complete
+comparison: **1392 target/1292 source bytes**, **58 candidate fields all bound**,
+including **30 local fields** covering both 21/seven-entry pointer tables;
+**1333 differences**, nonexact. All 57 native fields are accounted for; source
+retains one extra MainRuntime address reference rather than hiding it. Fresh
+review covers 409 instructions, 33 branches, 19 RET4 exits, the NOP and both
+tables, 25 observed entry references and no external interior entries/shared
+tails/EH. The earlier boundary record already covered this owner, so review
+counts are unchanged. Evidence is `.analysis/animation-vm-draw/`.
+
+The source preserves active/visible/retired gates, both-color alpha checks only
+for applicable modes, 21-way dispatch, special vertex-buffer counts, camera-mode
+bracketing and all parent geometry. Shape modes re-read the mode after state
+setup and consume then-current colors/counts while retaining captured geometry.
+Reject paths return -1, unknown modes zero, normal leaves propagate their native
+result, and mode 17/shape paths return zero. Older ignored-return
+`DrawBulletAnimation` declarations remain provisional native interfaces; no new
+production thunk was inserted. Runtime proof is pending. New files have no
+accepted exact consumer, so none were replayed.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.
