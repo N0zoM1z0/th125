@@ -392,6 +392,15 @@ locals, subscript rearrangement, commuted additions and the tested allocation
 annotation/profile controls did not improve the remaining residual. Recover
 real argument lifetimes/request order rather than repeat these matrices.
 
+Further complete 367-byte diagnostics retain those same seventeen differences
+with a signed decoder output length, const decoder input, assignment of a local
+allocation in the destination argument, or a real `ScoreDataView` member parser.
+The member form also obtains the native stack receiver through ordinary LTCG;
+receiver spelling alone does not resolve the schedule. All seven parser fields
+are symbol-resolved in these diagnostics. Sources and reports remain private
+under `.analysis/score-parser-{types,assignment,member}/`; none is an acceptance
+producer and no shared declaration or ABI change is adopted.
+
 The opt-in read-only compiler investigation is documented in
 [VC9_TRACE.md](VC9_TRACE.md). It locates actual per-function register requests,
 not just COM metadata. Parser tracing validates 367 ordinary bytes with thirteen
