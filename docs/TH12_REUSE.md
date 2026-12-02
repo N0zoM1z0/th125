@@ -62,13 +62,12 @@ Four texture-creation owners, document load advancement and sprite setup also
 pass cold complete comparisons in the same ordinary C++ caller graph. These
 seven owners add 2,098 compared bytes and 53 resolved address fields.
 
-The transparent-pixel owner at `0x45E050` illustrates why original-code reuse
-is insufficient: its complete 1,866 bytes agree with the TH12 executable
-outside seven local address fields, but the current candidate source does
-not reproduce either binary. It remains unaccepted. Outstanding structural
-leads include window handling, the replay encoder,
-text drawing and audio. Text surface release/create/initialization now pass
-105/396/346 bytes with 56 independently bound fields; text drawing remains
+The transparent-pixel owner at `0x45E050` is now an accepted complete
+1866-byte TH125 owner, including both local tables and seven bound fields.
+Its earlier source mismatch is superseded by maintained chained RGB clearing
+and typed packed neighbor reads. Cross-game resemblance alone did not accept
+it. Outstanding leads include window handling, text drawing and audio.
+Text surface release/create/initialization are exact; text drawing remains
 unaccepted. Resource loading, archived-file reading, decompression, both
 block-XOR
 directions and archive lookup have subsequently passed six independent

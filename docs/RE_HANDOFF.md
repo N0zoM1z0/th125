@@ -1,19 +1,19 @@
 # TH125 handoff
 
-Prepared 2026-12-02 for transfer to another agent. The reconstruction goal was
-cleared by the operator; this checkpoint finishes existing work and cleanup.
+Refreshed after Web checkpoint `b8085b7` for cleanup and agent handoff.
+This pass changes documentation and reproducible scratch storage only.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
 ## Authoritative state
 
-- Source checkpoint: `2f8aeed` (`gpt-6.1-sol: match rectangle rendering and animation batch submission`).
+- Source checkpoint: `b8085b7` (`gpt-web: validate compiler traces with relocated real symbols`).
 - Japanese v1.00a target: 743424 bytes, SHA-256
   `4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c`.
 - **94 exact owners, 23863 complete compared bytes, 801 resolved fields**.
   Inventory has 2047 rows, including provisional and library entries.
   Authored-code denominator, 100% exactness and whole-product closure are open.
 - `config/matches.csv` is the ledger; `config/match-units.toml` contains the
-  complete recipes; [PROGRESS.md](PROGRESS.md) is generated. All 42 retained
+  complete recipes; [PROGRESS.md](PROGRESS.md) is generated. All 51 retained
   linked producer contexts passed read-only receipt verification at handoff.
 - VC9 RTM 15.00.21022.08. Shared tool payloads are immutable. TH125 owns its
   prefix, heavy-tool lock, Ghidra project and scratch. Use CPU 5, serialized
@@ -23,108 +23,73 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
 ## Latest completed work
 
-The live VC9 LTCG register allocator is now traceable by exact function name
-with `scripts/trace-vc9-allocator.py`. The score parser's 367 ordinary code
-bytes remain identical under the debugger; 13 register requests and 10
-cursor updates are captured. Its remaining 17 target residual bytes are
-localized to decoder argument scheduling and downstream register choices.
-See [the knowledge base](KNOWLEDGE_BASE.md#live-vc9-register-request-tracing-2026-12-02)
-for the pinned compiler RVAs and reproduction command.
+The 25 Web commits since the prior cleanup add fifteen exact owners and
+5187 compared bytes. Full recipes and per-owner fields remain in the manifest:
 
-Six score-progress queries now match completely (668 bytes, 18 fields).
-The full 316-byte unlock rule is authored as a 324-byte candidate; its
-highest-unlocked-group caller is exact independently. The 185-byte
-group-attempt query was omitted from the automatic inventory. All 14
-preexisting shared-header dependents remain exact.
+| Area | Exact owners / bytes |
+| --- | ---: |
+| Four-corner rectangle `0x450EC0` | 1 / 517 |
+| Scene asset worker `0x445FF0` | 1 / 1587 |
+| Clamped queue insertion `0x449AB0` | 1 / 25 |
+| ANM transparent pixels `0x45E050`, including both tables | 1 / 1866 |
+| Best-shot accessor `0x43D1A0` | 1 / 32 |
+| Score cleanup/delete/constructor/factory | 4 / 492 |
+| Six score-progress queries | 6 / 668 |
 
-The real score-data constructor at `0x43D1C0` matches 240/240 bytes
-with 15 fields and verified path/name literals. The allocation size is
-0x15e1c. All twelve existing shared-header consumers replay exact.
-The new-expression factory at 0x43D330 is exact across 96 bytes and
-five fields, with a separately verified 82-byte EH closure.
+The score-data factory's 82-byte EH closure is separately verified without
+extra ledger credit. The worker's 22-byte push leaves also remain exact.
+The original source partition, API identity of the clamped insertion, whole
+runtime and data-placement closure remain open.
 
-The previously omitted global score-data deletion entry at `0x43D390`
-is exact across 38 bytes and four linked fields. Real guarded C++ delete
-produces the native conditional ESI save/restore and unconditional global
-reset. All eleven shared-header dependents remain exact.
+The active frontier is score parser `0x43D3E0`: complete target/candidate
+367 bytes, seven resolved call fields and seventeen residual instruction bytes.
+Unlock rule `0x43DE90` remains 316 target / 324 candidate bytes; the six exact
+queries do not accept that callee. Shared checksum arguments are now
+`(data, bytes)`, with all call sites updated.
 
-The score-data buffer cleanup at `0x43D2B0` is exact across 118 bytes
-and four free fields. The real nested two-character/140-scene lifetime
-loop frees raw file and decoded pixel buffers and clears both flags.
-Eight linked oracle checks pass; original destructor identity is open.
+[scripts/trace-vc9-allocator.py](../scripts/trace-vc9-allocator.py) observes
+actual per-function register requests. Parser tracing preserves 367 ordinary
+bytes and records thirteen requests/ten cursor updates. A second 197-byte
+query trace validates four moved fields through real MAP symbols/addends.
+These are compiler diagnostics, not exactness producers. Pinned RVAs, scope,
+reproduction and retained evidence are in [VC9_TRACE.md](VC9_TRACE.md).
 
-The best-shot record accessor at `0x43D1A0` now matches 32/32 bytes and
-one global field in a bounded LTCG context containing the actual scene
-preview caller and photo upload implementation. Eight oracle checks passed.
-
-The ANM transparent pixel fixer at `0x45E050` is exact across 1866 bytes
-including the local pointer and selector tables, with seven resolved fields
-and seven oracle controls. Ordinary chained RGB clearing and typed packed
-neighbor reads reproduce the VC9 frame and all four format loops.
-
-The previously omitted clamped queue insertion at `0x449AB0` is exact
-across 25 bytes; four linked oracle controls passed. It replaces the last
-slot when full, unlike the rejecting push helpers. Positive capacity is a
-precondition; original callers and method identity remain unknown.
-
-The scene asset worker at `0x445FF0` is exact across 1587 bytes and 111
-resolved fields; two queue push leaves share its primary translation unit
-and independently replay exact. The compiler-selected ABI and exit store
-order are reproduced with ordinary C++ and class-inline noinline methods.
-Original source partition and whole-game runtime behavior remain open.
-
-The four-corner gradient rectangle at `0x450EC0` is exact: 517 bytes,
-14 resolved fields, eight positive/negative oracle checks. The natural C++
-implementation lives in `src/SceneMessageGradient.cpp`; the independent-input
-probe recovers the target register/stack ABI under VC9 LTCG without register
-constraints. Original callers and original TU partition remain unknown.
-
-Pulse tick `0x451350` is exact across 175 bytes/five fields (`04b88dc`).
-Uniform rectangle `0x450CB0` and batch Flush `0x458ED0` independently match
-499/213-byte primary owners with fourteen/eight fields (`2f8aeed`). Their
-cold replay also covered all five affected tick/RNG selectors; 56 oracle
-controls passed. Complete boundaries, tables/gaps and every field were reviewed.
-
-All six message ticks and five draw callbacks are authored. Four ticks and
-shared NextRandom32 are exact; exit-mode/phased shake and all five draw
-callbacks remain nonexact. Destructor is authored but nonexact. Initializer,
-factory and replay startup remain complete candidates, including the
-initializer's nine-entry table. Matching support/EH code receives no extra
-owner credit.
-
-The render context retains a real independent batch-object input and actual
-TaskCallback address escape. A minimal graph had incorrectly globalized
-Flush's object. Source uses ordinary C++; no register constraints, extra ABI
-arguments, machine-byte source, padding or relocation masking were adopted.
-
-The factory fixture now links `/OPT:NOICF`: the identical kind-two/kind-seven
-draw bodies otherwise fold to one address and invalidate its explicit callback
-identity map. The corrected 15840-case fixture passes with real draw bodies
-linked; it does not execute callbacks. This fixture setting does not establish
-the original link flags.
+The earlier uniform rectangle/batch, four message ticks and shared RNG remain
+exact. All six ticks and five draw callbacks are authored; exit-mode/phased
+shake, five draw callbacks, message destructor/initializer/factory and replay
+startup remain complete candidates. The factory runtime fixture uses
+`/OPT:NOICF` to retain distinct identical draw-function identities; this fixture
+setting does not establish original link flags.
 
 ## Resume and verify selectively
 
 ```bash
 git status --short
-python3 scripts/verify-target.py
+scripts/repo-python scripts/verify-target.py
 # Read-only check against retained cold artifacts:
-python3 scripts/compare-linked-function.py --unit draw-scene-message-rectangle
+scripts/repo-python scripts/compare-linked-function.py --unit draw-scene-message-rectangle
 ```
 
 Run `scripts/verify-toolchain.py` on bootstrap or changed tool inputs.
 After edits, derive affected selectors from
 `linked_receipt.contract(unit)['inputs']`, which includes recursive quoted
 headers. Fixed lists in old logs are historical. Do not default to `--all`.
-For a change to the current message/render support graph, the related group is:
+For a change to `SceneMessageRendering.cpp`, the current group includes the
+gradient owner as well:
 
 ```bash
-taskset --cpu-list 5 python3 scripts/replay-exact-units.py \
+taskset --cpu-list 5 scripts/repo-python scripts/replay-exact-units.py \
   --unit draw-scene-message-rectangle --unit flush-animation-draw-batch \
+  --unit draw-scene-message-gradient-rectangle \
   --unit tick-scene-message-base --unit tick-scene-message-fade-in \
   --unit tick-scene-message-linear-shake --unit tick-scene-message-pulse \
   --unit next-random-32
 ```
+
+At this checkpoint `BestShotData.hpp` reaches twenty accepted selectors;
+`ScoreRecordLoad.cpp` reaches the constructor/factory pair; `ScoreProgress.cpp`
+reaches six queries. Derive the closure again after edits, rather than relying
+on these snapshot counts.
 
 Canonical accepted recipes are in the manifest, not private diagnostic
 builders. `scripts/test-linked-oracle.py --unit NAME` checks truncated owners,
@@ -144,15 +109,15 @@ input-hash status is recorded in `handoff-evidence-status.json`.
 | `scene-message` | 15840 | Current; initialization/factory/replay, allocation payloads and callback identity; callbacks not executed |
 | `scene-message-tick` | 280368 + 294912 pulse + 197376 RNG | Current; six ticks, all alpha bytes, three x87 precisions, all seeds and real RNG locking |
 | `scene-message-lifetime` | 2160 | Current; destructor/delete/all-six-tick dispatch, ownership, alias/null/unlisted tasks, manager replacement, recursive locks; fixture release preserves storage |
-| `photo-state-alias` | 3456 | Current recorded hashes; guarded COM/heap readback, pitch and selection replacement; actual GPU/failure/heap ownership excluded |
+| `photo-state-alias` | 3456 | Historical: recorded `BestShotData.hpp` hash changed; original scope was guarded COM/heap readback, not actual GPU output |
 | `stage-script` | 1440 | Current recorded hashes; signed records and VM initialization early returns; interpreter excluded |
 | `scene-clock` | 35280 | Current recorded hashes; deterministic clock adapters and real locks, three x87 precisions; actual sampling excluded |
 | `main-menu-tick` | 4608 | Historical: recorded `GameState.hpp` hash changed |
 | `player-reset` | 3600 | Historical: recorded `GameState.hpp` hash changed |
 | `scene-lifecycle` | 11556 plus timer/state cases | Historical: recorded `GameState.hpp` and `SceneMessage.hpp` hashes changed |
 
-There are 25 runtime proof bundles; 22 match their recorded file hashes.
-Do not present the three historical bundles as current-source test passes.
+There are 25 runtime proof bundles; 21 match their recorded file hashes.
+Do not present the four historical bundles as current-source test passes.
 A matching hash list itself does not prove unlisted transitive inputs or
 broader paths. Re-run only the relevant fixture when changing its scope/inputs.
 Earlier VM/task/thread/text/counter proofs and scope notes remain available.
@@ -173,9 +138,8 @@ technical findings are consolidated in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md).
 | Outlined / solid GDI text | `0x44D040` / `0x44D2C0` | 631 / 637; 523 / 512 | Complete code/field mismatch |
 | Alpha inversion / color repair | `0x44C600` / `0x44C290` | 165 / 152; 872 / 847 | Behavior tested; code nonexact |
 | Preview consumer | `0x443290` | 1306 / 1281 | 51 fields each; frame 16 versus 12 |
-| Scene asset queue leaves | `0x449B00` / `0x449A80` / `0x449AD0` | 106/106, 22/22, 22/22 | All three complete linked-PE cold replays exact with complete PDB owner receipts |
-| Transparent-pixel fixer | `0x45E050` | 1866 / 1866 | Switch-index table and two switch-table bases align; five local case targets drift after first case; target frame `0x44`, primary candidate `0x4C`; no exact credit |
 | Score record parser | `0x43D3E0` | 367 / 367 | All seven call fields resolved; 17 remaining byte differences in call scheduling and register allocation |
+| Scene-group unlock rule | `0x43DE90` | 316 / 324 | Final predicate materialization and branch/return merging; no exact credit |
 | Photo loader | `0x43DAF0` | 720 / 705 | Complete owner mismatch |
 | Photo upload | `0x43DDC0` | 207 / 207 | Last recorded 13 frame/stack-byte differences |
 | Photo save | `0x43D550` | 1440 / 1440 | 72 versus 70 fields; last 744 differences |
@@ -207,36 +171,33 @@ technical findings are consolidated in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md).
 | Message draw callbacks | `0x4510D0/0x4511F0/0x451400/0x4512C0/0x451300` | 132/74/81/64/74, equal source sizes | Latest primary render graph: seven stack-layout differences in base, two in each other callback; all fields resolved |
 | Message destruction | `0x451C60` | 166 / 166 | Ob2 primary: 19 fields, four call-register differences; Ob1 may outline cleanup |
 
-Useful next evidence lies in the original per-corner rectangle caller graph,
-remaining message lifetime/initialization relationships, player/scene action
-callees and interpreter `0x454430`. Main/window/audio startup, large provisional
+Prioritize the parser's decompression argument lifetimes and register-request
+order, and the unlock rule's final predicates. Other remaining relationships
+include original gradient callers, message lifecycle, player/scene actions
+and interpreter `0x454430`. Main/window/audio startup, large provisional
 photo owners, complete data placement and product linking remain open.
 Do not repeat parameter/local-order matrices or infer exactness from prefixes.
 
 ## Retained reproduction and cleanup
 
-- Accepted artifacts: `build/match-linked/` directories referenced by the
-  manifest, including complete PE/MAP/PDB/object/receipt families; normal COFF
-  artifacts in `build/match/`.
-- Native fixtures: `build/probes/` plus `.analysis/run-*-runtime.py`, fixture
-  C++, proof JSON and logs. The latest message/render family has fresh proofs.
-- Candidate recovery: `.analysis/build-*.py`, `check-*.py`, target descriptors,
-  normalized bytes, comparisons, disassembly and read-only decompiles remain.
-  Older private builders can describe historical contexts; the manifest is
-  canonical for accepted units.
-- Recent evidence: `scene-message-render-cold-acceptance.log`,
-  `scene-message-render-oracle-controls.log`,
-  `scene-message-render-cold-family-comparison.json`,
-  `animation-batch-primary-comparison.json`, `scene-message-pulse-*` and the
-  four `scene-message*-runtime-proof.json` bundles.
-- Cleanup removes only reproducible, unaccepted diagnostic build directories
-  and Python bytecode caches: 29 diagnostic directories freed 52.7 MiB.
-  `.analysis/handoff-cleanup.json` records exact paths and storage totals.
-  Git objects are repacked while preserving commits and reflogs.
-  Original resources, shared tools, Wine prefix,
-  Ghidra project, accepted artifacts and runtime evidence are retained.
-- The previous chronological documentation remains in Git at `2f8aeed`.
-  Cross-game scan results in [TH12_REUSE.md](TH12_REUSE.md) are historical leads.
+- All 51 manifest-owned linked artifact families and normal COFF artifacts
+  remain, including object/PE/MAP/PDB/receipt inputs needed for selective replay.
+- Native fixture binaries, sources, proof JSON and logs remain. Their freshness
+  is recorded in `.analysis/handoff-evidence-status.json`.
+- The current nonexact parser builds `ScoreRecordLoadCurrent` and
+  `ScoreParserTrace` are retained. The comparison is
+  `.analysis/score-record-load-current-comparison.json`.
+- Compiler evidence remains in `.analysis/vc9-allocator-*`,
+  `.analysis/score-parser-c2/` and `.analysis/c2-vc9-trace/`. The separate
+  `build/ghidra-c2-project` database is retained, as is the game Ghidra project.
+- Superseded variant binaries and Python caches are removed; small comparison
+  reports, source experiments, decompiles and logs remain. See
+  `.analysis/handoff-cleanup-web.json` for exact removed paths and storage.
+  Original resources, tools, Wine prefixes and accepted evidence are retained.
+- The full pre-cleanup Web documentation remains at Git checkpoint `b8085b7`;
+  `74b839c` is the earlier local cleanup. Cross-game scans in
+  [TH12_REUSE.md](TH12_REUSE.md) remain historical leads.
 
-No reconstruction job is left running at handoff. Normal idle Wine services
-may remain in the TH125-owned prefix. Do not stop other projects' services.
+No compiler, debugger, fixture or Ghidra analysis job was live during cleanup.
+Normal idle TH125 Wine services may remain. No full cold replay or compiler
+trace was run for this documentation/storage pass.

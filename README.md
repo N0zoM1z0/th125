@@ -14,11 +14,13 @@ The full game has not been rebuilt, and 100% exactness is not established.
 
 ```bash
 git status --short
-python3 scripts/verify-target.py
-python3 scripts/compare-linked-function.py --unit draw-scene-message-rectangle
+scripts/repo-python scripts/verify-target.py
+scripts/repo-python scripts/compare-linked-function.py --unit draw-scene-message-rectangle
 ```
 
-The last command checks the retained cold receipt without recompiling. After
+`scripts/repo-python` selects an interpreter with the hash-pinned Capstone
+decoder; a system Python may otherwise import the wrong version. The last
+command checks the retained cold receipt without recompiling. After
 source changes, derive affected units from the recursive input closures in
 `scripts/linked_receipt.py`; run `scripts/replay-exact-units.py` with explicit
 `--unit` selectors. Do not default to a complete replay. Compiler work uses
@@ -29,8 +31,8 @@ TH125's own Wine prefix/lock and CPU 5.
 ```bash
 python3 scripts/bootstrap-local-tools.py --reference ~/coding/codex_ida/th12-reconsctruction/th12
 python3 scripts/bootstrap-game.py '/path/to/operator-supplied-archive.rar'
-python3 scripts/verify-target.py
-python3 scripts/verify-toolchain.py
+scripts/repo-python scripts/verify-target.py
+scripts/repo-python scripts/verify-toolchain.py
 ```
 
 VC9 RTM, Ghidra and JDK payloads are shared through immutable local symlinks.
@@ -56,6 +58,8 @@ Acceptance requires cold, complete primary-owner comparison with every address
 field resolved, including switch tables and relevant EH actions. Diagnostic
 links use non-executable unresolved-symbol anchors and must not be run.
 Dedicated runtime fixtures provide separately scoped behavior evidence.
+The opt-in [VC9 compiler tracer](docs/VC9_TRACE.md) compares debugger output
+to an ordinary linked owner; it is separate from target exactness acceptance.
 
 Private inputs, tools, `.analysis/`, `build/` and `ghidra-project/` are ignored.
 Accepted cold artifact families and runtime evidence are retained locally;

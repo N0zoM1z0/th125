@@ -5,7 +5,8 @@ in `config/matches.csv`, `config/match-units.toml` and [PROGRESS.md](PROGRESS.md
 Candidate measurements below are observations from particular compiler
 contexts. They require a fresh full comparison before acceptance.
 The longer chronological experiment history is preserved in Git, including
-`git show 2f8aeed:docs/KNOWLEDGE_BASE.md`.
+`git show b8085b7:docs/KNOWLEDGE_BASE.md` for the complete pre-cleanup
+Web-agent record and `2f8aeed` for the earlier local checkpoint.
 
 ## Target, compiler and comparison
 
@@ -141,9 +142,12 @@ inventory. It prioritizes faces, photos, then missions under lock four.
 Queues preserve fixed capacity, shifting pop and unchecked edge behavior.
 Failed faces still advance completion; cancellation can still publish a result;
 photo eviction runs even with an empty request queue. Success codes use
-`(character % 255)*1000 + scene.index`. The worker emits native IDIV, whereas
-preview's division by 1000 is strength-reduced; a global compiler switch is
-not a justified fix.
+`(character % 255)*1000 + scene.index`. The worker is now exact across all
+1587 bytes and 111 fields. A normal local divisor retains the native IDIV,
+while preview's division by 1000 is strength reduced. The maintained inline/noinline push methods keep both 22-byte leaves
+exact and recover the worker's repeated zeroing. Nonvolatile exit assignments
+compile into the observed target order. Original source partition and broader
+thread synchronization are still open.
 
 Preview `0x443290` uploads only the last completed item, consumes all related
 queues, and preserves cached-manager versus reloaded-global accesses. Faces
@@ -165,9 +169,11 @@ retain the 0x138-byte storage view. Six alignment bytes belong to its exact
 243-byte destruction owner.
 
 Transparent-pixel repair `0x45E050` owns 1866 bytes: 1813 code, three alignment
-bytes, five destinations and a 30-byte sparse map. It remains nonexact despite
-cross-game structural similarity. Real uploads/callers are stronger evidence
-than additional local-order trials.
+bytes, five destinations and a 30-byte sparse map. The complete owner now
+matches all 1866 bytes and seven fields. Chained RGB clearing plus typed packed
+neighbor reads jointly recover the 0x44 frame and all case starts. Unsupported
+formats, ignored COM results and unchanged alpha are preserved. The upload
+callers remain separate candidates; GPU behavior is unverified.
 
 Created VMs are 0x4BC bytes. Constructor clears timer flag bits before memset,
 then sets sprite index +0x3EC to -1. Reset preserves layer/position and restores
@@ -306,8 +312,11 @@ Base draw preserves viewport MinZ/MaxZ and reads message color after viewport
 setup. Pulse masks value1's high byte; other draws OR value0 without masking.
 Five draw callbacks remain complete candidates: base has seven stack-layout
 bytes different; the others each have two stack-allocation bytes different.
-Per-corner-color rectangle `0x450EC0` (517 bytes) is not authored. Three-byte
-identity `0x450EB0` and neighboring no-op/deletion helpers receive no credit.
+Per-corner-color rectangle `0x450EC0` is independently exact across all 517
+bytes and fourteen fields. Its four colors remain independent stack arguments
+while LTCG selects EDI for the rectangle input. The probe is not asserted to be
+an original caller. Three-byte identity `0x450EB0` and neighboring no-op/deletion
+helpers receive no credit.
 
 Factory fixture linking uses `/OPT:NOICF`: kind-two and kind-seven draw
 functions are byte-identical but must retain distinct addresses for its
@@ -315,514 +324,83 @@ explicit callback-identity comparison. This is fixture behavior, not recovery
 of original linker flags. Native tests do not establish actual GPU output,
 whole-game behavior, original TU partition or portability.
 
-## 2026-12-02 VC9 C2 COM and per-function compiler trace
 
-The pinned VC9 compiler is C2 15.00.21022.08. A no-PDB diagnostic LTCG
-link was run under the TH125 Wine prefix with GDB attached to the linker.
-`c2.dll` loads at `0x77710000` in this run. The linker enters the exported
-`DllGetObjHandler` at C2 RVA `0x1962A0`; this is the COM factory path, not the
-compiler-pass exports. Its returned interface is then exercised through
-vtable calls. The observed `I3_3` method at RVA `0x197B70` enumerates the
-linker's function list and creates per-function wrapper objects using the
-C2 function-object vtable at `0x51054B58`. `I3_2` at RVA `0x197B00` releases
-those wrappers. The linker repeatedly calls function-object methods such as
-RVA `0x19CBE0` and `0x19CE20`; these are observable in the retained GDB log.
-
-This provides a reproducible route into the actual VC9 C2 object model. It
-also prevents a common debugging mistake: setting breakpoints only on
-`_InvokeCompilerPass@12` and `_InvokeCompilerPassW@16` misses the linker path
-used for this LTCG invocation. The first trace intentionally stops at COM
-interface and function-object dispatch; it has not yet isolated the C2
-optimizer/allocator pass for `ProcessSceneAssetQueue`. Private evidence and
-GDB scripts are in `.analysis/c2-vc9-trace/`.
-
-For the scene worker's remaining two-byte difference, controlled experiments
-have been negative: putting `SceneAssetQueue.cpp` in the same translation
-unit, using a separate LTCG queue object, switching the method declaration to
-`__fastcall`, disabling global optimization for the helper, changing
-`/Ob0`/`/Ob2`/`/O1`, reordering the LTCG input objects, and expressing the
-second zero argument through a local or `count-count` expression all fail to
-restore the target's second `xor edx, edx`. A normal COFF queue helper changes
-the internal call ABI and expands the worker to 1,602 bytes. The ordinary
-`/O2 /Ob1 /GL` candidate remains 1,585 bytes and retains the exact photo-success
-block. The leading hypothesis is a difference in C2's interprocedural
-register-clobber knowledge or original LTCG partitioning; this remains
-unproven. Additional experiments on the worker-exit tail distinguish two
-compiler effects. With both stores non-volatile (including a normal local
-cleanup object), C2 schedules the security-cookie load/pop/XOR before the
-stores but reverses the independent stores to `workerActive = 0` then
-`exitRequested = 1`. With both stores volatile, it preserves the source order
-`exitRequested = 1` then `workerActive = 0`, but schedules the cookie setup
-after them. Making only the second store volatile preserves store order but
-still leaves cookie setup after the stores; making only the first volatile
-allows the second non-volatile store to move ahead of it. A destructor/RAII
-cleanup does not solve both constraints. `_ReadWriteBarrier()` between the
-stores changes the register/frame layout and produces a 1,587-byte function,
-but its prologue/epilogue still do not match; reject it as a codegen hack.
-Marking the queue helpers `__declspec(noinline)` has no effect. Do not
-introduce artificial source expressions, register constraints or assembly
-to force the missing instruction.
-
-The three queue leaves have now been independently cold-replayed with the
-pinned toolchain and complete PDB ownership: `SceneAssetQueueView::Pop`
-(106/106 bytes), `PushPointer` (22/22), and `PushWord` (22/22). Their receipts
-are in `.analysis/exact/`; these are genuine exact leaves, separate from the
-still-nonexact 1,587-byte worker. The checked-in `scripts/repo-python`
-selects a Python interpreter with the hash-pinned Capstone 5.0.6 decoder so
-local replay cannot silently fall back to Ubuntu's Capstone 4.0.2.
-
-## 2026-12-02 Scene asset worker: packed photo request and VC9 modulo
-
-`ProcessSceneAssetQueue` (`0x445FF0`, 1,587 target bytes) is an omitted large
-owner with a complete manually recovered control-flow candidate. A first
-linked VC9 `/O2 /Ob1 /GL` candidate was 1,597 bytes and lowered signed `% 255`
-to a multiply/shift sequence. Controlled normal-COFF probes established that
-`value % 255` uses the multiply sequence, while a non-volatile local divisor
-initialized to 255 uses `cdq; mov reg, 0xff; idiv reg` under the same profile.
-A `volatile` divisor also uses `idiv` but adds unnecessary stack traffic.
-
-The source expression matters independently of the arithmetic. Retaining the
-packed request word, extracting only `character = code >> 16`, passing
-`(code >> 8) & 0xff` and `code & 0xff` directly to `LoadBestShotData`, and
-using those same packed-word expressions for the group/scene index recovers
-the target's photo-request register schedule. With a normal local
-`characterModuloBase = 255`, the linked candidate becomes 1,585 bytes and
-matches the target instruction sequence across the photo-success queue
-publication (`+0x21E..+0x2FB`), including the `EDI` character, `ESI` scene,
-`EBX` group and `idiv edi` sequence. The proof is from the locked VC9 linked
-candidate, not an ASM substitution.
-
-This is not yet an exact owner. The current candidate has one fewer
-instruction and is two bytes shorter. The remaining instruction-level
-residual is concentrated in the mission-queue zero pushes and the worker
-exit/security-cookie tail: target emits a second `xor edx, edx` before the
-second zero-valued `PushWord`, then computes the cookie in the target order
-before writing exit-requested/worker-active. The candidate's LTCG-visible
-queue helper and current exit helper produce different scheduling. Keep the
-whole 1,587-byte owner open; do not award exact credit from the matched photo
-block. The next compiler experiment is to isolate the target worker's C2
-per-function compile/IR path and original LTCG partition; the C2 COM dispatch
-trace is a starting point, not yet a pass-level explanation.
-
-### VC9 C2 call-clobber experiment (follow-up)
-
-The remaining `xor edx, edx` difference was tested with small, real VC9
-`/O2 /Ob1 /GL` C++ probes, cold-linked through the pinned 15.00.21022.08
-compiler/linker. This was not inferred from instruction spelling:
-
-- A generic `__fastcall` queue helper built as LTCG, whether in the caller's
-  translation unit or a separate `/GL` object, produces the target-like
-  `EAX`/`EDX` helper body. The caller reuses the known-zero `EDX` across two
-  zero-valued calls and emits only one `xor`.
-- With an LTCG caller and a normal COFF helper, VC9 emits a fresh `xor edx,edx`
-  before each zero-valued call, but the helper/caller ABI changes to
-  `ECX`/`EDX`. That does not match the target's `EAX`/`EDX` call sequence.
-- Distinct class types with identical generic helper bodies, `/OPT:ICF`,
-  same-TU versus split-TU builds, `/O1`, `/O2`, `/Ox`, `/Ob0`, `/Ob1`, `/Ob2`,
-  `/Oi-`, `/Oy-`, `/Gr`, `__declspec(noinline)`, and `__declspec(dllexport)`
-  did not produce the target's combination of `EAX`/`EDX` helper ABI plus
-  repeated zeroing. Function-pointer probes do repeat the XOR, but retain an
-  indirect call and therefore are not target-equivalent.
-- The same worker source linked with and without `/DEBUG` remains 1,585 bytes;
-  debug-PDB link mode is not the explanation. VC9 RTM LINK rejects
-  `/LTCG:OFF` (`LNK1117`), so that proposed switch is unavailable.
-
-The target's Rich header identifies build 21022 and reports mixed inputs
-(44 normal C++, 52 LTCG C++, 136 C, 49 MASM records). The pinned RTM compiler
-is consistent with the observed build, but the Rich counts do not identify
-which input owns this helper. A callee-visibility or LTCG partition boundary
-remains a hypothesis, not a proven cause: the target helper is physically
-`EAX`/`EDX` and preserves `EDX`, while the candidate's LTCG-visible body lets
-C2 prove that preservation and remove the redundant XOR. Do not force the
-instruction with inline assembly, volatile padding, or a fake extra call.
-
-The formal queue-leaf cold replays are exact: `Pop` 106/106,
-`PushPointer` 22/22, `PushWord` 22/22. The large worker remains 1,585-byte
-candidate versus 1,587-byte target and receives no exact credit. A 1,585-byte
-prefix is not a valid owner comparison: it truncates the target's final
-instruction and cannot replace the complete 1,587-byte PDB-bound extent.
-
-## 2026-12-02 Scene asset worker: VC9 C2 function-record trace and queue leaf replay
-
-The three queue leaves now have independent canonical cold replay receipts:
-`PushPointer` at `0x449A80` is 22/22 bytes, `PushWord` at `0x449AD0` is
-22/22 bytes, and `Pop` at `0x449B00` is 106/106 bytes. These are exact leaf
-wins, not source-symbol-only acceptance.
-
-The large owner `ProcessSceneAssetQueue` remains target 1,587 bytes versus
-candidate 1,585 bytes. Its photo-success block remains instruction-identical
-through the packed request decode, `idiv edi`, scene stride calculation, and
-ready-photo publication. The outstanding 2-byte delta is the second
-`xor edx, edx` before the second zero-valued queue push. The normal 32-bit
-`PushWord` helper is already exact; the VC9 LTCG candidate is retaining EDX
-across the first call because it proves the helper body leaves EDX unchanged.
-
-A controlled 64-bit-return experiment demonstrates this register-liveness
-mechanism: changing the helper return type to `long long` makes the worker
-1,587 bytes and materializes the second EDX zeroing, but changes the helper
-body from the target's 22 bytes to 25 bytes (64-bit return extension). This is
-not a valid reconstruction and must not be committed. Other controlled
-attempts—free-function helpers, `__declspec(noinline)`, `noalias`, `nothrow`,
-volatile method qualification, volatile runtime fields, and disabling global
-optimization on the caller—did not recover the target sequence. Keep the
-32-bit helper signature and exact 22-byte leaf implementation.
-
-The VC9 C2 dispatch path is now observable under GDB/Wine. The linker obtains
-the C2 COM object through `DllGetObjHandler`; its function enumerator exposes
-function records, and the linker queries metadata through the C2 function
-object methods `FnObj_07`, `FnObj_04`, `FnObj_03`, and `FnObj_06`. A live C2
-record was identified by its decorated name
-`?ProcessSceneAssetQueue@@YAXXZ`. These methods classify/read metadata and
-retrieve the function name; they are not themselves the register allocator
-or machine-code generation pass. Do not mislabel metadata enumeration as
-compiler-pass tracing. The next investigation must follow the target record's
-associated C2 data structures and locate the later code-generation/physical
-register allocation stage.
-
-For diagnostic GDB runs, a focused no-PDB LTCG link avoids the linker/PDB RPC
-hang while retaining the same pinned VC9 C2 and LTCG code-generation path.
-The C2 module base is ASLR-dependent; derive it from `info sharedlibrary`
-and use the C2 PE image RVA, not a hard-coded runtime address.
-
-## Four-corner scene-message rectangle (2026-12-02)
-
-`DrawSceneMessageGradientRectangle` at `0x450EC0` has a complete 517-byte
-body (161 instructions, final `ret 16`, eleven following INT3 bytes). It
-flushes the current animation batch, constructs four XYZRHW/diffuse vertices
-in top-left, top-right, bottom-left, bottom-right order, submits a two-primitive
-triangle strip and invalidates the same cache as the uniform rectangle. Each
-corner has an independent color. The inherited aggregate-position assignments
-and chained RHW assignment reproduce the VC9 x87 temporaries. Four color
-arguments occupy the stack while LTCG chooses EDI for the rectangle pointer;
-the diagnostic stdcall probe retains all five independent source inputs.
-The selected full cold replay matched 517/517 bytes with all 14 address fields
-resolved and zero differences; eight linked oracle controls passed. There
-is no claim that the probe is an original caller or that the original TU
-partition or runtime behavior of the full game has been recovered.
-
-## Scene asset worker complete match (2026-12-02)
-
-The previous 1585-byte candidate is superseded. Moving the push methods into
-the class definition with inline and noinline preserves their real source
-semantics while changing VC9 LTCG's call-clobber treatment. Both independently
-match the original 22-byte leaves with the worker as their primary TU. The
-ordinary nonvolatile exit assignments in reverse source order compile into
-the observed target store order, following the security-cookie setup. The
-complete 1587-byte worker cold replay resolves all 111 address fields and
-has zero differences; eight oracle controls passed. Both push leaves passed
-four controls each. The original source spelling and thread synchronization
-semantics beyond this machine-code match are not established.
-
-## 2026-12-02 Animation transparent-pixel fixer: switch owner and stack coloring
-
-`FixAnimationTextureTransparentPixels` (`0x45E050`, 1,866 bytes) is the next
-large owner. The pinned VC9 `/O2 /Ob1 /GL` linked candidate also owns exactly
-1,866 bytes. The target layout is 1,813 instruction bytes, three bytes of
-alignment, a five-entry 20-byte local pointer table at `+0x718`, and a 30-byte
-switch-index table at `+0x72C`. The index table bytes match the candidate
-exactly. The switch-table base relocations at `+0x51` and `+0x58` also retain
-the same owner-relative destinations. There are seven DIR32 fields in total:
-those two table bases and the five local case pointers.
-
-The target case starts are `+0x5C`, `+0x1C8`, `+0x38A`, `+0x54A`, and
-`+0x6F5`; the current candidate starts are `+0x5C`, `+0x1C0`, `+0x37A`,
-`+0x536`, and `+0x6F7`. Thus the first case entry is exact, while later case
-blocks accumulate code-size drift. Per-case instruction comparisons after
-register normalization and the original candidate's `+8` stack-offset
-normalization yield 108/120, 117/130, 119/135, 125/145, and 7/7 matching
-instructions respectively. These are diagnostic alignments, not exactness
-receipts.
-
-The current source's frame is `0x4C`, versus `0x44` in the target. Source
-experiments with scalar reference accumulators and a two-channel sums object
-reduce the frame to `0x44` while retaining the 1,866-byte contribution, but
-they change register allocation and local stack-slot placement enough to make
-the instruction alignment worse. A shared-scratch aggregate makes the
-function larger (2,090 bytes) and is rejected. `/Ob0`, `/Ob2`, `/O1`, and
-`/Oi-` probes do not explain the target frame/codegen; `/Ob2` retains the same
-1,866-byte extent as `/Ob1`.
-
-Keep the current helper/struct source as the best instruction-sequence
-candidate for now. The next attack is C2 stack coloring and register
-allocation: the target keeps row at `[esp+0x14]`, the locked rect at
-`[esp+0x1C]`, and red/green sums at `[esp+0x28]`/`[esp+0x2C]`, while the
-candidate's corresponding locals are shifted/recolored. Do not register this
-as an exact replay unit until the five local case-pointer destinations and
-whole body match; a deliberately failing candidate unit would poison the
-exact-only unit registry.
-
-### Alternative queue template experiment
-
-An explicitly instantiated class template, declared in the caller header
-and defined in a separate LTCG translation unit, also reproduced the
-1587-byte worker in a diagnostic linked comparison. The template experiment
-was not retained: a dummy tag and original template identity are unsupported
-by target evidence, and the committed class-inline implementation already
-replays exactly. The template patch is preserved in private scratch. The
-current class-inline worker and affected accepted queue/animation units
-were rechecked against the restored sources.
-
-## Scene asset clamped insertion (2026-12-02)
-
-The omitted `0x449AB0` owner loads capacity, clamps count to capacity minus
-one when full, inserts a word and returns the incremented count. Positive
-valid capacity is required. Its complete 25-byte extent includes the local
-branch and sole return; seven following INT3 bytes are outside the owner.
-A direct-call and absolute-reference scan found no original callers. The
-standalone source name and diagnostic caller do not assert original member
-identity. The pinned VC9 LTCG cold replay matches all 25 bytes with no
-address fields; four oracle controls pass.
-
-The two runtime critical-section helpers remain one SIB byte short of
-exactness: candidate 0x37 versus target 0x3e at offset 31. Equivalent
-subscript and pointer expressions canonicalize identically; no exact credit
-is claimed.
-
-## ANM transparent pixel owner closed (2026-12-02)
-
-The TH11 exact transparent-pixel study independently suggested chain clearing
-and packed-field helper reads as separate hypotheses. TH125 target analysis
-was repeated with its fourth A8R3G3B2 case intact. Three controlled VC9 LTCG
-links with the existing real texture/chunk/sprite/resource context produced
-1874 bytes (chain clearing alone, 0x4c frame), 1834 bytes (typed packed reads
-alone, 0x44 frame), and 1866 bytes (both, 0x44 frame). The combined source
-recovers all five case starts at +0x5c/+0x1c8/+0x38a/+0x54a/+0x6f5 and all
-573 case instructions, including the default exit and table alignment.
-The only 21 raw differing byte positions are within the seven independently
-checked local address fields; every field retains the target-relative
-destination. The fresh canonical cold link from maintained source confirms
-1866/1866 bytes and seven resolved fields, with seven oracle controls.
-The packed union has a compile-time two-byte size check; no register
-constraints, extra ABI arguments, fabricated calls or machine-byte source
-are used. Signed pitch division, unchanged alpha, ignored COM results and
-unsupported-format cleanup are retained. GPU and whole-game behavior and
-original source attribution are not proven.
-
-## Best-shot record accessor (2026-12-02)
-
-The reviewed 32-byte owner at `0x43D1A0` computes the record address from
-character times 140 plus scene and the 0xf4 record stride. Compiling the real
-scene-preview and upload source alongside the independent-argument probe
-recovers EAX character and a stack scene argument without ABI constraints.
-The selected canonical cold replay resolves the single g_ScoreData field
-and matches all 32 bytes; eight oracle controls pass. The same caller
-context leaves the upload's distinct four-byte frame reservation difference
-unresolved (207-byte owner in both cases).
-
-## Score-data lifetime cleanup (2026-12-02)
-
-The native 118-byte owner at `0x43D2B0` frees both score-file buffers, then
-walks two banks of 140 photograph records. It frees each raw file and pixel
-buffer, clears their pointers, and clears the validation and save flags.
-The ordinary two-dimensional source loop lets VC9 strength-reduce the
-record indexing into an ESI pointer with stride 0xf4, while preserving both
-loop counters. Complete cold replay resolves all four free calls and all
-118 bytes; eight oracle controls pass. The containing-object deletion
-wrapper and original C++ destructor identity are not claimed.
-
-## Score-file record parser (2026-12-02)
-
-The complete 367-byte target owner at `0x43D3E0` has 122 instructions,
-14 local branches, two RET4 paths, and seven direct call fields. The new
-`ScoreRecordLoad.cpp` reconstructs the T125/version-2 header check, in-place
-cipher transform, allocation of four times the decoded length, decompression,
-SC/version-0 and ST/version-1 record checksums and copies, stream-length
-accounting, and shared invalid-header replacement path. It preserves the
-observed absence of additional bounds, allocation, and zero-length checks;
-the whole-game runtime is not yet validated.
-
-The first linked candidate measured 354 bytes. Under the pinned VC9 profile,
-enabling intrinsic clearing produced 363 bytes. The separately checked common
-header-free path and ordinary fixed-size value initialization produced 367
-bytes. Both typed record cursor and explicit checksum forms retain that size;
-switch dispatch reorders the cases and is worse. The initial full-size source had
-30 differing bytes after independently replaying all seven named call fields
-in the full 367-byte primary owner. Remaining differences concentrate on
-decompression-argument scheduling, the next header load, signature compare
-registers, checksum argument scheduling, and the record-copy address register.
-The diagnostic uses freshly rebuilt existing scene-assets support objects with
-distinct linker input filenames; it is not a cold acceptance of the parser.
-Keep the parser outside the exact-only manifest and ledger.
-
-The shared 0x18-byte score-file header now names its observed magic and
-version fields and asserts their offsets. All eleven previously accepted
-units that transitively include this header were selectively cold-replayed
-and remain exact, including the 1587-byte scene-assets worker. The full
-repository replay was not run.
-
-## Guarded score-object deletion (2026-12-02)
-
-The previously omitted 38-byte owner at `0x43D390` invokes the reviewed
-buffer-release operation, calls the native scalar operator delete and
-clears the global pointer even when initially null. A real C++ destructor
-uses the existing release helper; ordinary `delete g_ScoreData` emits
-38 bytes but saves ESI before testing the global. Explicitly guarding that
-delete with `if (g_ScoreData)` makes VC9 save and restore ESI inside the
-nonnull path, exactly recovering the complete owner. Snapshotting the
-pointer into a local before the guard produces 39 bytes; moving the global
-reset into the guard changes branch and store order. These compiled controls
-are retained privately, and the canonical cold comparison resolves the two
-global references and two direct calls, with eight passing oracle controls.
-The compiler-generated deleting-destructor wrapper at `0x43D3C0` is a
-separate diagnostic finding, not an additional authored exact owner. All
-eleven previous exact units that include the revised header replay exact.
-
-## Score checksum interface and compiler scheduling (2026-12-02)
-
-Controlled real VC9 LTCG builds of the score parser show that reversing
-the checksum helper's two ordinary C++ arguments to (data, bytes) recovers
-both target checksum argument-load sequences. The helper itself continues
-to emit the identical 77-byte body and the same EAX size/ECX data convention.
-This is a source signature change, not a register constraint. The alternative
-checksum overload was diagnostic only; the maintained source has one
-implementation with all ten call sites updated.
-
-Changing the decompression helper's argument order, in contrast, leaves
-the parser's argument scheduling unchanged. Capturing its output pointer
-locally, assigning it inside the call, or capturing the file header
-separately also leaves the original residual unchanged. The revised shared
-checksum interface brings the maintained complete parser from 30 to 17
-differing bytes, with all seven call fields independently replayed and
-the 367-byte extent preserved. Remaining residuals: decompression
-argument scheduling at offsets 87--97, header reload at 105/108, record
-signature compare at 131/138, record copy address at 187/191.
-
-All nine exact units affected by the real shared interface change were
-cold-replayed and their linked oracle tests passed. In particular the
-77-byte checksum, 1587-byte scene asset worker, and queue helpers retain
-full exactness. Before/after comparison of the nonexact photo loader and
-save writer in the existing linked contexts preserves their extents
-(705 and 1440) and slightly improves diagnostic instruction correspondence.
-Neither receives additional exact credit. Original source declaration
-order remains a reconstruction hypothesis.
-
-## Score-data construction (2026-12-02)
-
-The native constructor at `0x43D1C0` is a complete 240-byte owner (61
-instructions). TH095's lifecycle supplied a hypothesis, independently
-verified against the TH125 allocation, offsets, calls and literals.
-The ordinary C++ constructor zeroes the 0x15e1c-byte object, copies the
-save-directory prefix, appends the score filename, loads the file, sets
-the ST header/version/size, initializes the eight-space profile name and
-clears the observed low flag bits and two DWORD fields before parsing.
-A real new-expression caller under VC9 /EHsc /Oi yields the original ESI
-receiver and EAX return. Both literal payloads are independently verified;
-all 15 linked fields, including the seven interior literal references
-and bases, are resolved by real source symbols and addends. All eight
-oracle controls and twelve affected existing exact units pass. The
-constructor's callee parser is still a separate 17-byte residual frontier.
-The factory has its own EH funclet/handler/data closure, not credited
-merely by matching its 96-byte main body.
-
-## Score-data new-expression factory (2026-12-02)
-
-The ordinary `new ScoreDataView` assignment emits the complete 96-byte
-owner at `0x43D330`. Separate cold replay identifies all five fields,
-including the compiler-generated static exception handler. The complete
-exception closure also matches: eleven bytes at 0x4958A0 for the scalar
-delete unwind action, 27 bytes at 0x4958AB for the cookie-checking handler,
-and the 44-byte primary-PDB unwind-map/FuncInfo contribution starting at
-0x4AA358. The action, handler and data cross-references are independently
-resolved using the actual generated functions, operator delete, runtime
-cookie check, and C++ frame handler. The one-state unwind map transitions
-to -1 and names the real action. No generated closure bytes receive
-additional owner credit. Both constructor and factory cold-replay exact
-and their sixteen oracle controls pass.
-
-## Score progress and scene unlock queries (2026-12-02)
-
-TH095's scene-selection queries suggested the family, but TH125 independently
-uses fourteen scene groups, 140 entries per character, a 0x48-byte score
-stride, and separate group-count/availability and unlock-requirement tables.
-The captured flag at record offset 0x38 is independently set by the native
-score publication path at 0x42E9AA. The accumulated DWORD at record offset
-0x20 is provisionally named attemptCount; its exact numeric summation and
-physical layout are established, while the complete game meaning is open.
-
-Six real C++ owners cold-match in one producer:
-0x43DFD0 (39), 0x43E000 (118), 0x43E080 (58), 0x43E0C0 (197),
-0x43E190 (185), and 0x43E250 (71). Their 18 address fields bind the
-actual singleton, separate native tables, interior table addends and
-unlock function. The previously omitted 0x43E190 owner has two RET12 exits
-and no overlap with the surrounding owners. VC9 independently unrolls
-the two attempt summations and available-count summation by two; the
-maintained source contains ordinary scalar loops, not hand-unrolled code.
-
-The unlock rule at 0x43DE90 has a complete 316-byte target owner. Group 0
-always opens; group 13 requires both thresholds; groups other than 12 and
-13 require either threshold. Group 12 requires at least one capture in
-each of groups 0--11 and the total-capture threshold. The source expresses
-the twelve prerequisites explicitly as short-circuit conditions, following
-the twelve separate native calls. Initial loop candidate was 171 bytes;
-explicit conditions plus early returns produce 324 bytes with the correct
-private EAX receiver/ESI group ABI. The six neighboring queries stay exact.
-Residuals are final predicate materialization and branch/return merging.
-The unlock rule remains a candidate, with no exact credit. All fourteen
-previous exact units affected by the score-field header refinement
-cold-replay exact; all six new queries pass eight oracle controls each.
-
-## Live VC9 register-request tracing (2026-12-02)
-
-The compiler's real per-function LTCG path is now observable, rather than
-only the front-end/COM metadata path. The TH075 VC7.1 cursor dispatch and
-update routines provided an instruction-pattern hypothesis, independently
-located in TH125's pinned VC9 RTM optimizer. The addresses below are RVAs
-from the observed C2 preferred image base 0x51030000, not VC7.1 addresses.
-The debugger obtains the actual loaded base at runtime.
-
-| C2 RVA | Observed role |
-| --- | --- |
-| 0x2262e0 | Current compiler function record; name pointer at record +4 |
-| 0x1240d0 | Per-function code-generation phase entry |
-| 0x0f7570 | Local register-allocation driver |
-| 0x0f7b30 | Register request: stack arguments operand, node |
-| 0x1c7600 / 0x1c7660 | Register cursor read / dispatch |
-| 0x1c7675 | Cursor update (EAX cursor pointer, EBX selected register ID) |
-| 0x223798 / 0x2215c8 | General-purpose cursor pointer / choice table |
-
-The choice table starts with IDs 1, 2, 3, 7, 8, 4, 6, 0. The observed
-register choices 1/2/3 are EAX/ECX/EDX respectively. At a request the IR
-node opcode is at +4 and source/destination operand pointers at +0x28/+0x2c.
-For the score parser, 13 requests and 10 updates occur. Request 2 allocates
-EDX for the compressed-size load; request 3 allocates EAX for the following
-header reload, leaving the cursor at ECX. Request 4 loads the 0x4353 record
-magic into ECX (native target uses EDX); request 6 allocates EDX for the
-record address calculation (native uses EAX). Request 7 loads 0x5453 into
-ECX as in the target. This identifies the dependent choices instead of
-assuming the final register difference originates in the record-copy
-expression. The original compiler IR and full original link remain unknown.
-
-Reproduce after a selected cold build:
-
-```sh
-scripts/repo-python scripts/trace-vc9-allocator.py --unit construct-score-data --symbol '?LoadScoreRecords@@YGHPAUScoreDataView@@@Z'
-```
-
-The opt-in diagnostic verifies the fresh producer receipt and the specific
-C2 hash, serializes Wine work through the existing TH125 runner, filters by
-exact decorated function name, and writes JSONL under `.analysis/`. It
-relinks the real existing objects without PDB generation, under GDB, and
-requires the selected ordinary PDB-bounded code range and address to agree.
-The 367-byte parser passes raw-byte identity; for a manifest owner whose
-linked data sections move, the diagnostic rebinds only exhaustive decoded
-fields with the exact existing source symbols/addends to ordinary-link
-addresses before comparing every byte. Nonmanifest support owners still
-require raw-byte identity. The debugger link
-is never an exactness producer. No compiler binary, game image, or register
-state is modified. The canonical producer remains untouched.
-
-Independent candidate builds with a local signature snapshot, separate
-index variable, bank pointer, pointer subscript rearrangement, or commuted
-addition all retain the same 17 parser residual bytes. SDK allocation
-annotations, /Oi, /EHsc, and /Ob2 controls likewise leave the residual.
-None is adopted. Prioritize the decompression argument lifetimes and
-request order before attempting to change the later comparison register.
-
-The 197-byte scene-attempt summation is a second verified trace: omitting
-PDB generation moves four real global references by one page, while all
-ordinary instructions and field positions remain identical. The
-diagnostic validates the four fields through their exact MAP symbols and
-manifest addends, then reproduces all 197 ordinary bytes. Six allocation
-requests and three cursor updates are recorded. Wrong-symbol, missing-field,
-changed-instruction and changed-address controls reject the diagnostic.
-No canonical comparator changes or acceptance credit are involved.
+## Score data, lifetime and progress
+
+`ScoreDataView` now models the complete physical 0x15E1C allocation; individual
+member meanings remain partly open. Its 0x18-byte file header contains magic,
+version, compressed and decoded sizes. The 0x474 profile has a typed ST header,
+nine-byte initial-name storage and observed flags/default words. Scene records
+remain 0x48 bytes; offset +0x20 is provisionally attemptCount and +0x38 contains
+the native captured flag. Best-shot records remain 0xF4, with 140 per character.
+
+Constructor `0x43D1C0` is exact: 240 bytes/fifteen fields, including independently
+verified save-path/name literals and interior addends. It clears the allocation,
+loads score data, initializes ST/version/size, an eight-space name and observed
+flag/default words, then calls the separately nonexact parser. New-expression
+factory `0x43D330` is exact across 96 bytes/five fields; its complete 82-byte
+EH closure is checked separately without extra owner credit (11-byte delete
+action, 27-byte handler, 44-byte unwind-map/FuncInfo contribution).
+
+Buffer cleanup `0x43D2B0` is exact across 118 bytes/four fields. It frees both
+score-file buffers, then raw/pixel buffers in two banks of 140 records, clearing
+pointers and save/validation flags. Global deletion `0x43D390` is independently
+exact across 38 bytes/four fields: a guarded C++ delete preserves conditional
+ESI save/restore and clears the global even when null. Generated deleting-
+destructor wrappers receive no separate credit. Record accessor `0x43D1A0` is
+exact across 32 bytes/one global field in the real preview/upload caller graph.
+
+Six progress queries at `0x43DFD0/0x43E000/0x43E080/0x43E0C0/0x43E190/0x43E250`
+are exact: 39/118/58/197/185/71 bytes and eighteen fields together. They use
+fourteen groups, separate availability/unlock tables and 140 entries per
+character. Ordinary scalar source loops are unrolled by VC9, not by hand.
+The 185-byte group-attempt query was omitted from the automatic inventory.
+
+Unlock `0x43DE90` remains a complete 316-byte target / 324-byte candidate.
+Group zero opens; group thirteen requires both thresholds; ordinary groups
+require either threshold; group twelve requires captures in all groups 0..11
+and the total threshold. Twelve explicit short-circuit prerequisites match
+the twelve native calls. Remaining differences are final predicate and return
+merging. Its exact highest-group caller does not accept the unlock owner.
+
+## Score parser and compiler frontier
+
+Parser `0x43D3E0` owns 367 bytes, 122 instructions, fourteen local branches,
+two RET4 exits and seven call fields. It validates T125/version two, transforms
+in place, allocates four times decoded size, decompresses, checks SC/version
+zero and ST/version one records, copies them, accounts for stream length and
+replaces invalid headers. Preserve the native absence of extra bounds,
+allocation and zero-length checks.
+
+The maintained candidate is also 367 bytes but has seventeen residual bytes:
+decoder-argument scheduling +87..97, header reload +105/108, signature compare
++131/138 and record-copy address +187/191. It is outside the exact-only registry.
+`build/match-linked/ScoreRecordLoadCurrent` and the current comparison JSON are
+retained as this active frontier, alongside the accepted constructor context.
+
+The single checksum API is now `(data, bytes)`; all call sites were updated.
+This ordinary signature change recovers both native checksum-load sequences
+while preserving the exact 77-byte helper. It reduces the parser residual from
+thirty to seventeen bytes. Reversing decoder arguments, snapshot/index/bank
+locals, subscript rearrangement, commuted additions and the tested allocation
+annotation/profile controls did not improve the remaining residual. Recover
+real argument lifetimes/request order rather than repeat these matrices.
+
+The opt-in read-only compiler investigation is documented in
+[VC9_TRACE.md](VC9_TRACE.md). It locates actual per-function register requests,
+not just COM metadata. Parser tracing validates 367 ordinary bytes with thirteen
+requests/ten cursor updates. A second trace validates the 197-byte scene-attempt
+query with four real symbol-bound address rebindings. Neither trace is a game
+exactness producer or proof of original compiler IR/TU partition.
+
+## Retained negative findings
+
+Historical experiments remain in Git at `b8085b7`, with private comparison
+reports and scripts in `.analysis/`. Rebuildable variant binaries were cleaned.
+The older 1585-byte worker residual and nonexact transparent-pixel frame are
+superseded; do not reopen them as current frontiers. Artificial 64-bit queue
+returns, dummy template identities, barriers, forced registers and frame padding
+were not adopted. Queue overflow/clamped insertion `0x449AB0` is a separate
+exact 25-byte owner: positive capacity is required and original callers/member
+identity remain unknown. Generic runtime lock helpers still retain a one-byte
+SIB encoding difference; exact callers do not grant them credit.
