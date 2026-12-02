@@ -1,13 +1,14 @@
 # TH125 handoff
 
-Updated after complete rotated quad reconstruction with the native x87 numerical primitive. The earlier cleanup
+Updated after integrated rotated geometry/draw/state/Flush/append native validation. The earlier cleanup
 baseline is Web checkpoint `b8085b7`.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
 ## Authoritative state
 
 - Rotated geometry `0x459A60`: complete 705/705 bytes, one bound field and
-  492 differences; 6912 guarded finite native cases pass. It preserves
+  492 differences; 6912 direct, 13824 integrated and 3456 precision cases
+  pass against original native execution. It preserves
   FSINCOS using four numerical operations on compiler-owned locals.
   Its 45-byte caller at `0x459D30` is diagnostic-zero, without ledger credit.
   Existing accepted inputs and exact totals are unchanged.
@@ -147,7 +148,7 @@ input-hash status is recorded in `handoff-evidence-status.json`.
 | `scene-message-tick` | 280368 + 294912 pulse + 197376 RNG | Current; six ticks, all alpha bytes, three x87 precisions, all seeds and real RNG locking |
 | `scene-message-lifetime` | 2160 | Current; destructor/delete/all-six-tick dispatch, ownership, alias/null/unlisted tasks, manager replacement, recursive locks; fixture release preserves storage |
 | `photo-state-alias` | 3456 | Historical: recorded `BestShotData.hpp` hash changed; original scope was guarded COM/heap readback, not actual GPU output |
-| `animation-quad-rotated` | 6912 | Current; nine defined alignments, parent modes, aliases and finite angle samples at three x87 precisions; unsupported alignment three, GPU and special payloads excluded |
+| `animation-quad-rotated` | 6912 direct + 13824 chain + 3456 precision | Current; nine defined alignments, parent/angle modes, aliases and full COM/buffer traces; all three x87 precisions/four rounding modes; unsupported alignment three, GPU and special payloads excluded |
 | `animation-quad-unsnapped` | 12288 direct + 24576 chain + 6144 precision | Current; complete fractional geometry and mode-zero wrapper through real draw/state/Flush/append; all alignment/parent modes, finite precision/rounding, guarded bytes/COM traces; actual GPU excluded |
 | `animation-quad-full-draw` | 64512 + 1536 rounding | Current; real state/Flush/append, all blend/color/snap/cache modes, texture and callback mutations, complete COM/buffer traces; three x87 precisions/four rounding modes; GPU and special values excluded |
 | `animation-quad-submit` | 31104 + 639 append | Current; full state/Flush COM traces with cache/flag/manager/device mutation and HRESULT failure; 71 append overlap arrangements and counter wrap; actual GPU excluded |

@@ -844,3 +844,20 @@ baseline. A parent-branch split for the rotated owner expands it to 789 bytes
 and is also rejected. Full comparisons and sources remain private, and both
 baseline reports are restored. These are not accepted-profile changes.
 No previously accepted source input changed; no unrelated cold replay ran.
+
+
+The real rotated wrapper now also passes **13824** integrated geometry/draw/
+state/Flush/append cases and **3456** full-chain precision cases. The primary
+suite crosses nine supported alignments, four parent modes, all four colors,
+cache/modulation/texture changes, callback mutations and ignored HRESULTs;
+blend/count values are derived rather than exhaustively crossed. The precision
+suite spans eight angles (signed zeros, small values, float-rounded pi/half-pi
+and a larger finite angle), three x87 precisions and four rounding modes.
+Complete guarded VM/parent/quad, eight committed manager pages, runtime,
+camera, buffers and COM traces agree. Original instructions/constants remain
+read-only, with state/draw tables adapted only in fixture-owned read-only
+data. Alignment three, special-value payloads, arbitrary field overlaps and
+actual GPU output remain excluded. Current source/runner hashes and results
+are in `.analysis/animation-transformed-quad/chain-runtime-proof.json`.
+This extends behavior evidence without changing source or exactness credit;
+no additional compiler replay was needed.
