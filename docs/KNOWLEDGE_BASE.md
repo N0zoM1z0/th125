@@ -512,3 +512,41 @@ complete 1587-byte worker cold replay resolves all 111 address fields and
 has zero differences; eight oracle controls passed. Both push leaves passed
 four controls each. The original source spelling and thread synchronization
 semantics beyond this machine-code match are not established.
+
+## 2026-12-02 Animation transparent-pixel fixer: switch owner and stack coloring
+
+`FixAnimationTextureTransparentPixels` (`0x45E050`, 1,866 bytes) is the next
+large owner. The pinned VC9 `/O2 /Ob1 /GL` linked candidate also owns exactly
+1,866 bytes. The target layout is 1,813 instruction bytes, three bytes of
+alignment, a five-entry 20-byte local pointer table at `+0x718`, and a 30-byte
+switch-index table at `+0x72C`. The index table bytes match the candidate
+exactly. The switch-table base relocations at `+0x51` and `+0x58` also retain
+the same owner-relative destinations. There are seven DIR32 fields in total:
+those two table bases and the five local case pointers.
+
+The target case starts are `+0x5C`, `+0x1C8`, `+0x38A`, `+0x54A`, and
+`+0x6F5`; the current candidate starts are `+0x5C`, `+0x1C0`, `+0x37A`,
+`+0x536`, and `+0x6F7`. Thus the first case entry is exact, while later case
+blocks accumulate code-size drift. Per-case instruction comparisons after
+register normalization and the original candidate's `+8` stack-offset
+normalization yield 108/120, 117/130, 119/135, 125/145, and 7/7 matching
+instructions respectively. These are diagnostic alignments, not exactness
+receipts.
+
+The current source's frame is `0x4C`, versus `0x44` in the target. Source
+experiments with scalar reference accumulators and a two-channel sums object
+reduce the frame to `0x44` while retaining the 1,866-byte contribution, but
+they change register allocation and local stack-slot placement enough to make
+the instruction alignment worse. A shared-scratch aggregate makes the
+function larger (2,090 bytes) and is rejected. `/Ob0`, `/Ob2`, `/O1`, and
+`/Oi-` probes do not explain the target frame/codegen; `/Ob2` retains the same
+1,866-byte extent as `/Ob1`.
+
+Keep the current helper/struct source as the best instruction-sequence
+candidate for now. The next attack is C2 stack coloring and register
+allocation: the target keeps row at `[esp+0x14]`, the locked rect at
+`[esp+0x1C]`, and red/green sums at `[esp+0x28]`/`[esp+0x2C]`, while the
+candidate's corresponding locals are shifted/recolored. Do not register this
+as an exact replay unit until the five local case-pointer destinations and
+whole body match; a deliberately failing candidate unit would poison the
+exact-only unit registry.
