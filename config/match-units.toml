@@ -2357,7 +2357,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/AnimationVmSprite.cpp"
 inputs = []
-support_sources = ["src/DebugTextEntry.cpp", "src/AnimationQuad.cpp", "src/AnimationQuadDraw.cpp", "src/AnimationBatchRendering.cpp", "probes/debug-text-entry-context.cpp"]
+support_sources = ["src/DebugTextEntry.cpp", "src/AnimationQuad.cpp", "src/AnimationQuadDraw.cpp", "src/AnimationQuadSubmission.cpp", "src/AnimationBatchRendering.cpp", "probes/debug-text-entry-context.cpp"]
 output_dir = "build/match-linked/AnimationVmSprite"
 profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
 entry = "DebugTextEntryProbe@8"
@@ -2366,3 +2366,54 @@ symbol = "?SetAnimationVmSprite@@YGXPAUCreatedAnimationVmView@@PBUAnimationSprit
 target_address = 0x402bc0
 size = 93
 linkages = []
+
+[units.apply-animation-quad-state]
+artifact_kind = "linked-pe"
+source = "src/AnimationQuadSubmission.cpp"
+inputs = []
+support_sources = ["src/AnimationQuadDraw.cpp", "src/AnimationQuad.cpp", "src/AnimationBatchRendering.cpp", "src/DebugTextEntry.cpp", "src/AnimationVmSprite.cpp", "probes/debug-text-entry-context.cpp", "probes/animation-quad-draw-context.cpp"]
+output_dir = "build/match-linked/AnimationQuadSubmission"
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
+entry = "AnimationQuadDrawProbe@12"
+functions = ["ApplyAnimationQuadState"]
+symbol = "?ApplyAnimationQuadState@@YGXPAUAnimationManagerView@@PAUCreatedAnimationVmView@@@Z"
+target_address = 0x4586a0
+size = 416
+linkages = [
+  { offset = 28, type = "REL32", symbol = "?Flush@AnimationDrawBatchView@@QAEXXZ", target = 0x458ed0 },
+  { offset = 64, type = "DIR32", local = true, target = 0x458824 },
+  { offset = 69, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 8 },
+  { offset = 96, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 8 },
+  { offset = 120, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 8 },
+  { offset = 140, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 8 },
+  { offset = 168, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 8 },
+  { offset = 192, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 8 },
+  { offset = 218, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 8 },
+  { offset = 238, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 8 },
+  { offset = 258, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 8 },
+  { offset = 299, type = "REL32", symbol = "?Flush@AnimationDrawBatchView@@QAEXXZ", target = 0x458ed0 },
+  { offset = 321, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 8 },
+  { offset = 360, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 8 },
+  { offset = 388, type = "DIR32", local = true, target = 0x4586e4 },
+  { offset = 392, type = "DIR32", local = true, target = 0x4586ff },
+  { offset = 396, type = "DIR32", local = true, target = 0x458717 },
+  { offset = 400, type = "DIR32", local = true, target = 0x458743 },
+  { offset = 404, type = "DIR32", local = true, target = 0x458747 },
+  { offset = 408, type = "DIR32", local = true, target = 0x458777 },
+  { offset = 412, type = "DIR32", local = true, target = 0x45875f },
+]
+
+[units.append-animation-quad]
+artifact_kind = "linked-pe"
+source = "src/AnimationQuadSubmission.cpp"
+inputs = []
+support_sources = ["src/AnimationQuadDraw.cpp", "src/AnimationQuad.cpp", "src/AnimationBatchRendering.cpp", "src/DebugTextEntry.cpp", "src/AnimationVmSprite.cpp", "probes/debug-text-entry-context.cpp", "probes/animation-quad-draw-context.cpp"]
+output_dir = "build/match-linked/AnimationQuadSubmission"
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
+entry = "AnimationQuadDrawProbe@12"
+functions = ["AppendAnimationQuad"]
+symbol = "?AppendAnimationQuad@@YGHPAUAnimationManagerView@@PBUDebugTextQuadView@@@Z"
+target_address = 0x458fb0
+size = 142
+linkages = [
+]

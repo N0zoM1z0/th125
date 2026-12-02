@@ -100,3 +100,5 @@ format-debug-text,0x00401830,123,src/DebugText.cpp,exact
 draw-sound-test,0x0043EAA0,236,src/SoundTest.cpp,exact
 render-debug-text-pass,0x004018B0,340,src/DebugTextRendering.cpp,exact
 set-animation-vm-sprite,0x00402BC0,93,src/AnimationVmSprite.cpp,exact
+apply-animation-quad-state,0x004586A0,416,src/AnimationQuadSubmission.cpp,exact
+append-animation-quad,0x00458FB0,142,src/AnimationQuadSubmission.cpp,exact

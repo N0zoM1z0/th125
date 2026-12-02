@@ -1,5 +1,6 @@
 #include "AnimationQuadDraw.hpp"
 #include "AnimationBatchRendering.hpp"
+#include "AnimationQuadSubmission.hpp"
 #include "RuntimeCamera.hpp"
 #include "MainRuntime.hpp"
 #include <float.h>
@@ -29,10 +30,6 @@ struct AnimationQuadDrawManagerView
     unsigned char blue, green, red, alpha;
     int modulateColor;
 };
-
-// Ordinary interfaces for the actual state and batch-append dependencies.
-void __stdcall ApplyAnimationQuadState(AnimationManagerView *manager, CreatedAnimationVmView *vm);
-void __stdcall AppendAnimationQuad(AnimationManagerView *manager, const DebugTextQuadView *quad);
 
 // Finite-value implementation of the observed current-mode FRNDINT operation.
 // Its C++ lowering is provisional; no x87 register contract is imposed.

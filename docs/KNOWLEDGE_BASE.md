@@ -621,10 +621,12 @@ The ordinary /GL source naturally recovers VM in ESI, bottom vertices in
 EBX/EDI and two stack arguments. It does not force registers. Complete
 comparison is **1181/1199**, with all three fields bound (two `_floor` calls
 to `0x48CEC0` and the double half constant at `0x4A27C0`), no omitted fields,
-and **576 differing byte positions** in the real draw context. Linking the
-actual draw body naturally recovers the native 64-byte stack-alignment
-prologue; the earlier unresolved-draw context had 1089 differences and an
-ordinary frame. No alignment declaration or padding was added. Float/local
+and **1089 differing byte positions** in the full submission context. An
+earlier real-draw context with unresolved state/append bodies naturally
+recovered the native 64-byte alignment prologue and had 576 differences.
+Adding those actual bodies changes the private clobber information and
+returns to an ordinary frame. No alignment declaration or padding was added;
+these context-specific results do not establish the original TU partition. Float/local
 scheduling and the repeated parent-vector loads still differ. An initially
 outlined parent-vector helper was replaced by explicit inline vector arithmetic
 to retain the four actual operations within this owner.
@@ -654,7 +656,7 @@ current-rounding-mode pixel snapping, four VM corner caches, UV repetition,
 viewport rejection, texture/vertex-mode flush order, uniform/gradient color
 selection, channel saturation and the real state/append call sites.
 
-The generic-manager /GL diagnostic candidate is **1688 bytes**. All 107
+The generic-manager /GL diagnostic candidate is **1692 bytes**. All 107
 address fields are decoded: **98 external** bind through actual MAP symbols
 and addends, **five local** fields retain their genuine owner offsets, and
 **four source-only rounding calls** have no corresponding native function
@@ -663,8 +665,8 @@ and no exactness credit is claimed. The native uses four FRNDINT instructions.
 The current ordinary C++ helper implements finite current-mode rounding with
 floor/ceil and tie-to-even handling; it does not impose an x87 register ABI.
 An `/fp:fast` floor/ceil control still emits calls, so that flag alone is not
-a solution. State application `0x4586A0` and batch append `0x458FB0` remain
-ordinary unresolved dependencies. The full renderer remains nonexact.
+a solution. State application and batch append are now exact in their
+primary context below. The full renderer remains nonexact.
 
 The private `.analysis/animation-quad-draw/` fixture passes **1536 finite
 pre-submission cases** through all four viewport rejection planes, three
@@ -680,3 +682,43 @@ setter was cold-replayed; it remains 93/93 exact with four Oracle controls.
 A shared MainRuntime camera-storage control emits the same nonexact 806-byte
 initializer as the separate-root view. Neither that control nor vector-value
 construction resolves the camera scheduling frontier; neither is adopted.
+
+
+### Exact quad submission dependencies
+
+`AnimationQuadSubmission.cpp` recovers two complete owners in one cold primary
+context: **ApplyAnimationQuadState, 416 bytes / 21 fields**, and
+**AppendAnimationQuad, 142 bytes / zero fields**. The former includes 387
+instruction bytes, one NOP and all seven switch-table entries; 128
+instructions and eleven direct local jumps are reviewed. Thirteen external
+fields and eight owner-relative fields bind without masking. The next five
+bytes at `0x458840` are a separate direct-jump forwarder, followed by eleven
+INT3 bytes; they are not folded into this owner or credited as a new match.
+The append owner has 43 instructions, a final RET and two following INT3
+bytes; the independent next entry is `0x459040`. Neither owner has EH.
+
+Natural source case order `0,1,2,3,4,6,5`, visible in the native block order,
+recovers the original blend-state tail merging. Ascending order emitted
+392 bytes and is retained only as a private negative control. Both state
+caches re-read VM flags after Flush, every COM call fetches the current
+global device, and the call counter increments even for blend value seven.
+Appending emits two triangles in vertex order `0,1,2 / 1,2,3`; the manager's
+`batchBase` field is its advancing write cursor, reloaded for each copy.
+The source deliberately retains these copies instead of snapshotting the
+quad or cursor, which would change overlap behavior.
+
+Selective cold replay accepts both owners and preserves the affected sprite
+setter. Nine state and four append Oracle controls pass, including a moved
+local table destination rejection. No unrelated unit was cold-replayed.
+A private native fixture passes **31104** full state/Flush cases and **639**
+append cases. It compares all six committed manager pages, guarded VM and
+buffers, runtime data and complete COM traces. State tests cover every blend,
+cache and filter value, empty/nonempty batches, VM/manager/device changes in
+callbacks, ignored HRESULT failures and counter wrap. Append tests cover
+three byte patterns, three counts and 71 DWORD-aligned overlapping source/
+destination arrangements. Original SEC_IMAGE instructions remain untouched;
+only seven data table entries are adapted into fixture-owned read-only
+storage so they reference the mapped original blocks. Actual GPU output and
+arbitrary overlap with manager pointer fields remain untested. Sources,
+runner, hashes and complete comparisons are private in
+`.analysis/animation-quad-submit/`.
