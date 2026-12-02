@@ -1,11 +1,17 @@
 # TH125 handoff
 
-Updated after integrated finite quad draw/state/Flush/append native validation. The earlier cleanup
+Updated after complete unsnapped quad reconstruction and exact real draw wrapper. The earlier cleanup
 baseline is Web checkpoint `b8085b7`.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
 ## Authoritative state
 
+- New path: unsnapped geometry `0x459560`, complete 1081/1098 bytes, one
+  bound field and 533 differences; native 12288 direct cases plus 24576
+  integrated chain and 6144 precision cases pass.
+- Its real mode-zero draw wrapper `0x4599A0` is cold exact 54/54 bytes with
+  six fields and eight Oracle controls. Only the new selector was replayed;
+  older accepted inputs did not change.
 - Latest source work: complete text-entry renderer, 3124 target / 3048
   candidate bytes including all four tables; 66 external and 39 local
   fields accounted, not exact. Its real 93-byte sprite/UV setter cold-matches
@@ -34,7 +40,7 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   remains 807/806 with all 69 fields bound and 5328 native cases passing.
 - Japanese v1.00a target: 743424 bytes, SHA-256
   `4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c`.
-- **103 exact owners, 25957 complete compared bytes, 892 resolved fields**.
+- **104 exact owners, 26011 complete compared bytes, 898 resolved fields**.
   Inventory has 2049 rows, including provisional and library entries.
   Authored-code denominator, 100% exactness and whole-product closure are open.
 - `config/matches.csv` is the ledger; `config/match-units.toml` contains the
@@ -136,6 +142,7 @@ input-hash status is recorded in `handoff-evidence-status.json`.
 | `scene-message-tick` | 280368 + 294912 pulse + 197376 RNG | Current; six ticks, all alpha bytes, three x87 precisions, all seeds and real RNG locking |
 | `scene-message-lifetime` | 2160 | Current; destructor/delete/all-six-tick dispatch, ownership, alias/null/unlisted tasks, manager replacement, recursive locks; fixture release preserves storage |
 | `photo-state-alias` | 3456 | Historical: recorded `BestShotData.hpp` hash changed; original scope was guarded COM/heap readback, not actual GPU output |
+| `animation-quad-unsnapped` | 12288 direct + 24576 chain + 6144 precision | Current; complete fractional geometry and mode-zero wrapper through real draw/state/Flush/append; all alignment/parent modes, finite precision/rounding, guarded bytes/COM traces; actual GPU excluded |
 | `animation-quad-full-draw` | 64512 + 1536 rounding | Current; real state/Flush/append, all blend/color/snap/cache modes, texture and callback mutations, complete COM/buffer traces; three x87 precisions/four rounding modes; GPU and special values excluded |
 | `animation-quad-submit` | 31104 + 639 append | Current; full state/Flush COM traces with cache/flag/manager/device mutation and HRESULT failure; 71 append overlap arrangements and counter wrap; actual GPU excluded |
 | `animation-quad-draw` | 1536 + 65536 channel pairs | Current; pre-submission cull paths at three x87 precisions/four rounding modes; independent exhaustive channel helper; full draw/GPU excluded |
@@ -210,7 +217,9 @@ order. The new text-queue pass is exact; remaining camera frontier
 `0x458850` is also authored but nonexact. Its state/append dependencies
 `0x4586A0/0x458FB0` are now exact. The finite full draw path is now
 validated; current-mode rounding lowering and the remaining geometry/local
-scheduling differences are the exactness frontier. See the knowledge base.
+scheduling differences are the exactness frontier. The complete unsnapped
+geometry at `0x459560` supplies a second 1081/1098-byte comparison with the
+same parent/vector scheduling issue. See the knowledge base.
 Other remaining relationships include original gradient callers,
 message lifecycle, player/scene actions
 and interpreter `0x454430`. Main/window/audio startup, large provisional

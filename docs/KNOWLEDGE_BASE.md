@@ -762,3 +762,42 @@ A separate constructor/operator-based quad vector emits 1479 bytes with
 restored; constructor source and its complete comparison are retained under
 `.analysis/animation-quad/constructor-vector*`. No tracked source or accepted
 recipe changed, so no cold replay was needed for these findings.
+
+
+### Unsnapped quad calculation and real draw path
+
+`CalculateUnsnappedAnimationQuad` at `0x459560` is a complete **1081-byte**
+owner, with 269 instructions, fifteen direct local jumps, one RET4 and seven
+following INT3 bytes; no tables or EH. Its sole external field is the double
+half constant at `0x4A27C0`. It shares the snapped path's local/parent scaling,
+alignment, four parent-position reads and final Z overwrite, but preserves
+fractional centered coordinates instead of calling floor. The ordinary
+source in `AnimationQuadUnsnapped.cpp` naturally receives VM on the stack
+and four output pointers in EBX/EDI/ESI/EDX. Complete comparison is
+**1081/1098**, all fields bound, **533 differing byte positions**; the full
+owner is retained and remains nonexact. The differences include parent
+pointer retention and final vector-address formation, not missing code.
+
+The actual `DrawUnsnappedAnimationVm` caller at `0x4599A0` computes the global
+quad and submits it through `DrawDebugTextVm` with mode zero. Its complete
+**54-byte** primary owner, all twenty instructions, six fields, RET8 and ten
+following INT3 bytes are reviewed. Cold replay and eight positive/negative
+Oracle controls pass. This is a byproduct of reconstructing the full geometry
+path, not evidence that the 1081-byte callee or whole draw chain is exact.
+Only this new selector was replayed; older accepted source inputs did not
+change.
+
+Private native fixtures pass **12288** direct geometry cases with guarded
+VM/parent/vertices and aliases, **24576** integrated geometry/draw/state/
+Flush/append cases, and **6144** full-chain precision cases. The chain covers
+all sixteen alignment combinations and four parent modes (none, active,
+disabled and self), colors/modulation, cache/texture changes, callbacks and
+ignored HRESULT failures. The precision suite spans all three x87 precisions
+and four rounding modes; the broader chain suite derives some blend/count
+values rather than claiming their full Cartesian product. Original code and
+three numeric constants are unchanged/read-only; two data tables are adapted
+in fixture-owned read-only storage. Complete VM/parent/global quad, eight
+manager pages, runtime/camera and buffer bytes plus COM traces agree. Actual
+GPU, NaN/infinity payloads and arbitrary manager-field overlap remain open.
+Evidence and runners are private under `.analysis/animation-rotated-quad/`
+(the directory's initial hypothesis name predates the unsnapped identification).

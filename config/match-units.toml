@@ -2417,3 +2417,24 @@ target_address = 0x458fb0
 size = 142
 linkages = [
 ]
+
+[units.draw-unsnapped-animation-vm]
+artifact_kind = "linked-pe"
+source = "src/AnimationQuadUnsnapped.cpp"
+inputs = []
+support_sources = ["src/AnimationQuadSubmission.cpp", "src/AnimationQuadDraw.cpp", "src/AnimationQuad.cpp", "src/AnimationBatchRendering.cpp", "src/DebugTextEntry.cpp", "src/AnimationVmSprite.cpp", "probes/debug-text-entry-context.cpp", "probes/animation-quad-draw-context.cpp", "probes/animation-quad-unsnapped-context.cpp"]
+output_dir = "build/match-linked/AnimationQuadUnsnapped"
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
+entry = "UnsnappedAnimationProbe@8"
+functions = ["DrawUnsnappedAnimationVm"]
+symbol = "?DrawUnsnappedAnimationVm@@YGXPAUAnimationManagerView@@PAUCreatedAnimationVmView@@@Z"
+target_address = 0x4599a0
+size = 54
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "?g_DebugTextQuad@@3UDebugTextQuadView@@A", target = 0x4d8cd0, addend = 84 },
+  { offset = 15, type = "DIR32", symbol = "?g_DebugTextQuad@@3UDebugTextQuadView@@A", target = 0x4d8cd0, addend = 56 },
+  { offset = 20, type = "DIR32", symbol = "?g_DebugTextQuad@@3UDebugTextQuadView@@A", target = 0x4d8cd0, addend = 28 },
+  { offset = 25, type = "DIR32", symbol = "?g_DebugTextQuad@@3UDebugTextQuadView@@A", target = 0x4d8cd0 },
+  { offset = 30, type = "REL32", symbol = "?CalculateUnsnappedAnimationQuad@@YGXPAUCreatedAnimationVmView@@PAUDebugTextVertexView@@111@Z", target = 0x459560 },
+  { offset = 43, type = "REL32", symbol = "?DrawDebugTextVm@@YGHPAUAnimationManagerView@@PAUCreatedAnimationVmView@@E@Z", target = 0x458850 },
+]

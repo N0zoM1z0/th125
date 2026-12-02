@@ -200,3 +200,5 @@ address,span_end,state,evidence
 0x004586A0,0x0045883F,reviewed,Complete state owner: 387 code bytes and NOP plus seven-entry table; 128 instructions and eleven direct jumps plus all seven destinations reviewed; sole RET; separate five-byte forwarder starts at 0x458840; no EH
 0x00458840,0x00458844,reviewed,Separate five-byte direct jump to state owner 0x4586a0 with eleven following INT3; not part of state owner
 0x00458FB0,0x0045903D,reviewed,Complete 142-byte triangle append; all 43 instructions and sole RET plus two following INT3 reviewed; no EH or tables; next independent entry at 0x459040
+0x00459560,0x00459998,reviewed,Complete 1081-byte unsnapped quad calculation; all 269 instructions and fifteen local jumps plus sole RET4 and seven following INT3 reviewed; one half constant; no EH or tables
+0x004599A0,0x004599D5,reviewed,Complete 54-byte unsnapped draw wrapper; all twenty instructions and both calls plus sole RET8 and ten following INT3 reviewed; no EH or tables

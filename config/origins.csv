@@ -803,8 +803,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00458FB0,authored,animation-render,include,target-and-compiler-observed,append-animation-quad
 0x00459080,authored,animation,include,target-observed,complete-animation-quad
 0x00459520,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00459560,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x004599A0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00459560,authored,animation-render,include,target-observed,calculate-unsnapped-animation-quad
+0x004599A0,authored,animation-render,include,target-and-compiler-observed,draw-unsnapped-animation-vm
 0x00459A60,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00459D30,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00459D60,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
