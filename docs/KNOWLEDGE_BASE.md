@@ -1606,3 +1606,55 @@ linked receipts, 48 current /25 historical runtime records. Bounded callbacks,
 finite radius, raw nonfinite position bits, arbitrary FP/program/dirty-stack
 errno/Windows/GPU/product limits remain explicit. Future shared selected camera
 inputs require both accepted context selectors; whole-link/TU closure is open.
+
+## Mode-six projected quad fog
+
+`AnimationVmMode6.cpp` reconstructs complete `0x45A1A0`. The automatic 1650-byte
+code extent omitted two alignment bytes and its four-entry switch table at
+`0x45A814`; the reviewed owner is **1668 bytes**, ending `0x45A823`. All 427
+instruction starts and table cells were queried. The sole observed external
+entry comes from the main VM dispatcher, with no observed interior entry,
+shared tail or EH. Twelve following INT3 remain outside the owner.
+
+The native `0x459D90` geometry call precedes distance/color work. A projection
+reject returns -1 immediately; fog rejection occurs after quad positions have
+already changed. The leaf itself imposes no active/visible/retired/alpha guard.
+Distance includes narrowed position+origin, then +offset444, then current-camera
+position subtraction; squared distance narrows before the native float sqrt.
+The fog threshold and RGB floats belong to fixed 3D camera `0x4D0ED4`, while
+its denominator is **currentCamera[0xFC] - currentCamera[0x100]**. Preserve this
+mixed lookup. Strictly beyond the fixed threshold, the narrowed factor is
+**(fixedBegin - distance) / denominator**; factor >=1 rejects. Native `DE E9`
+FSUBP fixes this numerator's sign. RGB floats truncate before interpolation;
+results wrap to bytes, while alpha scales by 1-factor. No additional clamp.
+
+Color selections zero/one use primary/secondary uniformly. Two/three use both;
+mode two maps vertices 0/2 to primary and 1/3 to secondary, while mode three
+maps 0/1 to primary and 2/3 to secondary. Optional manager modulation applies
+native per-channel multiplication/saturation first. Successful paths submit mode two.
+Cold full-owner comparison is **1668/1728 bytes**, 1637 differences, **48/48**
+candidate relocation fields resolved; native has 62 fields, including all five
+local fields. Quad byte-store and submit-site multiplicities differ explicitly.
+This remains nonexact and changes no accepted selector. Private comparison and
+boundary evidence is `.analysis/animation-vm-mode6/`.
+
+Current `.analysis/animation-vm-mode6-runtime/runtime-proof.json` passes **70656**
+full-buffer pairs in 24 fresh math/precision/rounding processes: **30720** direct
+mode-six and retained **39936** mode-eight/dispatcher/photo cases. Real native
+projection/sqrt/modulation/submit run read-only. Full quad/camera/owners, both
+managers, buffers, native globals/CRT and every D3D payload compare without
+masks. Direct cases cover fog boundaries, mixed cameras, negative factors,
+RGB wrapping, modulation, all color selections, inclusive projected depth and
+active/visible/retired flags. Assertions check fog-cull geometry writes and an unchanged quad after
+projection rejection. Controls fail at **1857** (reversed factor,
+alpha F0/F1), **2561** (current threshold, blue 20/F0) and **1667** (mode-two
+middle vertices, vertex-one blue 00/20). All new recorded hashes are current;
+audit reports 70 linked families, 77 current /25 historical runtime records.
+
+Projection stays native and dedicated mode-six anchors are zero/one/two. Native
+`0x459D90` anchor-three paths leave some stack slots without observed prior
+initialization; full disassembly/notes are in `.analysis/animation-vm-projection/`.
+Do not invent a deterministic fallback or claim authored projection coverage.
+Nonfinite/full FP exceptions, arbitrary programs/callbacks, GPU/Windows and
+whole-product/link closure remain open. No accepted unit input changed, so no
+unrelated cold replay was needed; exact ledger remains 120 owners /28006 bytes /951 fields.

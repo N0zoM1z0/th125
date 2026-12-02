@@ -22,7 +22,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **28006 / 951** |
 | Origin and boundary reviewed | **272 / 2056 provisional candidates (13.23%)** |
 | Retained manifest-linked producer families | **70**, all receipts current |
-| Runtime proof records | **73 recorded-hash current / 25 historical** |
+| Runtime proof records | **77 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -77,8 +77,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Ninety-eight retained proof records
-have **73 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. One hundred two retained proof records
+have **77 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -835,7 +835,28 @@ Cold primary is **1668 target /1728 source**, **48/48 candidate fields bound**,
 Different quad byte-store multiplicities and submit sites remain explicit.
 This is nonexact; it adds no matches. Evidence is `.analysis/animation-vm-mode6/`.
 New independent source/headers affect no accepted selector; no unrelated replay.
-Runtime equivalence remains to be tested in its own sibling fixture.
+Current proof `.analysis/animation-vm-mode6-runtime/runtime-proof.json` passes
+**70656 full-buffer pairs**: **30720 direct mode-six** and the retained **39936
+mode-eight/dispatcher/photo** cases. Twenty-four fresh math/precision/rounding
+processes compare full owners, both managers, quad/buffers/camera, native
+globals/CRT state and every D3D payload without masks. Native projection/sqrt/
+modulation/submit run with original code read-only. Cases exercise all four
+color selections, modulation, threshold/partial/full fog, mixed fixed/current
+camera fields, negative factors and out-of-range RGB wrapping. Inclusive
+projection depth limits and direct active/visible/retired states are asserted;
+fog rejection preserves geometry writes, while projection rejection leaves the
+quad unchanged. Three authored controls fail at **1857** (fog sign, quad alpha),
+**2561** (current-camera threshold, quad blue) and **1667** (gradient layout,
+vertex-one blue). All four new proof hash sets are current; earlier proofs
+remain unchanged. No GPU/Windows, arbitrary programs/callbacks, nonfinite/full
+FP exceptions, whole-link or product closure is claimed.
+
+Projection helper `0x459D90` remains native. Dedicated mode-six cases use anchor
+values zero/one/two; encoded three falls through to partially uninitialized
+stack slots in this helper. Review `.analysis/animation-vm-projection/NOTES.txt`
+and its complete disassembly before replacing it; no invented default or
+separate exact/source credit. This limit does not affect the mode-eight owner,
+whose anchor-three behavior is independently covered.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.
