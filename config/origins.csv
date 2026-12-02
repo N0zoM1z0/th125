@@ -509,7 +509,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00437260,authored,player-camera,include,target-and-source-observed,player-camera-update-source-and-native-review
 0x004380B0,authored,player-camera,include,target-and-source-observed,player-camera-animations-source-review
 0x00438330,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x004383D0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x004383D0,authored,player-camera,include,target-and-source-observed,player-camera-start-source-review
 0x00438550,authored,player-camera,include,target-and-source-observed,player-camera-move-source-review
 0x00438C00,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00438FF0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c

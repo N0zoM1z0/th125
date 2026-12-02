@@ -874,3 +874,29 @@ empty-projectile release with busy HUD, actual GPU output and player-pointer
 swaps remain scope limits. No exact selector uses the new file. The read-only
 audit finds 67 current linked receipts and 37 current-hash /18 historical
 runtime records.
+
+
+### Camera shot start: complete owner, nonexact
+
+`PlayerCameraShotStart.cpp` reconstructs `0x4383D0` through `0x43854B`:
+state-zero guard, state-one transition, lazy timer initialization/reset, flag
+0x40 clear, five document animations (scripts 0x19..0x1D), conditional retirement
+and unconditional clearing of ready IDs nine/ten, sound 0x3D under the scene
+0x200 gate, then the separate HUD notification. The manager pointer is captured
+once for both ready-ID probes; retirement itself uses the global manager.
+The HUD dependency captures the HUD once, invokes embedded VM callbacks at
++0x68/+0x524 with interrupt two, and stores both pending interrupts after their
+respective callbacks. It is retained as an original dependency, not counted as
+new source. The complete owner includes its final JMP to this dependency.
+
+Boundary review covers all 111 instructions, five internal branches, inactive
+RET, external HUD tail and four following INT3 bytes, without tables or EH.
+Ghidra xrefs at every instruction start show the entry call at 0x437E37 and no
+external interior references. Cold `/Ob1` comparison is **380 target /344 source
+bytes, 20 bound fields, zero unbound, 355 differences**, with equal external
+reference multiplicities after all fields are bound. This is nonexact. Evidence
+is `.analysis/player-camera-start/`; its producer includes authored camera,
+animation/charge/lookup/creation/retirement and the real camera caller. The
+selective exact-unit dependency scan is empty; no unrelated replay is needed.
+A focused native/source runtime fixture is being completed for this owner and
+its affected state-zero/three callers. Previous camera proofs remain current.

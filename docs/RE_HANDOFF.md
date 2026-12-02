@@ -2,7 +2,7 @@
 
 Latest source frontier: camera update, animation update and charging in
 `PlayerCameraUpdate.cpp`, `PlayerCameraAnimations.cpp`, `PlayerCameraCharge.cpp`
-and `PlayerCameraMove.cpp`.
+`PlayerCameraMove.cpp` and `PlayerCameraShotStart.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
@@ -13,7 +13,7 @@ owners. Register/pixel/local-order grinding is parked.
 | --- | ---: |
 | Complete exact owners | **116** |
 | Compared owner bytes / bound fields | **27521 / 932** |
-| Origin and boundary reviewed | **252 / 2056 provisional candidates (12.26%)** |
+| Origin and boundary reviewed | **253 / 2056 provisional candidates (12.31%)** |
 | Retained manifest-linked producer families | **67**, all receipts current |
 | Runtime proof records | **37 recorded-hash current / 18 historical** |
 
@@ -189,10 +189,18 @@ The unchanged 18000-case proof is retained, not replayed. Finite-value,
 null-script, empty-projectile/busy-HUD, GPU and player-pointer-swap limits
 remain. Exact selectors are unaffected.
 
-Next source dependency: shot start `0x4383D0` (380-byte provisional extent),
-reusing authored creation/registration. Review its final HUD tail jump and all
-branches before reconstructing it. Release `0x438C00` and exhaustion
-`0x438FF0` remain later dependencies; keep the camera family together.
+Camera shot start `0x4383D0` now has complete source in
+`PlayerCameraShotStart.cpp`. Its 380-byte boundary includes the successful
+final HUD-notification jump to `0x432A50` and inactive RET. All 111 instruction
+starts/five internal branches and four following INT3 bytes are reviewed;
+Ghidra observes one external entry call and no external interior references.
+Cold `/Ob1` primary: 380 target /344 source bytes, all 20 address fields bound
+with matching external multiplicities, 355 differences. No tables/EH and no
+exact credit. The independent producer includes authored camera, animation,
+charge, VM lookup, generic creation and retirement. No exact selector depends
+on the new file. Evidence: `.analysis/player-camera-start/`; its focused
+runtime proof is in progress. Release `0x438C00` and exhaustion `0x438FF0`
+remain the next substantive dependencies; keep the camera family together.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.
