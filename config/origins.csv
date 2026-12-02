@@ -805,8 +805,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00459520,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00459560,authored,animation-render,include,target-observed,calculate-unsnapped-animation-quad
 0x004599A0,authored,animation-render,include,target-and-compiler-observed,draw-unsnapped-animation-vm
-0x00459A60,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00459D30,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00459A60,authored,animation-render,include,target-observed,calculate-rotated-animation-quad
+0x00459D30,authored,animation-render,include,target-observed,draw-rotated-animation-vm
 0x00459D60,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00459D90,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0045A170,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c

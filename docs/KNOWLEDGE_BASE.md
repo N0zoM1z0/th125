@@ -801,3 +801,46 @@ manager pages, runtime/camera and buffer bytes plus COM traces agree. Actual
 GPU, NaN/infinity payloads and arbitrary manager-field overlap remain open.
 Evidence and runners are private under `.analysis/animation-rotated-quad/`
 (the directory's initial hypothesis name predates the unsnapped identification).
+
+
+### Rotated quad calculation and hardware trigonometry
+
+`CalculateRotatedAnimationQuad` at `0x459A60` owns **705 bytes**, with 219
+instructions, fifteen local branches, a RET4 and fifteen following INT3
+bytes; no tables or EH. VM angle at `+0x2C` optionally adds the parent's angle.
+Local/parent scale and XY translation feed per-axis corner offsets, then a
+2D rotation; Z is the local position/origin/offset sum and excludes parent Z.
+Unlike the two axis-aligned owners, alignment value three leaves uninitialized
+local offsets; the source preserves this unsupported case without new guards.
+
+The native computes both trigonometric components with FSINCOS. Ordinary
+sin/cos under `/fp:fast` instead emits FCOS/FSIN and changes surrounding
+arithmetic, including a negative-half constant absent from target read-only
+data. Scoping fast mode to a forced-inline C++ helper still produces CRT
+calls after inlining into a precise caller. The maintained source uses one
+four-operation x87 numerical primitive (`fld` angle, FSINCOS, store cosine,
+store sine), with compiler-owned local storage and no GPR argument contract.
+The rest is ordinary C++ under the unchanged profile. This preserves the
+actual control-word-dependent operation instead of accepting a different
+math backend or hand-writing the owner.
+
+Complete linked comparison is **705/705**, one double-half field bound,
+**492 differing byte positions**. Parent retention and FPU scheduling still
+differ. Its real 45-byte mode-zero caller at `0x459D30` is diagnostic-zero
+with all six fields bound; it is not entered in the exact ledger. An
+independent identical native wrapper starts at `0x459D60`; no duplicate
+function or match count is manufactured from it. Native differential checks
+pass **6912** finite cases across nine defined alignment combinations, four
+parent modes, eight samples, eight output-alias arrangements and three x87
+precisions. Every VM/parent/vertex/guard byte agrees; source and mapped
+original code use the same hardware numerical operation. Actual GPU,
+alignment three, special-value payloads and arbitrary field overlap remain
+outside this fixture. Sources, runners and comparisons are private under
+`.analysis/animation-transformed-quad/`.
+
+Two bounded parent-expression controls for the unsnapped owner retain 1098
+bytes and leave 530/531 differences, so neither replaces the 533-difference
+baseline. A parent-branch split for the rotated owner expands it to 789 bytes
+and is also rejected. Full comparisons and sources remain private, and both
+baseline reports are restored. These are not accepted-profile changes.
+No previously accepted source input changed; no unrelated cold replay ran.
