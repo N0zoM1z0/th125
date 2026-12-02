@@ -11,25 +11,3 @@ int SceneAssetQueueView::Pop()
     }
     return 0;
 }
-
-int SceneAssetQueueView::PushPointer(unsigned char *value)
-{
-    if (count < capacity)
-    {
-        values[count].pointer = value;
-        ++count;
-        return count;
-    }
-    return -1;
-}
-
-int SceneAssetQueueView::PushWord(unsigned int value)
-{
-    if (count < capacity)
-    {
-        values[count].word = value;
-        ++count;
-        return count;
-    }
-    return -1;
-}

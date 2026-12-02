@@ -33,6 +33,6 @@ inline int &SceneAssetWorkerActive()
 
 inline void FinishSceneAssetWorker()
 {
-    *reinterpret_cast<volatile int *>(&g_MainRuntime.sceneAssetExitRequested) = 1;
-    *reinterpret_cast<volatile int *>(&g_MainRuntime.sceneAssetWorkerActive) = 0;
+    g_MainRuntime.sceneAssetWorkerActive = 0;
+    g_MainRuntime.sceneAssetExitRequested = 1;
 }

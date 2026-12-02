@@ -15,8 +15,27 @@ struct SceneAssetQueueView
     int count, capacity;
 
     int Front() const { return count > 0 ? static_cast<int>(values[0].word) : 0; }
-    int PushPointer(unsigned char *value);
-    int PushWord(unsigned int value);
+    inline __declspec(noinline) int PushPointer(unsigned char *value)
+    {
+        if (count < capacity)
+        {
+            values[count].pointer = value;
+            ++count;
+            return count;
+        }
+        return -1;
+    }
+
+    inline __declspec(noinline) int PushWord(unsigned int value)
+    {
+        if (count < capacity)
+        {
+            values[count].word = value;
+            ++count;
+            return count;
+        }
+        return -1;
+    }
     int Pop();
 };
 
