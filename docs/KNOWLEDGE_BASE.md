@@ -115,7 +115,30 @@ normal-reset support and forced-inline delete trials did not close it.
 
 Photo resource initialization is `0x430400`; photo pointer `0x4B68C4`.
 Allocation requests 0xA3F4 bytes. The complete 8051-byte photo-update owner at
-`0x430AD0` and 6340-byte bonus-presentation owner at `0x433C20` are now reviewed.
+`0x430AD0` and 6340-byte bonus-presentation owner at `0x433C20` are reviewed.
+The photo update now has complete source in `PlayerPhotoUpdate.cpp`; cold whole
+comparison is 8051/6577 bytes, 112 bound fields, 7684 differences (nonexact).
+Fresh xrefs confirm 2169 instructions, 241 branches, one external entry call
+and no observed interior entry/table/tail/EH.
+
+Time one clips the outer quad against the playfield and queues one of four
+40-byte texture-copy requests at the animation manager root; time two creates
+the photo VM, clears captured objects, records best-shot metadata and edits the
+locked surface. Times ten/thirty-five update the indicators and release scene
+flags. Preserve count-zero extrema (999/-999), per-extremum integer truncation,
+37-DWORD forward header copying, reloads after dependencies and the late slot-ten
+readback branch. COM order is GetSurfaceLevel, LockRect, GetDesc, UnlockRect,
+Release. Both straight and rotated border paths belong to this owner.
+
+The retained **6144-pair** proof covers idle/failed-photo/tail states only, across
+three x87 precisions/four rounding modes, with the real null-program interpreter
+and source lookup. Full relevant buffers compare, including all 30 bonus VMs,
+text IDs/fallback, alpha timers and menu child visibility. Right-side avoidance
+includes anchor X==320 and player X==signed zero; the centerline mutant fails
+case 26. Capture/resource dependencies are explicit failing fixture scope guards,
+not runtime coverage. Capture/pixel/save/COM/live-program and complete FP/GPU/
+product fidelity remain open. Evidence: `.analysis/player-photo-update/` and
+its control sibling; exact ledgers are unchanged.
 
 Score-manager profile is +8 (0x474 bytes), 280 scene records begin +0x47C
 (stride 0x48), and best-shot records +0x533C (stride 0xF4). Each character
