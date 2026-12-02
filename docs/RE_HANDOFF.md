@@ -6,7 +6,7 @@ Latest source frontier: camera update, animation update and charging in
 `PlayerCameraShotRelease.cpp`, `PlayerCameraShotScore.cpp` and
 `PlayerCameraPhoto.cpp`, `PlayerCameraPhotoBonuses.cpp`, `PlayerCameraTarget.cpp`,
 `PlayerCameraEnemyCapture.cpp`, `PlayerCameraLaserCapture.cpp` and
-`PlayerCameraLaserNearby.cpp` and `PlayerPhotoUpdate.cpp`.
+`PlayerCameraLaserNearby.cpp`, `PlayerPhotoUpdate.cpp` and `PlayerPhotoLifecycle.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
@@ -17,9 +17,9 @@ owners. Register/pixel/local-order grinding is parked.
 | --- | ---: |
 | Complete exact owners | **118** |
 | Compared owner bytes / bound fields | **27713 / 934** |
-| Origin and boundary reviewed | **261 / 2056 provisional candidates (12.69%)** |
+| Origin and boundary reviewed | **262 / 2056 provisional candidates (12.74%)** |
 | Retained manifest-linked producer families | **69**, all receipts current |
-| Runtime proof records | **54 recorded-hash current / 25 historical** |
+| Runtime proof records | **55 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -74,8 +74,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Seventy-nine retained proof records
-have **54 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Eighty retained proof records
+have **55 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -566,6 +566,26 @@ unexecuted flash callbacks; no GPU or filesystem persistence is proved. Next
 work moves to photo lifecycle and live capture/flash/persistence integration. Arbitrary programs/callbacks, nonfinite inputs,
 full FP exceptions, Windows/GPU parity and product closure remain open. Register
 and pixel scheduling alone stays parked; do not split or shrink this owner.
+
+Photo initialization `0x430400` now has complete source in
+`PlayerPhotoLifecycle.cpp`. Review: **420 bytes /128 instructions /seven internal
+branches**, both RET4 exits, twelve following INT3 and one external entry call;
+no observed interior entries/table/tail/EH. Cold `/Ob1` primary: **420 target /405
+source bytes**, all **20 fields bound** with matching native multiplicities,
+**407 differences**; nonexact. Selector consumers are empty, so accepted exact
+units needed no replay. Its independent producer is `.analysis/player-photo-lifecycle/`.
+
+The initializer loads ANM slot 30, installs tick/main/overlay tasks at priorities
+0x12/0x38/0x20, then resets/initializes embedded VMs with scripts 0x53/0x54 from
+MainRuntime+0x588, rather than from the newly loaded photo document. Current
+runtime proof passes **1536** cached-load pairs in twelve FP modes, with authored
+task registration, real native loader/CRT/new/VM interpreter, complete task/heap/
+HUD/document/manager/global/TLS/lock buffers, prior lists and critical section zero
+on/off. Null/future/active scripts and busy base documents run. The wrong-document
+mutant fails case two at HUD+0x6C. Allocation/load failure, first-load resources,
+GPU and lifecycle create/destroy are still open. The separate 0x4305B0 eight-byte
+wrapper and 0x4305C0 76-byte delete/document-release code have no observed entry
+references; retain them as provisional, without source/exact/review credit.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.

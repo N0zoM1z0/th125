@@ -116,6 +116,20 @@ normal-reset support and forced-inline delete trials did not close it.
 Photo resource initialization is `0x430400`; photo pointer `0x4B68C4`.
 Allocation requests 0xA3F4 bytes. The complete 8051-byte photo-update owner at
 `0x430AD0` and 6340-byte bonus-presentation owner at `0x433C20` are reviewed.
+`PlayerPhotoLifecycle.cpp` now authors the complete initialization owner:
+420 target/405 source bytes, all twenty fields resolved with equal native
+multiplicities, 407 differences (nonexact). Full review covers 128 instructions,
+seven branches, both RET4 exits and twelve following INT3. Cached-load runtime
+passes 1536 paired calls with real loader/VM/CRT heap and source task registration,
+including prior task lists, lock zero, null/future/active scripts and busy documents.
+Tasks use priorities 0x12/0x38/0x20; base scripts 0x53/0x54 use MainRuntime+0x588,
+not the loaded slot-30 photo document. The wrong-document control fails case two.
+The draw-task pointer at +0xC overlaps the photo-update view's unused indicator
+index zero; real indicator slots begin at +0x10. Do not clear eleven independent
+IDs there. Initialization does not publish the global (the separate constructor
+does). First-load/error/allocation-failure and create/destroy runtime remain open.
+Following unreferenced 0x4305B0/0x4305C0 code is recorded privately as provisional.
+
 The photo update now has complete source in `PlayerPhotoUpdate.cpp`; cold whole
 comparison is 8051/6545 bytes, 112 bound fields, 7660 differences (nonexact).
 Fresh xrefs confirm 2169 instructions, 241 branches, one external entry call
