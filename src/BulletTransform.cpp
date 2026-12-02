@@ -8,7 +8,7 @@ void __stdcall SetStageTimer(StageTimerView *time, int frame);
 BulletSpawnPattern::BulletSpawnPattern()
 {
     memset(this, 0, sizeof(*this));
-    ownerTag = -1;
+    transformSound = -1;
 }
 
 static inline void ResetBulletTime(StageTimerView *time)
@@ -150,9 +150,9 @@ nextRecord:
     case 0x80000:
         {
             BulletSpawnPattern pattern;
-            pattern.angle = record->value0;
+            pattern.speed1 = record->value0;
             pattern.position = position;
-            pattern.angleStep = record->value1;
+            pattern.speed2 = record->value1;
             unsigned int packed = static_cast<unsigned int>(record->argument0);
             pattern.type = static_cast<unsigned char>(packed >> 16);
             pattern.color = static_cast<signed char>(packed >> 8);
@@ -160,8 +160,8 @@ nextRecord:
             pattern.count1 = static_cast<short>(record->argument1);
             ++record;
             ++transformIndex;
-            pattern.speed1 = record->value0;
-            pattern.speed2 = record->value1;
+            pattern.angle = record->value0;
+            pattern.angleStep = record->value1;
             pattern.count2 = static_cast<short>(record->argument0);
             pattern.flags = record->argument1;
             pattern.transformStartIndex = packed & 0xff;

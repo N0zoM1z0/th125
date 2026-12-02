@@ -1281,3 +1281,74 @@ Private reproduction: `.analysis/bullet-acceleration/{build.py,unit.json,
 compare.py,comparison.json,compare-update.py,update-comparison.json,runtime.cpp,
 run-runtime.py,runtime-proof.json,replay.log}`. This pass replayed only the new
 polar selector; other exact recipes do not consume these new files.
+
+
+## Complete single and pattern bullet spawning
+
+The target-pinned TH095 comparison confirms the next reusable owner family.
+`src/BulletSpawn.cpp` implements single spawning at `0x4089B0` and its actual
+pattern caller at `0x409EE0`. The pool has 2000 usable bullets, one state-6
+sentinel and a 0xA34 stride; the previous partial bullet view omitted four tail
+bytes. Cursor +0x10, exclusion distance squared +0x60, pool +0x64 and document
++0x4FC0D8 are now named in the manager view.
+
+The single owner has 2059 instruction bytes through five RET20 exits, one NOP,
+a nine-entry aim table and a seven-entry sprite table. Every bounded selector,
+local branch/table destination and the four following INT3 bytes was reviewed;
+its full extent is **2124 bytes**, adding 65 previously omitted bytes. The
+pattern caller is a separate complete 136-byte owner with eight following INT3
+bytes. Removal `0x407260` also gains an authored-origin and complete 162-byte
+boundary review, with both timer resets and fourteen following INT3 bytes;
+it still has no independently authored source or exact credit.
+
+TH125 interpolates speed using **count2 - 1**, rather than TH095's count2.
+Offset-circle modes include the row angle step. The descriptor stores angle
+and angle step at +0x10/+0x14, speed endpoints at +0x18/+0x1C, spawn radius
++0x20, spawn sound +0x204 and transform sound +0x208. The earlier header had
+angle/speed names reversed; header order and child-transform assignments were
+corrected together, preserving the observed child descriptor bytes. The first
+child record supplies speeds; the following record supplies angles.
+
+A single spawn can return 1 for pool exhaustion or -1 for exclusion near the
+player. Exclusion occurs after speed, angle and position are published, before
+state/timer/VM activation. The pattern caller stops only on 1, so -1 continues
+with the same slot and still consumes subsequent random samples. Sound runs
+after the loops, including empty or exhausted patterns. Spawn transform kind 2
+uses the low signed word of its argument plus seven for animation interrupt,
+backs position by four velocities and advances the transform cursor before
+running the actual transform program and animation interpreter.
+
+| Complete primary owner | Target/candidate bytes | Bound fields | Differences |
+| --- | ---: | ---: | ---: |
+| Single spawn | 2124 / 2068 | 55, including 18 local | 1824 |
+| Pattern spawn | 136 / 146 | 4 | 140 |
+
+All fields resolve and both source tables remain in the comparison. Native
+single spawning has 57 fields, including 18 local. Source RNG calls contract
+the global argument; source uint conversion promotes the actual double 2^32
+at native `0x4A2800`, while the target reads the equal-valued float at
+`0x4A28B8`. Those address, operand-width and multiplicity differences remain
+visible. Neither owner enters the match ledger. The same cold graph contains
+update support 3636 / 3436 bytes (154 fields; 3432 differences) and transform
+support 3284 / 3364 (83 fields; 3085 differences).
+
+**2100 native cases** compare full 0x4FD000-byte manager storage, the document,
+RNG, sound queue, immutable pattern and returns across all nine aim modes and
+the default, three x87 precisions, negative/empty/multiple counts, early/late
+slots, wrap/full pools, exclusion, signed-zero/finite/NaN spawn radius, all
+sprite modes and bounded spawn/ordinary transforms. Existing exact source
+`NextRandom32` runs with both lock settings. Native angle, VM, timer and
+animation dependencies still run through fixture bridges; scripts are null
+and callbacks disabled. This is bounded owner evidence, not product closure.
+The same fixture also passes 17640 motion and 37278 update cases. The separate
+39984-case transform proof is refreshed after the shared-view changes.
+
+Private reproduction is `.analysis/bullet-spawn/`: pinned Ghidra output/log,
+address-named disassembly, `review.py`, `boundaries.json`, `build.py`, `unit.json`,
+`compare.py`, `comparison.json`, `compare-update.py`, `compare-transform.py`,
+`runtime.cpp`, `run-runtime.py`, `runtime-proof.json` and `polar-replay.log`.
+Older standalone candidate receipts are historical after the header update;
+the new graph and canonical polar receipt are fresh. Only the affected polar
+selector was cold-replayed, still exact at 155 bytes/five fields with eight
+Oracle controls. Totals remain 106 exact owners / 26289 bytes / 904 fields;
+origin/boundary coverage becomes 214 / 2053 candidates (10.42%).

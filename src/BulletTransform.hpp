@@ -37,14 +37,14 @@ struct BulletSpawnPattern
     unsigned short type;
     short color;
     BulletVectorView position;
-    float speed1, speed2, angle, angleStep;
-    unsigned int unknown020;
+    float angle, angleStep, speed1, speed2;
+    float spawnRadius;
     BulletTransformRecord transforms[18];
     unsigned int unknown1d4[9];
     short count1, count2;
     unsigned short aimMode, unknown1fe;
-    unsigned int flags, unknown204;
-    int ownerTag, transformStartIndex;
+    unsigned int flags;
+    int spawnSound, transformSound, transformStartIndex;
     unsigned int unknown210;
     BulletSpawnPattern();
 };
@@ -84,9 +84,11 @@ struct BulletTransformView
     int collisionDelay;
     int despawnScript;
     unsigned int activeFlags;
-    unsigned char unknown50c[6];
+    unsigned int initialTransformFlags;
+    unsigned short unknown510;
     short state;
-    unsigned char unknown514[12];
+    unsigned char unknown514[8];
+    int spawnReset51c;
     int transformSound, transformIndex;
     unsigned int unknown528;
     BulletTransformRecord transforms[18];
@@ -142,8 +144,9 @@ struct BulletTransformView
     BulletScalarTween scalarTween;
     float scale;
     StageTimerView despawnTime, lifetime;
-    unsigned int unknowna28;
+    BulletSpriteMetadata *spriteMetadata;
     short type, color;
+    unsigned int unknowna30;
 
     void AdvanceTransformProgram();
 };
@@ -151,7 +154,11 @@ struct BulletTransformView
 // Provisional owner views for dependencies not yet reconstructed.
 struct BulletManagerTransformView
 {
-    unsigned char unknown000[0x4fc0d8];
+    unsigned char unknown000[0x10];
+    BulletTransformView *bulletCursor;
+    unsigned char unknown014[0x60 - 0x14];
+    float spawnExclusionDistanceSquared;
+    BulletTransformView bullets[2001];
     AnimationDocumentView *document;
 };
 extern BulletManagerTransformView *g_BulletManager;
@@ -183,3 +190,9 @@ typedef char BulletTypeOffset[(offsetof(BulletTransformView, type) == 0xa2c) ? 1
 typedef char BulletSpriteOffset[(offsetof(BulletTransformView, sprite) == 0x404) ? 1 : -1];
 typedef char BulletStateOffset[(offsetof(BulletTransformView, state) == 0x512) ? 1 : -1];
 typedef char BulletLifetimeOffset[(offsetof(BulletTransformView, lifetime) == 0xa14) ? 1 : -1];
+
+typedef char BulletSpawnAngleOffset[(offsetof(BulletSpawnPattern, angle) == 0x10) ? 1 : -1];
+typedef char BulletSpawnSpeedOffset[(offsetof(BulletSpawnPattern, speed1) == 0x18) ? 1 : -1];
+typedef char BulletTransformSize[(sizeof(BulletTransformView) == 0xa34) ? 1 : -1];
+typedef char BulletManagerPoolOffset[(offsetof(BulletManagerTransformView, bullets) == 0x64) ? 1 : -1];
+typedef char BulletManagerDocumentOffset[(offsetof(BulletManagerTransformView, document) == 0x4fc0d8) ? 1 : -1];

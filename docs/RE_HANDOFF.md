@@ -1,16 +1,41 @@
 # TH125 handoff
 
-Updated after complete bullet-motion reconstruction and exact polar-acceleration acceptance. The earlier cleanup
+Updated after full single/pattern bullet spawning and native integration verification. The earlier cleanup
 baseline is Web checkpoint `b8085b7`.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
 ## Authoritative state
 
+- `src/BulletSpawn.cpp` now reconstructs complete single/pattern spawning.
+  `0x4089B0` includes 2059 code bytes, one alignment byte and both 9/7-entry
+  tables: **2124 / 2068 bytes**, all **55** source fields bound (18 local),
+  **1824** differences. `0x409EE0` is **136 / 146 bytes**, four bound fields,
+  **140** differences. Both remain nonexact; no ledger credit.
+- 2100 native spawn cases compare all 0x4FD000 manager bytes, document, RNG,
+  sound, descriptor and return values, covering aim modes 0..8/default, pool
+  wrap/full, exclusion, offsets, sprite modes and ordinary/spawn transforms.
+  Existing exact `NextRandom32` runs in source, with real locking sampled.
+  Script and callback behavior remains bounded to null/disabled script cases.
+  The same fixture refreshes all 17640 motion and 37278 update cases.
+- Spawn inspection corrected descriptor names: angle/step at +0x10/+0x14,
+  speeds at +0x18/+0x1C; the child-transform assignments preserve their actual
+  bytes. The bullet stride is 0xA34, including four previously unnamed tail
+  bytes; the manager has 2000 slots and one sentinel starting at +0x64.
+  A separate 39984-case transform proof is refreshed after these view changes.
+- Three more origin/boundary reviews include the removal helper. Coverage is
+  now **214 / 2053 (10.42%)**. Exact totals remain **106 / 26289 bytes / 904
+  fields**. Only affected selector `step-bullet-polar-acceleration` was replayed;
+  all 155 bytes/five fields and eight Oracle controls still pass.
+- Latest cold source graph/evidence is `.analysis/bullet-spawn/`. Its update
+  support is 3636 / 3436 bytes, 154 bound fields, 3432 differences; transform
+  support is 3284 / 3364, 83 bound fields, 3085 differences. Older standalone
+  receipts are historical after the shared-header update; do not treat their
+  hashes as fresh. The new graph and canonical polar receipt are current.
 - Seven complete motion owners (`0x409F70` through `0x40A530`, 1755 bytes)
   are authored in `src/BulletMotion.cpp` and origin/boundary reviewed.
   Polar acceleration `0x40A220` is exact: 155 bytes, five resolved fields,
   selective cold replay and eight linked Oracle controls pass. Totals are
-  **106 exact owners / 26289 bytes / 904 fields**; review is **211 / 2053
+  **106 exact owners / 26289 bytes / 904 fields**; review at that checkpoint was **211 / 2053
   (10.28%)**. The other six remain complete nonexact candidates.
 - 17640 direct motion cases pass with full bullet/guard/sound comparisons,
   three x87 precisions and four rounding modes, sampled finite/NaN/Inf values,
