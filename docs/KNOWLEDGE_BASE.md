@@ -742,18 +742,36 @@ The cold `/Ob1` primary comparison is **3656 target /3544 source bytes**, with
 local table. Native has 173 fields; source common tails merge some repeated
 creation/position/lookup/global references. The retained producer, receipt,
 comparison and runner are under `.analysis/player-camera/` and
-`build/match-linked/PlayerCameraUpdate`. This is a nonexact candidate, with no
-runtime proof. No existing exact selector depends on the added files; no cold
-replay of unrelated owners was needed. Next: compare full camera/player/VM
-storage and dependency events against the original, especially float boundaries,
-charge transitions, pointer reloads after player animation reset, and all five
-states. Dependencies declared in the new header are provisional interfaces,
+`build/match-linked/PlayerCameraUpdate`. This remains a nonexact candidate. No existing exact selector depends on the
+added files; no cold replay of unrelated owners was needed. Dependencies
+declared in the new header are provisional interfaces,
 not independently reconstructed owners or exact credit.
 
 Native/source runtime comparison exposed the radius fallback's inclusive
 bounds: radius >=48 decreases by one; otherwise radius >=44 increases by one.
 The original source used >48 and <44. In particular, 44->45 and 48->47 must be
 preserved. The corrected source retains the same 3544-byte complete primary
-contribution and 164 bound fields; it remains nonexact. The initial 5616-case
-boundary run and 96-case empty-projectile release/exhaust run passed; the
-combined current-input fixture proof is refreshed separately.
+contribution and 164 bound fields; it remains nonexact. The combined 5712-case fixture and recorded input hashes are current.
+
+
+`.analysis/player-camera/runtime-proof.json` compares all bytes of both player
+buffers, the full animation and bullet managers, HUD, enemy objects/manager,
+scene/refresh/stage, document, global data and empty laser root. Its **5712
+paired cases** comprise 2304 five-state/default cases, 864 radius-boundary,
+1536 independent charge/input, 576 frame-boundary, 336 rotation-boundary and
+96 release/exhaustion cases. All run under three x87 precisions/four rounding
+modes with masked exceptions. Real original dependencies execute from the
+read-only preferred-base SEC_IMAGE, including pool, registry, null-script
+interpreter, camera helpers, geometry, timers, queued sound and math; IAT data
+binds the same Wine D3DX normalizer for both sides. Only the source caller is
+authored; fixture-only bridges describe native private registers.
+
+Release/exhaustion use empty projectile lists and a busy HUD that skips actual
+photo resource creation. Arbitrary ANM programs, NaNs/infinities, callbacks,
+player-pointer swaps, live capture, actual GPU output and whole-game behavior
+remain open. A bridge NRVO error initially left created IDs zero; the fixture
+now uses a scalar output buffer before constructing its returned ID. This is
+test infrastructure, not a production ABI change. Both this issue and the
+production radius error were detected by full storage comparison, without
+masking differences. The latest read-only audit has 67 current linked receipts
+and 34 current-hash /18 historical runtime records.

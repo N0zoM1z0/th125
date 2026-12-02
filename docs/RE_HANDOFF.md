@@ -13,7 +13,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **27521 / 932** |
 | Origin and boundary reviewed | **249 / 2056 provisional candidates (12.11%)** |
 | Retained manifest-linked producer families | **67**, latest lifecycle receipt verified |
-| Runtime proof records | **33 recorded-hash current / 18 historical** |
+| Runtime proof records | **34 recorded-hash current / 18 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -68,8 +68,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Fifty-one retained proof records
-have **33 matching explicit hash sets, 18 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Fifty-two retained proof records
+have **34 matching explicit hash sets, 18 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -120,13 +120,26 @@ Adding the real task-dispatch/thread callers in an independent diagnostic
 Keep lifecycle register scheduling parked. Player camera update `0x437260`
 now has complete source in `PlayerCameraUpdate.cpp`: 3656 target /3544 source
 bytes, all 164 fields bound, 3336 differences, including its full five-way
-table. No runtime proof or exact credit yet. Evidence and the fresh decompile
+table. It remains nonexact. Evidence and the fresh decompile
 are in `.analysis/player-camera/`; target disassembly is
 `.analysis/review-437260.asm` (the old reuse decompile lacks this owner).
-Next work: native/source storage and dependency-event comparison across all
-five states, float/charge boundaries and pointer reloads. No existing exact
-selector includes the new files. Photo capture `0x430AD0` /8051 remains a later
-reviewed source frontier; finish the camera comparison first.
+Runtime proof `.analysis/player-camera/runtime-proof.json` passes 5712 paired
+cases across three x87 precisions/four rounding modes, using real original
+VM/registry/null-script interpreter, geometry, charge/move/shot/animation,
+timer, sound and math dependencies. Full players, animation/bullet managers,
+HUD, enemies, scene, stage, document, globals and empty laser root compare.
+Independent radius/charge/input/frame/rotation banks exposed and fixed the
+inclusive native radius thresholds: >=48 subtracts one; otherwise >=44 adds
+one. Release/exhaustion cover empty projectile lists with the HUD busy gate;
+photo resource creation, live projectile capture, arbitrary scripts, special
+FP values, callbacks and pointer swaps remain unproved. No existing exact
+selector depends on the camera source; no unrelated replay was needed.
+
+Next source dependency: camera animation update `0x4380B0` /628 bytes. Its
+current provisional boundary must be reviewed (including its final tail jump)
+before reconstructing it and linking real helpers into the camera context.
+`target.c` already includes its decompile. Keep this camera family together;
+photo capture `0x430AD0` /8051 remains a later reviewed frontier.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.
