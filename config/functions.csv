@@ -415,7 +415,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0042A4B0,92,0x0042A50B,FUN_0042a4b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042A580,344,0x0042A6D7,FUN_0042a580,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042A6E0,361,0x0042A848,FUN_0042a6e0,RuntimeCameraView::Apply,rendering,candidate,0.00,,,false,src/RuntimeCamera.cpp,Complete native instructions and fields reviewed; natural camera/text-pass caller graph,,Complete 361-byte candidate; 12 fields resolved; four residual bytes at +0x110/0x111/0x113/0x114 exchange one x87 multiplication operand pair; no exact credit
-0x0042A850,807,0x0042AB76,FUN_0042a850,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0042A850,807,0x0042AB76,FUN_0042a850,InitializeRuntimeCameras,rendering,candidate,0.00,,,false,src/RuntimeCameraInitialize.cpp,Complete 807-byte target; 173 instructions and all 69 absolute operands reviewed; 806-byte candidate with every field bound,,Three camera presets and both viewport flag reads reconstructed; 5328 guarded native differential cases pass; instruction/store scheduling remains nonexact; no exact credit
 0x0042AB80,705,0x0042AE40,FUN_0042ab80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042AE50,521,0x0042B058,FUN_0042ae50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042B0B0,168,0x0042B157,FUN_0042b0b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

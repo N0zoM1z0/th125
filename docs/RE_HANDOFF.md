@@ -9,6 +9,8 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 - Latest source work: exact text-queue pass, 340 bytes and 23 fields;
   one new context passed selective cold replay and eight Oracle controls.
   Real camera Apply is complete at 361/361 bytes with four residual bytes.
+  Initialization at `0x42A850` is now a complete 807/806-byte candidate,
+  all 69 fields bound, with 5328 guarded native cases passing; no exact credit.
 - Japanese v1.00a target: 743424 bytes, SHA-256
   `4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c`.
 - **100 exact owners, 25306 complete compared bytes, 871 resolved fields**.
@@ -113,13 +115,15 @@ input-hash status is recorded in `handoff-evidence-status.json`.
 | `scene-message-tick` | 280368 + 294912 pulse + 197376 RNG | Current; six ticks, all alpha bytes, three x87 precisions, all seeds and real RNG locking |
 | `scene-message-lifetime` | 2160 | Current; destructor/delete/all-six-tick dispatch, ownership, alias/null/unlisted tasks, manager replacement, recursive locks; fixture release preserves storage |
 | `photo-state-alias` | 3456 | Historical: recorded `BestShotData.hpp` hash changed; original scope was guarded COM/heap readback, not actual GPU output |
+| `camera-initialize` | 5328 | Current new private proof; whole 807-byte original vs ordinary COFF source, three camera/guard regions, all aligned flag aliases and three x87 precisions; Apply/GPU excluded |
 | `stage-script` | 1440 | Current recorded hashes; signed records and VM initialization early returns; interpreter excluded |
 | `scene-clock` | 35280 | Current recorded hashes; deterministic clock adapters and real locks, three x87 precisions; actual sampling excluded |
 | `main-menu-tick` | 4608 | Historical: recorded `GameState.hpp` hash changed |
 | `player-reset` | 3600 | Historical: recorded `GameState.hpp` hash changed |
 | `scene-lifecycle` | 11556 plus timer/state cases | Historical: recorded `GameState.hpp` and `SceneMessage.hpp` hashes changed |
 
-There are 25 runtime proof bundles; 21 match their recorded file hashes.
+The earlier 25 runtime proof bundles have 21 matching recorded file hashes;
+the new camera-initialization bundle separately records its current inputs.
 Do not present the four historical bundles as current-source test passes.
 A matching hash list itself does not prove unlisted transitive inputs or
 broader paths. Re-run only the relevant fixture when changing its scope/inputs.

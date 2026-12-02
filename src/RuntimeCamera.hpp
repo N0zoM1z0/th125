@@ -15,10 +15,13 @@ struct RuntimeCameraView
 
     void Apply();
 };
-extern RuntimeCameraView g_RuntimeCamera3D, g_RuntimeCamera2D;
+extern RuntimeCameraView g_RuntimeCamera3D, g_RuntimeCamera2D, g_RuntimeCameraSquare;
 extern RuntimeCameraView *g_CurrentRuntimeCamera;
 extern int g_RuntimeCameraMode;
 
 typedef char RuntimeCameraViewMatrixOffset[(offsetof(RuntimeCameraView, view) == 0x4c) ? 1 : -1];
 typedef char RuntimeCameraViewportOffset[(offsetof(RuntimeCameraView, viewport) == 0xcc) ? 1 : -1];
 typedef char RuntimeCameraScaleOffset[(offsetof(RuntimeCameraView, scaleX) == 0xe8) ? 1 : -1];
+
+struct MainRuntimeView;
+void __stdcall InitializeRuntimeCameras(MainRuntimeView *runtime);

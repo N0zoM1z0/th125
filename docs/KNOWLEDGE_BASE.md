@@ -533,3 +533,38 @@ control and full twelve-field comparison are `scalar-cross.cpp` and
 Camera storage and the text entry renderer at `0x401A10` remain open owners.
 Exact queue-pass code does not accept its nonexact camera callee, establish
 the original TU partition/global placement or prove actual GPU behavior.
+
+### Camera preset initialization
+
+`InitializeRuntimeCameras` at `0x42A850` is reconstructed as a complete
+807-byte target / 806-byte candidate, not accepted as exact. All 69 candidate
+fields resolve through real symbols and addends; an independent native
+absolute-operand scan agrees in address identity and multiplicity. All 173
+instructions, three local branches, both RET exits and nine following INT3
+bytes are reviewed. Remaining differences are temporary/store and x87
+scheduling, not missing branches or omitted fields.
+
+It sets the 2D camera at `0x4D0FEC`, 3D camera at `0x4D0ED4`, and a third
+square camera at `0x4D1104`: roots are 0x118 apart, while the maintained view
+still leaves trailing storage open. The 2D viewport is 640x480. Flag 0x4000
+selects the 3D rectangle (128,16,384,448) versus (0,0,640,480), and the third
+rectangle (109,0,422,480) versus (0,0,512,512). Both flag reads are retained;
+the final Y store belongs after the second read. Matrix/right/scale fields
+not written by the native initializer are preserved.
+
+A private native fixture executes the original read-only SEC_IMAGE owner
+against ordinary COFF source for 5,328 cases: zero/FF/random backing bytes,
+both flag states at every aligned DWORD across the 1,184-byte camera/guard
+region, and all three x87 precisions. Every byte agrees, including aliases
+that change the second flag read after earlier camera writes. Only data
+symbols are bound absolutely; no code is written or patched. Proof, source,
+runner and input hashes are in `.analysis/runtime-camera/initialize-runtime*`
+and `run-initialize-runtime.py`. This is bounded initialization behavior,
+not LTCG exactness, D3D/GPU, Apply or whole-product validation.
+
+A three-component constructor-vector control leaves initialization nonexact
+and worsens Apply from four to twelve residual bytes, so it is not adopted.
+Current diagnostic initializer reproduction is `build-initialize.py` with
+`compare-initialize.py` in the same private directory. The one affected
+accepted selector, `render-debug-text-pass`, cold-replays exact after the
+new camera declaration; unrelated owners were not replayed.
