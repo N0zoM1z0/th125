@@ -834,7 +834,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045DC80,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0045DC90,authored,animation-vm,include,target-and-compiler-observed,destroy-animation-manager
 0x0045DD80,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0045E050,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0045E050,unknown,animation-texture,review,unknown,exact-transparent-pixel-owner-origin-open
 0x0045E890,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0045E930,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0045E9D0,authored,animation-document,include,target-and-compiler-observed,create-animation-file-texture

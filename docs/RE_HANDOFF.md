@@ -9,7 +9,7 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 - Source checkpoint: `2f8aeed` (`gpt-6.1-sol: match rectangle rendering and animation batch submission`).
 - Japanese v1.00a target: 743424 bytes, SHA-256
   `4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c`.
-- **82 exact owners, 20805 complete compared bytes, 747 resolved fields**.
+- **83 exact owners, 22671 complete compared bytes, 754 resolved fields**.
   Inventory has 2045 rows, including provisional and library entries.
   Authored-code denominator, 100% exactness and whole-product closure are open.
 - `config/matches.csv` is the ledger; `config/match-units.toml` contains the
@@ -22,6 +22,11 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   when connected to this exact target. No Factory receipts are required.
 
 ## Latest completed work
+
+The ANM transparent pixel fixer at `0x45E050` is exact across 1866 bytes
+including the local pointer and selector tables, with seven resolved fields
+and seven oracle controls. Ordinary chained RGB clearing and typed packed
+neighbor reads reproduce the VC9 frame and all four format loops.
 
 The previously omitted clamped queue insertion at `0x449AB0` is exact
 across 25 bytes; four linked oracle controls passed. It replaces the last
@@ -141,7 +146,6 @@ technical findings are consolidated in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md).
 | Photo save | `0x43D550` | 1440 / 1440 | 72 versus 70 fields; last 744 differences |
 | Capture / edge repair | `0x433A50` / `0x43E2C0` | 350 / 351; 809 / 863 | Frame and data-flow differences |
 | Replay encoder | `0x44ADD0` | 795 / 793 | Cursor/match-length lifetimes |
-| ANM transparent pixels | `0x45E050` | 1866 / nonexact | Frame/helper lifetimes; includes both tables |
 | Document animation creation | `0x4607A0` | 386 / 390 | All 18 fields resolved; first 234 bytes agree; remaining owner differs |
 | Active/secondary prepend | `0x4604D0/0x4605D0` | 118/118 / 100/100 | Target retains next-node check; private registers differ |
 | Normal/positioned VM initialization | `0x453A50/0x453B60` | 270/298 / 257/286 | All five fields each resolved; frames and private calls differ |

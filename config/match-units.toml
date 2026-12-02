@@ -1956,3 +1956,25 @@ symbol = "?PushSceneAssetWordClamped@@YAHPAUSceneAssetQueueView@@I@Z"
 target_address = 0x449ab0
 size = 25
 linkages = []
+
+[units.fix-animation-texture-transparent-pixels]
+artifact_kind = "linked-pe"
+source = "src/AnimationTransparentPixels.cpp"
+inputs = []
+support_sources = ["src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationTexture.cpp"]
+output_dir = "build/match-linked/AnimationTransparentPixels"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnimationTextureProbe@20"
+functions = ["FixAnimationTextureTransparentPixels"]
+symbol = "?FixAnimationTextureTransparentPixels@@YGXPAUAnimationDocumentTextureView@@@Z"
+target_address = 0x45e050
+size = 1866
+linkages = [
+  { offset = 81, type = "DIR32", width = 4, local = true, target = 0x0045e77c },
+  { offset = 88, type = "DIR32", width = 4, local = true, target = 0x0045e768 },
+  { offset = 1816, type = "DIR32", width = 4, local = true, target = 0x0045e0ac },
+  { offset = 1820, type = "DIR32", width = 4, local = true, target = 0x0045e218 },
+  { offset = 1824, type = "DIR32", width = 4, local = true, target = 0x0045e3da },
+  { offset = 1828, type = "DIR32", width = 4, local = true, target = 0x0045e59a },
+  { offset = 1832, type = "DIR32", width = 4, local = true, target = 0x0045e745 },
+]

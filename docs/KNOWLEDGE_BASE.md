@@ -577,3 +577,23 @@ The two runtime critical-section helpers remain one SIB byte short of
 exactness: candidate 0x37 versus target 0x3e at offset 31. Equivalent
 subscript and pointer expressions canonicalize identically; no exact credit
 is claimed.
+
+## ANM transparent pixel owner closed (2026-12-02)
+
+The TH11 exact transparent-pixel study independently suggested chain clearing
+and packed-field helper reads as separate hypotheses. TH125 target analysis
+was repeated with its fourth A8R3G3B2 case intact. Three controlled VC9 LTCG
+links with the existing real texture/chunk/sprite/resource context produced
+1874 bytes (chain clearing alone, 0x4c frame), 1834 bytes (typed packed reads
+alone, 0x44 frame), and 1866 bytes (both, 0x44 frame). The combined source
+recovers all five case starts at +0x5c/+0x1c8/+0x38a/+0x54a/+0x6f5 and all
+573 case instructions, including the default exit and table alignment.
+The only 21 raw differing byte positions are within the seven independently
+checked local address fields; every field retains the target-relative
+destination. The fresh canonical cold link from maintained source confirms
+1866/1866 bytes and seven resolved fields, with seven oracle controls.
+The packed union has a compile-time two-byte size check; no register
+constraints, extra ABI arguments, fabricated calls or machine-byte source
+are used. Signed pitch division, unchanged alpha, ignored COM results and
+unsupported-format cleanup are retained. GPU and whole-game behavior and
+original source attribution are not proven.

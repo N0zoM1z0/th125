@@ -10,6 +10,34 @@ struct AnimationArgbPixel
 {
     unsigned char blue, green, red, alpha;
 };
+union AnimationPixel16
+{
+    unsigned short value;
+    struct
+    {
+        unsigned short blue : 5;
+        unsigned short green : 5;
+        unsigned short red : 5;
+        unsigned short alpha : 1;
+    } a1;
+    struct
+    {
+        unsigned short blue : 4;
+        unsigned short green : 4;
+        unsigned short red : 4;
+        unsigned short alpha : 4;
+    } a4;
+    struct
+    {
+        unsigned short blue : 2;
+        unsigned short green : 3;
+        unsigned short red : 3;
+        unsigned short alpha : 8;
+    } a8;
+};
+
+typedef char AnimationPixel16Size[(sizeof(AnimationPixel16) == 2) ? 1 : -1];
+
 unsigned int __stdcall ResolveAnimationTextureFormat(unsigned int index);
 
 // Native transparent-pixel processing inlines these four neighbor sums.
@@ -27,40 +55,37 @@ inline void __stdcall AccumulateAnimationArgbPixel(AnimationPixelSums *sums,
 }
 
 inline void __stdcall AccumulateAnimationA1Pixel(AnimationPixelSums *sums,
-    const unsigned short *pixel, unsigned int *count)
+    const AnimationPixel16 *pixel, unsigned int *count)
 {
-    unsigned short value = *pixel;
-    if (value & 0x8000)
+    if (pixel->a1.alpha)
     {
-        sums->red += (value >> 10) & 31;
-        sums->green += (value >> 5) & 31;
-        sums->blue += value & 31;
+        sums->red += pixel->a1.red;
+        sums->green += pixel->a1.green;
+        sums->blue += pixel->a1.blue;
         ++*count;
     }
 }
 
 inline void __stdcall AccumulateAnimationA4Pixel(AnimationPixelSums *sums,
-    const unsigned short *pixel, unsigned int *count)
+    const AnimationPixel16 *pixel, unsigned int *count)
 {
-    unsigned short value = *pixel;
-    if (value & 0xf000)
+    if (pixel->a4.alpha)
     {
-        sums->red += (value >> 8) & 15;
-        sums->green += (value >> 4) & 15;
-        sums->blue += value & 15;
+        sums->red += pixel->a4.red;
+        sums->green += pixel->a4.green;
+        sums->blue += pixel->a4.blue;
         ++*count;
     }
 }
 
 inline void __stdcall AccumulateAnimationA8Pixel(AnimationPixelSums *sums,
-    const unsigned short *pixel, unsigned int *count)
+    const AnimationPixel16 *pixel, unsigned int *count)
 {
-    if (reinterpret_cast<const unsigned char *>(pixel)[1])
+    if (pixel->a8.alpha)
     {
-        unsigned short value = *pixel;
-        sums->red += (value >> 5) & 7;
-        sums->green += (value >> 2) & 7;
-        sums->blue += value & 3;
+        sums->red += pixel->a8.red;
+        sums->green += pixel->a8.green;
+        sums->blue += pixel->a8.blue;
         ++*count;
     }
 }
