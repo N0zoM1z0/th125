@@ -796,6 +796,14 @@ both authored animation update and lookup for the old native bridges. Its
 3072 direct cases span percentage/digit thresholds, missing and aliased IDs,
 HUD bit four, and real interrupt callbacks that change charge, center and HUD
 flags after the position has been captured. Full storage and callback payloads
-compare across three x87 precisions/four rounding modes. The existing 5712
-camera cases are being rerun with these authored dependencies for a combined
-proof. Source-only counts and this runtime evidence grant no exact credit.
+compare across three x87 precisions/four rounding modes. The combined
+`.analysis/player-camera-animations/runtime-proof.json` now passes **8784
+paired cases**: these 3072 direct cases plus the 5712 camera-state/boundary
+cases, with authored camera, animation-update and VM-lookup implementations.
+All recorded recursive inputs are current. Earlier null-script/finite-value,
+empty-projectile/busy-HUD release restrictions remain, along with unproved
+player-pointer swaps, arbitrary ANM programs and GPU output. The earlier
+5712-case proof is retained and still hash-current; it used the native animation
+helper. The read-only audit now finds 67 current receipts and 35 current-hash
+/18 historical runtime records. Source counts and runtime checks grant no exact
+credit.

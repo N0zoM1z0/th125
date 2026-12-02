@@ -1,6 +1,6 @@
 # TH125 handoff
 
-Latest substantial source frontier: `PlayerCameraUpdate.cpp`; the lifecycle
+Latest source frontier: `PlayerCameraUpdate.cpp` and `PlayerCameraAnimations.cpp`; the lifecycle
 create owner remains accepted and lifecycle runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
@@ -13,7 +13,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **27521 / 932** |
 | Origin and boundary reviewed | **250 / 2056 provisional candidates (12.16%)** |
 | Retained manifest-linked producer families | **67**, latest lifecycle receipt verified |
-| Runtime proof records | **34 recorded-hash current / 18 historical** |
+| Runtime proof records | **35 recorded-hash current / 18 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -68,8 +68,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Fifty-two retained proof records
-have **34 matching explicit hash sets, 18 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Fifty-three retained proof records
+have **35 matching explicit hash sets, 18 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -141,11 +141,23 @@ tail jump; all 156 instruction starts were queried, with one observed external
 entry call and no external interior references. No tables or EH. Cold primary
 comparison: 628 target /688 source bytes, 26 fields bound, 640 differences;
 nonexact. The independent producer also includes real source VM lookup and
-the camera caller. Direct helper tests pass 3072 cases, including HUD callback
-mutation and missing/aliased IDs. The combined proof is being refreshed under
-`.analysis/player-camera-animations/`. No exact selectors depend on the new
-file. Keep this camera family together; photo capture `0x430AD0` /8051 remains
-a later reviewed frontier.
+the camera caller. The combined proof
+`.analysis/player-camera-animations/runtime-proof.json` passes **8784** paired
+cases: the 5712 camera cases plus 3072 direct animation cases. Camera caller,
+animation update and VM lookup all use authored source; full storage and every
+interrupt callback payload compare. Direct cases include digit boundaries,
+missing/aliased IDs, and callbacks changing charge/center/HUD flags after
+position capture. The older 5712-case proof remains current but uses the native
+animation helper. Both retain null scripts, finite input values and the earlier
+empty-projectile/busy-HUD release scope; arbitrary programs, player-pointer
+swaps, GPU output and whole-game proof remain open. No exact selectors depend
+on the new file.
+
+Next source dependency: camera charging `0x439DC0` (867-byte provisional
+inventory extent). Review its complete boundary and all branches before
+reconstructing it; the current `target.c` includes its decompile and the
+cumulative fixture already exercises the native dependency. Keep this camera
+family together; photo capture `0x430AD0` /8051 remains a later frontier.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.
