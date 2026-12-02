@@ -441,3 +441,22 @@ from the stride-based RGB reads. The 809-byte candidate is not counted
 as exact. All eleven existing dependent selectors cold-match; the score
 factory EH closure still matches (11-byte action, 27-byte handler and
 44-byte data contribution).
+
+### Photo upload frame and neighboring sound-test owners
+
+A fresh complete `UploadBestShotPixels` build still has thirteen differences
+across 207 bytes after all three address fields are resolved: the 0x14 frame
+and its stack offsets differ from native 0x18. Aggregate RECT initialization
+retains the same thirteen differences; zero initialization grows to 217 bytes;
+moving RECT to the outer scope retains 207 bytes but causes 51 differences.
+Do not add unused storage to fill the frame. Diagnostic sources and complete
+comparisons are retained in `.analysis/upload-rectangle/`.
+
+The neighboring `0x43E780/0x43EAA0/0x43EBA0` owners belong provisionally to a
+sound-test controller rather than the photo pipeline. Native strings are
+`Sound Test`, `S.E. %d` and `Quit`; draw state is at +0x30/+0x34. The destructor
+removes tasks at +8/+0xC, clears singleton `0x4B68D4`, calls `0x452C50` and
+tears down ThreadInf at +0x10. Text callee `0x401830`, construction, full EH
+closure and caller relationships remain open. These identities add no exact
+or authored-denominator credit. Target-pinned decompilation is private at
+`.analysis/photo-controller-decompile.c` with its Ghidra log.
