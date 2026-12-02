@@ -288,3 +288,4 @@ address,span_end,state,evidence
 0x00430990,0x00430AC4,reviewed,"Complete 309-byte owner; 108 instructions, 27 local branches, sole RET and 11 following INT3; all instruction xrefs reviewed; no observed external interior entry/table/shared tail/EH"
 0x00432E70,0x00432FCA,reviewed,"Complete 347-byte owner; 91 instructions, 6 local branches, sole RET and 5 following INT3; all instruction xrefs reviewed; no observed external interior entry/table/shared tail/EH"
 0x00433000,0x004331E9,reviewed,"Complete 490-byte owner; 132 instructions, 2 local branches, sole RET and 6 following INT3; all instruction xrefs reviewed; no observed external interior entry/table/shared tail/EH"
+0x0045C140,0x0045C35F,reviewed,"Complete 544-byte owner; 183 instructions, 4 local branches, sole RET and 0 following INT3; all instruction xrefs reviewed; no observed external interior entry/table/shared tail/EH"

@@ -7,7 +7,8 @@ Latest source frontier: camera update, animation update and charging in
 `PlayerCameraPhoto.cpp`, `PlayerCameraPhotoBonuses.cpp`, `PlayerCameraTarget.cpp`,
 `PlayerCameraEnemyCapture.cpp`, `PlayerCameraLaserCapture.cpp` and
 `PlayerCameraLaserNearby.cpp`, `PlayerPhotoUpdate.cpp`, `PlayerPhotoLifecycle.cpp`
-and `PlayerPhotoStorage.cpp`, `PlayerPhotoTasks.cpp` and `PlayerPhotoDraw.cpp`.
+and `PlayerPhotoStorage.cpp`, `PlayerPhotoTasks.cpp`, `PlayerPhotoDraw.cpp` and
+`PhotoFrameRectangle.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
@@ -18,9 +19,9 @@ owners. Register/pixel/local-order grinding is parked.
 | --- | ---: |
 | Complete exact owners | **120** |
 | Compared owner bytes / bound fields | **28006 / 951** |
-| Origin and boundary reviewed | **269 / 2056 provisional candidates (13.08%)** |
+| Origin and boundary reviewed | **270 / 2056 provisional candidates (13.13%)** |
 | Retained manifest-linked producer families | **70**, all receipts current |
-| Runtime proof records | **63 recorded-hash current / 25 historical** |
+| Runtime proof records | **64 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -75,8 +76,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Eighty-eight retained proof records
-have **63 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Eighty-nine retained proof records
+have **64 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -710,8 +711,8 @@ state calls in order. Actual source interfaces use ordinary ABIs.
 
 Current `.analysis/player-photo-draw-runtime/runtime-proof.json` passes **6144**
 pairs across six fresh math/precision processes and every x87 rounding mode.
-Authored owners run with real native styled integer formatting/queue, rectangle
-and VM renderer mode two, geometry/submit/flush. Full owner/text/manager/world/
+The authored owners now include the rectangle helper below; styled integer
+formatting/queue and VM renderer mode two, geometry/submit/flush remain native. Full owner/text/manager/world/
 CRT state, all D3D payloads and submitted vertices compare without masks. Cases
 include all eleven maximum slots, ties/nonpositive/extreme scores, shot-count
 bounds, queue capacity/ID wrap, alpha gating, finite transforms, padding and
@@ -725,6 +726,27 @@ negative controls are separate from code acceptance. Arbitrary renderer modes/
 programs/callbacks, nonfinite/full FP exceptions, GPU output and product closure
 remain open. New files have no accepted exact consumer; no unrelated replay.
 Evidence: `.analysis/player-photo-draw/` and its runtime sibling.
+
+The complete rectangle dependency **0x45C140** is now authored in
+`PhotoFrameRectangle.cpp`, with its real integer-returning stdcall declaration
+shared by `PlayerPhotoDraw.cpp`. Cold comparison: **544 target/528 source bytes**,
+all **ten fields bound**, **492 differences**; nonexact. Review covers all 183
+instructions, four branches, RET20 and the adjacent next owner at 0x45C360,
+without gap/table/shared tail/EH or observed interior entries; the frame caller
+is the sole observed entry reference.
+
+The helper uses actual x87 FSINCOS, narrows sine/cosine and half dimensions to
+float, emits four XYZRHW/color vertices (color 0x01000000), selects argument two
+for color/alpha and advances the captured manager's cursor/count after submission.
+Global texture-stage cache and captured-manager diffuse cache remain distinct.
+The 6144-pair drawing proof above was refreshed with all three authored owners,
+including cache hit/update branches and full rectangle bytes. The retained
+SELECTARG1 source fails case 130 at D3D trace+0x4C (native three versus source two).
+The prior two controls were refreshed too. Caller cold comparison is unchanged;
+no accepted exact recipe consumes the changed files, so none were replayed.
+Direct arbitrary rectangle dimensions, stage-callback cursor/root swaps, nonfinite/
+full FP exceptions, actual GPU and product closure remain open. Evidence is
+`.analysis/photo-frame-rectangle/` and the coupled drawing runtime directory.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.

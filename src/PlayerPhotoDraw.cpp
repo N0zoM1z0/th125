@@ -1,4 +1,5 @@
 #include "PlayerPhotoDraw.hpp"
+#include "PhotoFrameRectangle.hpp"
 #include "DebugText.hpp"
 #include "PlayerLifecycle.hpp"
 #include "AnimationBatchRendering.hpp"
@@ -6,7 +7,6 @@
 #include <d3d9.h>
 
 // Ordinary source interfaces; the native renderer has private LTCG conventions.
-void __stdcall DrawPhotoFrameRectangle(float x, float y, float width, float height, float angle);
 void __stdcall DrawBulletAnimation(CreatedAnimationVmView *vm, AnimationManagerView *manager);
 
 struct PhotoBonusTextManagerView : DebugTextManagerView

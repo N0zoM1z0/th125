@@ -222,8 +222,8 @@ use the current player x+320/y+16, width/height/angle. Each base VM's position u
 its own scale040 and the captured center, with x/y offsets 128/16 and z=0.5.
 
 The current **6144**-pair proof uses six fresh CRT math/precision processes and
-all rounding modes. Both authored owners run with actual native styled integer
-formatter/queue, rectangle, renderer mode two, geometry/submit/flush. Full text,
+all rounding modes. The authored owners now include the full rectangle helper below; integer
+formatter/queue, renderer mode two, geometry/submit/flush remain native. Full text,
 HUD, both managers, submitted vertices, all D3D events/payloads, original/alternate
 worlds and CRT state compare without masks. Tests include eleven maximum slots,
 ties/nonpositive/extreme integers, shot count -2..11, queue capacity/ID wrap,
@@ -235,6 +235,31 @@ fails case four in text color. Evidence is `.analysis/player-photo-draw/` and it
 runtime sibling. Original code stays read-only, and no accepted exact input
 changed. Arbitrary rendering/programs/callbacks, nonfinite/full FP exceptions,
 actual GPU output and product closure remain open.
+
+`PhotoFrameRectangle.cpp` now authors the complete **0x45C140** dependency:
+544 target/528 source bytes, ten resolved fields with equal native multiplicities,
+492 differences, nonexact. All 183 instructions, four branches, RET20, direct
+adjacency to 0x45C360 and the sole observed photo-frame entry call are reviewed;
+no observed interior references/tables/shared tails/EH. Its int-returning stdcall
+header now supplies the caller interface. The caller's cold comparison is unchanged.
+
+The native zero-angle branch uses sine zero/cosine one; other angles use one
+x87 FSINCOS with float results. Width/height are halved and stored to float before
+extended intermediate corner arithmetic. Four 20-byte XYZRHW/color vertices use
+z=0, rhw=1 and color 0x01000000. Texture color/alpha operations select argument two
+(D3DTOP_SELECTARG2, value three). The global manager's texture-stage cache and
+captured manager's diffuse cache/cursor/count have separate ownership. Preserve
+the cursor reload before submission and increment after the D3D callback.
+
+The coupled 6144-pair drawing proof now executes all three authored owners,
+with both cache hit/update states, twelve FP modes, full vertices/D3D payloads
+and the earlier bounded world/VM callback swaps. A SELECTARG1 source control
+fails case 130 at D3D trace+0x4C; native value is three versus source two. The two
+earlier score/center controls were refreshed after the interface change. No
+accepted exact consumer changed. The helper's coupled tests retain fixed photo
+width/height; direct arbitrary dimensions, stage-callback cursor/root changes,
+nonfinite/full FP exceptions and actual GPU/product closure remain open. Evidence:
+`.analysis/photo-frame-rectangle/` and `.analysis/player-photo-draw-runtime/`.
 
 The photo update now has complete source in `PlayerPhotoUpdate.cpp`; cold whole
 comparison is 8051/6545 bytes, 112 bound fields, 7660 differences (nonexact).
