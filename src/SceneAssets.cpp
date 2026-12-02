@@ -43,10 +43,8 @@ void ProcessSceneAssetQueue()
             g_ScoreData->ReleaseBestShot((evicted >> 16) & 0xff,
                 g_SceneGroups[(evicted >> 8) & 0xff][evicted & 0xff].index);
             int code = view->photoRequests.Front();
-            int group = (code >> 8) & 0xff;
-            int scene = code & 0xff;
             int character = code >> 16;
-            if (LoadBestShotData(group, scene, character & 0xff) == 0)
+            if (LoadBestShotData((code >> 8) & 0xff, code & 0xff, character & 0xff) == 0)
             {
                 while (view->readyPhotos.count != 0)
                 {
@@ -56,7 +54,10 @@ void ProcessSceneAssetQueue()
                 EnterSceneAssetQueueCritical();
                 if (view->readyPhotos.count < view->readyPhotos.capacity)
                 {
-                    view->readyPhotos.values[view->readyPhotos.count].word = (character % 255) * 1000 + g_SceneGroups[group][scene].index;
+                    int characterModuloBase = 255;
+                    view->readyPhotos.values[view->readyPhotos.count].word =
+                        (character % characterModuloBase) * 1000 +
+                        g_SceneGroups[(code >> 8) & 0xff][code & 0xff].index;
                     ++view->readyPhotos.count;
                 }
                 LeaveSceneAssetQueueCritical();

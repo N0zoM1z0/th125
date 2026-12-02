@@ -314,3 +314,35 @@ functions are byte-identical but must retain distinct addresses for its
 explicit callback-identity comparison. This is fixture behavior, not recovery
 of original linker flags. Native tests do not establish actual GPU output,
 whole-game behavior, original TU partition or portability.
+
+## 2026-12-02 Scene asset worker: packed photo request and VC9 modulo
+
+`ProcessSceneAssetQueue` (`0x445FF0`, 1,587 target bytes) is an omitted large
+owner with a complete manually recovered control-flow candidate. A first
+linked VC9 `/O2 /Ob1 /GL` candidate was 1,597 bytes and lowered signed `% 255`
+to a multiply/shift sequence. Controlled normal-COFF probes established that
+`value % 255` uses the multiply sequence, while a non-volatile local divisor
+initialized to 255 uses `cdq; mov reg, 0xff; idiv reg` under the same profile.
+A `volatile` divisor also uses `idiv` but adds unnecessary stack traffic.
+
+The source expression matters independently of the arithmetic. Retaining the
+packed request word, extracting only `character = code >> 16`, passing
+`(code >> 8) & 0xff` and `code & 0xff` directly to `LoadBestShotData`, and
+using those same packed-word expressions for the group/scene index recovers
+the target's photo-request register schedule. With a normal local
+`characterModuloBase = 255`, the linked candidate becomes 1,585 bytes and
+matches the target instruction sequence across the photo-success queue
+publication (`+0x21E..+0x2FB`), including the `EDI` character, `ESI` scene,
+`EBX` group and `idiv edi` sequence. The proof is from the locked VC9 linked
+candidate, not an ASM substitution.
+
+This is not yet an exact owner. The current candidate has one fewer
+instruction and is two bytes shorter. The remaining instruction-level
+residual is concentrated in the mission-queue zero pushes and the worker
+exit/security-cookie tail: target emits a second `xor edx, edx` before the
+second zero-valued `PushWord`, then computes the cookie in the target order
+before writing exit-requested/worker-active. The candidate's LTCG-visible
+queue helper and current exit helper produce different scheduling. Keep the
+whole 1,587-byte owner open; do not award exact credit from the matched photo
+block. Next isolate helper visibility and the early-return loop shape, then
+trace the pinned VC9 C2 pass/IR decisions against the same carrier.
