@@ -66,12 +66,13 @@ unsigned int __stdcall ReleasePlayerCamera(PlayerCameraUpdateView *camera)
 
 captured:
     CameraShotCountersView *shots = reinterpret_cast<CameraShotCountersView *>(camera);
+    const float captureAngle = camera->angle;
     shots->blocked = 0;
-    int lasers = CapturePlayerCameraLasers(&camera->center, &camera->extent, camera->angle, &shots->blocked);
-    int enemies = CapturePlayerCameraEnemies(&camera->center, &camera->extent, camera->angle, &shots->blocked);
+    int lasers = CapturePlayerCameraLasers(&camera->center, &camera->extent, captureAngle, &shots->blocked);
+    int enemies = CapturePlayerCameraEnemies(&camera->center, &camera->extent, captureAngle, &shots->blocked);
     BulletTransformView *bullets = SelectCapturedBullets(
         reinterpret_cast<const BulletVectorView *>(&camera->center),
-        reinterpret_cast<const BulletVectorView *>(&camera->extent), camera->angle);
+        reinterpret_cast<const BulletVectorView *>(&camera->extent), captureAngle);
     SummarizePlayerCameraShot(camera, bullets, enemies, lasers, &summary);
     if (camera->flags & 1)
     {

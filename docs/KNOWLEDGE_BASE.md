@@ -919,7 +919,7 @@ receipts, 38 current-hash proofs and 18 historical records.
 counts nearby points, strictly snaps within float-rounded 0.03 of zero/half-pi/
 pi, captures lasers/enemies/bullets in that order, scores a 0x60-byte report,
 submits the photo, adjusts counters/charge, selects states two/four and resets
-player/camera timers and sound/time scale. Native returns flags bit one; the
+player/camera timers and sound/time scale. Native returns flags & 1; the
 shared declaration is corrected to unsigned int. This makes the five earlier
 camera proof hash sets historical; their old runs are retained, not replayed as
 unrelated checks. Exhaustion submits a zeroed 0x60-byte report at 64x48/slot ten,
@@ -929,8 +929,8 @@ an existing scale pointer; first initialization supplies the global scale.
 
 All 272/75 instruction starts, 19/two internal branches, release RET4, exhaustion
 external tail and three/six following INT3 bytes are reviewed. No local tables,
-EH or observed external interior xrefs. Cold `/Ob1` comparisons are **1005/898
-bytes, 45 bound fields, 966 differences** and **298/292, 12 fields, 287
+EH or observed external interior xrefs. Cold `/Ob1` comparisons are **1005/902
+bytes, 45 bound fields, 953 differences** and **298/292, 12 fields, 287
 differences**. Source conversions share two ftol calls where the native release
 has four; one pi reference and the native double-one subtraction literal are
 also absent from this schedule. All candidate fields are bound. No exact
@@ -940,7 +940,37 @@ The new shot-summary payload/dependency declarations are in
 `PlayerCameraShotResult.hpp`; the 0x10 nearby-point field is preserved while
 native score clears/rebuilds the other fields. Scoring, laser/enemy selection
 and HUD creation are still original dependencies. A native/source runtime
-fixture is in progress, with original code read-only and native stack reports
-recovered after return; successful target fixtures require both a registered
+fixture is in progress, with original code read-only and actual HUD submission arguments/reports
+captured at the native entry using a fixture data-page guard/single-step rearm; successful target fixtures require both a registered
 VM/sprite and the scene-kind pointer at global 0x4B68E0. No exact manifest
 selector includes the source/header changes, so unrelated replay is unnecessary.
+
+A retained pre-fix object fails the first observed laser callback case:
+native enemy selection receives angle zero; the old source reloads 0.375 after
+the callback. Source now snapshots the angle before the first capture, matching
+all three native argument copies. Its current cold comparison is 1005/902 bytes,
+45 bound fields and 953 differences. The callback fixture compares real laser
+vtable traces, actual enemy/bullet entry angles, full HUD arguments/report,
+returned flag, CRT thread state and complete world storage. The first 320-case
+FP-mode shard passes; the complete matrix is in progress. It also tests successful
+continuation below limit two and exact charge-exhaustion values.
+
+The original release's complete 96-byte report is valid at submission. Reading
+it after exhaustion returns was rejected: the real sound-stop tail legitimately
+reuses that expired stack. The retained observer guards fixture data pages at
+actual native integer-load entry instructions and patches no target code. HUD
+flags and its floating-point multiplier occupy separate fixture pages. The
+native CRT error path needs actual TLS state/imports; it is now initialized from
+the established TH125 fixture pattern, and the whole 0x214-byte thread record
+is compared. The original GetLastError import's unbound hint caused the earlier
+low-address exception, not an observed production-code fault.
+
+A further native-helper limit is retained: 0x439120 calls angle-to-player on a
+miss-only target-position temporary before branching on the miss flag. The
+position is not initialized by 0x439B70 when no target hits. Changing FP modes
+within one dirty-stack process can therefore produce stack-dependent errno
+(native EDOM 0x21 versus source-side zero in the observed mixed fixture).
+No TLS field is masked. FP modes are now tested in fresh processes; arbitrary
+caller-stack/errno agreement remains unproved until scoring and whole-link
+context are reconstructed. This is a limit of the current native-dependency
+fixture, not exact acceptance or whole-product closure.
