@@ -315,6 +315,41 @@ explicit callback-identity comparison. This is fixture behavior, not recovery
 of original linker flags. Native tests do not establish actual GPU output,
 whole-game behavior, original TU partition or portability.
 
+## 2026-12-02 VC9 C2 COM and per-function compiler trace
+
+The pinned VC9 compiler is C2 15.00.21022.08. A no-PDB diagnostic LTCG
+link was run under the TH125 Wine prefix with GDB attached to the linker.
+`c2.dll` loads at `0x77710000` in this run. The linker enters the exported
+`DllGetObjHandler` at C2 RVA `0x1962A0`; this is the COM factory path, not the
+compiler-pass exports. Its returned interface is then exercised through
+vtable calls. The observed `I3_3` method at RVA `0x197B70` enumerates the
+linker's function list and creates per-function wrapper objects using the
+C2 function-object vtable at `0x51054B58`. `I3_2` at RVA `0x197B00` releases
+those wrappers. The linker repeatedly calls function-object methods such as
+RVA `0x19CBE0` and `0x19CE20`; these are observable in the retained GDB log.
+
+This provides a reproducible route into the actual VC9 C2 object model. It
+also prevents a common debugging mistake: setting breakpoints only on
+`_InvokeCompilerPass@12` and `_InvokeCompilerPassW@16` misses the linker path
+used for this LTCG invocation. The first trace intentionally stops at COM
+interface and function-object dispatch; it has not yet isolated the C2
+optimizer/allocator pass for `ProcessSceneAssetQueue`. Private evidence and
+GDB scripts are in `.analysis/c2-vc9-trace/`.
+
+For the scene worker's remaining two-byte difference, controlled experiments
+have been negative: putting `SceneAssetQueue.cpp` in the same translation
+unit, using a separate LTCG queue object, switching the method declaration to
+`__fastcall`, disabling global optimization for the helper, changing
+`/Ob0`/`/Ob2`/`/O1`, reordering the LTCG input objects, and expressing the
+second zero argument through a local or `count-count` expression all fail to
+restore the target's second `xor edx, edx`. A normal COFF queue helper changes
+the internal call ABI and expands the worker to 1,602 bytes. The ordinary
+`/O2 /Ob1 /GL` candidate remains 1,585 bytes and retains the exact photo-success
+block. The leading hypothesis is a difference in C2's interprocedural
+register-clobber knowledge or original LTCG partitioning; this remains
+unproven. Do not introduce artificial source expressions, register
+constraints or assembly to force the missing instruction.
+
 ## 2026-12-02 Scene asset worker: packed photo request and VC9 modulo
 
 `ProcessSceneAssetQueue` (`0x445FF0`, 1,587 target bytes) is an omitted large
@@ -344,5 +379,6 @@ second zero-valued `PushWord`, then computes the cookie in the target order
 before writing exit-requested/worker-active. The candidate's LTCG-visible
 queue helper and current exit helper produce different scheduling. Keep the
 whole 1,587-byte owner open; do not award exact credit from the matched photo
-block. Next isolate helper visibility and the early-return loop shape, then
-trace the pinned VC9 C2 pass/IR decisions against the same carrier.
+block. The next compiler experiment is to isolate the target worker's C2
+per-function compile/IR path and original LTCG partition; the C2 COM dispatch
+trace is a starting point, not yet a pass-level explanation.

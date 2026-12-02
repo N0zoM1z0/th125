@@ -117,7 +117,7 @@ technical findings are consolidated in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md).
 | Outlined / solid GDI text | `0x44D040` / `0x44D2C0` | 631 / 637; 523 / 512 | Complete code/field mismatch |
 | Alpha inversion / color repair | `0x44C600` / `0x44C290` | 165 / 152; 872 / 847 | Behavior tested; code nonexact |
 | Preview consumer | `0x443290` | 1306 / 1281 | 51 fields each; frame 16 versus 12 |
-| Scene asset worker | `0x445FF0` | 1587 / 1585 | Photo-success block instruction sequence now matches; two-byte residual in mission zero pushes and worker exit/security-cookie scheduling; no exact credit |
+| Scene asset worker | `0x445FF0` | 1587 / 1585 | Photo-success block matches; two-byte residual in mission zero pushes and worker exit/security-cookie scheduling; VC9 C2 COM trace begun; no exact credit |
 | Photo loader | `0x43DAF0` | 720 / 705 | Complete owner mismatch |
 | Photo upload | `0x43DDC0` | 207 / 207 | Last recorded 13 frame/stack-byte differences |
 | Photo save | `0x43D550` | 1440 / 1440 | 72 versus 70 fields; last 744 differences |
