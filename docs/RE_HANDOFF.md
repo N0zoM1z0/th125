@@ -77,8 +77,9 @@ fixture; old menu/player/scene/photo proofs still retain their original limits.
 ## Next owner: reward lifecycle
 
 The four real entries below have complete origin/boundary review, including
-all branches, returns, following gaps and both EH graphs. They have **no
-independently authored source or exact credit** yet.
+all branches, returns, following gaps and both EH graphs. All now have source
+in `BulletRewardLifecycle.cpp`; create has a zero-difference diagnostic and
+awaits selective acceptance. Other complete candidates remain nonexact.
 
 | Owner | Entry / bytes | Target behavior |
 | --- | --- | --- |
@@ -86,6 +87,11 @@ independently authored source or exact credit** yet.
 | Destroy storage | `0x41F1B0` /276 | Remove tasks under critical section zero, clear global, destroy 200 items |
 | Create | `0x41F2D0` /198 | Allocate 0x3DEC8, construct 200 items, clear full storage, set flag two/global, initialize; failure cleanup |
 | Global delete | `0x41F3C0` /28 | Guard global, destroy, free |
+
+Current candidate comparisons are in `.analysis/reward-lifecycle/comparison.json`.
+Initialize is 209/209 bytes with 55 differences; destroy 276/276 with four
+ECX/EDX transfer differences; create 198/198 with zero; delete 28/29 with 28.
+All primary fields are bound. New lifecycle source has no runtime proof.
 
 Start with `.analysis/reward-draw/lifecycle-boundaries.json`,
 `lifecycle-xrefs.txt` and the address-named disassemblies. Destroy's handler /

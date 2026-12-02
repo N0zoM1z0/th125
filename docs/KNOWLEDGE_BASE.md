@@ -658,3 +658,24 @@ Queue overflow 0x449AB0 is a separate exact 25-byte owner with positive capacity
 its original generic caller/member identity remains open. Earlier worker and
 transparent-pixel mismatches were superseded by accepted full owners and
 should not be reopened as failures.
+
+## Reward lifecycle source
+
+`BulletRewardLifecycle.cpp` authors all four live lifecycle owners, with a
+separate owning layout to preserve the gameplay views' construction policy.
+The 200-item array constructs each VM and clears timer flag one before the
+manager constructor clears the entire 0x3DEC8 allocation. Task registration
+uses priorities 0x18/0x1B and flags `(flags & ~2) | 1`; allocation-null paths
+remain as observed, including initialization of a null manager.
+
+The retained `/Ob2` context in `.analysis/reward-lifecycle/` binds every field:
+initialize 209/209 bytes, 55 differences; destroy 276/276, four differences;
+create 198/198, zero differences; global delete 28/29, 28 differences.
+Destroy's four differences are the two ECX/EDX argument transfers to the real
+RemoveTask dependency, whose LTCG register assignment differs in this context.
+Do not declare that owner exact or reinterpret the source ABI to hide this.
+Initialize's load schedule and global delete's register choice remain open.
+The diagnostic probe keeps initialization address-observable and gives task
+registration variable priorities; this is a retained comparison context, not
+proof of the original TU partition. Both one-state EH graphs were reviewed in
+the preceding target boundary pass. New lifecycle source has no runtime proof.
