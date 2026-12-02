@@ -1288,3 +1288,21 @@ This accepted recipe includes the other authored camera-family sources and
 quoted headers; future edits to those selected inputs require explicit
 `capture-player-camera-lasers` replay. Earlier no-affected-selector findings
 apply to their earlier manifests. Original TU/link partition remains unknown.
+
+## Exact nearby laser point aggregation
+
+`PlayerCameraLaserNearby.cpp` reconstructs complete `0x4207C0`: 56 bytes, sole
+global field bound to 0x4B68A4, cold primary and selective replay zero-difference,
+eight Oracle controls pass. Selector `count-nearby-camera-laser-points` has its
+own independent producer. Existing exact source inputs are unaffected. Review
+covers 25 instructions, three branches, RET4 and eight INT3; release has the only
+observed entry reference, with no tables/tails/EH/interior references. Exact
+ledger is 118 owners /27713 bytes /934 fields, not whole-product coverage.
+
+The captured head is manager+0x18, next is laser+8 and state +0xC. State one is
+skipped, while active +0x7D is deliberately irrelevant here. Real thiscall slot
+ten (vtable+0x28) receives original position pointer and radius. Saved next
+survives callback changes/current-object retirement. Signed callback results
+are aggregated, and this owner does not reset points or copy geometry. Initial
+128 direct cases pass; full callback/FP-domain validation remains pending.
+Evidence is `.analysis/player-camera-laser-nearby/`.

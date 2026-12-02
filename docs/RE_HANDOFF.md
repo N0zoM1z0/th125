@@ -5,7 +5,8 @@ Latest source frontier: camera update, animation update and charging in
 `PlayerCameraMove.cpp`, `PlayerCameraShotStart.cpp` and
 `PlayerCameraShotRelease.cpp`, `PlayerCameraShotScore.cpp` and
 `PlayerCameraPhoto.cpp`, `PlayerCameraPhotoBonuses.cpp`, `PlayerCameraTarget.cpp`,
-`PlayerCameraEnemyCapture.cpp` and `PlayerCameraLaserCapture.cpp`.
+`PlayerCameraEnemyCapture.cpp`, `PlayerCameraLaserCapture.cpp` and
+`PlayerCameraLaserNearby.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
@@ -14,10 +15,10 @@ owners. Register/pixel/local-order grinding is parked.
 
 | Item | Current state |
 | --- | ---: |
-| Complete exact owners | **117** |
-| Compared owner bytes / bound fields | **27657 / 933** |
-| Origin and boundary reviewed | **260 / 2056 provisional candidates (12.65%)** |
-| Retained manifest-linked producer families | **68**, all receipts current |
+| Complete exact owners | **118** |
+| Compared owner bytes / bound fields | **27713 / 934** |
+| Origin and boundary reviewed | **261 / 2056 provisional candidates (12.69%)** |
+| Retained manifest-linked producer families | **69**, all receipts current |
 | Runtime proof records | **46 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -486,7 +487,23 @@ quoted headers now affect `capture-player-camera-lasers`; derive selectors from
 predate this new accepted context. Exactness still does not establish original
 TU/link partition or whole-product closure.
 
-Next camera-family work is nearby laser selection and the actual photo update.
+Nearby laser points `0x4207C0` are now **exact** in
+`PlayerCameraLaserNearby.cpp`: complete **56-byte** cold primary, sole global
+field resolved, selective replay and **eight Oracle controls** pass. Review
+covers all 25 instructions, three branches, RET4, eight following INT3 and the
+release entry call, without tables/tails/EH or interior entries. Selector is
+`count-nearby-camera-laser-points`. The source is independent of the accepted
+capture recipe, so no existing exact selector needed replay.
+
+The owner captures head and each next node before genuine thiscall vtable slot
+ten. It skips only state one, delegates even with active byte zero, sums signed
+callback returns, and does not reset/write manager points or geometry. Initial
+128 direct mutating-callback cases pass; full precision/rounding and existing
+release-callback validation are in progress. Evidence is
+`.analysis/player-camera-laser-nearby/`. Keep exact code context separate from
+arbitrary callback, runtime/FP/GPU and whole-product closure.
+
+Next camera-family work is the actual 8051-byte photo update `0x430AD0`.
 Actual photo-pixel/resource creation remains in the later update path, not this
 submission owner. Keep the camera family together.
 
@@ -515,7 +532,7 @@ Docs-only edits need diff review and `python3 scripts/progress.py --check`.
 
 ## Retained storage and history
 
-- **All 68 manifest-linked families**, normal COFF artifacts and every runtime
+- **All 69 manifest-linked families**, normal COFF artifacts and every runtime
   probe family remain. Source, manifests, proof hashes, reports, decompiles,
   fixture sources/runners and useful negative findings are retained.
 - `ScoreRecordLoadCurrent` and `BulletRewardUpdate` nonmanifest candidate
