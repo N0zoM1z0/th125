@@ -22,7 +22,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **28006 / 951** |
 | Origin and boundary reviewed | **276 / 2056 provisional candidates (13.42%)** |
 | Retained manifest-linked producer families | **70**, all receipts current |
-| Runtime proof records | **82 recorded-hash current / 25 historical** |
+| Runtime proof records | **87 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -77,8 +77,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. One hundred seven retained proof records
-have **82 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. One hundred twelve retained proof records
+have **87 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -895,7 +895,27 @@ all native field multiplicities agree. Both full boundaries/instruction starts,
 returns, ten following INT3 and two observed callers each were reviewed; no
 observed interior entry/table/shared tail/EH. Both are nonexact. New inputs
 have no accepted selector. Evidence: `.analysis/animation-vm-vertices/`.
-Runtime verification is pending. UV candidates `0x45B170/0x45B280` and adjacent
+Current `.analysis/animation-vm-vertices-runtime/runtime-proof.json` passes
+**3200 pairs**: **3072 direct strip/fan** and **128 selected dispatcher** cases.
+Unchanged dependencies are reused. Both CRT math flags run in fresh PC53/nearest
+processes; these owners perform no FP arithmetic. Complete owners/managers,
+buffers/raw nonfinite payloads/globals/CRT and every D3D event byte compare
+without masks. Native flush/state run read-only. Cases cover strip-only guards,
+fan ungated calls, cache hits/misses, counts zero/one/two through 128 and uint
+underflow/overflow, API failures and captured versus current globals. Large
+invalid primitive counts are fully traced without payload reads; actual GPU
+validation/output remains open.
+
+Callbacks change sprites at flush/state phases, swap global manager/device at
+texture/FVF/stage calls, mutate passed buffer bytes and replace VM buffer/count.
+All required phases and preserved buffer arguments are asserted. Controls fail
+at **50** (fan guard, manager+0xA8), **1353** (early fan texture, +0x4BD644),
+**961** (captured fan flush, 14 versus eight D3D events), and **324** (captured
+strip stage store, +0x4BD64F). All five new proof hash sets are current; earlier
+proof families remain untouched. Arbitrary callbacks/programs and whole-product/
+link/Windows closure remain open.
+
+UV candidates `0x45B170/0x45B280` and adjacent
 code at `0x45B390/0x45B4F0/0x45B580/0x45B6D0` have no observed entry xrefs;
 keep their origin/extents provisional, with no new source/exact credit. Read
 `unreferenced-neighbors.txt` in that private analysis directory.

@@ -1703,3 +1703,54 @@ Unchanged dependencies were reused; only selected caller branches and new owners
 ran. No accepted selector includes these new files. Nonfinite coverage is raw
 untouched matrix slots; fog/distance arithmetic is finite. Arbitrary programs/
 callbacks, full FP exceptions, GPU/Windows and product/link closure remain open.
+
+
+## Vertex strip and fan state submission
+
+`AnimationVertexDraw.cpp` reconstructs complete strip `0x45B3C0` (294 bytes)
+and fan `0x45B820` (246 bytes). All 95/78 instruction starts, seven/four local
+branches, both strip returns/sole fan return and ten following INT3 each were
+reviewed. Two observed entry callers each, with no observed interior entries,
+tables, shared tails or EH. Complete cold comparison is **294/301 bytes, 298
+differences, 11/11 fields bound**, and **246/234, 239 differences, 10/10 bound**.
+All native external multiplicities agree. Both remain nonexact; no accepted
+selector includes the new independent inputs. Original TU/link closure is open.
+
+Strip requires active, visible and primary alpha. It ignores secondary alpha
+and retirement. It flushes captured pending quads, binds texture before state,
+sets FVF 0x144 and diffuse ARG2 when vertex cache differs from three, then
+applies quad state. Its texture-stage guard/store use the current global manager;
+the store reloads that root after both API callbacks. Fan has no such leaf
+activity/alpha guard. It sets FVF/cache three, applies state before loading the
+sprite texture, then unconditionally flushes the current global manager and
+turns off Z writes. Its late ARG2 test uses captured cache value one. Both pass
+unchanged buffer and unsigned count-minus-two to DrawPrimitiveUP with 28-byte
+stride, strip/fan topology respectively, and return zero even if the API fails.
+
+Current `.analysis/animation-vm-vertices-runtime/runtime-proof.json` passes
+**3200** full-state pairs: **3072** direct strip/fan and **128** selected dispatcher
+modes 9/11/12/13. Two fresh CRT math-flag processes use PC53/nearest; owners do
+no FP arithmetic. Native flush/state and genuine fixture D3D methods run with
+original code read-only. Complete owners/managers/globals/CRT, buffers and all
+D3D payload bytes compare without masks. Raw NaN/inf/subnormal vertex bits,
+cache combinations, leaf guard differences, zero/one/two/normal/large counts,
+uint wrap and API failures run. Invalid large primitive counts retain every
+argument but skip payload reads and return INVALIDCALL in the fixture; GPU
+validation/output is unproved. Callbacks mutate sprites, VM buffer/count and
+passed vertex bytes, and swap device/global roots during flush/texture/FVF/state/
+stage calls. Required execution and original buffer arguments are asserted.
+
+Controls fail at **50** (fan guard, quad-call counter), **1353** (early fan
+texture, cached texture pointer), **961** (captured fan flush, 14 versus eight
+API events) and **324** (captured strip stage store, manager+0x4BD64F). All five
+new recorded hash sets are current: 70 linked families, 87 current /25 historical
+runtime records. Unchanged dependencies were reused; no unrelated replay.
+Arbitrary programs/callbacks, Windows, GPU and product/link closure remain open.
+
+Fresh Ghidra entry queries for adjacent UV candidates `0x45B170/0x45B280` and
+code at `0x45B390/0x45B4F0/0x45B580/0x45B6D0` found no references. The latter
+include color-copy, quad append and untextured strip/fan routes omitted from the
+automatic inventory. Their origin/extents/control-flow questions remain
+provisional, with no new source/exact count or denominator change. Retain
+`.analysis/animation-vm-vertices/unreferenced-neighbors.txt`, fresh decompile and
+full gap disassemblies for that review; do not infer deadness from absent xrefs.
