@@ -3,5 +3,7 @@
 build/
 ghidra-project/
 resources/*
+!resources/title-screen.png
+!resources/progress.svg
 __pycache__/
 *.pyc

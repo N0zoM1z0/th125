@@ -1,4 +1,14 @@
-# Double Spoiler ～ 東方文花帖 (TH125)
+# ダブルスポイラー ～ 東方文花帖
+
+Agent workflow: follow [AGENTS.md](AGENTS.md), then [the current handoff](docs/RE_HANDOFF.md). Use affected exact checks and searchable Markdown findings.
+
+<p align="center">
+  <img src="resources/title-screen.png" width="640" alt="Original Japanese TH125 1.00a title screen">
+</p>
+
+<p align="center">
+  <img src="resources/progress.svg" alt="TH125 reconstruction progress">
+</p>
 
 Source reconstruction of the operator's private Japanese TH125 v1.00a.
 The selected executable is 743,424 bytes, SHA-256
@@ -66,3 +76,25 @@ Accepted cold artifact families and runtime evidence are retained locally;
 unaccepted diagnostic builds may be regenerated. See the handoff for cleanup
 and evidence freshness details. [TH12_REUSE.md](docs/TH12_REUSE.md) contains
 historical cross-game leads, which do not establish TH125 layouts or exactness.
+
+## Project map
+
+- [`src/`](src/) — maintained C/C++ reconstruction.
+- [`probes/`](probes/) — compiler contexts for complete owner comparison.
+- [`config/`](config/) — target, toolchain, inventory and exact-match ledgers.
+- [`scripts/`](scripts/) — bootstrap, Ghidra, compilation and comparison tools.
+- [`docs/`](docs/) — generated progress, technical findings and handoff.
+- [`resources/`](resources/) — public title screenshot and progress graphic; private game inputs are ignored.
+
+Regenerate both progress artifacts with `python3 scripts/progress.py` after
+ledger changes. The SVG follows the TH10 presentation style; the complete
+TH125 authored-code denominator is still unknown, so no overall exact
+percentage is shown. Public CI checks generated progress without private game
+files or proprietary tools.
+
+## License
+
+Reconstruction source is provided under the [MIT license](LICENSE). The title
+screenshot depicts the original game by Team Shanghai Alice; original game
+artwork and assets remain the property of their respective owners and are not
+covered by this repository's source-code license. Supply your own game files.
