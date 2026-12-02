@@ -186,3 +186,7 @@ address,span_end,state,evidence
 0x0043E190,0x0043E248,reviewed,CountSceneGroupAttempts complete 185-byte owner; all branches and returns plus following INT3 reviewed
 0x0043E250,0x0043E296,reviewed,CountAvailableScenes complete 71-byte owner; all branches and returns plus following INT3 reviewed
 0x0043E2A0,0x0043E2B1,reviewed,Stored-photo wrapper; all six instructions and sole call/return plus 14 following INT3 bytes reviewed; no local data/EH
+0x00401510,0x004016A9,reviewed,Text queue Add; all 89 instructions and four local branches plus both RET8 exits and six following INT3 reviewed; no EH or tables
+0x00401830,0x004018AA,reviewed,Text Print; all 30 instructions and GS action plus final RET and five following INT3 reviewed; no EH or tables
+0x0043EAA0,0x0043EB8B,reviewed,Sound Test draw; all instructions and sole local branch plus final RET and four following INT3 reviewed; separate tick forwarder at 0x43eb90
+0x0043EB90,0x0043EB96,reviewed,Separate seven-byte ECX-to-EAX forwarder; sole direct jump to 0x43e920 and nine following INT3 reviewed; not part of DrawSoundTest

@@ -95,3 +95,6 @@ count-scene-group-attempts,0x0043E190,185,src/ScoreProgress.cpp,exact
 count-available-scenes,0x0043E250,71,src/ScoreProgress.cpp,exact
 is-scene-group-unlocked,0x0043DE90,316,src/ScoreProgress.cpp,exact
 repair-stored-best-shot-edges,0x0043E2A0,18,src/PhotoPixelRepair.cpp,exact
+add-debug-text,0x00401510,410,src/DebugText.cpp,exact
+format-debug-text,0x00401830,123,src/DebugText.cpp,exact
+draw-sound-test,0x0043EAA0,236,src/SoundTest.cpp,exact

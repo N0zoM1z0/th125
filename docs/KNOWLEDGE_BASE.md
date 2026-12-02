@@ -456,7 +456,35 @@ The neighboring `0x43E780/0x43EAA0/0x43EBA0` owners belong provisionally to a
 sound-test controller rather than the photo pipeline. Native strings are
 `Sound Test`, `S.E. %d` and `Quit`; draw state is at +0x30/+0x34. The destructor
 removes tasks at +8/+0xC, clears singleton `0x4B68D4`, calls `0x452C50` and
-tears down ThreadInf at +0x10. Text callee `0x401830`, construction, full EH
-closure and caller relationships remain open. These identities add no exact
-or authored-denominator credit. Target-pinned decompilation is private at
+tears down ThreadInf at +0x10. Text callee `0x401830` is now exact as described below; controller construction,
+full destructor EH closure and other caller relationships remain open. The
+controller destructor identity alone grants no exact credit. Target-pinned decompilation is private at
 `.analysis/photo-controller-decompile.c` with its Ghidra log.
+
+### Sound-test drawing and debug text
+
+Three complete owners cold-match: `DrawSoundTest` at `0x43EAA0` (236 bytes,
+nineteen fields), `DebugTextManagerView::Print` at `0x401830` (123 bytes,
+four fields) and `Add` at `0x401510` (410 bytes, one field). All three pass
+eight positive/negative linked Oracle controls each. Only their two producer
+contexts were cold-built. All 59/30/89 instructions, local branches, returns,
+GS action and following alignment were reviewed; no switch table or EH
+closure belongs to these owners. The seven-byte forwarding owner `0x43EB90`
+was absent from inventory and is now separate, without exact credit.
+
+The draw owner uses a one-case switch and four calls through the real
+formatted-text interface. It preserves double arithmetic for the selection
+marker, the captured sound index at +0x10C and the global manager refresh.
+`DebugTextId` is a four-byte C++ value result: ordinary constructors recover
+the hidden return storage without a fictional calling convention. Print
+assigns the submitted temporary ID to its return object; direct initialization
+would elide the native temporary. Its original unbounded formatting and
+post-submit flag write, including the full-queue path, are retained.
+
+Add allows 320 queued entries, copies the text and position, propagates
+manager defaults, resets the lazy timer and skips zero when the ID wraps.
+Native x87 copies identify the two float defaults; keeping timer reset as a
+normal inline operation recovers its actual load scheduling. Header storage
+views and several member names remain provisional. Source-owner exactness
+does not close the original TU partition, manager data placement, complete
+sound-test controller or whole-game runtime behavior.

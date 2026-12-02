@@ -2245,3 +2245,72 @@ profile = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS="
 entry = "StoredBestShotRepairProbe@4"
 support_sources = ["src/BestShotSave.cpp", "src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp", "src/PhotoPixelReadback.cpp", "src/ReplayCompressionEncoder.cpp", "src/SharedFile.cpp", "src/ByteCipher.cpp", "probes/byte-cipher-context.cpp", "probes/best-shot-save-context.cpp", "probes/score-photo-repair-context.cpp"]
 output_dir = "build/match-linked/PhotoPixelRepair"
+
+[units.draw-sound-test]
+artifact_kind = "linked-pe"
+source = "src/SoundTest.cpp"
+inputs = []
+support_sources = ["src/DebugText.cpp", "probes/sound-test-context.cpp"]
+output_dir = "build/match-linked/SoundTest"
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
+entry = "SoundTestProbe@4"
+functions = ["DrawSoundTest"]
+symbol = "?DrawSoundTest@@YGHPAUSoundTestView@@@Z"
+target_address = 0x43eaa0
+size = 236
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_DebugTextManager@@3PAUDebugTextManagerView@@A", target = 0x4b6770 },
+  { offset = 30, type = "DIR32", symbol = "??_C@_0M@FGOMFAN@Sound?5Test?6?$AA@", target = 0x49ff4c },
+  { offset = 40, type = "REL32", symbol = "?Print@DebugTextManagerView@@QAA?AUDebugTextId@@PBUCameraVector@@PBDZZ", target = 0x401830 },
+  { offset = 61, type = "DIR32", symbol = "__real@42280000", target = 0x4a2a20 },
+  { offset = 73, type = "DIR32", symbol = "?g_DebugTextManager@@3PAUDebugTextManagerView@@A", target = 0x4b6770 },
+  { offset = 83, type = "DIR32", symbol = "__real@41800000", target = 0x4a2918 },
+  { offset = 99, type = "DIR32", symbol = "??_C@_07GALHBJFO@S?4E?4?5?$CFd?$AA@", target = 0x49ff58 },
+  { offset = 113, type = "REL32", symbol = "?Print@DebugTextManagerView@@QAA?AUDebugTextId@@PBUCameraVector@@PBDZZ", target = 0x401830 },
+  { offset = 119, type = "DIR32", symbol = "__real@41d00000", target = 0x4a2a1c },
+  { offset = 125, type = "DIR32", symbol = "?g_DebugTextManager@@3PAUDebugTextManagerView@@A", target = 0x4b6770 },
+  { offset = 138, type = "DIR32", symbol = "??_C@_04GMBKPCGK@Quit?$AA@", target = 0x49e778 },
+  { offset = 148, type = "REL32", symbol = "?Print@DebugTextManagerView@@QAA?AUDebugTextId@@PBUCameraVector@@PBDZZ", target = 0x401830 },
+  { offset = 154, type = "DIR32", symbol = "__real@42000000", target = 0x4a2830 },
+  { offset = 160, type = "DIR32", symbol = "?g_DebugTextManager@@3PAUDebugTextManagerView@@A", target = 0x4b6770 },
+  { offset = 176, type = "DIR32", symbol = "??_C@_01PPODPGHN@?$DO?$AA@", target = 0x49e780 },
+  { offset = 183, type = "DIR32", symbol = "__real@4024000000000000", target = 0x4a28f0 },
+  { offset = 193, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4a2820 },
+  { offset = 202, type = "REL32", symbol = "?Print@DebugTextManagerView@@QAA?AUDebugTextId@@PBUCameraVector@@PBDZZ", target = 0x401830 },
+  { offset = 208, type = "DIR32", symbol = "?g_DebugTextManager@@3PAUDebugTextManagerView@@A", target = 0x4b6770 },
+]
+
+[units.format-debug-text]
+artifact_kind = "linked-pe"
+source = "src/DebugText.cpp"
+inputs = []
+support_sources = ["src/SoundTest.cpp", "probes/sound-test-context.cpp"]
+output_dir = "build/match-linked/DebugText"
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
+entry = "SoundTestProbe@4"
+functions = ["DebugTextManagerView::Print"]
+symbol = "?Print@DebugTextManagerView@@QAA?AUDebugTextId@@PBUCameraVector@@PBDZZ"
+target_address = 0x401830
+size = 123
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x4ac138 },
+  { offset = 42, type = "REL32", symbol = "_vsprintf", target = 0x46b62a },
+  { offset = 69, type = "REL32", symbol = "?Add@DebugTextManagerView@@QAE?AUDebugTextId@@PBUCameraVector@@PBD@Z", target = 0x401510 },
+  { offset = 112, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46b484 },
+]
+
+[units.add-debug-text]
+artifact_kind = "linked-pe"
+source = "src/DebugText.cpp"
+inputs = []
+support_sources = ["src/SoundTest.cpp", "probes/sound-test-context.cpp"]
+output_dir = "build/match-linked/DebugText"
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
+entry = "SoundTestProbe@4"
+functions = ["DebugTextManagerView::Add"]
+symbol = "?Add@DebugTextManagerView@@QAE?AUDebugTextId@@PBUCameraVector@@PBD@Z"
+target_address = 0x401510
+size = 410
+linkages = [
+  { offset = 311, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b5308 },
+]

@@ -1,17 +1,18 @@
 # TH125 handoff
 
-Updated after completing the scene-group unlock rule. The earlier cleanup
+Updated after completing sound-test drawing and its real text queue. The earlier cleanup
 baseline is Web checkpoint `b8085b7`.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
 ## Authoritative state
 
-- Latest source work: complete exact scene-group unlock rule `0x43DE90`;
-  selective cold replay of all seven ScoreProgress owners passes.
+- Latest source work: exact sound-test draw plus text Print/Add, 769 bytes
+  and 24 fields; both new contexts passed selective cold replay and all
+  three owners passed eight linked Oracle controls each.
 - Japanese v1.00a target: 743424 bytes, SHA-256
   `4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c`.
-- **96 exact owners, 24197 complete compared bytes, 824 resolved fields**.
-  Inventory has 2048 rows, including provisional and library entries.
+- **99 exact owners, 24966 complete compared bytes, 848 resolved fields**.
+  Inventory has 2049 rows, including provisional and library entries.
   Authored-code denominator, 100% exactness and whole-product closure are open.
 - `config/matches.csv` is the ledger; `config/match-units.toml` contains the
   complete recipes; [PROGRESS.md](PROGRESS.md) is generated. The new photo-repair context and eleven affected older selectors passed
