@@ -1,6 +1,6 @@
 #pragma once
 
-inline unsigned int __stdcall SumAlignedWords(int bytes, const void *data)
+inline unsigned int __stdcall SumAlignedWords(const void *data, int bytes)
 {
     const unsigned int *cursor = static_cast<const unsigned int *>(data);
     unsigned int sum = 0;

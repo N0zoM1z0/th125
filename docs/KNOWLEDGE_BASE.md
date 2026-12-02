@@ -666,3 +666,32 @@ global references and two direct calls, with eight passing oracle controls.
 The compiler-generated deleting-destructor wrapper at `0x43D3C0` is a
 separate diagnostic finding, not an additional authored exact owner. All
 eleven previous exact units that include the revised header replay exact.
+
+## Score checksum interface and compiler scheduling (2026-12-02)
+
+Controlled real VC9 LTCG builds of the score parser show that reversing
+the checksum helper's two ordinary C++ arguments to (data, bytes) recovers
+both target checksum argument-load sequences. The helper itself continues
+to emit the identical 77-byte body and the same EAX size/ECX data convention.
+This is a source signature change, not a register constraint. The alternative
+checksum overload was diagnostic only; the maintained source has one
+implementation with all ten call sites updated.
+
+Changing the decompression helper's argument order, in contrast, leaves
+the parser's argument scheduling unchanged. Capturing its output pointer
+locally, assigning it inside the call, or capturing the file header
+separately also leaves the original residual unchanged. The revised shared
+checksum interface brings the maintained complete parser from 30 to 17
+differing bytes, with all seven call fields independently replayed and
+the 367-byte extent preserved. Remaining residuals: decompression
+argument scheduling at offsets 87--97, header reload at 105/108, record
+signature compare at 131/138, record copy address at 187/191.
+
+All nine exact units affected by the real shared interface change were
+cold-replayed and their linked oracle tests passed. In particular the
+77-byte checksum, 1587-byte scene asset worker, and queue helpers retain
+full exactness. Before/after comparison of the nonexact photo loader and
+save writer in the existing linked contexts preserves their extents
+(705 and 1440) and slightly improves diagnostic instruction correspondence.
+Neither receives additional exact credit. Original source declaration
+order remains a reconstruction hypothesis.

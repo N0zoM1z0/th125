@@ -27,7 +27,7 @@ int __stdcall LoadScoreRecords(ScoreDataView *data)
                     if (record->version == 0)
                     {
                         unsigned int checksum = record->checksum;
-                        if (SumAlignedWords(sizeof(SceneScoreRecordView), record) - checksum == checksum)
+                        if (SumAlignedWords(record, sizeof(SceneScoreRecordView)) - checksum == checksum)
                         {
                             SceneScoreRecordView *scene = reinterpret_cast<SceneScoreRecordView *>(record);
                             data->scores[scene->character * 140 + scene->sceneIndex] = *scene;
@@ -39,7 +39,7 @@ int __stdcall LoadScoreRecords(ScoreDataView *data)
                     if (record->version == 1)
                     {
                         unsigned int checksum = record->checksum;
-                        if (SumAlignedWords(sizeof(ScoreProfileView), record) - checksum == checksum)
+                        if (SumAlignedWords(record, sizeof(ScoreProfileView)) - checksum == checksum)
                             data->profile = *reinterpret_cast<ScoreProfileView *>(record);
                     }
                 }

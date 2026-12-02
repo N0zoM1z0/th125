@@ -64,12 +64,11 @@ int __stdcall LoadBestShotData(int group, int scene, int character)
         if (data->bestShots[slot].header.formatCode == 5)
         {
             unsigned int checksum = data->bestShots[slot].header.checksum;
-            unsigned int actual = SumAlignedWords(
-                data->bestShots[slot].header.height * data->bestShots[slot].header.width *
-                    data->bestShots[slot].header.bytesPerPixel, data->bestShots[slot].pixels);
+            unsigned int actual = SumAlignedWords(data->bestShots[slot].pixels, data->bestShots[slot].header.height * data->bestShots[slot].header.width *
+                    data->bestShots[slot].header.bytesPerPixel);
             actual -= checksum;
-            actual += SumAlignedWords(sizeof(data->bestShots[slot].comment), data->bestShots[slot].comment);
-            actual += SumAlignedWords(sizeof(PhotoFileHeaderView), &data->bestShots[slot].header);
+            actual += SumAlignedWords(data->bestShots[slot].comment, sizeof(data->bestShots[slot].comment));
+            actual += SumAlignedWords(&data->bestShots[slot].header, sizeof(PhotoFileHeaderView));
             if (checksum == actual && checksum == data->scores[slot].bestShotChecksum)
             {
                 data->bestShots[slot].pixelsValidated = 1;

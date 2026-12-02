@@ -48,10 +48,10 @@ int SaveBestShotData()
             data->scores[slot].header.magic = 0x4353;
             data->bestShots[slot].header.checksum = 0;
             data->scores[slot].bestShotChecksum = data->bestShots[slot].header.checksum =
-                SumAlignedWords(offsetof(BestShotRecordView, comment), &data->bestShots[slot]) +
-                SumAlignedWords(sizeof(data->bestShots[slot].comment), data->bestShots[slot].comment) +
-                SumAlignedWords(data->bestShots[slot].header.bytesPerPixel * data->bestShots[slot].header.height *
-                    data->bestShots[slot].header.width, data->bestShots[slot].pixels);
+                SumAlignedWords(&data->bestShots[slot], offsetof(BestShotRecordView, comment)) +
+                SumAlignedWords(data->bestShots[slot].comment, sizeof(data->bestShots[slot].comment)) +
+                SumAlignedWords(data->bestShots[slot].pixels, data->bestShots[slot].header.bytesPerPixel * data->bestShots[slot].header.height *
+                    data->bestShots[slot].header.width);
             char path[256];
             if (!character)
             {
@@ -97,13 +97,13 @@ int SaveBestShotData()
                 data->scores[character * 140 + scene].sceneIndex = scene;
                 data->scores[character * 140 + scene].header.checksum = 0;
                 data->scores[character * 140 + scene].header.checksum =
-                    SumAlignedWords(sizeof(SceneScoreRecordView), &data->scores[character * 140 + scene]);
+                    SumAlignedWords(&data->scores[character * 140 + scene], sizeof(SceneScoreRecordView));
                 *reinterpret_cast<SceneScoreRecordView *>(raw + offset) = data->scores[character * 140 + scene];
                 offset += sizeof(SceneScoreRecordView);
             }
         }
     data->profile.checksum = 0;
-    data->profile.checksum = SumAlignedWords(sizeof(data->profile), &data->profile);
+    data->profile.checksum = SumAlignedWords(&data->profile, sizeof(data->profile));
     *reinterpret_cast<ScoreProfileView *>(raw + offset) = data->profile;
     offset += sizeof(data->profile);
     data->fileHeader->uncompressedSize = offset - sizeof(ScoreFileHeaderView);
