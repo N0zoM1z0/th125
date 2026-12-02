@@ -1133,3 +1133,35 @@ forced ABI. A private source mutant reversing static/animated selection fails
 at source case 33 on manager storage +0xA0, exercising the real initialization
 path. Arbitrary ANM programs, dirty-stack score errno, complete FP exceptions
 and actual GPU/photo-pixel/resource creation remain open.
+
+## Camera target query source
+
+`PlayerCameraTarget.cpp` reconstructs all 589 bytes of `0x439B70`: eight captured
+target slots, flag 0x20/0x1000 suppression, field margins eight, radius-eight
+rotated-frame geometry, optional outputs and all aggregation. Boundary review
+includes 162 instructions, 20 internal branches, RET16, three following INT3 and
+five external entry calls; no interior references/tables/EH. Cold `/Ob1` primary
+is 562 source bytes, twelve bound address fields and 565 differences. Native
+reloads the animation manager once more; no exact credit or affected selector.
+Evidence is `.analysis/player-camera-target/`.
+
+Output position and size describe the last hit, independent of minimum distance
+and maximum positive health across all hits. Default distance is 998001.0f;
+health/count start at zero. Misses preserve both vectors; size writes X/Y only.
+Each dimension performs its own VM lookup and clears a missing ID before the
+original dereferences null. Do not invent graceful invalid-ID handling. The
+health gate uses a float-rounded health/max ratio, then calls the actual
+0x435B20 helper to recompute the value. Preserve both observations. Distance
+keeps squared distance and sqrt result as floats; VC9 emits FIDIV for the
+integer maximum-health divisor. Ordinary C++ source conventions stay separate
+from the original EBX owner register.
+
+Initial 1152 pairs compare full buffers with all 256 presence masks, all sixteen
+null-output masks, edge/suppression/rotated/zero/negative extents, large/zero/
+signed health denominators, duplicate IDs/slots, last-hit/min/max disagreements
+and output aliases. Aliases include position/size sharing storage, final scalar
+overlap and camera/other-enemy position writes during scanning. Real field/frame/
+health/sqrt bodies and source VM lookup run. Expanded FP-mode/caller proof is
+pending. Valid live sprite IDs and bounded initialized data remain the fixture
+domain; arbitrary dirty-stack scoring errno/FP exceptions and whole-game/GPU
+fidelity remain open.

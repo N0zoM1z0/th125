@@ -4,7 +4,7 @@ Latest source frontier: camera update, animation update and charging in
 `PlayerCameraUpdate.cpp`, `PlayerCameraAnimations.cpp`, `PlayerCameraCharge.cpp`,
 `PlayerCameraMove.cpp`, `PlayerCameraShotStart.cpp` and
 `PlayerCameraShotRelease.cpp`, `PlayerCameraShotScore.cpp` and
-`PlayerCameraPhoto.cpp` and `PlayerCameraPhotoBonuses.cpp`.
+`PlayerCameraPhoto.cpp`, `PlayerCameraPhotoBonuses.cpp` and `PlayerCameraTarget.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
@@ -15,7 +15,7 @@ owners. Register/pixel/local-order grinding is parked.
 | --- | ---: |
 | Complete exact owners | **116** |
 | Compared owner bytes / bound fields | **27521 / 932** |
-| Origin and boundary reviewed | **257 / 2056 provisional candidates (12.50%)** |
+| Origin and boundary reviewed | **258 / 2056 provisional candidates (12.55%)** |
 | Retained manifest-linked producer families | **67**, all receipts current |
 | Runtime proof records | **38 recorded-hash current / 25 historical** |
 
@@ -356,8 +356,31 @@ ANM programs, dirty-stack scoring errno, full FP exceptions, real GPU/pixel/reso
 creation and whole-product fidelity remain open. Evidence and control
 are in `.analysis/player-camera-bonuses/` and its control sibling.
 
-Next dependencies are target query
-`0x439B70` (589), enemy capture `0x4129C0` and laser capture `0x420620`.
+Target query `0x439B70` now has complete source in `PlayerCameraTarget.cpp`.
+Review covers all 589 bytes/162 instructions, 20 local branches, sole RET16 and
+three following INT3 bytes. Five observed external entry calls, no interior
+references, tables, tails or EH. Cold `/Ob1` primary: **589 target /562 source
+bytes**, all **12 fields bound**, **565 differences**. Native has one additional
+global animation-manager load; it remains nonexact. No accepted exact selector
+depends on the new file or needs replay.
+
+The captured eight-slot target list is scanned in order, suppressing flags 0x20
+and 0x1000, outside-field positions and misses against a radius-eight circle.
+Distance is the minimum (initial 998001), health the maximum positive ratio,
+while position and width/height come from the last hit; these outputs need not
+refer to the same enemy. Misses leave vector outputs untouched, and size Z is
+never written. Both VM lookups and missing-ID clears remain; invalid live IDs
+still lead to the native null dereference. Float squared-distance/sqrt/ratio
+stores and the original repeated health query are preserved.
+
+Evidence is `.analysis/player-camera-target/`. Initial **1152** full-storage
+pairs pass: all 256 presence masks, boundary/suppression/geometry/health cases,
+all null-output combinations, aliased outputs and outputs overlapping camera or
+enemy positions. Real field/frame/health/sqrt dependencies and authored VM lookup
+run. Expanded precision/rounding and affected score/camera/laser-callback checks
+are in progress; unchanged direct bonus/photo proofs are retained without replay.
+
+Next dependencies are enemy capture `0x4129C0` and laser capture `0x420620`.
 Actual photo-pixel/resource creation remains in the later update path, not this
 submission owner. Keep the camera family together.
 
