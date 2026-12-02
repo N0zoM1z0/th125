@@ -3,7 +3,8 @@
 Latest source frontier: camera update, animation update and charging in
 `PlayerCameraUpdate.cpp`, `PlayerCameraAnimations.cpp`, `PlayerCameraCharge.cpp`,
 `PlayerCameraMove.cpp`, `PlayerCameraShotStart.cpp` and
-`PlayerCameraShotRelease.cpp` and `PlayerCameraShotScore.cpp`.
+`PlayerCameraShotRelease.cpp`, `PlayerCameraShotScore.cpp` and
+`PlayerCameraPhoto.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
@@ -14,7 +15,7 @@ owners. Register/pixel/local-order grinding is parked.
 | --- | ---: |
 | Complete exact owners | **116** |
 | Compared owner bytes / bound fields | **27521 / 932** |
-| Origin and boundary reviewed | **256 / 2056 provisional candidates (12.45%)** |
+| Origin and boundary reviewed | **257 / 2056 provisional candidates (12.50%)** |
 | Retained manifest-linked producer families | **67**, all receipts current |
 | Runtime proof records | **35 recorded-hash current / 25 historical** |
 
@@ -211,7 +212,7 @@ release declaration was corrected from void to unsigned int. Their original
 runs remain evidence for their recorded sources and dependency scopes.
 
 Camera release `0x438C00` and exhaustion `0x438FF0` have complete source in
-`PlayerCameraShotRelease.cpp` and `PlayerCameraShotScore.cpp`. All 272/75 instruction starts, 19/two internal
+`PlayerCameraShotRelease.cpp`. All 272/75 instruction starts, 19/two internal
 branches, release RET4 and exhaustion sound-stop tail JMP are reviewed; gaps
 are three/six INT3 bytes. No tables/EH or observed external interior references.
 Cold `/Ob1` primary comparisons: **1005 target /902 source bytes, 45 bound
@@ -274,9 +275,29 @@ busy-HUD exclusion of photo/GPU resources. Arbitrary dirty-stack miss errno and
 whole-product fidelity remain open. The two prior shot proofs remain historical.
 All evidence is in `.analysis/player-camera-score/` and its callback sibling.
 
-Next dependencies are HUD photo submission `0x4332D0` (1716 bytes), target query
-`0x439B70` (589), enemy capture `0x4129C0` and laser capture `0x420620`. Keep the
-camera family together.
+HUD photo submission `0x4332D0` now has complete source in
+`PlayerCameraPhoto.cpp`. Review covers all 1716 bytes/466 instructions, 32
+internal branches, busy-minus-one/successful-zero RET28 exits and 12 following
+INT3 bytes. No tables, shared tails/EH or observed external interior xrefs;
+three observed entry calls are the release/exhaust paths. Cold `/Ob1` primary:
+1716 target /1699 source bytes, 13 bound fields, 1594 differences. Native has
+two extra static ftol call sites for discarded inner-corner conversions; no
+inert conversions were added. No exact credit or affected exact selector.
+Evidence is `.analysis/player-camera-photo/`; 512 initial geometry/busy cases
+pass, and full real bonus/text/animation/callback validation is in progress.
+The actual `0x433C20` bonus dependency runs, using the fixture's native CRT TLS,
+heap/locks and float-format initializer; no original code is patched.
+
+Trig binding review establishes `__CIsin=0x48D110` (FSIN at 0x48D17D) and
+`__CIcos=0x48D240` (FCOS at 0x48D2AD). The retained historical movement comparator
+had these names reversed; its diagnostic bindings are corrected. Full-span
+movement differences stay 1635, with 41 fields bound. Production/runtime source
+is unchanged and no cold replay or exact acceptance used this retained context.
+
+Next dependencies are bonus display `0x433C20` (6340 bytes), target query
+`0x439B70` (589), enemy capture `0x4129C0` and laser capture `0x420620`.
+Actual photo-pixel/resource creation remains in the later update path, not this
+submission owner. Keep the camera family together.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.

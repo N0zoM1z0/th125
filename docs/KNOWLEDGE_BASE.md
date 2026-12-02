@@ -1021,3 +1021,40 @@ remain the runtime domain. Busy HUD excludes actual photo/GPU resources;
 arbitrary dirty-stack miss errno and whole-product closure remain unproved.
 The read-only audit retains 67 current manifest-linked receipts and 35 current /
 25 historical runtime hash records.
+
+
+### HUD photo submission: complete source, nonexact
+
+`PlayerCameraPhoto.cpp` reconstructs `0x4332D0`, 1716 bytes. It captures the HUD
+pointer, returns minus one when busy, marks HUD/scene flags, stores center/raw
+size/angle, rotates the inner and six-pixel-expanded outer quad, truncates outer
+coordinates and finds a first corner by minimum X then minimum Y. Sentinel
+bounds are +/-999, not unbounded min/max. Texture dimensions use twice the
+maximum coordinate plus two; both quads are cyclically reordered and translated.
+The owner records the slot/score and copies 24 report words forward, preserving
+aligned partial-overlap behavior. It selects bonus position 352/160 by the strict
+player Y<320 and X<0 gate, calls real bonus display, then invokes both embedded
+HUD callbacks with interrupt three and writes pending interrupts afterward.
+The originally captured HUD is retained even if callbacks swap the global.
+
+Review covers all 466 instruction starts, 32 internal branches, both RET28
+exits, 12 following INT3 bytes and three external entry calls. No tables, shared
+tails or EH. Cold `/Ob1` primary: **1716 target /1699 source bytes, 13 bound
+fields, zero unbound, 1594 differences**. Native has two extra static ftol sites
+converting discarded inner corners; source does not insert inert conversions
+or padding to reproduce them. Full FP-exception behavior remains separate from
+finite-input runtime tests. No exact credit. No exact selector depends on this
+new source file. Evidence is `.analysis/player-camera-photo/`.
+
+Initial 512 geometry/busy cases pass. The expanded fixture runs actual original
+bonus display, embedded VM/sprite initialization and debug-text formatting, with
+native CRT TLS, 36 CRT locks, a bounded deterministic system-heap adapter and the
+real `__cfltcvt_init` at 0x48C993. These are mapped-runtime dependencies rather
+than original-code patches. Full bonus/text/alias/callback validation is pending;
+actual GPU/photo-pixel resources remain in the later update owner.
+
+The trig review corrects a retained movement diagnostic: native 0x48D110 executes
+FSIN (0x48D17D), while 0x48D240 executes FCOS (0x48D2AD). Its old comparator had
+cos/sin names swapped. The retained historical producer now has correct bindings;
+41 fields and 1635 full-span differences remain. Source/runtime behavior is
+unchanged. This read-only correction is not a cold exact replay or acceptance.
