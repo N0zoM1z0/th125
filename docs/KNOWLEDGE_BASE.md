@@ -748,3 +748,17 @@ still does not establish NaN/infinity payload behavior, arbitrary overlapping
 manager fields, actual GPU output, full text-entry behavior or exact code.
 No accepted source changed, so no further compiler replay was needed for
 this evidence-only update.
+
+
+A bounded VC9 rounding control adds `/fp:fast` and `/QIfist` to the existing
+/GL profile and checks explicit float/double floor, ceil and 32/64-bit
+integer round trips. The linked output still uses calls or FISTP/FILD;
+no FRNDINT is generated. Explicit intrinsic pragmas and double floor
+arguments do not close that gap. These are negative controls, not a new
+accepted profile; evidence is private in `.analysis/pixel-rounding/`.
+A separate constructor/operator-based quad vector emits 1479 bytes with
+1381 differing positions and all three fields bound, worse than the current
+1199/1089 result. It is not adopted. The baseline comparison has been
+restored; constructor source and its complete comparison are retained under
+`.analysis/animation-quad/constructor-vector*`. No tracked source or accepted
+recipe changed, so no cold replay was needed for these findings.

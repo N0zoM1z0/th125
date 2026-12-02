@@ -26,6 +26,10 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   table entries and 21 fields; append `0x458FB0` is 142/142 with zero fields.
   Nine/four Oracle controls, 31104 state and 639 append native cases pass.
   Only these selectors and the affected sprite setter were cold-replayed.
+- Latest negative controls: `/fp:fast` plus `/QIfist` and explicit floor
+  intrinsic declarations do not generate FRNDINT in VC9 /GL output. A
+  constructor-based quad vector worsens the full owner to 1479 bytes and
+  is not adopted. Current source, recipes and exact totals are unchanged.
 - Camera Apply remains 361/361 with four residual bytes; initialization
   remains 807/806 with all 69 fields bound and 5328 native cases passing.
 - Japanese v1.00a target: 743424 bytes, SHA-256
