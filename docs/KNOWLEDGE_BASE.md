@@ -441,3 +441,45 @@ The formal queue-leaf cold replays are exact: `Pop` 106/106,
 candidate versus 1,587-byte target and receives no exact credit. A 1,585-byte
 prefix is not a valid owner comparison: it truncates the target's final
 instruction and cannot replace the complete 1,587-byte PDB-bound extent.
+
+## 2026-12-02 Scene asset worker: VC9 C2 function-record trace and queue leaf replay
+
+The three queue leaves now have independent canonical cold replay receipts:
+`PushPointer` at `0x449A80` is 22/22 bytes, `PushWord` at `0x449AD0` is
+22/22 bytes, and `Pop` at `0x449B00` is 106/106 bytes. These are exact leaf
+wins, not source-symbol-only acceptance.
+
+The large owner `ProcessSceneAssetQueue` remains target 1,587 bytes versus
+candidate 1,585 bytes. Its photo-success block remains instruction-identical
+through the packed request decode, `idiv edi`, scene stride calculation, and
+ready-photo publication. The outstanding 2-byte delta is the second
+`xor edx, edx` before the second zero-valued queue push. The normal 32-bit
+`PushWord` helper is already exact; the VC9 LTCG candidate is retaining EDX
+across the first call because it proves the helper body leaves EDX unchanged.
+
+A controlled 64-bit-return experiment demonstrates this register-liveness
+mechanism: changing the helper return type to `long long` makes the worker
+1,587 bytes and materializes the second EDX zeroing, but changes the helper
+body from the target's 22 bytes to 25 bytes (64-bit return extension). This is
+not a valid reconstruction and must not be committed. Other controlled
+attempts—free-function helpers, `__declspec(noinline)`, `noalias`, `nothrow`,
+volatile method qualification, volatile runtime fields, and disabling global
+optimization on the caller—did not recover the target sequence. Keep the
+32-bit helper signature and exact 22-byte leaf implementation.
+
+The VC9 C2 dispatch path is now observable under GDB/Wine. The linker obtains
+the C2 COM object through `DllGetObjHandler`; its function enumerator exposes
+function records, and the linker queries metadata through the C2 function
+object methods `FnObj_07`, `FnObj_04`, `FnObj_03`, and `FnObj_06`. A live C2
+record was identified by its decorated name
+`?ProcessSceneAssetQueue@@YAXXZ`. These methods classify/read metadata and
+retrieve the function name; they are not themselves the register allocator
+or machine-code generation pass. Do not mislabel metadata enumeration as
+compiler-pass tracing. The next investigation must follow the target record's
+associated C2 data structures and locate the later code-generation/physical
+register allocation stage.
+
+For diagnostic GDB runs, a focused no-PDB LTCG link avoids the linker/PDB RPC
+hang while retaining the same pinned VC9 C2 and LTCG code-generation path.
+The C2 module base is ASLR-dependent; derive it from `info sharedlibrary`
+and use the C2 PE image RVA, not a hard-coded runtime address.
