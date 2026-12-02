@@ -17,7 +17,7 @@ int __stdcall IsBulletOutside(const BulletVectorView *position, float width, flo
 int __stdcall IsBulletOutsideMargin(const BulletVectorView *position, float x, float y);
 float __stdcall NextBulletRandomFloat(TextRandomStateView *state);
 float NextBulletRandomAngle();
-void __stdcall SpawnBulletReward(const BulletVectorView *position, int color);
+int __stdcall SpawnBulletReward(const BulletVectorView *position, int color);
 AnimationVmView *__stdcall ResolveBulletEffect(AnimationVmId *id);
 void __stdcall SetBulletEffectTween(AnimationVmView *vm, const BulletVectorView *target,
     const BulletVectorView *initial, int duration, unsigned char mode);

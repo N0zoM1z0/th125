@@ -1,14 +1,43 @@
 # TH125 handoff
 
-Updated after complete bullet-manager reconstruction and renderer boundary review. The earlier cleanup
+Updated after reward-pool source reconstruction and review of its live callbacks. The earlier cleanup
 baseline is Web checkpoint `b8085b7`.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
 ## Authoritative state
 
 - Current totals: **113 exact owners / 27241 compared bytes / 918 bound
-  fields**. Origin/boundary review covers **239 / 2054 candidates (11.64%)**;
+  fields**. Origin/boundary review covers **244 / 2056 candidates (11.87%)**;
   the full authored-code denominator and whole-product closure remain open.
+- `src/BulletReward.cpp` implements the complete **464-byte** original
+  allocation owner `0x41FA20`: the 200-slot cursor scan (including its slot-zero
+  wrap behavior), two RNG samples, polar velocity, timer reset, VM/script 0x4F
+  initialization, color publication and count. Primary source is **457 bytes**,
+  with **406 differences**, 15 real-symbol fields and one anonymous pi literal
+  attested only for diagnostics. It is nonexact and gains no exact credit.
+- **2304 direct reward cases** pass across three x87 precisions and four
+  rounding modes, comparing full guarded reward storage, unchanged bullet
+  manager, document, six guarded VM pages, RNG and critical depths. Includes
+  inconsistent/full pools, wrap/scan exhaustion, aliased position inputs,
+  timer flags, busy/null/future scripts and actual original FSINCOS/reset/init.
+  Integrated clear now uses authored rewards; all prior suites also pass.
+- Review extends over reward update **1134**, draw **380**, XY polar helper
+  **30**, and missing registered callbacks **46/25** bytes at
+  `0x41F9D0`/`0x41FA00`. Registration stores are `0x41F114`/`0x41F16C`.
+  The inventory gains two real entries; no callback/helper source credit.
+  Unlike bullet-manager callbacks, both require an existing scene pointer;
+  reward tick also suppresses bit 0x400. Evidence: `.analysis/bullet-reward/`.
+- The original reward returns zero on every exit. Its former provisional
+  `void` declaration is corrected to `int`; only the eight accepted selectors
+  consuming `BulletUpdate.hpp` were cold-replayed and controlled. Earlier
+  candidate receipts/proof hashes that consume that header are historical.
+- Next substantial TH095-family frontier is `UpdateBulletRewards` at
+  `0x41F3E0`: its full boundary and charge/collection/effect routes are reviewed.
+  TH125 uses a 40-frame drift and its own charge thresholds/scaling, player
+  fields +0x37D0..+0x3890 and script 0x50 pickup effects. Draw `0x41F850`
+  resolves the stored pickup-effect VM before drawing live reward items.
+  Neither has source or runtime equivalence yet; keep prior register-only
+  draw/capture-selection candidates parked.
 - `src/BulletManager.cpp` implements complete manager update, bucket draw and
   both registered callbacks. Update `0x408740` is **283 bytes / six fields**
   exact; tick `0x408950` is **40 / two** exact. Selective cold replay and eight
@@ -30,7 +59,7 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   quad dispatcher `0x45BE90` owns **104**, including four local pointers.
   Both gain complete authored-origin/boundary review, adding 130 previously
   omitted inventory bytes. No renderer source/exact credit or full-mode proof.
-  Current linked update/transform support comparisons are **3636 / 3448,
+  Prior manager-graph update/transform support comparisons were **3636 / 3448,
   154 fields, 3339 differences** and **3284 / 3376, 84 fields, 3050 differences**.
 - `src/BulletCapture.cpp` implements complete captured clear (`0x40BD20`,
   **687 / 659 bytes, 24 bound fields, 533 differences**) and retirement
@@ -46,12 +75,12 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   for a null sprite, chooses among the actual 16/8/4-color palettes and clears
   captured-next before spawning the reward. Its axis-aligned outside tests
   retain unordered acceptance. No callback is dispatched during retirement.
-- Latest evidence/graph is `.analysis/bullet-capture/`. The 464-byte original
-  reward dependency gains a complete boundary/origin review, including its
-  immediately adjacent vector helper; no reward-source or exact credit.
+- Earlier capture graph is `.analysis/bullet-capture/`; its original reward
+  dependency was only boundary-reviewed at that checkpoint. Current reward
+  source and its vector-helper review are described above.
   Its earlier candidate graph is historical after the shared view names; the
   affected exact producer is refreshed above. Palette data placement and
-  reward-source reconstruction remain open.
+  reward exactness and remaining runtime domains remain open.
 - `src/BulletCancel.cpp` adds seven complete owners totaling **3307 target
   bytes**: despawn/capture restore, two radial cancellations, rotated rectangle
   cancellation, captured-list selection and proximity points. Restore at

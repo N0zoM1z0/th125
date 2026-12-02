@@ -1644,3 +1644,91 @@ scripts/reports, `review-render.py`, `render-boundaries.json`, renderer ASM and
 imports and pointer tables are adapted; original instructions stay read-only.
 Totals are **113 exact owners / 27241 bytes / 918 fields**, with
 **239 / 2054 candidates (11.64%)** origin/boundary reviewed.
+
+
+## Reward-pool allocation and live manager boundaries
+
+`src/BulletReward.cpp` reconstructs the whole **464-byte** allocation owner at
+`0x41FA20`. TH095's photo-item family supplies the broad pool/RNG/VM pattern;
+TH125 has 200 items, cursor/count storage, polar velocity and script 0x4F.
+The new partial views pin item stride **0x4F4**, position +0x4C0, velocity
++0x4CC, acceleration +0x4D8, timer +0x4DC and active +0x4F0; items start at
+manager +0x14, cursor/count at +0x3DEB4/+0x3DEB8. The +0x4BC word is a
+pickup-effect VM ID in the update/draw graph; allocation leaves it unchanged.
+
+The allocator checks count >=200 and scans at most 200 busy items. It
+increments cursor while scanning, resets cursor/item base on wrap, then
+increments the item pointer. This skips slot zero at the wrap; preserve it.
+A successful allocation does not advance the cursor. Count inconsistencies
+can exhaust the scan without consuming RNG or publishing an item.
+
+After active/position publication and clearing velocity Z, it converts two
+unsigned RNG samples using float conversions and staged float rounding.
+Magnitude is `(u / 2^32) * 3 + 1`; angle is `(v / 2^31 - 1) * float(pi)`.
+The actual XY polar helper runs FSINCOS and leaves Z untouched. Timer reset
+preserves initialized scale pointers/upper flags; the source then clears
+acceleration, resets the VM, writes two text bytes to 16, initializes script
+0x4F, publishes color and increments count. A null/busy script clears those
+VM text bytes again. The function returns zero on every exit, so its former
+provisional void declaration is corrected to int.
+
+The complete cold primary source is **457 bytes / 406 differences**. All
+source address fields are accounted for: **15 unique real-symbol fields**
+and one anonymous promoted-pi literal checked against the target's eight
+read-only bytes. That literal lacks a canonical MAP symbol; this is a
+complete diagnostic comparison, not exact acceptance. Native has 18 fields;
+two RNG-state arguments are contracted by LTCG in the source context. No
+register/ABI forcing, byte patches, padding or owner truncation is used.
+
+**2304 direct native cases** pass across three x87 precisions and four
+rounding modes. Full 0x3E000 guarded reward storage, bullet-manager storage,
+document, six guarded animation-manager pages, RNG and critical depths are
+compared, including full/inconsistent/nearly full pools, cursor edges,
+slot-zero wrap/scan exhaustion, nonfinite position bits, overlapping input
+positions, preserved timer state, RNG seeds/counter wrap and critical-section
+flags. Null, busy and nonempty future-timed scripts exercise the actual
+original initializer and interpreter; this does not prove other ANM opcodes.
+Original XY conversion/reset/init dependencies run; RNG is authored source.
+The integrated 1344 captured-clear cases now run source reward allocation.
+All previous motion/spawn/cancel/remove/manager/update suites, including 864
+draw cases / 9030 D3D events, pass with the new dependency. The eight exact
+selectors consuming the changed declaration were selectively cold-replayed
+and controlled. Other accepted recipes were not rebuilt; older candidate
+receipts that consume the header are historical.
+
+Five complete adjacent owners gain authored-origin/boundary review:
+
+| Entry | Bytes / instructions | Control-flow review |
+| --- | ---: | --- |
+| Reward update `0x41F3E0` | 1134 / 295 | 29 local branches, one RET4, two following INT3 bytes |
+| Reward draw `0x41F850` | 380 / 119 | 23 local branches, one RET, four following INT3 bytes |
+| Tick callback `0x41F9D0` | 46 / 18 | Two local branches, two RETs, two following INT3 bytes |
+| Draw callback `0x41FA00` | 25 / 7 | One local branch, one RET and a tailcall to the full draw owner, seven following INT3 bytes |
+| XY conversion `0x41FBF0` | 30 / 11 | FSINCOS, two products, one RET8, two following INT3 bytes |
+
+None has local tables, shared tails or EH actions. The two callbacks were
+missing from the provisional inventory; actual registration stores at
+0x41F114/0x41F16C prove their entries and ordinary fastcall task contracts.
+Both dereference the scene unconditionally. Tick suppresses scene bits
+1/4/0x400, while draw suppresses bit 4. No source/exact credit is claimed for
+these five owners. Unreferenced code after the XY helper remains provisional;
+it is not added to the inventory merely because it decodes as functions.
+
+The next substantial target is reward update: frames below four only tick;
+frames 4..39 drift using `(40 - fraction)/40`, then homing uses the player's
+three-dimensional position and target normalization. Collection retires the
+item/decrements count, applies TH125 charge thresholds and manager scaling,
+plays sound 0x26 unless scene bit 0x200 is set and creates script 0x50 at layer
+23. Its VM ID is stored at item +0x4BC. Draw resolves that ID through active/
+secondary lists, adjusts the pickup VM towards the player, and draws active
+items from timer four. TH095's 20-frame drift/charge fields are not TH125
+layout evidence. Full source and runtime equivalence for update/draw remain
+open; later fixture work needs player storage through +0x3890.
+
+Private evidence is `.analysis/bullet-reward/`: `build.py`, `unit.json`,
+`comparison.json`, `source.asm`, `target.c`, `boundaries.json`, per-owner ASM,
+registration disassembly, `runtime.cpp`, `run-runtime.py`, `runtime-proof.json`,
+`replay.log` and `controls.log`. Decompiler text/analysis/builds remain private.
+Current totals stay **113 exact owners / 27241 bytes / 918 fields**; review
+reaches **244 / 2056 provisional candidates (11.87%)**, including the two newly
+restored callbacks.
