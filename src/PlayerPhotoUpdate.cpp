@@ -277,10 +277,10 @@ int __stdcall UpdatePlayerPhoto(PhotoCameraView *camera)
                 int minX=999,minY=999,maxX=-999,maxY=-999;
                 for (int i=0; i<count; ++i)
                 {
-                    if (points[i].x<static_cast<float>(minX)) minX=static_cast<int>(points[i].x);
-                    if (points[i].x>static_cast<float>(maxX)) maxX=static_cast<int>(points[i].x);
-                    if (points[i].y<static_cast<float>(minY)) minY=static_cast<int>(points[i].y);
-                    if (points[i].y>static_cast<float>(maxY)) maxY=static_cast<int>(points[i].y);
+                    if (points[i].x<static_cast<float>(minX)) minX=static_cast<int>(points[i].x-1.0);
+                    if (points[i].x>static_cast<float>(maxX)) maxX=static_cast<int>(points[i].x+1.0);
+                    if (points[i].y<static_cast<float>(minY)) minY=static_cast<int>(points[i].y-1.0);
+                    if (points[i].y>static_cast<float>(maxY)) maxY=static_cast<int>(points[i].y+1.0);
                 }
                 if (count>0)
                 {

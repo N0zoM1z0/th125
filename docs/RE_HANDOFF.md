@@ -19,7 +19,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **27713 / 934** |
 | Origin and boundary reviewed | **261 / 2056 provisional candidates (12.69%)** |
 | Retained manifest-linked producer families | **69**, all receipts current |
-| Runtime proof records | **49 recorded-hash current / 25 historical** |
+| Runtime proof records | **50 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -74,8 +74,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Seventy-four retained proof records
-have **49 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Seventy-five retained proof records
+have **50 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -517,8 +517,8 @@ derive consumers rather than relying on earlier no-consumer notes.
 Photo update `0x430AD0` now has complete source in `PlayerPhotoUpdate.cpp`.
 Fresh review covers all **8051 bytes /2169 instructions /241 local branches**,
 sole RET4, thirteen following INT3 and the one entry call, without observed
-interior entries/tables/tails/EH. Cold `/Ob1` primary is **8051 target /6577
-source bytes**, all **112 fields bound**, **7684 differences**; nonexact.
+interior entries/tables/tails/EH. Cold `/Ob1` primary is **8051 target /6545
+source bytes**, all **112 fields bound**, **7660 differences**; nonexact.
 Crop intersection, four copy requests, deferred VM/resource creation, best-shot
 metadata and comments, both pixel-border paths and bonus/animation tail are all
 authored. Existing exact producers have no new-file/header consumer, so no
@@ -532,11 +532,23 @@ signed-zero visibility transitions. Real original null-program VM interpreter
 and source VM lookup run. Complete HUD/player/scene/menu/text/animation-manager/
 nodes/links/native globals/return buffers compare without masks. Capture/resource
 dependencies outside this proof are failing fixture scope guards, never executed.
-A private mutant excluding bonus anchor X==320 fails case 26 at HUD+0x1614.
-No target instruction is patched; hashes are current and no exact credit is added.
+The earlier private centerline mutant failed case 26 at HUD+0x1614; its recorded
+source hashes predate the crop correction below. No target instruction is patched.
 
-Next work stays on photo update: add capture/copy-queue and real COM surface,
-pixel and save-stage runtime coverage. Live scripts/callbacks, nonfinite inputs,
+The new `.analysis/player-photo-update-capture/runtime-proof.json` passes
+**12288** successful frame-one pairs. Real native intersection/rectangle helpers
+run across all sixteen queue-availability masks, sixteen positions, four quad
+rotations, eleven slots, odd/zero/negative sizes and empty/outside intersections,
+with all three x87 precisions/four rounding modes. Complete buffers compare.
+This exposed four missing native operations hidden by the decompile's x87
+inputs: compare each raw coordinate against the integer extremum, then subtract
+one for minima/add one for maxima before integer conversion. The retained
+pre-fix candidate fails case 17 (width 31 versus native 32). The correction also
+passes the 6144 tail cases; both proof hashes are current. The independent source
+header has no accepted exact consumer; no unrelated replay or exact credit.
+
+Next work stays on photo update: add COM surface, pixel and save-stage runtime
+coverage. Live scripts/callbacks, nonfinite inputs,
 full FP exceptions, GPU/Windows parity and product closure remain open. Register
 and pixel scheduling alone stays parked; do not split or shrink this owner.
 
