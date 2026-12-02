@@ -7,7 +7,7 @@ Latest source frontier: camera update, animation update and charging in
 `PlayerCameraPhoto.cpp`, `PlayerCameraPhotoBonuses.cpp`, `PlayerCameraTarget.cpp`,
 `PlayerCameraEnemyCapture.cpp`, `PlayerCameraLaserCapture.cpp` and
 `PlayerCameraLaserNearby.cpp`, `PlayerPhotoUpdate.cpp`, `PlayerPhotoLifecycle.cpp`
-and `PlayerPhotoStorage.cpp`.
+and `PlayerPhotoStorage.cpp` and `PlayerPhotoTasks.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
@@ -18,7 +18,7 @@ owners. Register/pixel/local-order grinding is parked.
 | --- | ---: |
 | Complete exact owners | **120** |
 | Compared owner bytes / bound fields | **28006 / 951** |
-| Origin and boundary reviewed | **265 / 2056 provisional candidates (12.89%)** |
+| Origin and boundary reviewed | **267 / 2056 provisional candidates (12.99%)** |
 | Retained manifest-linked producer families | **70**, all receipts current |
 | Runtime proof records | **58 recorded-hash current / 25 historical** |
 
@@ -648,6 +648,26 @@ and wrong-base-document control were refreshed. No accepted exact recipe consume
 the changed CPP; headers and exact inputs stayed unchanged, so none were replayed.
 No original instructions were patched. New failure/throwing, populated resource/
 GPU paths, concurrency and full-product fidelity remain open.
+
+Photo task enable/disable owners are complete in `PlayerPhotoTasks.cpp`:
+
+| Owner | Target/source bytes | Fields | Differences |
+| --- | ---: | ---: | ---: |
+| Enable `0x430880` | 262/262 | 10 | 160 |
+| Disable `0x430990` | 309/309 | 2 | 5 |
+
+Both are nonexact. Cold comparisons bind every field with native multiplicities.
+Fresh Ghidra xrefs cover all 72/108 instruction starts, eight/27 local branches,
+sole RETs and ten/eleven following INT3; no observed interior entries, tables,
+shared tails or EH. Enable has two scene-update calls; disable has one scene-
+shutdown call. Enable sets all three task bit-twos, clears eleven textures, and
+creates script-13 markers in two columns. Disable clears task bit-twos and
+retires/zeros two ten-ID banks, propagating flags only to immediate children
+when child mode is zero. The arrays begin at +0x10/+0x3C; the update view's
+index-zero entries overlap other fields. Only a five-byte load/store ordering
+difference remains in disable; scheduling grinding stays parked. Runtime proof
+is pending. New files have no accepted exact consumers, so none were replayed.
+Evidence is `.analysis/player-photo-task-state/`.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.
