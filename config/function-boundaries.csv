@@ -173,3 +173,4 @@ address,span_end,state,evidence
 0x004512C0,0x004512FF,reviewed,DrawSceneMessage6 complete 64-byte owner; all local branches and returns plus 0 following INT3 bytes reviewed; no EH/tables
 0x00450EC0,0x004510C4,reviewed,DrawSceneMessageGradientRectangle complete 517-byte owner; single ret 16 and eleven following INT3 bytes reviewed; no EH or tables
 0x00449AB0,0x00449AC8,reviewed,PushSceneAssetWordClamped complete 25-byte owner; local branch and sole return plus seven following INT3 bytes reviewed
+0x0043D2B0,0x0043D325,reviewed,ReleaseScoreDataBuffers complete 118-byte body; local branches and four calls plus ten following INT3 bytes reviewed

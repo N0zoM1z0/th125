@@ -608,3 +608,14 @@ The selected canonical cold replay resolves the single g_ScoreData field
 and matches all 32 bytes; eight oracle controls pass. The same caller
 context leaves the upload's distinct four-byte frame reservation difference
 unresolved (207-byte owner in both cases).
+
+## Score-data lifetime cleanup (2026-12-02)
+
+The native 118-byte owner at `0x43D2B0` frees both score-file buffers, then
+walks two banks of 140 photograph records. It frees each raw file and pixel
+buffer, clears their pointers, and clears the validation and save flags.
+The ordinary two-dimensional source loop lets VC9 strength-reduce the
+record indexing into an ESI pointer with stride 0xf4, while preserving both
+loop counters. Complete cold replay resolves all four free calls and all
+118 bytes; eight oracle controls pass. The containing-object deletion
+wrapper and original C++ destructor identity are not claimed.
