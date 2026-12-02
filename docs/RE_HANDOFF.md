@@ -1,6 +1,6 @@
 # TH125 handoff
 
-Updated after exact quad state/triangle submission and guarded native validation. The earlier cleanup
+Updated after integrated finite quad draw/state/Flush/append native validation. The earlier cleanup
 baseline is Web checkpoint `b8085b7`.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
@@ -19,7 +19,9 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 - Quad draw `0x458850`: complete 1592/1692 generic-context candidate including
   its four-entry table; 98 external/five local fields bind, four source-only
   rounding calls remain unbound. 1536 pre-submission finite cases and all
-  65536 channel-input pairs pass; full draw/GPU behavior remains open.
+  65536 channel-input pairs pass. The full real-source chain additionally
+  passes 64512 draw and 1536 full-path rounding native cases; NaN/infinity
+  payloads, arbitrary field overlap and actual GPU output remain open.
 - New exact dependencies: state `0x4586A0` is 416/416 including all seven
   table entries and 21 fields; append `0x458FB0` is 142/142 with zero fields.
   Nine/four Oracle controls, 31104 state and 639 append native cases pass.
@@ -130,6 +132,7 @@ input-hash status is recorded in `handoff-evidence-status.json`.
 | `scene-message-tick` | 280368 + 294912 pulse + 197376 RNG | Current; six ticks, all alpha bytes, three x87 precisions, all seeds and real RNG locking |
 | `scene-message-lifetime` | 2160 | Current; destructor/delete/all-six-tick dispatch, ownership, alias/null/unlisted tasks, manager replacement, recursive locks; fixture release preserves storage |
 | `photo-state-alias` | 3456 | Historical: recorded `BestShotData.hpp` hash changed; original scope was guarded COM/heap readback, not actual GPU output |
+| `animation-quad-full-draw` | 64512 + 1536 rounding | Current; real state/Flush/append, all blend/color/snap/cache modes, texture and callback mutations, complete COM/buffer traces; three x87 precisions/four rounding modes; GPU and special values excluded |
 | `animation-quad-submit` | 31104 + 639 append | Current; full state/Flush COM traces with cache/flag/manager/device mutation and HRESULT failure; 71 append overlap arrangements and counter wrap; actual GPU excluded |
 | `animation-quad-draw` | 1536 + 65536 channel pairs | Current; pre-submission cull paths at three x87 precisions/four rounding modes; independent exhaustive channel helper; full draw/GPU excluded |
 | `animation-quad` | 12288 | Current new private proof; all alignment/parent modes and eight finite/alias patterns, three x87 precisions; complete VM/parent/vertex/guard bytes; NaNs/infinities and GPU excluded |
@@ -201,8 +204,9 @@ order. The new text-queue pass is exact; remaining camera frontier
 `0x401A10` now a complete 3124/3048-byte candidate. Its geometry callee
 `0x459080` is complete and behavior-tested but nonexact; drawing callee
 `0x458850` is also authored but nonexact. Its state/append dependencies
-`0x4586A0/0x458FB0` are now exact. Full draw-path native validation and
-current-mode rounding lowering are the next frontier. See the knowledge base.
+`0x4586A0/0x458FB0` are now exact. The finite full draw path is now
+validated; current-mode rounding lowering and the remaining geometry/local
+scheduling differences are the exactness frontier. See the knowledge base.
 Other remaining relationships include original gradient callers,
 message lifecycle, player/scene actions
 and interpreter `0x454430`. Main/window/audio startup, large provisional

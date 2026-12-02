@@ -722,3 +722,29 @@ storage so they reference the mapped original blocks. Actual GPU output and
 arbitrary overlap with manager pointer fields remain untested. Sources,
 runner, hashes and complete comparisons are private in
 `.analysis/animation-quad-submit/`.
+
+
+### Integrated finite quad draw validation
+
+The complete `DrawDebugTextVm` chain now passes **64512** native differential
+cases with the real state, Flush and append bodies, plus **1536** full-path
+cases spanning all three x87 precisions and four rounding modes. All four
+snap/color-preservation modes, four gradient modes, eight blends, texture/
+vertex/state cache changes, modulation, empty/nonempty batches and ignored
+HRESULT failures are exercised. Callbacks change VM flags/colors, the quad,
+texture cache, current manager/device and counters during actual COM calls.
+Every byte of eight committed manager pages, guarded VM, global quad,
+camera/runtime and buffers agrees, as do complete COM and vertex traces.
+Uncommitted manager gaps stay inaccessible.
+
+The fixture uses unchanged original SEC_IMAGE instructions, two original
+read-only numeric constants and separately adapted read-only table data
+(seven state and four draw entries). The first fixture attempt omitted the
+half-pixel constant; adding the original data fixed that fixture discrepancy
+without source changes. Reproduction, output and input hashes are in
+`.analysis/animation-quad-submit/full-draw-runtime*` and
+`run-full-draw-runtime.py`. This extends the prior pre-submission tests; it
+still does not establish NaN/infinity payload behavior, arbitrary overlapping
+manager fields, actual GPU output, full text-entry behavior or exact code.
+No accepted source changed, so no further compiler replay was needed for
+this evidence-only update.
