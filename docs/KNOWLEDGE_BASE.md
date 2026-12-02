@@ -749,3 +749,11 @@ storage and dependency events against the original, especially float boundaries,
 charge transitions, pointer reloads after player animation reset, and all five
 states. Dependencies declared in the new header are provisional interfaces,
 not independently reconstructed owners or exact credit.
+
+Native/source runtime comparison exposed the radius fallback's inclusive
+bounds: radius >=48 decreases by one; otherwise radius >=44 increases by one.
+The original source used >48 and <44. In particular, 44->45 and 48->47 must be
+preserved. The corrected source retains the same 3544-byte complete primary
+contribution and 164 bound fields; it remains nonexact. The initial 5616-case
+boundary run and 96-case empty-projectile release/exhaust run passed; the
+combined current-input fixture proof is refreshed separately.

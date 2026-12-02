@@ -92,8 +92,8 @@ void __stdcall UpdatePlayerCamera(PlayerCameraUpdateView *camera)
                     if(camera->radius<56.0)camera->radius=56.0f;
                     if(camera->radius>88.0f)camera->radius=88.0f;
                 }
-                else if(camera->radius>48.0f)camera->radius=static_cast<float>(camera->radius-1.0);
-                else if(camera->radius<44.0f)camera->radius=static_cast<float>(camera->radius+1.0);
+                else if(camera->radius>=48.0f)camera->radius=static_cast<float>(camera->radius-1.0);
+                else if(camera->radius>=44.0f)camera->radius=static_cast<float>(camera->radius+1.0);
                 if(*reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(player)+0x247c)==0 && g_GameState.playerCharacter!=1)
                 {
                     CameraVector movement=Difference(player->position,camera->previousPlayerPosition);
