@@ -154,7 +154,7 @@ int __stdcall SpawnSingleBullet(BulletManagerTransformView *manager,
         bullet->flags |= 0x10;
         break;
     }
-    bullet->unknown528 = *reinterpret_cast<unsigned int *>(
+    bullet->drawBucketIndex = *reinterpret_cast<unsigned int *>(
         reinterpret_cast<unsigned char *>(sprite) + 0x108);
     bullet->transformSound = pattern->transformSound;
     bullet->collisionDelay = 5;

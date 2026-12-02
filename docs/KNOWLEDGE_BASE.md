@@ -1572,3 +1572,75 @@ Private reproduction is `.analysis/bullet-capture/`: `clear.asm`, `remove.asm`,
 `replay.log`. Original instructions stay read-only; only fixture-owned data,
 imports and tables are adapted. Totals are **111 exact owners / 26918 bytes /
 910 fields**, with **237 / 2054 candidates (11.54%)** origin/boundary reviewed.
+
+
+## Bullet manager update, bucket drawing and render boundaries
+
+`src/BulletManager.cpp` implements all four complete owners previously
+reviewed in the cancellation graph. TH095 supplies the stable six-bucket
+algorithm; TH125 retains its own 2000-slot pool, scene gates, timers, layout
+and VC9 context. Source contains no register forcing or copied instructions.
+
+| Owner | Target / source bytes | Bound fields | Full differences |
+| --- | ---: | ---: | ---: |
+| Update `0x408740` | 283 / 283 | 6 | 0 |
+| Bucket draw `0x408880` | 194 / 193 | 7 | 158 |
+| Tick callback `0x408950` | 40 / 40 | 2 | 0 |
+| Draw callback `0x408980` | 44 / 44 | 2 | 2 |
+
+All source address fields bind uniquely and target/source external field
+multiplicities agree. `update-bullet-manager` and `tick-bullet-manager` pass
+canonical cold replay and eight linked Oracle positive/negative checks each.
+The two nonexact draw owners stay candidates; there is no local-order matrix.
+
+Update clears the count and six head/tail arrays, skips state zero and calls
+source `UpdateBullet` unless scene bit 0x400 is set. Only retained bullets join
+their bucket, in pool order. It rereads `drawBucketIndex` after writing the old
+tail's link, terminates next-draw and advances the despawn timer. The fast
+scale interval is strict, using float-derived 0.99/1.01 limits; the other path
+adds scale to fraction before conversion. These field reads and operand
+orders are directly visible in TH125, including NaN-sensitive x87 ordering.
+Tick returns early on scene bits 1/4; draw returns early on bit 4, otherwise
+visiting six buckets. Draw adds world offsets 320/16, optionally publishes
+angle-plus-pi/2 rotation and uniform scale, calls the actual renderer, then
+reads next-draw. A renderer changing that link affects traversal.
+
+Physical view names expose bullet next-draw +0x518, bucket +0x528 and manager
+heads/tails +0x14/+0x2C without size/offset changes. The six affected earlier
+exact selectors were cold-replayed and controlled: polar acceleration,
+top/bottom reflection, extra displacement, capture restore and retirement.
+Other recipes were not rebuilt. Current full support diagnostics are update
+**3636 / 3448 bytes, 154 fields, 3339 differences** and transform
+**3284 / 3376, 84 fields, 3050 differences**; neither receives exact credit.
+
+The native fixture passes **2124 manager cases** across three x87 precisions,
+including **864 draw cases and 9030 recorded original D3D calls**. It compares
+full pools, six stable lists, timers, document/VM/RNG/sound state, event
+arguments/payloads, generated quad storage and submission buffers. Cases
+include all 2000 live slots with scene-update suppression, removal/capture,
+scale thresholds/nonfinite values, callback gates, HRESULT failures and
+next-link mutation. Real original renderer, unsnapped geometry, submission
+and flush run in renderer mode two against a recording D3D interface. Six
+sparse animation-manager pages are guarded. Earlier 17640 motion, 37500 extra
+motion, 3528 cancellation, 1344 actual-reward clear, 28 retirement, 37278
+update and 2100 spawn cases also pass with the final source. FP exceptions
+are masked, scripts disabled/null, player protected and effect allocation
+bounded; full renderer modes, backend fidelity and product closure remain open.
+
+Renderer **0x45B920** is a complete **1392-byte** owner: 1279 code bytes,
+one NOP, then 21 pointers at 0x45BE20 and seven at 0x45BE74. All 409
+instructions, 19 RET exits, bounded selectors and local targets are reviewed;
+the next entry follows directly at 0x45BE90. That quad dispatcher owns **104
+bytes**: 87 code bytes, one NOP and four pointers at 0x45BEE8; 38 instructions,
+three RET exits, then eight INT3 bytes before 0x45BF00. Neither owner has a
+shared tail or EH actions. Both gain authored-origin/boundary review, adding
+130 bytes previously omitted from the provisional inventory, with no source
+or exact credit for either renderer.
+
+Private evidence is `.analysis/bullet-manager/`: primary `build.py`, canonical
+`replay-manager.log`, `controls.log`, full `comparison.json`, support comparison
+scripts/reports, `review-render.py`, `render-boundaries.json`, renderer ASM and
+`runtime.cpp`/`run-runtime.py`/`runtime-proof.json`. Only fixture-owned data,
+imports and pointer tables are adapted; original instructions stay read-only.
+Totals are **113 exact owners / 27241 bytes / 918 fields**, with
+**239 / 2054 candidates (11.64%)** origin/boundary reviewed.

@@ -88,10 +88,11 @@ struct BulletTransformView
     unsigned int initialTransformFlags;
     unsigned short unknown510;
     short state;
-    unsigned char unknown514[8];
+    unsigned int unknown514;
+    BulletTransformView *nextDraw;
     int spawnReset51c;
     int transformSound, transformIndex;
-    unsigned int unknown528;
+    int drawBucketIndex;
     BulletTransformRecord transforms[18];
     StageTimerView decelerationTime;
     unsigned char unknown6f0[0x700 - 0x6f0];
@@ -157,7 +158,7 @@ struct BulletManagerTransformView
 {
     unsigned char unknown000[0x10];
     BulletTransformView *bulletCursor;
-    unsigned char unknown014[0x44 - 0x14];
+    BulletTransformView *drawHeads[6], *drawTails[6];
     BulletVectorView capturePosition, captureSize;
     int activeBulletCount;
     float spawnExclusionDistanceSquared;
@@ -199,3 +200,8 @@ typedef char BulletSpawnSpeedOffset[(offsetof(BulletSpawnPattern, speed1) == 0x1
 typedef char BulletTransformSize[(sizeof(BulletTransformView) == 0xa34) ? 1 : -1];
 typedef char BulletManagerPoolOffset[(offsetof(BulletManagerTransformView, bullets) == 0x64) ? 1 : -1];
 typedef char BulletManagerDocumentOffset[(offsetof(BulletManagerTransformView, document) == 0x4fc0d8) ? 1 : -1];
+
+typedef char BulletNextDrawOffset[(offsetof(BulletTransformView, nextDraw) == 0x518) ? 1 : -1];
+typedef char BulletDrawBucketOffset[(offsetof(BulletTransformView, drawBucketIndex) == 0x528) ? 1 : -1];
+typedef char BulletManagerHeadsOffset[(offsetof(BulletManagerTransformView, drawHeads) == 0x14) ? 1 : -1];
+typedef char BulletManagerTailsOffset[(offsetof(BulletManagerTransformView, drawTails) == 0x2c) ? 1 : -1];

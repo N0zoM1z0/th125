@@ -2549,3 +2549,39 @@ linkages = [
   { offset = 55, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b5308 },
   { offset = 129, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b5308 },
 ]
+
+[units.tick-bullet-manager]
+artifact_kind = "linked-pe"
+source = "src/BulletManager.cpp"
+support_sources = ["src/BulletCapture.cpp", "src/BulletCancel.cpp", "src/AnimationVmLookup.cpp", "src/BulletMotionExtra.cpp", "src/BulletSpawn.cpp", "src/Random.cpp", "src/BulletUpdate.cpp", "src/BulletMotion.cpp", "src/BulletTransform.cpp", "src/BulletSoundQueue.cpp", "src/BulletTweenTime.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerAdd.cpp", "src/AngleMath.cpp", "src/AnimationVmReset.cpp", "src/AnimationVmInitialize.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmRegistration.cpp", "probes/bullet-update-context.cpp", "probes/bullet-spawn-context.cpp", "probes/bullet-motion-extra-context.cpp", "probes/bullet-cancel-context.cpp", "probes/bullet-capture-context.cpp", "probes/bullet-manager-context.cpp"]
+output_dir = "build/match-linked/BulletManager"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletManagerProbe@8"
+functions = ["BulletManagerTickCallback"]
+symbol = "?BulletManagerTickCallback@@YIHPAX@Z"
+target_address = 0x408950
+size = 40
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SceneController@@3PAUSceneLifecycleView@@A", target = 0x4b6898 },
+  { offset = 34, type = "REL32", symbol = "?UpdateBulletManager@@YGHPAUBulletManagerTransformView@@@Z", target = 0x408740 },
+]
+
+[units.update-bullet-manager]
+artifact_kind = "linked-pe"
+source = "src/BulletManager.cpp"
+support_sources = ["src/BulletCapture.cpp", "src/BulletCancel.cpp", "src/AnimationVmLookup.cpp", "src/BulletMotionExtra.cpp", "src/BulletSpawn.cpp", "src/Random.cpp", "src/BulletUpdate.cpp", "src/BulletMotion.cpp", "src/BulletTransform.cpp", "src/BulletSoundQueue.cpp", "src/BulletTweenTime.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerAdd.cpp", "src/AngleMath.cpp", "src/AnimationVmReset.cpp", "src/AnimationVmInitialize.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmRegistration.cpp", "probes/bullet-update-context.cpp", "probes/bullet-spawn-context.cpp", "probes/bullet-motion-extra-context.cpp", "probes/bullet-cancel-context.cpp", "probes/bullet-capture-context.cpp", "probes/bullet-manager-context.cpp"]
+output_dir = "build/match-linked/BulletManager"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletManagerProbe@8"
+functions = ["UpdateBulletManager"]
+symbol = "?UpdateBulletManager@@YGHPAUBulletManagerTransformView@@@Z"
+target_address = 0x408740
+size = 283
+linkages = [
+  { offset = 94, type = "DIR32", symbol = "?g_SceneController@@3PAUSceneLifecycleView@@A", target = 0x4b6898 },
+  { offset = 113, type = "REL32", symbol = "?UpdateBullet@@YGHPAUBulletTransformView@@@Z", target = 0x407900 },
+  { offset = 183, type = "DIR32", symbol = "__real@3fefae1480000000", target = 0x4a2870 },
+  { offset = 196, type = "DIR32", symbol = "__real@3f8147ae", target = 0x4a286c },
+  { offset = 214, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x4a27a0 },
+  { offset = 240, type = "REL32", symbol = "__ftol2_sse", target = 0x48ca30 },
+]

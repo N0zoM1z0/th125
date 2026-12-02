@@ -1,14 +1,37 @@
 # TH125 handoff
 
-Updated after captured-clear reconstruction and real reward-pool verification. The earlier cleanup
+Updated after complete bullet-manager reconstruction and renderer boundary review. The earlier cleanup
 baseline is Web checkpoint `b8085b7`.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
 ## Authoritative state
 
-- Current totals: **111 exact owners / 26918 compared bytes / 910 bound
-  fields**. Origin/boundary review covers **237 / 2054 candidates (11.54%)**;
+- Current totals: **113 exact owners / 27241 compared bytes / 918 bound
+  fields**. Origin/boundary review covers **239 / 2054 candidates (11.64%)**;
   the full authored-code denominator and whole-product closure remain open.
+- `src/BulletManager.cpp` implements complete manager update, bucket draw and
+  both registered callbacks. Update `0x408740` is **283 bytes / six fields**
+  exact; tick `0x408950` is **40 / two** exact. Selective cold replay and eight
+  positive/negative linked Oracle controls pass for each. Bucket draw remains
+  **194 / 193 bytes, seven fields, 158 differences**; draw callback is
+  **44 / 44, two fields, two differences**. Keep those candidates parked.
+- **2124 native manager cases**, including **864 draw cases / 9030 original
+  D3D events**, pass with full manager storage, stable six-bucket lists,
+  per-bullet source update, timer scales and scene callback gates. Actual
+  renderer/submit/flush mode two runs with HRESULT failures and next-link
+  mutation, comparing event payloads, quads and submission buffers. Scripts
+  remain null, FP exceptions masked and capture allocations bounded. All
+  prior integrated motion/spawn/cancel/capture/update suites also pass.
+- Physical names `nextDraw` +0x518, `drawBucketIndex` +0x528 and manager
+  head/tail arrays +0x14/+0x2C preserve layout. The six earlier exact producers
+  consuming those views were selectively cold-replayed and controlled.
+  No unrelated replay. Evidence is `.analysis/bullet-manager/`.
+- Renderer `0x45B920` owns **1392 bytes**, including its 21/7-entry tables;
+  quad dispatcher `0x45BE90` owns **104**, including four local pointers.
+  Both gain complete authored-origin/boundary review, adding 130 previously
+  omitted inventory bytes. No renderer source/exact credit or full-mode proof.
+  Current linked update/transform support comparisons are **3636 / 3448,
+  154 fields, 3339 differences** and **3284 / 3376, 84 fields, 3050 differences**.
 - `src/BulletCapture.cpp` implements complete captured clear (`0x40BD20`,
   **687 / 659 bytes, 24 bound fields, 533 differences**) and retirement
   (`0x407260`, **162 bytes / two fields exact**). Only new selector
@@ -26,8 +49,9 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 - Latest evidence/graph is `.analysis/bullet-capture/`. The 464-byte original
   reward dependency gains a complete boundary/origin review, including its
   immediately adjacent vector helper; no reward-source or exact credit.
-  Earlier accepted producers consume none of the new files and remain
-  current. Palette data placement and reward-source reconstruction remain open.
+  Its earlier candidate graph is historical after the shared view names; the
+  affected exact producer is refreshed above. Palette data placement and
+  reward-source reconstruction remain open.
 - `src/BulletCancel.cpp` adds seven complete owners totaling **3307 target
   bytes**: despawn/capture restore, two radial cancellations, rotated rectangle
   cancellation, captured-list selection and proximity points. Restore at
@@ -45,7 +69,8 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   registered tick callback starts at **0x408950**, not provisional 0x40896E;
   that old entry is its internal block. Missing registered draw callback
   **0x408980** is restored. Their complete sizes are 40/44 bytes, with no
-  source or exact credit. This changes the provisional inventory to 2054.
+  source at that checkpoint; the new source/acceptance is described above.
+  This changes the provisional inventory to 2054.
 - Cancellation graph/evidence: `.analysis/bullet-cancel/`. Despawn is **522 / 495
   bytes, 21 fields, 474 differences**. Captured selection is **334 / 334,
   six fields, six initial-publication scheduling differences**; keep it parked

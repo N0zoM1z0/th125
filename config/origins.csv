@@ -65,10 +65,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00407820,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00407890,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00407900,authored,bullet,include,target-and-source-observed,bullet-update-state-machine
-0x00408740,authored,bullet-capture,include,target-and-reference-observed,bullet-cancellation-origin-and-boundary-review
-0x00408880,authored,bullet-capture,include,target-and-reference-observed,bullet-cancellation-origin-and-boundary-review
-0x00408950,authored,bullet-capture,include,target-and-reference-observed,bullet-cancellation-origin-and-boundary-review
-0x00408980,authored,bullet-capture,include,target-and-reference-observed,bullet-cancellation-origin-and-boundary-review
+0x00408740,authored,bullet-manager,include,target-and-source-observed,update-bullet-manager
+0x00408880,authored,bullet-manager,include,target-and-compiler-observed,bullet-manager-source-and-native-review
+0x00408950,authored,bullet-manager,include,target-and-source-observed,tick-bullet-manager
+0x00408980,authored,bullet-manager,include,target-and-compiler-observed,bullet-manager-source-and-native-review
 0x004089B0,authored,bullet-spawn,include,target-and-source-observed,bullet-spawn-source-and-boundary-review
 0x00409200,authored,bullet,include,target-and-source-observed,bullet-transform-program
 0x00409EE0,authored,bullet-spawn,include,target-and-source-observed,bullet-spawn-source-and-boundary-review
@@ -824,8 +824,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045B280,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0045B3C0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0045B820,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0045B920,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0045BE90,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0045B920,authored,animation-rendering,include,target-and-runtime-observed,bullet-render-dispatch-boundary-review
+0x0045BE90,authored,animation-rendering,include,target-observed,bullet-render-dispatch-boundary-review
 0x0045BF00,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0045C140,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0045C360,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
