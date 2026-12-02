@@ -19,7 +19,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **27713 / 934** |
 | Origin and boundary reviewed | **261 / 2056 provisional candidates (12.69%)** |
 | Retained manifest-linked producer families | **69**, all receipts current |
-| Runtime proof records | **51 recorded-hash current / 25 historical** |
+| Runtime proof records | **52 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -74,8 +74,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Seventy-six retained proof records
-have **51 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Seventy-seven retained proof records
+have **52 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -559,10 +559,20 @@ native globals and trace compare without masks. A private alpha-ramp mutant
 using 20 instead of 19 fails case four at pixel buffer+0x136F. No production
 source changed for this fixture; the cold comparison remains current.
 
-These three current proofs total **24576** pairs. Pixel tests use deterministic
-in-memory surfaces, not an actual GPU. Next work stays on successful phase two:
-world clearing/flash creation, clock/quality/best-shot metadata and save/readback
-integration. Arbitrary live scripts/callbacks, nonfinite inputs, full FP exceptions,
+The `.analysis/player-photo-update-metadata/runtime-proof.json` adds **6144**
+successful phase-two pairs with empty capture roots. Real original laser/enemy
+clear/finalize, flash allocation, CRT system-heap/new, task registration, score,
+clock conversion, quality and best-shot get/release dependencies run. Native
+CRT TLS/locks and a bounded deterministic heap/Win32 clock adapter make complete
+heap/task/score/metadata/comment/world/pixel/trace buffers comparable. Character/
+scene selection, eleven slots, unsigned attempt cap, best-score/scene-mode gates,
+quality/timestamp boundaries and comment lengths pass all twelve FP modes. The
+counter mutant incrementing at 999999 fails case two on score data+0x49C.
+
+These four current proofs total **30720** pairs. No production source change or
+cold replay was needed for this fixture. Pixel tests use in-memory surfaces,
+not a GPU; capture roots are empty and registered flash callbacks are not executed.
+Next work stays on late slot-change readback and persistence integration. Arbitrary live scripts/callbacks, nonfinite inputs, full FP exceptions,
 GPU/Windows parity and product closure remain open. Register
 and pixel scheduling alone stays parked; do not split or shrink this owner.
 

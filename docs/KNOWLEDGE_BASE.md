@@ -151,10 +151,18 @@ fixture COM vtables over full deterministic pixel storage. Two/four-byte pixels,
 padded pitch, all sixteen side masks, straight/rotated borders and ignored method
 failures compare in all twelve FP modes. The complete five-event COM trace and
 all relevant buffers compare, without masks or original instruction writes.
-The 19-to-20 alpha-step control fails case four on the pixel buffer. Total current
-photo-update scope is **24576** pairs, still excluding successful phase-two world/
-flash/metadata/save/readback, arbitrary programs/callbacks, GPU and full product/
-FP-exception fidelity. Evidence: `.analysis/player-photo-update/`, its capture/
+The 19-to-20 alpha-step control fails case four on the pixel buffer.
+
+The metadata sibling adds **6144** successful phase-two pairs. Actual native
+empty-root laser/enemy clear/finalize, flash new/task registration, scoring,
+`_time64`, quality and best-shot access/release run with native CRT TLS/locks
+and bounded deterministic heap/clock inputs. All task/heap/score/record/comment/
+world/pixel/COM buffers and traces compare in twelve FP modes, including attempt
+saturation, best-score ties/gates, character/scene/slot selection, post-2038/upper/
+negative timestamps and quality/comment boundaries. Increment-at-999999 fails
+case two. Current photo-update scope totals **30720** pairs; late slot-change
+readback, populated capture lists, flash execution, filesystem persistence,
+arbitrary programs/callbacks, GPU and full product/FP exceptions remain open. Evidence: `.analysis/player-photo-update/`, its capture/
 pixels siblings and controls. Exact ledgers are unchanged.
 
 Score-manager profile is +8 (0x474 bytes), 280 scene records begin +0x47C
