@@ -1046,12 +1046,37 @@ or padding to reproduce them. Full FP-exception behavior remains separate from
 finite-input runtime tests. No exact credit. No exact selector depends on this
 new source file. Evidence is `.analysis/player-camera-photo/`.
 
-Initial 512 geometry/busy cases pass. The expanded fixture runs actual original
-bonus display, embedded VM/sprite initialization and debug-text formatting, with
-native CRT TLS, 36 CRT locks, a bounded deterministic system-heap adapter and the
-real `__cfltcvt_init` at 0x48C993. These are mapped-runtime dependencies rather
-than original-code patches. Full bonus/text/alias/callback validation is pending;
-actual GPU/photo-pixel resources remain in the later update owner.
+Current proofs pass **41664 pairs**: `.analysis/player-camera-photo/runtime-proof.json`
+contains **37824** in 24 math/precision/rounding shards (18432 direct photo plus
+19392 affected release/exhaust/state-one callers), and the callback sibling
+adds **3840** in twelve shards. The unchanged direct scoring bank is retained,
+not replayed. Tests cover both CRT math backends, busy submissions including
+null report pointers, odd/zero/negative sizes, angle/corner ties, all eleven
+slots, aligned report overlap at -4/zero/+4, real bonus/text/embedded-VM creation,
+interrupt-three order and callbacks swapping the global HUD. Full geometry,
+photo records/reports, text queue, return, native CRT TLS/locks/heap and world
+buffers compare. A runtime-only naming macro permits an ordinary C++ observation wrapper; cold
+comparison retains the production symbol. Native heap allocations use a bounded
+deterministic success adapter; complete bytes and allocation/free traces are checked. This retains
+finite/null-script inputs and fresh FP modes, not GPU/pixel/resource creation,
+arbitrary dirty-stack miss errno or full FP-exception equivalence. All recorded
+hashes are current; the read-only audit finds 67 current manifest-linked receipts
+and 37 current /25 historical runtime records.
+
+The real bonus dependency needs native CRT TLS, 36 CRT locks, actual charset/
+atomic imports and the real `__cfltcvt_init` at 0x48C993. Earlier formatting
+failures exposed absent heap/lock setup and the CRT's float-I/O trap table.
+Only fixture data and IAT bindings are initialized; target instructions are
+untouched. A private source mutant reloading the HUD global before the second
+callback fails case one at the alternate-HUD trap, confirming that the pointer-
+swap regression is exercised. Production retains its original captured pointer.
+
+One negative source-shape hypothesis makes the common rotation helper return
+pixel coordinates, used for the outer quad and ignored for the inner quad.
+Cold result: 1699 bytes, 13 fields, 1555 differences; unused inner casts are still
+elided. It changes scheduling without recovering the missing operations and was
+not promoted. Production remains at 1594 differences; no padding/ABI tricks or
+original-code patches were used.
 
 The trig review corrects a retained movement diagnostic: native 0x48D110 executes
 FSIN (0x48D17D), while 0x48D240 executes FCOS (0x48D2AD). Its old comparator had

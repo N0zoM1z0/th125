@@ -17,7 +17,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **27521 / 932** |
 | Origin and boundary reviewed | **257 / 2056 provisional candidates (12.50%)** |
 | Retained manifest-linked producer families | **67**, all receipts current |
-| Runtime proof records | **35 recorded-hash current / 25 historical** |
+| Runtime proof records | **37 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -72,8 +72,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Sixty retained proof records
-have **35 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Sixty-two retained proof records
+have **37 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -283,10 +283,34 @@ three observed entry calls are the release/exhaust paths. Cold `/Ob1` primary:
 1716 target /1699 source bytes, 13 bound fields, 1594 differences. Native has
 two extra static ftol call sites for discarded inner-corner conversions; no
 inert conversions were added. No exact credit or affected exact selector.
-Evidence is `.analysis/player-camera-photo/`; 512 initial geometry/busy cases
-pass, and full real bonus/text/animation/callback validation is in progress.
-The actual `0x433C20` bonus dependency runs, using the fixture's native CRT TLS,
-heap/locks and float-format initializer; no original code is patched.
+Current proofs are `.analysis/player-camera-photo/runtime-proof.json`
+(**37824** pairs, 24 math/precision/rounding shards) and its
+`player-camera-photo-callback` sibling (**3840** pairs, twelve shards). All
+recorded hashes are current. Base scope is **18432** direct photo cases plus
+19392 affected release/exhaust/state-one cases; the unchanged 9216 direct-score
+bank was retained without replay. Both legacy/SSE2 CRT math paths run. Tests
+cover busy rejection with nullable reports, rotated/odd/zero/negative dimensions,
+corner ties,
+all eleven slots, report copies overlapping by -4/zero/+4 bytes, real bonus/text/
+embedded-VM creation and both HUD callbacks. First callbacks can swap the global
+HUD; second callbacks and pending-interrupt stores retain the captured HUD.
+Full geometry, records/packets, debug-text queue, CRT TLS/locks, deterministic
+native-heap bytes/trace and world buffers compare without masks.
+
+The actual `0x433C20` bonus dependency runs. Its numeric formatting requires
+real native CRT TLS/locks, charset/atomic imports and `__cfltcvt_init` at 0x48C993;
+only fixture data/IAT bindings are initialized. A bounded success-heap adapter
+supplies deterministic storage. No original code is patched. A private mutant
+that reloads the global HUD before the second callback fails the first selected
+case; the regression detector is active. Finite/null-script inputs, fresh FP
+modes, arbitrary dirty-stack miss errno, real GPU/pixel/resource creation and
+complete FP-exception behavior retain their explicit limits.
+
+A shared rotation helper returning pixel coordinates was also cold-compared:
+1699 bytes/13 fields/1555 differences, still missing the same two native cast
+sites. It only changes scheduling and was not promoted. Evidence for production,
+controls and the negative hypothesis is under `.analysis/player-camera-photo/`
+and its callback/control siblings. No exact credit.
 
 Trig binding review establishes `__CIsin=0x48D110` (FSIN at 0x48D17D) and
 `__CIcos=0x48D240` (FCOS at 0x48D2AD). The retained historical movement comparator
