@@ -403,3 +403,41 @@ whole 1,587-byte owner open; do not award exact credit from the matched photo
 block. The next compiler experiment is to isolate the target worker's C2
 per-function compile/IR path and original LTCG partition; the C2 COM dispatch
 trace is a starting point, not yet a pass-level explanation.
+
+### VC9 C2 call-clobber experiment (follow-up)
+
+The remaining `xor edx, edx` difference was tested with small, real VC9
+`/O2 /Ob1 /GL` C++ probes, cold-linked through the pinned 15.00.21022.08
+compiler/linker. This was not inferred from instruction spelling:
+
+- A generic `__fastcall` queue helper built as LTCG, whether in the caller's
+  translation unit or a separate `/GL` object, produces the target-like
+  `EAX`/`EDX` helper body. The caller reuses the known-zero `EDX` across two
+  zero-valued calls and emits only one `xor`.
+- With an LTCG caller and a normal COFF helper, VC9 emits a fresh `xor edx,edx`
+  before each zero-valued call, but the helper/caller ABI changes to
+  `ECX`/`EDX`. That does not match the target's `EAX`/`EDX` call sequence.
+- Distinct class types with identical generic helper bodies, `/OPT:ICF`,
+  same-TU versus split-TU builds, `/O1`, `/O2`, `/Ox`, `/Ob0`, `/Ob1`, `/Ob2`,
+  `/Oi-`, `/Oy-`, `/Gr`, `__declspec(noinline)`, and `__declspec(dllexport)`
+  did not produce the target's combination of `EAX`/`EDX` helper ABI plus
+  repeated zeroing. Function-pointer probes do repeat the XOR, but retain an
+  indirect call and therefore are not target-equivalent.
+- The same worker source linked with and without `/DEBUG` remains 1,585 bytes;
+  debug-PDB link mode is not the explanation. VC9 RTM LINK rejects
+  `/LTCG:OFF` (`LNK1117`), so that proposed switch is unavailable.
+
+The target's Rich header identifies build 21022 and reports mixed inputs
+(44 normal C++, 52 LTCG C++, 136 C, 49 MASM records). The pinned RTM compiler
+is consistent with the observed build, but the Rich counts do not identify
+which input owns this helper. A callee-visibility or LTCG partition boundary
+remains a hypothesis, not a proven cause: the target helper is physically
+`EAX`/`EDX` and preserves `EDX`, while the candidate's LTCG-visible body lets
+C2 prove that preservation and remove the redundant XOR. Do not force the
+instruction with inline assembly, volatile padding, or a fake extra call.
+
+The formal queue-leaf cold replays are exact: `Pop` 106/106,
+`PushPointer` 22/22, `PushWord` 22/22. The large worker remains 1,585-byte
+candidate versus 1,587-byte target and receives no exact credit. A 1,585-byte
+prefix is not a valid owner comparison: it truncates the target's final
+instruction and cannot replace the complete 1,587-byte PDB-bound extent.
