@@ -815,10 +815,42 @@ Both require an existing scene. Draw callback is independently exact (25 bytes,
 two fields); draw and tick are nonexact. Native inline lookups correspond to
 two out-of-line authored FindVm calls in the draw candidate.
 
-Renderer `0x45B920` owns 1392 bytes: 1279 code, one NOP, 21 pointers at
-0x45BE20 and seven at 0x45BE74. Quad dispatcher `0x45BE90` owns 104:
-87 code, one NOP, four pointers at 0x45BEE8. Neither has independent source
-or exact credit; mode-two native execution does not prove all dispatch modes.
+Renderer `0x45B920` now has complete source as integer-returning
+`RenderAnimationVm` in `AnimationVmDraw.cpp`. Its full 1392-byte owner includes
+1279 code bytes, one NOP, 21 pointers at 0x45BE20 and seven at 0x45BE74. Cold
+comparison is 1392/1292 bytes, all 58 candidate fields bound (30 local), 1333
+differences, nonexact. Native has 57 fields; the extra source MainRuntime address
+reference is retained in the report. Fresh review covers all 409 instructions,
+33 branches, 19 RET4 exits, both tables and 25 observed entry references, with
+no observed external interior entries/shared tails/EH. Original TU/link partition
+remains open. Quad dispatcher `0x45BE90` still owns 104 bytes (87 code, one NOP,
+four pointers at 0x45BEE8), without independent source or exact credit.
+
+The authored main dispatcher preserves active/visible/retired gates and checks
+both alpha bytes only for modes 0..8/17. Buffer modes 9/12/13 and 11 double the
+raw count. Shape groups capture position/size/angle with parent include/ignore,
+apply state, then re-read mode and current colors/counts. Geometry stays captured
+across those callbacks. Normal leaves propagate their actual return; mode 17
+brackets the native fog state and returns zero, and shape/unknown paths return
+zero. Older ignored-return `DrawBulletAnimation` declarations remain provisional
+native interfaces. No production adapter or fictitious ABI was introduced.
+
+The current runtime proof passes **18432** pairs: 12288 direct dispatcher and
+6144 coupled photo cases, with authored dispatch/score/frame/rectangle. All 32
+encoded modes, flag gates, primary/secondary alpha, parent include/ignore,
+fractional/negative scales and bounded counts run. Actual original 2D/3D/buffer/
+shape leaves, D3DX and styled queue execute. State callbacks replace shape mode,
+colors/counts and geometry fields after capture. Integer returns, complete
+owners, both managers, vertices/matrices and all D3D/native CRT state compare
+without masks in six math-flag/precision processes and all rounding modes.
+The cached-mode control fails case 399 at D3D trace+0x1CD4; dropping mode eight's
+leaf result fails 681 (-1 versus zero); adding shape alpha suppression fails 655
+at manager+0xA8. Original instructions stay read-only. Evidence is
+`.analysis/animation-vm-draw/` and its runtime sibling. The older native-dispatch
+photo proof stays current. No accepted exact inputs changed, so no unrelated
+replay. Counts three/four, bounded programs/callbacks and finite values limit the
+proof; arbitrary buffers/programs, full FP exceptions, Windows/GPU and product
+closure remain open.
 
 The reviewed lifecycle is the next implementation frontier:
 

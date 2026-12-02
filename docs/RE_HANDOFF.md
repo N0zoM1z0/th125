@@ -21,7 +21,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **28006 / 951** |
 | Origin and boundary reviewed | **270 / 2056 provisional candidates (13.13%)** |
 | Retained manifest-linked producer families | **70**, all receipts current |
-| Runtime proof records | **64 recorded-hash current / 25 historical** |
+| Runtime proof records | **68 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -76,8 +76,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Eighty-nine retained proof records
-have **64 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Ninety-three retained proof records
+have **68 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -766,8 +766,27 @@ setup and consume then-current colors/counts while retaining captured geometry.
 Reject paths return -1, unknown modes zero, normal leaves propagate their native
 result, and mode 17/shape paths return zero. Older ignored-return
 `DrawBulletAnimation` declarations remain provisional native interfaces; no new
-production thunk was inserted. Runtime proof is pending. New files have no
-accepted exact consumer, so none were replayed.
+production thunk was inserted. New files have no accepted exact consumer, so
+none were replayed.
+
+Current `.analysis/animation-vm-draw-runtime/runtime-proof.json` passes **18432**
+pairs: **12288** direct dispatcher cases and **6144** coupled photo score/frame
+cases, with all four authored owners. All 32 encoded modes, active/visible/
+retired gates, both alpha sources, parent include/ignore, fractional/negative
+scales and bounded vertex buffers run. Actual native 2D/3D/strip/fan/shape leaves,
+D3DX and styled queue execute. D3D state callbacks change the shape mode, colors,
+counts, dimensions, angle and position after geometry capture; explicit assertions
+confirm execution. Exact integer returns and full owners/dual managers/vertex
+buffers/matrices/D3D payloads/native globals/TLS/locks compare without masks in
+six fresh math-flag/precision processes and four rounding modes.
+
+Cached-mode control fails case **399**, D3D trace+0x1CD4; ignored-mode-eight-return
+fails **681**, native -1 versus source zero; shape-alpha gate fails **655**,
+manager+0xA8. Controls retain unchanged original instructions. Vertex/segment
+counts are bounded at three/four; arbitrary buffers/programs/callbacks, nonfinite/
+full FP exceptions, Windows/GPU and whole-product closure remain open. The prior
+6144-pair photo proof still uses the native dispatcher; it remains current and
+was not replayed. New evidence is in the runtime sibling of the source producer.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.
