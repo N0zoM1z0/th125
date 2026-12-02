@@ -1,6 +1,6 @@
 # TH125 handoff
 
-Updated after origin/boundary expansion and TH095 reuse triage. The earlier cleanup
+Updated after the complete bullet-transform source and native comparison. The earlier cleanup
 baseline is Web checkpoint `b8085b7`.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
@@ -16,14 +16,24 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   alignment bytes, and three omitted result helpers. A previously reviewed
   five-byte ANM forwarder is restored to the inventory with origin unknown.
   Origin/boundary coverage is now 202 / 2053 candidates (9.84%).
-- Next substantial implementation: `AdvanceBulletTransformProgram` at
-  `0x409200`, complete 3284 bytes. TH095
-  `PhotoBulletView::AdvanceTransformProgram` is a confirmed semantic donor:
-  the eighteen 24-byte records and main transformation operations correspond.
-  TH125 adds active-kind exclusion, a wait-mask exception, new operations and
-  different timer/VM layouts. Recover those from TH125 before compiling a
-  complete natural C++ candidate. Keep the entire code, index map and three
-  jump tables in its comparison; do not split off convenient switch arms.
+- Current substantial owner: `AdvanceBulletTransformProgram`, `0x409200`.
+  The complete natural C++ candidate is now in `src/BulletTransform.cpp`,
+  using the TH095 scheduling algorithm with TH125's real layout, sentinel
+  bands and added operations. Cold primary PE/MAP/PDB comparison is
+  3284 / 3364 bytes, all 81 candidate fields bound (23 owner-relative),
+  3058 differing positions. Native has 88 fields; differing multiplicities
+  and owner offsets remain visible. No match-ledger credit.
+- 39984 native cases compare full bullet/guard and sound-queue bytes against
+  original read-only code across all tested operations, flags, timer states,
+  index boundaries and three x87 precisions. Real dependencies run through
+  fixture ABI bridges; child patterns have zero counts, despawn takes its
+  inactive-state guard and animation scripts are null. This establishes the
+  tested interpreter behavior rather than whole-game fidelity.
+- Resume this owner through its real dependency/caller context. Current
+  diagnostic LTCG caller chooses EBX for self; native enters through ECX and
+  keeps self in EBP. Do not force registers. Original per-bullet update
+  `0x407900` and actual helper bodies are the next context evidence. Keep
+  the full index map and all three tables in every comparison.
 - See the final section of [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) for the
   large-owner routes and TH095 differences. The full ANM interpreter is
   13288 bytes; the high ECL dispatcher is 17800 bytes, including local data.

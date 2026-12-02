@@ -1038,3 +1038,67 @@ Private evidence: `.analysis/gameplay-reuse-review.c`, its attested Ghidra
 log, `.analysis/gameplay-review.py` and the address-named disassemblies. The
 reviewed-origin total is 202 of 2053 provisional inventory rows (9.84%). This
 expands the review base; the authored-code denominator remains open.
+
+### Complete bullet-transform source and native behavior
+
+`src/BulletTransform.cpp` now implements the full `0x409200` owner. TH095's
+`PhotoBulletView::AdvanceTransformProgram` supplies the scheduling vocabulary;
+TH125 supplies every field, kind mask, sentinel band and added operation.
+The bullet starts with flags and cull delay, followed by its VM at **+8**.
+The VM tail callback at bullet `+0x4BC` and its owner at `+0x4C0` are inside
+that VM. Reusing TH095's VM embedding would silently address the wrong fields.
+
+Direction operands at or below -990 preserve the current angle, operands
+below +990 pass through, and operands at or above +990 aim at the player.
+An unordered operand passes through in the ordinary angle selector. The
+immediate velocity operation instead preserves the current angle for an
+unordered value, and applies an aimed offset of `value - 999` in its upper
+band. Direction-change speed falls back at -999. These are separate rules.
+Other TH125 additions include direct velocity changes, position and scalar
+tweens, VM mode-bit changes, two sprite-reset paths and new timer operations.
+The child descriptor has 0x214 bytes, signed packed color, two counts and the
+copied eighteen-record program; a packed high bit requests parent despawn.
+
+The current cold primary-TU PE/MAP/PDB owner is **3364 bytes against 3284**,
+with **3058 differing positions**. All 81 candidate fields resolve: 58 external
+and 23 owner-relative. The independent native instruction/table scan finds
+88 fields, including the same 23 local fields. Actual owner offsets and
+external multiplicity differences are retained in the comparison. Both full
+sprite dispatches, the five-entry program table and 64-byte map are present;
+no local field is masked to obtain agreement. Exact totals are unchanged.
+The scalar timer helper is a real out-of-line source dependency, not an
+extra accepted owner.
+
+Typed descriptor words matter to VC9's ordinary compilation: the first
+partial view used character arrays for unknown descriptor words, introducing
+GS checks absent from the target. Replacing those words with integer fields
+removes the extra checks under the same default /GS profile. Explicitly
+inlining the small angle selector and the two observed sprite dispatches
+keeps their code inside the complete owner. This does not establish original
+source partitioning. The diagnostic caller currently selects an EBX self
+parameter; native enters through ECX and retains self in EBP. Real callers
+and dependency bodies must recover that context without register constraints.
+
+The ordinary-COFF source passes **39984 native cases** against the entire
+original interpreter. Comparisons cover every bullet byte and both guards,
+plus the complete affected sound queue, with thirty operation/default inputs,
+four index positions, four active masks, both scheduling controls, initialized
+and uninitialized timers, seven finite/sentinel samples and three x87
+precisions. The invalid final-record child packet is excluded. The fixture
+uses original helpers through their observed private ABIs, original read-only
+SEC_IMAGE code and fixture-owned absolute data. Its three switch tables and
+the CRT atan2 classification table contain adapted pointers to that read-only
+image. No original instructions or game files are modified.
+
+This fixture isolates interpreter behavior: child counts are zero, despawn
+uses an inactive-state early return, and animation setup takes its null-script
+branch. It does not prove nonempty spawning, live script callbacks, dependency
+source fidelity, unmasked FP behavior or whole-game behavior. FP exception
+flags are not part of this pass criterion.
+
+Private reproduction and evidence are under `.analysis/bullet-transform/`:
+`build.py`, `unit.json`, `compare.py`, `comparison.json`, `runtime.cpp`,
+`run-runtime.py` and `runtime-proof.json`. The cold linked receipt is in
+`build/match-linked/BulletTransform/linked.receipt.json`. Only these new source
+files and their diagnostic caller changed; no accepted selector consumes
+them, so unrelated exact units were not replayed.
