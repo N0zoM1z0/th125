@@ -19,7 +19,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **27713 / 934** |
 | Origin and boundary reviewed | **261 / 2056 provisional candidates (12.69%)** |
 | Retained manifest-linked producer families | **69**, all receipts current |
-| Runtime proof records | **53 recorded-hash current / 25 historical** |
+| Runtime proof records | **54 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -74,8 +74,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Seventy-eight retained proof records
-have **53 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Seventy-nine retained proof records
+have **54 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -523,9 +523,10 @@ crop/copy queue, VM/resource creation, best-shot metadata/comments, both pixel
 paths and bonus/animation tail are authored. Exact producers have no new-file/
 header consumer; no unrelated replay ran. Evidence is `.analysis/` below.
 
-Five current proof records total **36864** paired calls. All use three x87
-precisions/four rounding modes within one process, comparing complete buffers
-and trace payloads without masks or original instruction writes.
+Six current proof records total **61440** paired calls. All cover three x87
+precisions/four rounding modes, comparing complete buffers and trace payloads
+without masks or original instruction writes. The first five use twelve modes
+within a process; indicators use six fresh math/precision processes.
 
 | Proof directory | Pairs | Scope |
 | --- | ---: | --- |
@@ -534,6 +535,7 @@ and trace payloads without masks or original instruction writes.
 | `player-photo-update-pixels` | 6144 | Failed-photo phase two; actual VM pool/registry/reset and sprite/stop program, genuine fixture COM, padded two/four-byte pixels, all side masks, straight/rotated borders and ignored HRESULT failures |
 | `player-photo-update-metadata` | 6144 | Successful phase two with empty capture roots; real clearing/finalization, flash new/task registration, score/time/quality/best-shot access/release, attempt/best-score gates and comments |
 | `player-photo-update-readback` | 6144 | HeapFree slot/character/scene changes and clock-driven absent comment owner; **3072** actual late slot-ten readbacks with authored `PhotoPixelReadback.cpp` |
+| `player-photo-update-indicators` | 24576 | Successful frame ten/thirty-five, native interrupt tree/VM creation/rotation, both CRT math backends, count/position/slot and player/refresh/scene pointer swaps |
 
 The crop proof exposed four x87 operations hidden by the decompile: compare raw
 coordinates to integer extrema, then subtract one for minima/add one for maxima
@@ -551,11 +553,17 @@ the late branch and reloads. Caching the slot before release fails case five at
 score data+0x4B8. Callbacks/clock/removal and five-versus-nine COM-event paths have
 explicit execution assertions; destination pixels are copied before border edits.
 
-The unchanged complete cold comparison and all five recorded hash sets are
+The indicator bank executes native interruption/child callbacks, document/marker
+creation, position and rotation. Full HUD/player/alternate-world/VM/document/CRT
+and event buffers compare; creation counts, allocation cursor and callback counts
+have execution assertions. Keep the pre-interrupt index for frame-thirty-five
+stores: reloading it afterward fails case 514 at HUD+0x18. Field/bounds, counts,
+missing IDs, child modes, critical-section nine and finite rotated sizes run.
+
+The unchanged complete cold comparison and all six recorded hash sets are
 current. Fixtures use in-memory surfaces, empty capture roots and registered but
 unexecuted flash callbacks; no GPU or filesystem persistence is proved. Next
-work stays on successful frame-ten/thirty-five indicators and live capture/
-flash/persistence integration. Arbitrary programs/callbacks, nonfinite inputs,
+work moves to photo lifecycle and live capture/flash/persistence integration. Arbitrary programs/callbacks, nonfinite inputs,
 full FP exceptions, Windows/GPU parity and product closure remain open. Register
 and pixel scheduling alone stays parked; do not split or shrink this owner.
 

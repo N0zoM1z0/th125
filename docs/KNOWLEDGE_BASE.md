@@ -172,9 +172,16 @@ CRT/task/world state and COM events compare. The readback malloc seam runs
 native malloc; no production source changes. Caching the slot before releasing
 the previous best shot fails case five at score data+0x4B8. Do not fold the late
 slot-ten branch as unreachable: the release dependency precedes the reload.
-Current photo-update scope totals **36864** pairs, still excluding successful
-indicator stages, populated capture lists, flash execution, filesystem persistence,
-arbitrary programs/callbacks, GPU and full product/FP exceptions. Evidence: `.analysis/player-photo-update/`, its capture/
+The indicator sibling adds **24576** frame-ten/thirty-five pairs in six fresh
+math/precision processes, with four rounding modes each. Real native interrupt
+root/child callbacks, VM creation/registration/script, position and rotation run
+under both CRT sin/cos backends. Callbacks change counters/position/slot and swap
+player/refresh/scene globals; full buffers and every event compare, with explicit
+creation/allocation/callback assertions. A current-index mutant fails case 514:
+the frame-thirty-five store index is captured before the interruption callback.
+Current photo-update scope totals **61440** pairs, still excluding populated
+capture lists, flash execution, filesystem persistence, arbitrary programs/
+callbacks, GPU and full product/FP exceptions. Evidence: `.analysis/player-photo-update/`, its capture/
 pixels siblings and controls. Exact ledgers are unchanged.
 
 Score-manager profile is +8 (0x474 bytes), 280 scene records begin +0x47C
