@@ -118,6 +118,7 @@ technical findings are consolidated in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md).
 | Alpha inversion / color repair | `0x44C600` / `0x44C290` | 165 / 152; 872 / 847 | Behavior tested; code nonexact |
 | Preview consumer | `0x443290` | 1306 / 1281 | 51 fields each; frame 16 versus 12 |
 | Scene asset worker | `0x445FF0` | 1587 / 1585 | Photo-success block matches; two-byte residual in mission zero pushes and worker exit/security-cookie scheduling; VC9 C2 COM trace begun; no exact credit |
+| Scene asset queue leaves | `0x449B00` / `0x449A80` / `0x449AD0` | 106/106, 22/22, 22/22 | All three complete linked-PE cold replays exact with complete PDB owner receipts |
 | Photo loader | `0x43DAF0` | 720 / 705 | Complete owner mismatch |
 | Photo upload | `0x43DDC0` | 207 / 207 | Last recorded 13 frame/stack-byte differences |
 | Photo save | `0x43D550` | 1440 / 1440 | 72 versus 70 fields; last 744 differences |

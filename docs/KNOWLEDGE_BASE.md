@@ -347,8 +347,29 @@ the internal call ABI and expands the worker to 1,602 bytes. The ordinary
 `/O2 /Ob1 /GL` candidate remains 1,585 bytes and retains the exact photo-success
 block. The leading hypothesis is a difference in C2's interprocedural
 register-clobber knowledge or original LTCG partitioning; this remains
-unproven. Do not introduce artificial source expressions, register
-constraints or assembly to force the missing instruction.
+unproven. Additional experiments on the worker-exit tail distinguish two
+compiler effects. With both stores non-volatile (including a normal local
+cleanup object), C2 schedules the security-cookie load/pop/XOR before the
+stores but reverses the independent stores to `workerActive = 0` then
+`exitRequested = 1`. With both stores volatile, it preserves the source order
+`exitRequested = 1` then `workerActive = 0`, but schedules the cookie setup
+after them. Making only the second store volatile preserves store order but
+still leaves cookie setup after the stores; making only the first volatile
+allows the second non-volatile store to move ahead of it. A destructor/RAII
+cleanup does not solve both constraints. `_ReadWriteBarrier()` between the
+stores changes the register/frame layout and produces a 1,587-byte function,
+but its prologue/epilogue still do not match; reject it as a codegen hack.
+Marking the queue helpers `__declspec(noinline)` has no effect. Do not
+introduce artificial source expressions, register constraints or assembly
+to force the missing instruction.
+
+The three queue leaves have now been independently cold-replayed with the
+pinned toolchain and complete PDB ownership: `SceneAssetQueueView::Pop`
+(106/106 bytes), `PushPointer` (22/22), and `PushWord` (22/22). Their receipts
+are in `.analysis/exact/`; these are genuine exact leaves, separate from the
+still-nonexact 1,587-byte worker. The checked-in `scripts/repo-python`
+selects a Python interpreter with the hash-pinned Capstone 5.0.6 decoder so
+local replay cannot silently fall back to Ubuntu's Capstone 4.0.2.
 
 ## 2026-12-02 Scene asset worker: packed photo request and VC9 modulo
 
