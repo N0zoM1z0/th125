@@ -8,7 +8,7 @@ Latest source frontier: camera update, animation update and charging in
 `PlayerCameraEnemyCapture.cpp`, `PlayerCameraLaserCapture.cpp` and
 `PlayerCameraLaserNearby.cpp`, `PlayerPhotoUpdate.cpp`, `PlayerPhotoLifecycle.cpp`,
 `PlayerPhotoStorage.cpp`, `PlayerPhotoTasks.cpp`, `PlayerPhotoDraw.cpp`,
-`PhotoFrameRectangle.cpp`, `AnimationVmDraw.cpp`, `AnimationVmMode8.cpp` and
+`PhotoFrameRectangle.cpp`, `AnimationVmDraw.cpp`, `AnimationVmMode8.cpp`,
 `AnimationVmMode6.cpp` and `AnimationVmMode7.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
@@ -22,7 +22,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **28006 / 951** |
 | Origin and boundary reviewed | **274 / 2056 provisional candidates (13.33%)** |
 | Retained manifest-linked producer families | **70**, all receipts current |
-| Runtime proof records | **77 recorded-hash current / 25 historical** |
+| Runtime proof records | **82 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -77,8 +77,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. One hundred two retained proof records
-have **77 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. One hundred seven retained proof records
+have **82 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -867,7 +867,26 @@ helper multiplicities agree. Both complete boundaries/instruction starts,
 sole returns, following INT3 and observed entry callers were reviewed; no
 observed interior entry/table/shared tail/EH. Both remain nonexact. Source and
 comparison evidence: `.analysis/animation-vm-mode7/`. No accepted selector
-includes the new inputs. Runtime equivalence remains pending.
+includes the new inputs; no accepted units were replayed.
+
+Current `.analysis/animation-vm-mode7-runtime/runtime-proof.json` passes **20352**
+pairs: **13824 direct mode-seven**, **6144 direct shared-helper** and **384
+selected dispatcher** cases. Twenty-four fresh math/precision/rounding processes
+compare complete VM/manager/camera/quad/buffer/native CRT state and all D3D
+payloads without masks. Actual native D3DX/sqrt/submit run read-only. Dedicated
+cases cover fixed-camera distances/thresholds, current-camera span/full-fog
+packed color, fractional/out-of-range RGB, alpha preservation, ignored manager
+modulation/direct VM gates, dirty/frozen caches, XYZ rotations and raw untouched
+matrix bits. Callbacks rewrite quad RHW/colors and replace global manager/device;
+execution is asserted. RHW resets after submit, preserving submitted old values.
+
+Controls fail at **17** (current-camera distance, quad blue), **97** (early fog
+RGB truncation, vertex-two blue C8/C7), **17** (cached Z, manager+0x4BD17A) and
+**1** (early RHW reset, render buffer+0x4E). All five new recorded hash sets
+are current; earlier proof families remain untouched. Fog/distance arithmetic
+is finite; nonfinite coverage is limited to raw matrix-copy slots. Arbitrary
+programs/callbacks, full FP exceptions, GPU/Windows and product/link closure
+remain open. The shared helper's native mode-five caller remains native.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.

@@ -1658,3 +1658,48 @@ Do not invent a deterministic fallback or claim authored projection coverage.
 Nonfinite/full FP exceptions, arbitrary programs/callbacks, GPU/Windows and
 whole-product/link closure remain open. No accepted unit input changed, so no
 unrelated cold replay was needed; exact ledger remains 120 owners /28006 bytes /951 fields.
+
+
+## Mode-seven vertex fog and shared world matrix
+
+`AnimationVmMode7.cpp` owns complete `0x45A9C0` (534 bytes) and shared helper
+`0x45A830` (344 bytes). All 150/102 instruction starts, seven/five branches,
+sole RET8/RET4 and ten/eight following INT3 were reviewed. Observed entries are
+from the dispatcher and mode-five/seven leaves; no interior entries/tables/tails/
+EH were observed. Cold comparison is **534/544 bytes, 506 differences, 19/19
+fields bound** and **344/363, 350 differences, 6/6 fields bound**. Native fields
+include the absolute quad loop-end address; manager field offsets are ordinary
+constants. Byte-pointer addends differ in the draw owner; helper multiplicities
+agree. Both remain nonexact. Original TU/link partition is unproved.
+
+The helper rebuilds an unfrozen dirty matrix from base, scales its diagonal,
+clears dirty bits around X/Y/Z rotations and copies the result. Cached X/Y
+translations are added to position+origin+offset; cached Z is replaced. It writes
+manager+0x4BD140, returns zero and does not itself submit graphics. Mode five
+still calls its native implementation; no source or exact credit for that leaf.
+
+Mode seven transforms four 20-byte manager vertices with this world matrix,
+narrows deltas and squared distance, and runs native float sqrt. Fixed 3D camera
+supplies position/threshold/RGB floats; current camera supplies the captured
+0xFC-0x100 denominator and late packed color at 0x114. Only color mode zero uses
+primary; every nonzero mode selects secondary uniformly. Manager modulation and
+direct VM activity/alpha/retirement gates are absent. Partial fog uses RGB floats
+without mode six's early integer truncation and wraps results to bytes. Alpha
+is preserved by fog. Full fog writes current packed RGB with selected alpha and
+continues submission. The leaf calls submit mode two, then resets all four RHW
+values to one; moving this reset before submit changes real buffer bytes.
+
+Current `.analysis/animation-vm-mode7-runtime/runtime-proof.json` passes **20352**
+full-state pairs: 13824 direct mode-seven, 6144 direct world-helper and 384
+selected dispatcher cases, in 24 math/precision/rounding processes. Real D3DX,
+sqrt and submit execute with original code read-only. Complete owners/managers,
+matrices/camera/quad/buffers/native globals/CRT and all D3D payloads compare
+without masks. Submit callbacks replace quad RHW/colors/global roots/device;
+executed phases are asserted. Four source controls fail: current-camera distance
+at **17**, early fog-float truncation at **97** (C8/C7), cached Z at **17**
+(manager+0x4BD17A) and early RHW at **1** (render buffer+0x4E). All five new proof
+hash sets are current: 70 linked families, 82 current /25 historical records.
+Unchanged dependencies were reused; only selected caller branches and new owners
+ran. No accepted selector includes these new files. Nonfinite coverage is raw
+untouched matrix slots; fog/distance arithmetic is finite. Arbitrary programs/
+callbacks, full FP exceptions, GPU/Windows and product/link closure remain open.
