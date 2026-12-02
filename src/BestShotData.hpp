@@ -73,6 +73,7 @@ struct ScoreDataView
     SceneScoreRecordView scores[280];
     BestShotRecordView bestShots[280];
 
+    ~ScoreDataView();
     void ReleaseBestShot(int character, int scene);
 };
 

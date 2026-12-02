@@ -649,3 +649,20 @@ version fields and asserts their offsets. All eleven previously accepted
 units that transitively include this header were selectively cold-replayed
 and remain exact, including the 1587-byte scene-assets worker. The full
 repository replay was not run.
+
+## Guarded score-object deletion (2026-12-02)
+
+The previously omitted 38-byte owner at `0x43D390` invokes the reviewed
+buffer-release operation, calls the native scalar operator delete and
+clears the global pointer even when initially null. A real C++ destructor
+uses the existing release helper; ordinary `delete g_ScoreData` emits
+38 bytes but saves ESI before testing the global. Explicitly guarding that
+delete with `if (g_ScoreData)` makes VC9 save and restore ESI inside the
+nonnull path, exactly recovering the complete owner. Snapshotting the
+pointer into a local before the guard produces 39 bytes; moving the global
+reset into the guard changes branch and store order. These compiled controls
+are retained privately, and the canonical cold comparison resolves the two
+global references and two direct calls, with eight passing oracle controls.
+The compiler-generated deleting-destructor wrapper at `0x43D3C0` is a
+separate diagnostic finding, not an additional authored exact owner. All
+eleven previous exact units that include the revised header replay exact.

@@ -9,8 +9,8 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 - Source checkpoint: `2f8aeed` (`gpt-6.1-sol: match rectangle rendering and animation batch submission`).
 - Japanese v1.00a target: 743424 bytes, SHA-256
   `4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c`.
-- **85 exact owners, 22821 complete compared bytes, 759 resolved fields**.
-  Inventory has 2045 rows, including provisional and library entries.
+- **86 exact owners, 22859 complete compared bytes, 763 resolved fields**.
+  Inventory has 2046 rows, including provisional and library entries.
   Authored-code denominator, 100% exactness and whole-product closure are open.
 - `config/matches.csv` is the ledger; `config/match-units.toml` contains the
   complete recipes; [PROGRESS.md](PROGRESS.md) is generated. All 42 retained
@@ -22,6 +22,11 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   when connected to this exact target. No Factory receipts are required.
 
 ## Latest completed work
+
+The previously omitted global score-data deletion entry at `0x43D390`
+is exact across 38 bytes and four linked fields. Real guarded C++ delete
+produces the native conditional ESI save/restore and unconditional global
+reset. All eleven shared-header dependents remain exact.
 
 The score-data buffer cleanup at `0x43D2B0` is exact across 118 bytes
 and four free fields. The real nested two-character/140-scene lifetime

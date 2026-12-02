@@ -2013,3 +2013,22 @@ linkages = [
   { offset = 64, type = "REL32", symbol = "_free", target = 0x46b493 },
   { offset = 82, type = "REL32", symbol = "_free", target = 0x46b493 },
 ]
+
+[units.destroy-score-data]
+artifact_kind = "linked-pe"
+source = "src/ScoreDataLifetime.cpp"
+inputs = []
+support_sources = ["src/ScoreDataRelease.cpp", "probes/score-data-lifetime-context.cpp"]
+output_dir = "build/match-linked/ScoreDataLifetime"
+profile = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
+entry = "ScoreDataLifetimeProbe@8"
+functions = ["DestroyScoreData"]
+symbol = "?DestroyScoreData@@YAXXZ"
+target_address = 0x43d390
+size = 38
+linkages = [
+  {offset = 1, type = "DIR32", symbol = "?g_ScoreData@@3PAUScoreDataView@@A", target = 4942032},
+  {offset = 13, type = "REL32", symbol = "?ReleaseScoreDataBuffers@@YGXPAUScoreDataView@@@Z", target = 4444848},
+  {offset = 19, type = "REL32", symbol = "??3@YAXPAX@Z", target = 4634017},
+  {offset = 29, type = "DIR32", symbol = "?g_ScoreData@@3PAUScoreDataView@@A", target = 4942032},
+]
