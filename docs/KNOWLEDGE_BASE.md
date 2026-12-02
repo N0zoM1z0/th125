@@ -495,7 +495,36 @@ float parameters/comparisons here are incorrect: native CMP instructions
 establish integer semantics. It flushes the existing exact animation batch,
 selects camera storage `0x4D0ED4/0x4D0FEC`, applies camera state through
 `0x42A6E0` (361 provisional bytes), sets the D3D viewport at camera +0xCC,
-and calls entry renderer `0x401A10` (2983 provisional bytes). Full camera,
-entry-renderer and queue-pass source comparison remain open; do not force
+and calls entry renderer `0x401A10` (2983 provisional bytes). The queue-pass comparison is now closed below; camera exactness and
+entry-renderer reconstruction remain open; do not force
 the provisional EDI camera input with a custom ABI. The target-pinned
 queue-pass decompile is private in `.analysis/debug-text-update-decompile.c`.
+
+### Text pass and runtime camera
+
+`RenderDebugTextPass` at `0x4018B0` is exact across all 340 bytes and 23
+resolved fields. Its complete 90 instructions, seven local branches, both
+RET8 exits and twelve following INT3 bytes were reviewed; there are no tables
+or EH actions. One new producer context passed cold replay and eight linked
+Oracle controls. Existing owner inputs were not changed or replayed.
+
+The pass retains a pointer traversal and captures a changed camera mode
+before Flush. Reading the entry again after Flush would change its behavior
+under callback mutation. It preserves the empty-pass reset, global camera
+reload after Apply, ignored COM errors and final mode store.
+
+The real `RuntimeCameraView::Apply` body is reconstructed and compared in full
+but remains nonexact: 361/361 bytes, all twelve fields bound, four residual
+bytes at +0x110/+0x111/+0x113/+0x114 exchange one x87 multiplication operand
+pair. Its 113 instructions, four branches, final RET and seven following INT3
+bytes were reviewed. Ordinary matrix APIs, unsigned viewport conversion,
+inline cross product, in-place normalization and refreshed batch-scale writes
+recover the whole body. The existing real rectangle/batch caller graph is
+needed to retain its private EDI receiver and the batch's ESI receiver; the
+minimal singleton-only graph specializes those inputs differently. No custom
+ABI is used. Diagnostics and the complete camera report are retained under
+`.analysis/runtime-camera/`.
+
+Camera storage and the text entry renderer at `0x401A10` remain open owners.
+Exact queue-pass code does not accept its nonexact camera callee, establish
+the original TU partition/global placement or prove actual GPU behavior.

@@ -190,3 +190,5 @@ address,span_end,state,evidence
 0x00401830,0x004018AA,reviewed,Text Print; all 30 instructions and GS action plus final RET and five following INT3 reviewed; no EH or tables
 0x0043EAA0,0x0043EB8B,reviewed,Sound Test draw; all instructions and sole local branch plus final RET and four following INT3 reviewed; separate tick forwarder at 0x43eb90
 0x0043EB90,0x0043EB96,reviewed,Separate seven-byte ECX-to-EAX forwarder; sole direct jump to 0x43e920 and nine following INT3 reviewed; not part of DrawSoundTest
+0x004018B0,0x00401A03,reviewed,Complete 340-byte queue pass; 90 instructions and seven local branches plus both RET8 exits and twelve following INT3 reviewed; no EH or tables
+0x0042A6E0,0x0042A848,reviewed,Complete 361-byte camera Apply; 113 instructions and four local branches plus final RET and seven following INT3 reviewed; no EH or tables
