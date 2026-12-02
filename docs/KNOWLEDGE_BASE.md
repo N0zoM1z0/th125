@@ -111,8 +111,8 @@ normal-reset support and forced-inline delete trials did not close it.
 ## Photo persistence, sample data and scene queues
 
 Photo resource initialization is `0x430400`; photo pointer `0x4B68C4`.
-Allocation requests 0xA3F4 bytes. The 8051-byte inventory span at `0x430AD0`
-and score-presentation span at `0x433C20` are not reviewed complete owners.
+Allocation requests 0xA3F4 bytes. The complete 8051-byte photo-update owner at
+`0x430AD0` and 6340-byte bonus-presentation owner at `0x433C20` are now reviewed.
 
 Score-manager profile is +8 (0x474 bytes), 280 scene records begin +0x47C
 (stride 0x48), and best-shot records +0x533C (stride 0xF4). Each character
@@ -939,3 +939,53 @@ All tables/fields and the full owner remain compared. Do not turn the
 remaining size gap into an eight-byte-only claim: 505 positions differ.
 Further work should inspect actual color-value/caller structure rather than
 force registers or permute local names. No exact ledger count changed.
+
+## Origin review and TH095 reuse routes
+
+The source-owner review closes 76 stale `unknown` origin entries. Their
+existing target comparisons, typed source and complete boundary evidence
+identify application/engine ownership, independently of whether they match.
+This includes the 1866-byte transparent-pixel operation, persistence, scene
+workers, message handling, player lifetime and animation lifetime. The two
+texture uploads at `0x45E890` / `0x45E930` also gain complete boundary reviews:
+147 / 149 bytes, RET4 exits and thirteen / eleven following INT3 bytes.
+`source-owner-origin-review` in `origins.csv` refers to this reconciliation;
+individual source, comparison and boundary evidence remains in the function
+and boundary ledgers. Exact acceptance is unchanged.
+
+A separate target-pinned read-only Ghidra and instruction review establishes
+six substantial authored owners. Names below describe observed behavior;
+source-family routes do not establish matching types or original TU boundaries.
+
+| TH125 entry | Complete bytes | Observed role | TH095 reference and practical reuse |
+| --- | ---: | --- | --- |
+| `0x413110` | 17800 | High enemy-script opcode dispatcher | `src/ecl/EclRun*.inl` gives operand and gameplay vocabulary. TH125 dispatches opcodes 256 through 612 in this owner; TH095's complete interpreter is a different partition. |
+| `0x454430` | 13288 | Animation instruction execution and VM update | `src/AnmManager.cpp::ExecuteScript` explains script time, interrupt fallback, motion and color updates. TH125 uses separately typed tween records and a different opcode set; reuse the algorithm selectively. |
+| `0x430AD0` | 8051 | Photo capture/texture update | TH095 `PhotoCamera.cpp` and `PhotoFront.cpp` are routes for capture state and geometry. TH125's photo-storage owner is distinct from the player camera; identify the matching TH095 owner before adapting it. |
+| `0x433C20` | 6340 | Photo bonus presentation | Repeated flag tests create bonus ANMs and formatted score text. TH095 scoring flags help interpret concepts, but this is presentation rather than the captured-bullet scoring function. |
+| `0x441CE0` | 5544 | Scene-selection tick | `SceneSelectUpdate.cpp`, `SceneSelectAssets*` and `ScenePreview.cpp` explain the worker/preview lifecycle. Existing TH125 source and exact worker already provide real local types and dependencies. |
+| `0x4437B0` | 5096 | Scene-selection display refresh | Selection changes update animation IDs, score/unlock display and queues. Reuse the TH095 state-flow vocabulary after mapping the TH125 controller's fields. |
+
+The ECL code ends with its sole RET at `0x4172A4`. Three alignment bytes
+precede a 152-entry table at `0x4172A8`; the guarded 357-byte opcode index map
+at `0x417508` ranges from 0 to 151. Three more alignment bytes precede two
+five-entry tables at `0x417670` and `0x417684`. All 162 pointer destinations
+are instruction starts inside the 16789-byte code extent. The complete owner
+ends at `0x417697`, followed by eight INT3 bytes. Its separate EH action at
+`0x495EC0` frees the saved allocation; the GS/EH handler at `0x495ECE` checks
+two cookies and uses one-state FuncInfo `0x4AA7D8`. These separate ranges are
+recorded as dependencies, without contiguous-owner or exact credit.
+
+The ANM interpreter has 12832 code bytes and a 114-entry table at `0x457650`;
+all destinations are internal instruction starts. Its full extent ends at
+`0x457817`, followed by eight INT3 bytes. Together these two corrections add
+1467 bytes to the provisional inventory. The other four large owners have
+no indexed jumps or local tables; all direct destinations are local. Their
+returns and following INT3 delimiters were inspected independently of Ghidra's
+provisional sizes.
+
+Private evidence: `.analysis/th095-reuse-review.c` and its attested Ghidra
+log, `.analysis/review-*.asm`, and `.analysis/reuse-review.py`. TH095 was read
+only; no reference build, prefix or analyzer state was touched. The next
+implementation should start with a complete capture/scene owner whose TH095
+counterpart is confirmed, rather than importing an interpreter wholesale.

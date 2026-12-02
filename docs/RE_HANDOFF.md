@@ -1,11 +1,23 @@
 # TH125 handoff
 
-Updated after field-complete hardware pixel rounding, integer flags and selective replay. The earlier cleanup
+Updated after origin/boundary expansion and TH095 reuse triage. The earlier cleanup
 baseline is Web checkpoint `b8085b7`.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
 ## Authoritative state
 
+- Current operator priority: expand origin/boundary review, then implement
+  easier substantial owners using TH095 source as a semantic reference.
+  Keep pixel register-allocation work parked. The review classifies 76
+  source-backed unknown origins and six newly inspected large authored owners.
+  Eight new complete boundary reviews include two missed interpreter tables;
+  the inventory expands by 1467 bytes without changing exact totals.
+- See the final section of [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) for the
+  six large-owner routes and TH095 differences. The full ANM interpreter is
+  13288 bytes; the high ECL dispatcher is 17800 bytes, including local data.
+  TH095's timer/interpolation layout and monolithic ECL dispatcher cannot be
+  transplanted. Photo capture and scene asset routines are stronger initial
+  reuse leads than the changed opcode interpreters.
 - Corrected the initial max-Y expression to preserve native unordered
   operand behavior. A quiet-NaN/viewport case previously drew twelve COM
   calls instead of returning. All 61440 single-coordinate payload/viewport
@@ -88,7 +100,7 @@ extra ledger credit. The worker's 22-byte push leaves also remain exact.
 The original source partition, API identity of the clamped insertion, whole
 runtime and data-placement closure remain open.
 
-The active frontier is score parser `0x43D3E0`: complete target/candidate
+The parked score parser `0x43D3E0` has complete target/candidate
 367 bytes, seven resolved call fields and seventeen residual instruction bytes.
 Unlock rule `0x43DE90` is now exact: 316 bytes and 22 resolved fields. Shared
 locked/unlocked returns recover the native flags-dependent tail; all seven

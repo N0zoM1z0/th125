@@ -196,7 +196,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00412660,852,0x004129B3,FUN_00412660,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004129C0,641,0x00412C40,FUN_004129c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00413100,11,0x0041310A,FUN_00413100,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00413110,16789,0x004172A4,FUN_00413110,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00413110,17800,0x00417697,FUN_00413110,DispatchEnemyScriptHigh,enemy-script,reviewed,0.00,,,false,,Target instruction/call/data review; docs/KNOWLEDGE_BASE.md origin and TH095 reuse review,,Source-family lead only; no source or exact credit
 0x004176A0,1451,0x00417C4A,FUN_004176a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00417DC0,232,0x00417EA7,FUN_00417dc0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00417F30,1755,0x0041860A,FUN_00417f30,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -465,7 +465,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004307A0,150,0x00430835,FUN_004307a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00430880,262,0x00430985,FUN_00430880,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00430990,309,0x00430AC4,FUN_00430990,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00430AD0,8051,0x00432A42,FUN_00430ad0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00430AD0,8051,0x00432A42,FUN_00430ad0,UpdatePhotoCapture,photo-capture,reviewed,0.00,,,false,,Target instruction/call/data review; docs/KNOWLEDGE_BASE.md origin and TH095 reuse review,,Source-family lead only; no source or exact credit
 0x00432A50,92,0x00432AAB,FUN_00432a50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00432AB0,467,0x00432C82,FUN_00432ab0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00432E70,347,0x00432FCA,FUN_00432e70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -474,7 +474,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004339C0,129,0x00433A40,FUN_004339c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00433A50,350,0x00433BAD,FUN_00433a50,CaptureBestShotPixels,photo-storage,candidate,0.00,,,false,src/PhotoPixelReadback.cpp,Complete 350-byte target versus 351-byte support candidate; all twelve fields resolved; 314 differences,,3456 guarded native cases with deterministic COM/heap adapters and callback selection changes; shared GameState character/index fields; GPU and failure paths excluded; no exact credit
 0x00433BB0,104,0x00433C17,FUN_00433bb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00433C20,6340,0x004354E3,FUN_00433c20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00433C20,6340,0x004354E3,FUN_00433c20,DisplayPhotoBonuses,photo-capture,reviewed,0.00,,,false,,Target instruction/call/data review; docs/KNOWLEDGE_BASE.md origin and TH095 reuse review,,Source-family lead only; no source or exact credit
 0x004354F0,164,0x00435593,FUN_004354f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004355A0,63,0x004355DE,FUN_004355a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00435740,132,0x004357C3,FUN_00435740,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -594,9 +594,9 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00441070,10,0x00441079,FUN_00441070,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00441080,1905,0x004417F0,FUN_00441080,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00441830,1146,0x00441CA9,FUN_00441830,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00441CE0,5544,0x00443287,FUN_00441ce0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00441CE0,5544,0x00443287,FUN_00441ce0,TickSceneSelection,photo-assets,reviewed,0.00,,,false,,Target instruction/call/data review; docs/KNOWLEDGE_BASE.md origin and TH095 reuse review,,Source-family lead only; no source or exact credit
 0x00443290,1306,0x004437A9,FUN_00443290,ConsumeSceneAssets,photo-assets,candidate,0.00,,,false,src/ScenePreview.cpp,Complete native 355 instructions and 55 local branches reviewed; four RET 4 paths; photo upload call at 0x00443624,,Complete source candidate; no exact credit
-0x004437B0,5096,0x00444B97,FUN_004437b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004437B0,5096,0x00444B97,FUN_004437b0,RefreshSceneSelection,photo-assets,reviewed,0.00,,,false,,Target instruction/call/data review; docs/KNOWLEDGE_BASE.md origin and TH095 reuse review,,Source-family lead only; no source or exact credit
 0x00444BA0,2604,0x004455CB,FUN_00444ba0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004455D0,868,0x00445933,FUN_004455d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00445940,163,0x004459E2,FUN_00445940,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -780,7 +780,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004542D0,95,0x0045432E,FUN_004542d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00454380,62,0x004543BD,FUN_00454380,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004543F0,52,0x00454423,FUN_004543f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00454430,12832,0x0045764F,FUN_00454430,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00454430,13288,0x00457817,FUN_00454430,ExecuteAnimationScript,animation-script,reviewed,0.00,,,false,,Target instruction/call/data review; docs/KNOWLEDGE_BASE.md origin and TH095 reuse review,,Source-family lead only; no source or exact credit
 0x00457820,110,0x0045788D,FUN_00457820,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00457910,768,0x00457C0F,FUN_00457910,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00457C20,332,0x00457D6B,FUN_00457c20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
