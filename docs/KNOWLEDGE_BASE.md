@@ -160,9 +160,21 @@ and bounded deterministic heap/clock inputs. All task/heap/score/record/comment/
 world/pixel/COM buffers and traces compare in twelve FP modes, including attempt
 saturation, best-score ties/gates, character/scene/slot selection, post-2038/upper/
 negative timestamps and quality/comment boundaries. Increment-at-999999 fails
-case two. Current photo-update scope totals **30720** pairs; late slot-change
-readback, populated capture lists, flash execution, filesystem persistence,
-arbitrary programs/callbacks, GPU and full product/FP exceptions remain open. Evidence: `.analysis/player-photo-update/`, its capture/
+case two.
+
+The readback sibling adds **6144** coupled calls with authored
+`PhotoPixelReadback.cpp`, including **3072** actual late slot-ten readbacks.
+HeapFree callbacks change the HUD slot (ten/another slot) and optionally current
+character/scene; clock callbacks can remove the menu before comment copying.
+Release callback, clock and five/nine-event surface paths have execution checks.
+Full destination heap, original/edited pixel storage, metadata/comments, native
+CRT/task/world state and COM events compare. The readback malloc seam runs
+native malloc; no production source changes. Caching the slot before releasing
+the previous best shot fails case five at score data+0x4B8. Do not fold the late
+slot-ten branch as unreachable: the release dependency precedes the reload.
+Current photo-update scope totals **36864** pairs, still excluding successful
+indicator stages, populated capture lists, flash execution, filesystem persistence,
+arbitrary programs/callbacks, GPU and full product/FP exceptions. Evidence: `.analysis/player-photo-update/`, its capture/
 pixels siblings and controls. Exact ledgers are unchanged.
 
 Score-manager profile is +8 (0x474 bytes), 280 scene records begin +0x47C
