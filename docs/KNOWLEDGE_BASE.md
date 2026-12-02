@@ -713,3 +713,18 @@ oracle controls and twelve affected existing exact units pass. The
 constructor's callee parser is still a separate 17-byte residual frontier.
 The factory has its own EH funclet/handler/data closure, not credited
 merely by matching its 96-byte main body.
+
+## Score-data new-expression factory (2026-12-02)
+
+The ordinary `new ScoreDataView` assignment emits the complete 96-byte
+owner at `0x43D330`. Separate cold replay identifies all five fields,
+including the compiler-generated static exception handler. The complete
+exception closure also matches: eleven bytes at 0x4958A0 for the scalar
+delete unwind action, 27 bytes at 0x4958AB for the cookie-checking handler,
+and the 44-byte primary-PDB unwind-map/FuncInfo contribution starting at
+0x4AA358. The action, handler and data cross-references are independently
+resolved using the actual generated functions, operator delete, runtime
+cookie check, and C++ frame handler. The one-state unwind map transitions
+to -1 and names the real action. No generated closure bytes receive
+additional owner credit. Both constructor and factory cold-replay exact
+and their sixteen oracle controls pass.

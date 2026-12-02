@@ -9,7 +9,7 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 - Source checkpoint: `2f8aeed` (`gpt-6.1-sol: match rectangle rendering and animation batch submission`).
 - Japanese v1.00a target: 743424 bytes, SHA-256
   `4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c`.
-- **87 exact owners, 23099 complete compared bytes, 778 resolved fields**.
+- **88 exact owners, 23195 complete compared bytes, 783 resolved fields**.
   Inventory has 2046 rows, including provisional and library entries.
   Authored-code denominator, 100% exactness and whole-product closure are open.
 - `config/matches.csv` is the ledger; `config/match-units.toml` contains the
@@ -26,7 +26,8 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 The real score-data constructor at `0x43D1C0` matches 240/240 bytes
 with 15 fields and verified path/name literals. The allocation size is
 0x15e1c. All twelve existing shared-header consumers replay exact.
-The new-expression factory at 0x43D330 awaits separate EH review.
+The new-expression factory at 0x43D330 is exact across 96 bytes and
+five fields, with a separately verified 82-byte EH closure.
 
 The previously omitted global score-data deletion entry at `0x43D390`
 is exact across 38 bytes and four linked fields. Real guarded C++ delete
