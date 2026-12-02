@@ -3,7 +3,7 @@
 Latest source frontier: camera update, animation update and charging in
 `PlayerCameraUpdate.cpp`, `PlayerCameraAnimations.cpp`, `PlayerCameraCharge.cpp`,
 `PlayerCameraMove.cpp`, `PlayerCameraShotStart.cpp` and
-`PlayerCameraShotRelease.cpp`.
+`PlayerCameraShotRelease.cpp` and `PlayerCameraShotScore.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
@@ -14,9 +14,9 @@ owners. Register/pixel/local-order grinding is parked.
 | --- | ---: |
 | Complete exact owners | **116** |
 | Compared owner bytes / bound fields | **27521 / 932** |
-| Origin and boundary reviewed | **255 / 2056 provisional candidates (12.40%)** |
+| Origin and boundary reviewed | **256 / 2056 provisional candidates (12.45%)** |
 | Retained manifest-linked producer families | **67**, all receipts current |
-| Runtime proof records | **35 recorded-hash current / 23 historical** |
+| Runtime proof records | **33 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -72,7 +72,7 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
 is renamed `handoff-evidence-status-web.json`. Fifty-eight retained proof records
-have **35 matching explicit hash sets, 23 changed-input histories, zero missing
+have **33 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -211,7 +211,7 @@ release declaration was corrected from void to unsigned int. Their original
 runs remain evidence for their recorded sources and dependency scopes.
 
 Camera release `0x438C00` and exhaustion `0x438FF0` have complete source in
-`PlayerCameraShotRelease.cpp`. All 272/75 instruction starts, 19/two internal
+`PlayerCameraShotRelease.cpp` and `PlayerCameraShotScore.cpp`. All 272/75 instruction starts, 19/two internal
 branches, release RET4 and exhaustion sound-stop tail JMP are reviewed; gaps
 are three/six INT3 bytes. No tables/EH or observed external interior references.
 Cold `/Ob1` primary comparisons: **1005 target /902 source bytes, 45 bound
@@ -221,9 +221,9 @@ remain nonexact. Release returns flags & 1; the shared declaration is corrected.
 ordinary dependency declarations. No exact manifest selector depends on these
 changes, so unrelated cold replay was unnecessary.
 
-Current proofs are `.analysis/player-camera-release/runtime-proof.json`
+Recorded proofs are `.analysis/player-camera-release/runtime-proof.json`
 (**19392** pairs) and `.analysis/player-camera-release-callback/runtime-proof.json`
-(**3840** pairs). All recorded hashes are current. Base scope is 15360 direct
+(**3840** pairs). These two records are historical after scoring output/prototype corrections. Base scope is 15360 direct
 release, 3072 exhaustion and 960 affected state-one caller cases. Three x87
 precisions/four rounding modes run in fresh processes; source movement in the
 callers covers legacy/SSE2 CRT math. Full HUD arguments/96-byte report, return,
@@ -248,9 +248,21 @@ errno. Mode-isolated passes do not close arbitrary caller-stack/errno or
 whole-game fidelity; no TLS field is masked. Keep this finding for scoring.
 Five older camera proofs are historical after the corrected shared declaration.
 
-Next substantive dependency: complete scoring `0x439120` (2627 bytes), then HUD
-photo submission `0x4332D0` (1716), target query `0x439B70` (589), enemy capture
-`0x4129C0` and laser capture `0x420620`. Keep the camera family together.
+Scoring `0x439120` now has complete source in `PlayerCameraShotScore.cpp`.
+Boundary review covers 2627 bytes, all 744 instruction starts, 114 internal
+branches, both RET8 exits with EAX zero and 13 following INT3 bytes. No tables,
+shared tails/EH or observed external interior references. Cold `/Ob1` primary:
+2627 target /2221 source bytes, all 83 source address fields bound, 2534
+differences. It remains nonexact. The output view now names its observed
+integer bonuses/float multipliers; the target query declaration correctly uses
+float distance/health and vector position/size outputs. Scoring's return is
+zero, with a corrected int declaration. No exact selector depends on the edits.
+Evidence is `.analysis/player-camera-score/`; direct captured-bullet and related
+caller validation is in progress. The two prior shot proofs remain historical.
+
+Next dependencies are HUD photo submission `0x4332D0` (1716 bytes), target query
+`0x439B70` (589), enemy capture `0x4129C0` and laser capture `0x420620`. Keep the
+camera family together.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.

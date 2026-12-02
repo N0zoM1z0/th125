@@ -513,7 +513,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00438550,authored,player-camera,include,target-and-source-observed,player-camera-move-source-review
 0x00438C00,authored,player-camera,include,target-and-source-observed,player-camera-release-source-review
 0x00438FF0,authored,player-camera,include,target-and-source-observed,player-camera-release-source-review
-0x00439120,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00439120,authored,player-camera,include,target-and-source-observed,player-camera-score-source-review
 0x00439B70,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00439DC0,authored,player-camera,include,target-and-source-observed,player-camera-charge-source-review
 0x0043A130,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c

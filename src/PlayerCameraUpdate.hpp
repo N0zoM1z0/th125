@@ -46,7 +46,7 @@ void __stdcall ChargePlayerCamera(PlayerCameraUpdateView *camera);
 void __stdcall BeginPlayerCameraShot(PlayerCameraUpdateView *camera);
 void __stdcall UpdatePlayerCameraAnimations(PlayerCameraUpdateView *camera);
 int __stdcall PlayerCameraHasTarget(PlayerCameraUpdateView *camera,
-    CameraVector *position, CameraVector *size, int *result0, int *result1);
+    float *distance, float *health, CameraVector *position, CameraVector *size);
 unsigned int PlayerCameraInputDirection();
 void __stdcall StopPlayerCameraSound(int index);
 void __stdcall ResetPlayerCameraAnimation(CreatedAnimationVmView *vm, AnimationDocumentView *document, int script);

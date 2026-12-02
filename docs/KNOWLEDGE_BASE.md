@@ -970,3 +970,37 @@ is masked. Fresh-process FP-mode passes do not establish arbitrary caller-stack/
 errno equivalence. Preserve this finding when reconstructing the full scoring
 owner; scoring, HUD photo submission and enemy/laser capture remain native
 dependencies, not authored-code or whole-game closure.
+
+
+### Camera shot scoring: complete source, nonexact
+
+`PlayerCameraShotScore.cpp` reconstructs the complete 2627-byte `0x439120`
+owner. It preserves the caller's nearby-point count across report clearing,
+queries target distance/health/position/size, scores and restores each captured
+bullet, adds laser/enemy points and HUD scaling, distance/health/character-angle
+multipliers, close/directional/clear/nearby bonuses and seven color categories.
+Color counts 100, three groups of 20 and all seven groups present have distinct
+bonuses. Lifetime below eight halves points; eight through fifteen interpolates
+using fractional lifetime. Speed at least six quadruples points; two through
+below six adds truncated `(speed-2)*points`, including the native discontinuity.
+All float-rounded double constants and intermediate float stores are retained
+where the target exposes them. Final multiplier stages truncate separately.
+
+The output layout now names base/nearby/clear/close/direction points and the
+three stored float multipliers. The target query prototype uses float outputs
+followed by vectors. Both native exits explicitly clear EAX, so the scoring
+return declaration is int/zero. The native evaluates target-angle on a miss
+using a position the query did not initialize; source retains that call rather
+than adding a zero initialization. Arbitrary dirty-stack errno behavior remains
+open; the two prior shot proof hashes are historical after header corrections.
+
+Review covers all 744 instructions, 114 internal branches, both RET8 exits and
+13 following INT3 bytes. Ghidra xrefs show the entry call at 0x438E24 and no
+external interior references. No tables, shared tail or EH. The complete cold
+`/Ob1` primary is **2627 target /2221 source bytes, 83 bound fields, zero
+unbound, 2534 differences**. Exact coverage is unchanged. A natural array/loop
+implements seven color counts where the target expands the tests; no register
+or padding adjustments were made. Evidence is `.analysis/player-camera-score/`.
+No exact manifest selector depends on the changed files. Direct native/source
+cases with real hit targets and captured-bullet chains, plus related callers,
+are in progress; old successes are not current-source passes.

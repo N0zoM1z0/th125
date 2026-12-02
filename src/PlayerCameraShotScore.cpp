@@ -1,0 +1,207 @@
+#include "PlayerCameraShotResult.hpp"
+#include "AnimationDocument.hpp"
+#include "AngleMath.hpp"
+#include "BulletCancel.hpp"
+#include "GameState.hpp"
+#include <math.h>
+#include <string.h>
+
+int __stdcall PlayerCameraFrameContainsCircle(float x, float y, float width, float height,
+    float angle, float pointX, float pointY, float radius);
+float __stdcall PlayerCameraShotAngleDifference(float angle, float reference);
+float __stdcall PlayerCameraAngleTowardPlayer(const CameraVector *position);
+
+extern int *g_PlayerCameraSceneKind;
+struct PlayerCameraLaserScoreView { unsigned char unknown000[0x48c]; int points; };
+extern PlayerCameraLaserScoreView *g_PlayerCameraLaserScore;
+
+namespace
+{
+struct CameraShotEnemyScoreView { unsigned char unknown000[0x20]; int points; };
+struct CameraShotHudScoreView { unsigned char unknown000[0xa3e0]; float multiplier; };
+struct CameraShotMetadataView { unsigned char unknown000[0x110]; int points; };
+struct CameraShotBlockedView { unsigned char unknown000[0x13bc]; int blocked; };
+
+static __forceinline float RoundShotMultiplier(float value)
+{
+    float scaled = static_cast<float>(value * 100.0);
+    float whole = static_cast<float>(floor(static_cast<double>(scaled)));
+    return static_cast<float>(whole / 100.0);
+}
+}
+
+int __stdcall SummarizePlayerCameraShot(PlayerCameraUpdateView *camera,
+    BulletTransformView *bullets, int enemies, int lasers, PlayerCameraShotSummary *summary)
+{
+    int nearby = summary->nearbyPoints;
+    memset(summary, 0, sizeof(*summary));
+    summary->flags |= 0x300000;
+    summary->nearbyPoints = nearby;
+    int points = 0;
+    float distance, health;
+    CameraVector targetPosition, targetSize;
+    int targets = PlayerCameraHasTarget(camera, &distance, &health, &targetPosition, &targetSize);
+    camera->flags = (camera->flags & ~1u) | (targets != 0);
+    bool clear = reinterpret_cast<CameraShotBlockedView *>(camera)->blocked == 0;
+    for (BulletTransformView *bullet = bullets; bullet; )
+    {
+        BulletTransformView *next = bullet->nextCaptured;
+        int value = reinterpret_cast<CameraShotMetadataView *>(bullet->spriteMetadata)->points;
+        ++summary->capturedCount;
+        if ((camera->flags & 1) && clear)
+        {
+            float radius = static_cast<float>(bullet->sprite->width / 3.0);
+            if (CheckRotatedCaptureCircle(targetPosition.x, targetPosition.y,
+                static_cast<float>(targetSize.x * 0.75), static_cast<float>(targetSize.y * 0.75),
+                0.0f, bullet->position.x, bullet->position.y, radius)) clear = false;
+        }
+        if (bullet->lifetime.current < 8) value /= 2;
+        else if (bullet->lifetime.current < 16)
+            value = static_cast<int>(value / ((16.0 - bullet->lifetime.fraction) * 0.125 + 1.0));
+        if (bullet->speed >= 6.0f) value *= 4;
+        else if (bullet->speed >= 2.0f)
+            value += static_cast<int>((static_cast<double>(bullet->speed) - 2.0) * value);
+        points += value;
+        BeginBulletCaptureRestore(bullet);
+        bullet = next;
+    }
+    summary->capturedCount += enemies + lasers;
+    points += enemies * 170 + g_PlayerCameraLaserScore->points +
+        reinterpret_cast<CameraShotEnemyScoreView *>(g_PlayerCameraEnemies)->points;
+    points = static_cast<int>(static_cast<double>(points) *
+        reinterpret_cast<CameraShotHudScoreView *>(g_PlayerCameraHud)->multiplier);
+    summary->basePoints = points;
+    bool hit = (camera->flags & 1) != 0;
+    summary->flags = (summary->flags & ~1u) | hit;
+
+    double multiplier;
+    if (distance >= 96.0f) multiplier = static_cast<double>(1.2f);
+    else if (distance <= 8.0f) multiplier = 2.0;
+    else multiplier = 2.0 -
+        ((static_cast<double>(distance) - 8.0) / 88.0) * static_cast<double>(0.8f);
+    summary->distanceMultiplier = RoundShotMultiplier(static_cast<float>(multiplier));
+    if (health > 0.0f) summary->flags |= 8;
+    if (health >= 0.8f) multiplier = 1.5;
+    else multiplier = (static_cast<double>(health) * static_cast<double>(0.3f)) /
+        static_cast<double>(0.8f) + static_cast<double>(1.2f);
+    summary->healthMultiplier = RoundShotMultiplier(static_cast<float>(multiplier));
+
+    if (PlayerCameraFrameContainsCircle(camera->center.x, camera->center.y,
+        camera->extent.x, camera->extent.y, camera->angle,
+        g_PlayerSystem->position.x, g_PlayerSystem->position.y, 12.0f))
+        summary->flags |= hit ? 4 : 2;
+    if ((summary->flags & 1) && (*g_PlayerCameraSceneKind == 0x46 || *g_PlayerCameraSceneKind == 0x4c))
+    {
+        summary->flags |= 0x10000000;
+        points += 666;
+    }
+    if (clear && (summary->flags & 1))
+    {
+        summary->flags |= 0x8000000;
+        summary->clearBonus = 600;
+        points += 600;
+    }
+    if ((summary->flags & 3) != 3 && !summary->capturedCount)
+    {
+        if (summary->flags & 3)
+        {
+            summary->flags |= 0x10000;
+            points += 100;
+        }
+        else summary->flags |= 0x8000;
+    }
+
+    // The query only supplies targetPosition on a hit. The original still
+    // evaluates this direction on a miss; its discarded result can affect errno.
+    float targetAngle = NormalizeAngle(PlayerCameraAngleTowardPlayer(&targetPosition));
+    float frameAngle = NormalizeAngle(PlayerCameraAngleTowardPlayer(&camera->center));
+    const double pi = static_cast<double>(3.1415927410125732f);
+    const double halfPi = static_cast<double>(1.5707963705062866f);
+    const double quarterPi = static_cast<double>(0.7853981852531433f);
+    if (hit)
+    {
+        float reference = targetAngle;
+        if (!g_GameState.playerCharacter)
+            reference = NormalizeAngle(static_cast<float>(targetAngle - halfPi));
+        float difference = fabsf(NormalizeAngle(PlayerCameraShotAngleDifference(camera->angle, reference)));
+        if (difference >= halfPi) difference = static_cast<float>(pi - difference);
+        double slope = g_GameState.playerCharacter ? static_cast<double>(0.72f) : static_cast<double>(0.32f);
+        float angleMultiplier = static_cast<float>((difference * slope) / halfPi + static_cast<double>(0.98f));
+        float maximum = g_GameState.playerCharacter ? 1.7f : 1.3f;
+        if (angleMultiplier >= maximum) angleMultiplier = maximum;
+        else if (angleMultiplier <= 1.0f) angleMultiplier = 1.0f;
+        summary->angleMultiplier = RoundShotMultiplier(angleMultiplier);
+        summary->flags |= 0x800000;
+
+        double dx = static_cast<double>(targetPosition.x) - g_PlayerSystem->position.x;
+        double dy = static_cast<double>(targetPosition.y) - g_PlayerSystem->position.y;
+        float distanceSquared = static_cast<float>(dx * dx + dy * dy);
+        float alignment = fabsf(NormalizeAngle(PlayerCameraShotAngleDifference(targetAngle, frameAngle)));
+        if (alignment < quarterPi && distanceSquared < 3600.0)
+        {
+            float length = static_cast<float>(sqrt(static_cast<double>(distanceSquared)));
+            summary->flags |= 0x400000;
+            summary->closeBonus = static_cast<int>(((90.0 - length) * 900.0) / 60.0 + 100.0);
+            if (summary->closeBonus >= 1000) summary->closeBonus = 1000;
+            points += summary->closeBonus;
+        }
+        if (fabsf(targetAngle) < quarterPi ||
+            fabsf(NormalizeAngle(static_cast<float>(targetAngle + pi))) < quarterPi)
+        {
+            summary->flags |= 0x4000000;
+            summary->directionBonus = 200;
+        }
+        else if (fabsf(NormalizeAngle(PlayerCameraAngleDifference(targetAngle, static_cast<float>(halfPi)))) < halfPi)
+        {
+            summary->flags |= 0x1000000;
+            summary->directionBonus = 100;
+        }
+        else
+        {
+            summary->flags |= 0x2000000;
+            summary->directionBonus = 300;
+        }
+        points += summary->directionBonus;
+    }
+    if (nearby >= 2)
+    {
+        summary->flags |= 0x10;
+        summary->nearbyBonus = nearby < 25 ? nearby * 80 : 2000;
+        points += summary->nearbyBonus;
+    }
+
+    int colors[7] = {0,0,0,0,0,0,0};
+    for (BulletTransformView *bullet = bullets; bullet; bullet = bullet->nextCaptured)
+    {
+        if (bullet->type > 17) continue;
+        int color = bullet->color;
+        if (color == 1 || color == 2) ++colors[0];
+        else if (color == 3 || color == 4) ++colors[1];
+        else if (color == 5 || color == 6) ++colors[2];
+        else if (color == 7 || color == 8) ++colors[3];
+        else if (color == 9 || color == 10 || color == 11) ++colors[4];
+        else if (color == 12 || color == 13) ++colors[5];
+        else if (color == 14) ++colors[6];
+    }
+    int groups = 0, present = 0;
+    for (int i = 0; i < 7; ++i)
+    {
+        if (colors[i] >= 100) { summary->flags |= 0x40u << i; points += 300; }
+        if (colors[i] >= 20) ++groups;
+        if (colors[i] >= 1) ++present;
+    }
+    if (groups >= 3) { summary->flags |= 0x2000; points += 900; }
+    if (present >= 7) { summary->flags |= 0x4000; points += 2100; }
+    if (summary->flags & 4)
+        points = static_cast<int>(static_cast<double>(points) * summary->distanceMultiplier * 1.5);
+    else if (summary->flags & 1)
+        points = static_cast<int>(static_cast<double>(points) * summary->distanceMultiplier);
+    else if (summary->flags & 2)
+        points = static_cast<int>(points * static_cast<double>(1.2f));
+    if (summary->flags & 8)
+        points = static_cast<int>(static_cast<double>(points) * summary->healthMultiplier);
+    if (summary->flags & 0x800000)
+        points = static_cast<int>(static_cast<double>(points) * summary->angleMultiplier);
+    summary->score = points;
+    return 0;
+}
