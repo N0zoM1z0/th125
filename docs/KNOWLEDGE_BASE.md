@@ -917,60 +917,56 @@ receipts, 38 current-hash proofs and 18 historical records.
 `PlayerCameraShotRelease.cpp` reconstructs the complete 1005-byte release
 `0x438C00` and 298-byte exhaustion `0x438FF0`. Release retires five frame VMs,
 counts nearby points, strictly snaps within float-rounded 0.03 of zero/half-pi/
-pi, captures lasers/enemies/bullets in that order, scores a 0x60-byte report,
-submits the photo, adjusts counters/charge, selects states two/four and resets
-player/camera timers and sound/time scale. Native returns flags & 1; the
-shared declaration is corrected to unsigned int. This makes the five earlier
-camera proof hash sets historical; their old runs are retained, not replayed as
-unrelated checks. Exhaustion submits a zeroed 0x60-byte report at 64x48/slot ten,
-sets charge 0.5, clears flag one and enters state two, ending with the real sound
-stop tail. Neither owner clears the five retired IDs. Timer flag one preserves
-an existing scale pointer; first initialization supplies the global scale.
+pi, captures lasers/enemies/bullets in that order, scores/submits a 0x60-byte
+report, adjusts counters/charge, selects states two/four and resets timers,
+time scale and sound. Native returns flags & 1; the corrected declaration makes
+the five earlier camera proof hash sets historical. Exhaustion submits a zero
+report at 64x48/slot ten, sets charge 0.5, clears flag one and enters state two,
+ending with the real sound-stop tail. Neither owner clears retired frame IDs.
+Timer flag one preserves an existing scale pointer; first initialization sets
+it to the global scale. The score payload preserves its preseeded nearby-point
+field at +0x10 while the native scoring dependency clears/rebuilds the rest.
 
-All 272/75 instruction starts, 19/two internal branches, release RET4, exhaustion
-external tail and three/six following INT3 bytes are reviewed. No local tables,
-EH or observed external interior xrefs. Cold `/Ob1` comparisons are **1005/902
-bytes, 45 bound fields, 953 differences** and **298/292, 12 fields, 287
-differences**. Source conversions share two ftol calls where the native release
-has four; one pi reference and the native double-one subtraction literal are
-also absent from this schedule. All candidate fields are bound. No exact
-credit. Evidence and complete comparisons are `.analysis/player-camera-release/`.
+All 272/75 instruction starts, 19/two branches, release RET4, exhaustion tail
+and three/six following INT3 bytes are reviewed. No tables, EH or observed
+external interior xrefs. Retained cold `/Ob1` comparisons: **1005/902 bytes,
+45 bound fields, 953 differences** and **298/292, 12 fields, 287 differences**.
+All fields are bound. Release's source shares two ftol calls where native has
+four; one pi reference and its double-one subtraction literal are also absent
+from this schedule. No exact credit. Evidence is `.analysis/player-camera-release/`.
+No exact manifest selector depends on the changed files/header.
 
-The new shot-summary payload/dependency declarations are in
-`PlayerCameraShotResult.hpp`; the 0x10 nearby-point field is preserved while
-native score clears/rebuilds the other fields. Scoring, laser/enemy selection
-and HUD creation are still original dependencies. A native/source runtime
-fixture is in progress, with original code read-only and actual HUD submission arguments/reports
-captured at the native entry using a fixture data-page guard/single-step rearm; successful target fixtures require both a registered
-VM/sprite and the scene-kind pointer at global 0x4B68E0. No exact manifest
-selector includes the source/header changes, so unrelated replay is unnecessary.
+The current base proof passes **19392 pairs**: 15360 direct release, 3072 direct
+exhaustion and 960 affected state-one callers, in 24 math/precision/rounding
+shards. FP modes use fresh processes. Callers run authored movement under both
+legacy and SSE2 CRT math. Full HUD arguments/96-byte report, returned flag,
+native CRT thread record and world storage compare. Null scripts/finite inputs,
+empty projectile lists and busy HUD exclude real photo/GPU/resource creation.
+All recorded hashes are current; this gives no exact or whole-product credit.
 
-A retained pre-fix object fails the first observed laser callback case:
-native enemy selection receives angle zero; the old source reloads 0.375 after
-the callback. Source now snapshots the angle before the first capture, matching
-all three native argument copies. Its current cold comparison is 1005/902 bytes,
-45 bound fields and 953 differences. The callback fixture compares real laser
-vtable traces, actual enemy/bullet entry angles, full HUD arguments/report,
-returned flag, CRT thread state and complete world storage. The first 320-case
-FP-mode shard passes; the complete matrix is in progress. It also tests successful
-continuation below limit two and exact charge-exhaustion values.
+The current `.analysis/player-camera-release-callback/runtime-proof.json`
+passes **3840 pairs**, twelve precision/rounding shards. Actual original laser
+vtable dispatch invokes controlled callbacks that mutate camera angle, center,
+extent and blocked status. Real enemy/bullet entry angles and the complete laser
+trace/HUD packet compare. Tests add successful continuation below limit two and
+exact charge exhaustion. Native freezes the selection angle before the laser
+callback; old source reloaded it afterward. The retained pre-fix object fails
+case one (native enemy angle zero versus old source 0.375), and source now uses
+one snapshot for all three selections. Primary comparison above includes the fix.
 
-The original release's complete 96-byte report is valid at submission. Reading
-it after exhaustion returns was rejected: the real sound-stop tail legitimately
-reuses that expired stack. The retained observer guards fixture data pages at
-actual native integer-load entry instructions and patches no target code. HUD
-flags and its floating-point multiplier occupy separate fixture pages. The
-native CRT error path needs actual TLS state/imports; it is now initialized from
-the established TH125 fixture pattern, and the whole 0x214-byte thread record
-is compared. The original GetLastError import's unbound hint caused the earlier
-low-address exception, not an observed production-code fault.
+Observing exhaustion's report after return was rejected because the real final
+sound-stop tail reuses the expired stack. Observers instead guard isolated
+fixture data pages at actual native integer-load entries, patching no original
+code. HUD flags and its floating-point multiplier occupy separate pages. The
+original CRT needs actual TLS slots/imports; its complete 0x214-byte thread
+record is compared. An unbound GetLastError import hint caused the earlier
+low-address fixture fault.
 
-A further native-helper limit is retained: 0x439120 calls angle-to-player on a
-miss-only target-position temporary before branching on the miss flag. The
-position is not initialized by 0x439B70 when no target hits. Changing FP modes
-within one dirty-stack process can therefore produce stack-dependent errno
-(native EDOM 0x21 versus source-side zero in the observed mixed fixture).
-No TLS field is masked. FP modes are now tested in fresh processes; arbitrary
-caller-stack/errno agreement remains unproved until scoring and whole-link
-context are reconstructed. This is a limit of the current native-dependency
-fixture, not exact acceptance or whole-product closure.
+A native-helper limit remains: `0x439120` evaluates angle-to-player using a
+miss-only target-position temporary before testing the miss flag. `0x439B70`
+does not initialize that vector when no target hits. A dirty-stack mixed-FP
+fixture therefore exposed native EDOM 0x21 versus source-side zero. No TLS field
+is masked. Fresh-process FP-mode passes do not establish arbitrary caller-stack/
+errno equivalence. Preserve this finding when reconstructing the full scoring
+owner; scoring, HUD photo submission and enemy/laser capture remain native
+dependencies, not authored-code or whole-game closure.

@@ -1,7 +1,7 @@
 # TH125 handoff
 
 Latest source frontier: camera update, animation update and charging in
-`PlayerCameraUpdate.cpp`, `PlayerCameraAnimations.cpp`, `PlayerCameraCharge.cpp`
+`PlayerCameraUpdate.cpp`, `PlayerCameraAnimations.cpp`, `PlayerCameraCharge.cpp`,
 `PlayerCameraMove.cpp`, `PlayerCameraShotStart.cpp` and
 `PlayerCameraShotRelease.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
@@ -16,7 +16,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **27521 / 932** |
 | Origin and boundary reviewed | **255 / 2056 provisional candidates (12.40%)** |
 | Retained manifest-linked producer families | **67**, all receipts current |
-| Runtime proof records | **33 recorded-hash current / 24 historical** |
+| Runtime proof records | **35 recorded-hash current / 23 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -71,8 +71,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Fifty-seven retained proof records
-have **33 matching explicit hash sets, 24 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Fifty-eight retained proof records
+have **35 matching explicit hash sets, 23 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -210,27 +210,47 @@ values, GPU/program/pointer-swap limits remain; no exact credit. The five older 
 release declaration was corrected from void to unsigned int. Their original
 runs remain evidence for their recorded sources and dependency scopes.
 
-Camera release `0x438C00` and exhaustion `0x438FF0` now have complete source in
-`PlayerCameraShotRelease.cpp`. Boundary review includes all 272/75 instruction
-starts, 19/two internal branches, sole release RET4 and the exhaustion sound-stop
-tail JMP; following gaps are three/six INT3 bytes. No tables/EH or observed
-external interior references. Cold `/Ob1` primary comparisons: **1005 target
-/902 source, 45 bound fields, 953 differences** and **298 /292, 12 fields, 287
-differences**. All fields are bound; neither is exact. The release return really
-is flags & 1, even though the camera caller discards it. The 0x60-byte shot
-summary preserves its preseeded nearby-point count through the native scoring
-dependency. `PlayerCameraShotResult.hpp` contains the observed payload and
-ordinary dependency declarations. No existing exact selector includes the
-changed files/header; no unrelated cold replay was needed.
+Camera release `0x438C00` and exhaustion `0x438FF0` have complete source in
+`PlayerCameraShotRelease.cpp`. All 272/75 instruction starts, 19/two internal
+branches, release RET4 and exhaustion sound-stop tail JMP are reviewed; gaps
+are three/six INT3 bytes. No tables/EH or observed external interior references.
+Cold `/Ob1` primary comparisons: **1005 target /902 source bytes, 45 bound
+fields, 953 differences** and **298 /292, 12 fields, 287 differences**. Both
+remain nonexact. Release returns flags & 1; the shared declaration is corrected.
+`PlayerCameraShotResult.hpp` contains the observed 0x60-byte score payload and
+ordinary dependency declarations. No exact manifest selector depends on these
+changes, so unrelated cold replay was unnecessary.
 
-Evidence is `.analysis/player-camera-release/`; a focused native/source runtime
-fixture is in progress. It exercises real target scoring and captures every actual HUD submission
-argument and the full 96-byte report at the real submission entry using an
-isolated fixture HUD-data page guard; original code is untouched. HUD
-photo/resource creation is still gated busy; hit targets have a real registered
-VM/sprite. Summarize `0x439120` (2627 bytes), HUD photo submission `0x4332D0`
-(1716 bytes), enemy capture `0x4129C0` and laser capture `0x420620` remain native
-dependencies and subsequent source work. Keep the camera family together.
+Current proofs are `.analysis/player-camera-release/runtime-proof.json`
+(**19392** pairs) and `.analysis/player-camera-release-callback/runtime-proof.json`
+(**3840** pairs). All recorded hashes are current. Base scope is 15360 direct
+release, 3072 exhaustion and 960 affected state-one caller cases. Three x87
+precisions/four rounding modes run in fresh processes; source movement in the
+callers covers legacy/SSE2 CRT math. Full HUD arguments/96-byte report, return,
+0x214-byte native CRT thread record and complete world storage compare. Real
+scoring, laser/enemy/bullet selection and HUD submission dependencies run.
+HUD busy excludes photo resources/GPU; base projectile lists are empty.
+
+The callback proof adds actual laser-vtable counting/capture callbacks mutating
+angle, center, extent and blocked state, successful continuation below limit two
+and exact charge-exhaustion values. Original freezes the selection angle before
+laser dispatch and reuses it for laser/enemy/bullet selection. A retained
+pre-fix object fails the first case (native enemy angle zero, old source 0.375);
+source now preserves the snapshot. Real enemy/bullet entry angles, full laser
+trace and HUD packet compare without masks. Observers guard isolated fixture
+data pages at native integer-load entries; original code stays read-only.
+
+The fixture initializes real native CRT TLS/GetLastError/SetLastError imports.
+An earlier low-address fault was its unbound import hint. A dirty-stack mixed-FP
+run also exposed native score evaluating an uninitialized target-position
+temporary on a miss before discarding the angle, producing stack-dependent
+errno. Mode-isolated passes do not close arbitrary caller-stack/errno or
+whole-game fidelity; no TLS field is masked. Keep this finding for scoring.
+Five older camera proofs are historical after the corrected shared declaration.
+
+Next substantive dependency: complete scoring `0x439120` (2627 bytes), then HUD
+photo submission `0x4332D0` (1716), target query `0x439B70` (589), enemy capture
+`0x4129C0` and laser capture `0x420620`. Keep the camera family together.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.
@@ -279,23 +299,3 @@ Docs-only edits need diff review and `python3 scripts/progress.py --check`.
 No compiler/debugger/fixture/Ghidra job was live during cleanup. No cold replay,
 compiler trace or native suite was rerun for the documentation/storage changes.
 The read-only audit helper is `.analysis/handoff-audit-current.py`.
-
-
-Release followup: the native freezes the selection angle before laser dispatch
-and reuses it for laser/enemy/bullet selection. Source now preserves this
-snapshot. A retained pre-fix object fails the very first controlled laser
-callback case: native enemy angle zero versus old source 0.375 after callback
-mutation. The followup observer captures both enemy and bullet entry angles,
-real laser callback payloads and the complete HUD packet. Its first 320-case
-FP-mode shard passes; the full run is in progress. No target code patches.
-
-The fixture needs actual native CRT TLS and GetLastError/SetLastError/TLS
-imports for score math errors; these are now initialized and the entire 0x214
-thread record is compared. HUD flags are isolated on a different page from
-the floating-point multiplier, so only real integer-load entries are guarded.
-Precision/rounding modes run in fresh processes. A dirty-stack mixed-mode run
-exposed a native score miss path evaluating an uninitialized target-position
-temporary before discarding the angle, producing stack-dependent errno.
-Arbitrary caller-stack/errno equivalence remains open with the native scoring
-dependency; never mask this field or treat mode-isolated passes as whole-game
-fidelity. Keep this finding when reconstructing the complete 0x439120 owner.
