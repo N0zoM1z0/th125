@@ -2084,3 +2084,111 @@ linkages = [
   { "offset" = 66, "type" = "REL32", "symbol" = "??0ScoreDataView@@QAE@XZ", "target" = 0x43d1c0 },
   { "offset" = 75, "type" = "DIR32", "symbol" = "?g_ScoreData@@3PAUScoreDataView@@A", "target" = 0x4b68d0 },
 ]
+
+[units.find-highest-unlocked-scene-group]
+artifact_kind = "linked-pe"
+source = "src/ScoreProgress.cpp"
+inputs = []
+support_sources = ["probes/score-progress-context.cpp"]
+output_dir = "build/match-linked/ScoreProgress"
+profile = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
+entry = "ScoreProgressProbe@16"
+functions = ["FindHighestUnlockedSceneGroup"]
+symbol = "?FindHighestUnlockedSceneGroup@@YAHXZ"
+target_address = 0x43dfd0
+size = 39
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_ScoreData@@3PAUScoreDataView@@A", target = 0x4b68d0 },
+  { offset = 19, type = "REL32", symbol = "?IsSceneGroupUnlocked@@YGHPAUScoreDataView@@H@Z", target = 0x43de90 },
+]
+
+[units.count-captured-scenes]
+artifact_kind = "linked-pe"
+source = "src/ScoreProgress.cpp"
+inputs = []
+support_sources = ["probes/score-progress-context.cpp"]
+output_dir = "build/match-linked/ScoreProgress"
+profile = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
+entry = "ScoreProgressProbe@16"
+functions = ["CountCapturedScenes"]
+symbol = "?CountCapturedScenes@@YGHPAUScoreDataView@@H@Z"
+target_address = 0x43e000
+size = 118
+linkages = [
+  { offset = 35, type = "DIR32", symbol = "?g_SceneGroupCounts@@3PAHA", target = 0x4b0ad4 },
+  { offset = 50, type = "DIR32", symbol = "?g_SceneGroups@@3PAPAUSelectedSceneView@@A", target = 0x4b0a9c },
+]
+
+[units.count-captured-scenes-in-group]
+artifact_kind = "linked-pe"
+source = "src/ScoreProgress.cpp"
+inputs = []
+support_sources = ["probes/score-progress-context.cpp"]
+output_dir = "build/match-linked/ScoreProgress"
+profile = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
+entry = "ScoreProgressProbe@16"
+functions = ["CountCapturedScenesInGroup"]
+symbol = "?CountCapturedScenesInGroup@@YGHPAUScoreDataView@@H@Z"
+target_address = 0x43e080
+size = 58
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_SceneGroupCounts@@3PAHA", target = 0x4b0ad4 },
+  { offset = 16, type = "DIR32", symbol = "?g_SceneGroups@@3PAPAUSelectedSceneView@@A", target = 0x4b0a9c },
+]
+
+[units.count-scene-attempts]
+artifact_kind = "linked-pe"
+source = "src/ScoreProgress.cpp"
+inputs = []
+support_sources = ["probes/score-progress-context.cpp"]
+output_dir = "build/match-linked/ScoreProgress"
+profile = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
+entry = "ScoreProgressProbe@16"
+functions = ["CountSceneAttempts"]
+symbol = "?CountSceneAttempts@@YGHPAUScoreDataView@@H@Z"
+target_address = 0x43e0c0
+size = 197
+linkages = [
+  { offset = 21, type = "DIR32", symbol = "?g_SceneGroupCounts@@3PAHA", target = 0x4b0ad4 },
+  { offset = 42, type = "DIR32", symbol = "?g_SceneGroups@@3PAPAUSelectedSceneView@@A", target = 0x4b0a9c },
+  { offset = 119, type = "DIR32", symbol = "?g_SceneGroupCounts@@3PAHA", target = 0x4b0ad4 },
+  { offset = 134, type = "DIR32", symbol = "?g_SceneGroups@@3PAPAUSelectedSceneView@@A", target = 0x4b0a9c },
+]
+
+[units.count-scene-group-attempts]
+artifact_kind = "linked-pe"
+source = "src/ScoreProgress.cpp"
+inputs = []
+support_sources = ["probes/score-progress-context.cpp"]
+output_dir = "build/match-linked/ScoreProgress"
+profile = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
+entry = "ScoreProgressProbe@16"
+functions = ["CountSceneGroupAttempts"]
+symbol = "?CountSceneGroupAttempts@@YGHPAUScoreDataView@@HH@Z"
+target_address = 0x43e190
+size = 185
+linkages = [
+  { offset = 19, type = "DIR32", symbol = "?g_SceneGroupCounts@@3PAHA", target = 0x4b0ad4 },
+  { offset = 42, type = "DIR32", symbol = "?g_SceneGroups@@3PAPAUSelectedSceneView@@A", target = 0x4b0a9c },
+  { offset = 120, type = "DIR32", symbol = "?g_SceneGroupCounts@@3PAHA", target = 0x4b0ad4 },
+  { offset = 129, type = "DIR32", symbol = "?g_SceneGroups@@3PAPAUSelectedSceneView@@A", target = 0x4b0a9c },
+]
+
+[units.count-available-scenes]
+artifact_kind = "linked-pe"
+source = "src/ScoreProgress.cpp"
+inputs = []
+support_sources = ["probes/score-progress-context.cpp"]
+output_dir = "build/match-linked/ScoreProgress"
+profile = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
+entry = "ScoreProgressProbe@16"
+functions = ["CountAvailableScenes"]
+symbol = "?CountAvailableScenes@@YGHH@Z"
+target_address = 0x43e250
+size = 71
+linkages = [
+  { offset = 19, type = "DIR32", symbol = "?g_SceneAvailableCounts@@3PAHA", target = 0x4b0b7c },
+  { offset = 26, type = "DIR32", symbol = "?g_SceneAvailableCounts@@3PAHA", target = 0x4b0b7c, addend = 4 },
+  { offset = 46, type = "DIR32", symbol = "?g_SceneAvailableCounts@@3PAHA", target = 0x4b0b7c },
+  { offset = 64, type = "DIR32", symbol = "?g_SceneAvailableCounts@@3PAHA", target = 0x4b0b7c, addend = 52 },
+]

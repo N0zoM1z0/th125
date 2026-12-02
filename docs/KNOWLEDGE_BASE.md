@@ -728,3 +728,35 @@ cookie check, and C++ frame handler. The one-state unwind map transitions
 to -1 and names the real action. No generated closure bytes receive
 additional owner credit. Both constructor and factory cold-replay exact
 and their sixteen oracle controls pass.
+
+## Score progress and scene unlock queries (2026-12-02)
+
+TH095's scene-selection queries suggested the family, but TH125 independently
+uses fourteen scene groups, 140 entries per character, a 0x48-byte score
+stride, and separate group-count/availability and unlock-requirement tables.
+The captured flag at record offset 0x38 is independently set by the native
+score publication path at 0x42E9AA. The accumulated DWORD at record offset
+0x20 is provisionally named attemptCount; its exact numeric summation and
+physical layout are established, while the complete game meaning is open.
+
+Six real C++ owners cold-match in one producer:
+0x43DFD0 (39), 0x43E000 (118), 0x43E080 (58), 0x43E0C0 (197),
+0x43E190 (185), and 0x43E250 (71). Their 18 address fields bind the
+actual singleton, separate native tables, interior table addends and
+unlock function. The previously omitted 0x43E190 owner has two RET12 exits
+and no overlap with the surrounding owners. VC9 independently unrolls
+the two attempt summations and available-count summation by two; the
+maintained source contains ordinary scalar loops, not hand-unrolled code.
+
+The unlock rule at 0x43DE90 has a complete 316-byte target owner. Group 0
+always opens; group 13 requires both thresholds; groups other than 12 and
+13 require either threshold. Group 12 requires at least one capture in
+each of groups 0--11 and the total-capture threshold. The source expresses
+the twelve prerequisites explicitly as short-circuit conditions, following
+the twelve separate native calls. Initial loop candidate was 171 bytes;
+explicit conditions plus early returns produce 324 bytes with the correct
+private EAX receiver/ESI group ABI. The six neighboring queries stay exact.
+Residuals are final predicate materialization and branch/return merging.
+The unlock rule remains a candidate, with no exact credit. All fourteen
+previous exact units affected by the score-field header refinement
+cold-replay exact; all six new queries pass eight oracle controls each.

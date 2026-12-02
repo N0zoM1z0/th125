@@ -178,3 +178,10 @@ address,span_end,state,evidence
 0x0043D390,0x0043D3B5,reviewed,DestroyScoreData complete 38-byte owner; guard and return plus ten following INT3 bytes reviewed
 0x0043D1C0,0x0043D2AF,reviewed,ConstructScoreData complete 240-byte constructor; all branches and calls and adjacent cleanup start reviewed
 0x0043D330,0x0043D38F,reviewed,CreateScoreData complete 96-byte factory; all branches and returns plus separate EH closure and adjacent destroy entry reviewed
+0x0043DE90,0x0043DFCB,reviewed,IsSceneGroupUnlocked complete 316-byte owner; all branches and returns plus following INT3 reviewed
+0x0043DFD0,0x0043DFF6,reviewed,FindHighestUnlockedSceneGroup complete 39-byte owner; all branches and returns plus following INT3 reviewed
+0x0043E000,0x0043E075,reviewed,CountCapturedScenes complete 118-byte owner; all branches and returns plus following INT3 reviewed
+0x0043E080,0x0043E0B9,reviewed,CountCapturedScenesInGroup complete 58-byte owner; all branches and returns plus following INT3 reviewed
+0x0043E0C0,0x0043E184,reviewed,CountSceneAttempts complete 197-byte owner; all branches and returns plus following INT3 reviewed
+0x0043E190,0x0043E248,reviewed,CountSceneGroupAttempts complete 185-byte owner; all branches and returns plus following INT3 reviewed
+0x0043E250,0x0043E296,reviewed,CountAvailableScenes complete 71-byte owner; all branches and returns plus following INT3 reviewed

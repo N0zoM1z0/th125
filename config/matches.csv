@@ -87,3 +87,9 @@ release-score-data-buffers,0x0043D2B0,118,src/ScoreDataRelease.cpp,exact
 destroy-score-data,0x0043D390,38,src/ScoreDataLifetime.cpp,exact
 construct-score-data,0x0043D1C0,240,src/ScoreDataConstruct.cpp,exact
 create-score-data,0x0043D330,96,src/ScoreDataConstruct.cpp,exact
+find-highest-unlocked-scene-group,0x0043DFD0,39,src/ScoreProgress.cpp,exact
+count-captured-scenes,0x0043E000,118,src/ScoreProgress.cpp,exact
+count-captured-scenes-in-group,0x0043E080,58,src/ScoreProgress.cpp,exact
+count-scene-attempts,0x0043E0C0,197,src/ScoreProgress.cpp,exact
+count-scene-group-attempts,0x0043E190,185,src/ScoreProgress.cpp,exact
+count-available-scenes,0x0043E250,71,src/ScoreProgress.cpp,exact

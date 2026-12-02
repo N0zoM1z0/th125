@@ -36,10 +36,11 @@ struct SceneScoreRecordView
     int sceneIndex;
     unsigned char unknown010[8];
     int character;
-    unsigned char unknown01c[0x10];
+    unsigned int unknown01c, attemptCount;
+    unsigned char unknown024[8];
     __int64 capturedAt;
     unsigned int bestShotChecksum;
-    unsigned char unknown038[4];
+    unsigned int flags;
     int photoMetricC;
     unsigned char unknown040[8];
 };
@@ -69,7 +70,7 @@ struct BestShotRecordView
     unsigned char *rawFileData, *pixels;
 };
 
-// Partial manager view; allocation size and later members remain open.
+// Complete physical allocation; many individual member meanings remain open.
 struct ScoreDataView
 {
     ScoreFileHeaderView *fileHeader;
@@ -152,3 +153,6 @@ typedef char ScoreDataSize[(sizeof(ScoreDataView) == 0x15e1c) ? 1 : -1];
 typedef char ScoreProfileNameOffset[(offsetof(ScoreProfileView, initialName) == 0xc) ? 1 : -1];
 typedef char ScoreProfileFlagsOffset[(offsetof(ScoreProfileView, flags) == 0x44) ? 1 : -1];
 typedef char ScoreProfileDefaultsOffset[(offsetof(ScoreProfileView, unknown04c) == 0x4c) ? 1 : -1];
+
+typedef char SceneScoreAttemptsOffset[(offsetof(SceneScoreRecordView, attemptCount) == 0x20) ? 1 : -1];
+typedef char SceneScoreFlagsOffset[(offsetof(SceneScoreRecordView, flags) == 0x38) ? 1 : -1];

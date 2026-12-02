@@ -9,8 +9,8 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 - Source checkpoint: `2f8aeed` (`gpt-6.1-sol: match rectangle rendering and animation batch submission`).
 - Japanese v1.00a target: 743424 bytes, SHA-256
   `4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c`.
-- **88 exact owners, 23195 complete compared bytes, 783 resolved fields**.
-  Inventory has 2046 rows, including provisional and library entries.
+- **94 exact owners, 23863 complete compared bytes, 801 resolved fields**.
+  Inventory has 2047 rows, including provisional and library entries.
   Authored-code denominator, 100% exactness and whole-product closure are open.
 - `config/matches.csv` is the ledger; `config/match-units.toml` contains the
   complete recipes; [PROGRESS.md](PROGRESS.md) is generated. All 42 retained
@@ -22,6 +22,12 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   when connected to this exact target. No Factory receipts are required.
 
 ## Latest completed work
+
+Six score-progress queries now match completely (668 bytes, 18 fields).
+The full 316-byte unlock rule is authored as a 324-byte candidate; its
+highest-unlocked-group caller is exact independently. The 185-byte
+group-attempt query was omitted from the automatic inventory. All 14
+preexisting shared-header dependents remain exact.
 
 The real score-data constructor at `0x43D1C0` matches 240/240 bytes
 with 15 fields and verified path/name literals. The allocation size is
