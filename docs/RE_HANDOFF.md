@@ -11,7 +11,7 @@ owners. Register/pixel/local-order grinding is parked.
 | --- | ---: |
 | Complete exact owners | **116** |
 | Compared owner bytes / bound fields | **27521 / 932** |
-| Origin and boundary reviewed | **249 / 2056 provisional candidates (12.11%)** |
+| Origin and boundary reviewed | **250 / 2056 provisional candidates (12.16%)** |
 | Retained manifest-linked producer families | **67**, latest lifecycle receipt verified |
 | Runtime proof records | **34 recorded-hash current / 18 historical** |
 
@@ -135,11 +135,17 @@ photo resource creation, live projectile capture, arbitrary scripts, special
 FP values, callbacks and pointer swaps remain unproved. No existing exact
 selector depends on the camera source; no unrelated replay was needed.
 
-Next source dependency: camera animation update `0x4380B0` /628 bytes. Its
-current provisional boundary must be reviewed (including its final tail jump)
-before reconstructing it and linking real helpers into the camera context.
-`target.c` already includes its decompile. Keep this camera family together;
-photo capture `0x430AD0` /8051 remains a later reviewed frontier.
+Camera animation update `0x4380B0` now has complete source in
+`PlayerCameraAnimations.cpp`. Its 628-byte owner includes the final interpreter
+tail jump; all 156 instruction starts were queried, with one observed external
+entry call and no external interior references. No tables or EH. Cold primary
+comparison: 628 target /688 source bytes, 26 fields bound, 640 differences;
+nonexact. The independent producer also includes real source VM lookup and
+the camera caller. Direct helper tests pass 3072 cases, including HUD callback
+mutation and missing/aliased IDs. The combined proof is being refreshed under
+`.analysis/player-camera-animations/`. No exact selectors depend on the new
+file. Keep this camera family together; photo capture `0x430AD0` /8051 remains
+a later reviewed frontier.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.

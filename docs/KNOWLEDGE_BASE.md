@@ -775,3 +775,27 @@ test infrastructure, not a production ABI change. Both this issue and the
 production radius error were detected by full storage comparison, without
 masking differences. The latest read-only audit has 67 current linked receipts
 and 34 current-hash /18 historical runtime records.
+
+
+## Camera animation update source
+
+`PlayerCameraAnimations.cpp` reconstructs the full `0x4380B0` owner: main VM
+rotation/positions, HUD-triggered interrupts, four embedded VM origins, charge
+percentage digits/visibility and four interpreter calls. Its last instruction
+is a real tail JMP to `0x454430`, not a truncated return. Review covers all 628
+bytes/156 instructions, ten internal jumps and twelve following INT3 bytes;
+there are no local tables or EH. Ghidra references to all instruction starts
+show one external call at `0x43806F` to the entry and no external interior
+references. The cold `/Ob1` primary is 688 bytes with 26 bound fields and 640
+complete-span differences; native has 29 fields, with three additional manager
+reloads. It remains nonexact; no source ABI or registers are fabricated.
+
+Evidence is `.analysis/player-camera-animations/`. The producer includes the
+real camera caller and authored VM lookup. A dedicated fixture substitutes
+both authored animation update and lookup for the old native bridges. Its
+3072 direct cases span percentage/digit thresholds, missing and aliased IDs,
+HUD bit four, and real interrupt callbacks that change charge, center and HUD
+flags after the position has been captured. Full storage and callback payloads
+compare across three x87 precisions/four rounding modes. The existing 5712
+camera cases are being rerun with these authored dependencies for a combined
+proof. Source-only counts and this runtime evidence grant no exact credit.
