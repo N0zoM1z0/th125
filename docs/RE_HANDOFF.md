@@ -4,7 +4,7 @@ Latest source frontier: camera update, animation update and charging in
 `PlayerCameraUpdate.cpp`, `PlayerCameraAnimations.cpp`, `PlayerCameraCharge.cpp`,
 `PlayerCameraMove.cpp`, `PlayerCameraShotStart.cpp` and
 `PlayerCameraShotRelease.cpp`, `PlayerCameraShotScore.cpp` and
-`PlayerCameraPhoto.cpp`, `PlayerCameraPhotoBonuses.cpp`, `PlayerCameraTarget.cpp`
+`PlayerCameraPhoto.cpp`, `PlayerCameraPhotoBonuses.cpp`, `PlayerCameraTarget.cpp`,
 `PlayerCameraEnemyCapture.cpp` and `PlayerCameraLaserCapture.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
@@ -18,7 +18,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **27657 / 933** |
 | Origin and boundary reviewed | **260 / 2056 provisional candidates (12.65%)** |
 | Retained manifest-linked producer families | **68**, all receipts current |
-| Runtime proof records | **44 recorded-hash current / 25 historical** |
+| Runtime proof records | **46 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -73,8 +73,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Sixty-nine retained proof records
-have **44 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Seventy-one retained proof records
+have **46 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -455,11 +455,36 @@ Natural vector assignments emit the native integer copies and recover all bytes
 without padding, code patching or register/ABI tricks. C++ vtable views describe
 the real member-call ABI and do not invent unused method implementations.
 
-Evidence is `.analysis/player-camera-laser-capture/`, with the retained scalar
-copy hypothesis, complete owner comparison, cold replay and Oracle logs. Direct
-alias/mutating-callback and affected release/laser-callback validation is in
-progress. Exactness describes this producer context; original TU/link partition,
-arbitrary callback behavior and whole-product/GPU/FP fidelity remain separate.
+Current runtime proofs pass **35520** paired cases: main
+`.analysis/player-camera-laser-capture/runtime-proof.json` has **31680** in 24
+math/precision/rounding shards (12288 direct, 3072 live release, 15360 existing
+release and 960 state-one callers); callback sibling adds **3840** in twelve
+legacy-math shards. All hashes are current. Both CRT math modes and every x87
+precision/rounding pair run in fresh processes. Unchanged standalone camera
+helpers, target/scoring/photo/bonus/enemy selection and exhaustion banks were
+retained without replay.
+
+Real fixture thiscall member callbacks cover empty/single/64-node lists,
+state/active bytes, overlapping geometry, signaling/quiet NaN payloads, infinity,
+subnormal and signed-zero copies, nullable/aliased blocked outputs, current/future
+next/state/vtable mutations, captured heads, global-manager swaps, argument writes,
+signed/zero callback returns and point/count independence. Current-node data pages
+become NOACCESS inside selected callbacks and are restored only after traversal;
+full node pages, both managers, callback payloads, VM/world/CRT TLS/locks/heap bytes
+compare without masks. Existing real laser mutations now run the authored laser
+dispatch too. Two private source controls fail: scalar float copies alter a
+signaling NaN at case 16, and post-call next reads truncate traversal at case 81.
+No original instruction is patched. Evidence/controls are retained under
+`.analysis/player-camera-laser-*`. Full FP-exception equivalence, arbitrary
+callback programs/ANM, dirty-stack scoring errno, Windows/GPU/resource and
+whole-product fidelity retain their limits.
+
+The exact producer includes the authored camera/shot/target/photo/bonus/enemy,
+lookup/creation/retire and probe context. Changes to these selected sources or
+quoted headers now affect `capture-player-camera-lasers`; derive selectors from
+`linked_receipt.contract` and replay it explicitly. Older no-consumer camera notes
+predate this new accepted context. Exactness still does not establish original
+TU/link partition or whole-product closure.
 
 Next camera-family work is nearby laser selection and the actual photo update.
 Actual photo-pixel/resource creation remains in the later update path, not this
@@ -490,7 +515,7 @@ Docs-only edits need diff review and `python3 scripts/progress.py --check`.
 
 ## Retained storage and history
 
-- **All 67 manifest-linked families**, normal COFF artifacts and every runtime
+- **All 68 manifest-linked families**, normal COFF artifacts and every runtime
   probe family remain. Source, manifests, proof hashes, reports, decompiles,
   fixture sources/runners and useful negative findings are retained.
 - `ScoreRecordLoadCurrent` and `BulletRewardUpdate` nonmanifest candidate

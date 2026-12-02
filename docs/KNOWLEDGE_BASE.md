@@ -1259,5 +1259,32 @@ The first scalar-coordinate source generated x87 loads/stores, yielding exactly
 assignments emit the original integer moves, yielding zero differences. This
 recovers bit-copy behavior without inert padding, forced registers, fake ABIs
 or machine bytes in source. Opaque unused vtable slots have no source stubs.
-Evidence is `.analysis/player-camera-laser-capture/`; the scalar-copy candidate
-is retained privately. Runtime alias/mutating callback validation is pending.
+Evidence is `.analysis/player-camera-laser-capture/`; scalar-copy and late-next
+source controls are retained privately. Current proofs pass **35520** paired
+cases: main **31680** (12288 direct laser, 3072 live release, 15360 existing
+release and 960 state-one callers) plus callback **3840**. Main uses 24 fresh
+math/precision/rounding shards; callback retains twelve legacy-math shards.
+Every x87 precision/rounding pair runs. Unchanged standalone helper/target/score/
+photo/bonus/enemy/exhaustion banks were not replayed. All recorded hashes are
+current: the read-only audit finds 68 current linked receipts, 46 current /25
+historical runtime records and the 117-owner/27657-byte/933-field exact ledger.
+
+Direct callbacks are actual fixture C++ thiscall members. Tests cover nullable/
+aliased blocked pointers, empty/single/64-node lists, all relevant state/active
+values, overlapping geometry copies and raw signaling/quiet NaN, infinity,
+subnormal and signed-zero patterns. Current/future next/state/vtable rewrites,
+head/global-manager swaps, argument mutations, bounded revisits, signed/zero
+returns and callback-owned points exercise dispatch order. Selected callbacks
+make the current node's data page NOACCESS before return; only saved next may
+be used afterward. Pages are restored after traversal for full byte comparison.
+Both managers, complete nodes/callback payloads, world/VM and native CRT TLS/
+locks/heap compare without masks. Real release laser callbacks now use authored
+dispatch. Scalar-float-copy control fails case 16 by quieting a signaling NaN
+(manager+0x472); post-call-next control fails case 81 by truncating traversal
+(manager+0x48C). No original code patches. Full FP exceptions, arbitrary callback/
+ANM programs, dirty-stack scoring errno and Windows/GPU/product closure remain open.
+
+This accepted recipe includes the other authored camera-family sources and
+quoted headers; future edits to those selected inputs require explicit
+`capture-player-camera-lasers` replay. Earlier no-affected-selector findings
+apply to their earlier manifests. Original TU/link partition remains unknown.
