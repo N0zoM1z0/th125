@@ -8,7 +8,7 @@ Latest source frontier: camera update, animation update and charging in
 `PlayerCameraEnemyCapture.cpp`, `PlayerCameraLaserCapture.cpp` and
 `PlayerCameraLaserNearby.cpp`, `PlayerPhotoUpdate.cpp`, `PlayerPhotoLifecycle.cpp`
 and `PlayerPhotoStorage.cpp`, `PlayerPhotoTasks.cpp`, `PlayerPhotoDraw.cpp` and
-`PhotoFrameRectangle.cpp` and `AnimationVmDraw.cpp`.
+`PhotoFrameRectangle.cpp`, `AnimationVmDraw.cpp` and `AnimationVmMode8.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
@@ -19,7 +19,7 @@ owners. Register/pixel/local-order grinding is parked.
 | --- | ---: |
 | Complete exact owners | **120** |
 | Compared owner bytes / bound fields | **28006 / 951** |
-| Origin and boundary reviewed | **270 / 2056 provisional candidates (13.13%)** |
+| Origin and boundary reviewed | **271 / 2056 provisional candidates (13.18%)** |
 | Retained manifest-linked producer families | **70**, all receipts current |
 | Runtime proof records | **68 recorded-hash current / 25 historical** |
 
@@ -787,6 +787,22 @@ counts are bounded at three/four; arbitrary buffers/programs/callbacks, nonfinit
 full FP exceptions, Windows/GPU and whole-product closure remain open. The prior
 6144-pair photo proof still uses the native dispatcher; it remains current and
 was not replayed. New evidence is in the runtime sibling of the source producer.
+
+The full mode-eight 3D draw leaf **0x45ABE0** now has source in
+`AnimationVmMode8.cpp`. Cold comparison: **1411 target/1429 source bytes**, all
+**29 fields bound** with native multiplicities, **1342 differences**, nonexact.
+Review covers all 396 instructions, 37 local branches, both RET4 exits, thirteen
+following INT3 and the mode-eight/seventeen dispatcher calls. No observed
+interior entries/table/shared tail/EH. Evidence: `.analysis/animation-vm-mode8/`.
+
+The source owns cached base/world/texture matrices, XYZ rotations, all four XY
+anchor values, texture-factor modulation, texture/sprite/stream state and the
+captured/global cache distinction. Anchor three preserves cached translation;
+V offset alone does not invalidate the native UV cache (the target tests U twice).
+Only active/visible/primary-alpha gate this leaf; retirement is tested by its
+caller. Runtime proof is pending. New files have no accepted exact consumer,
+so no accepted units were replayed. Original TU/link and product closure remain
+open.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.
