@@ -1,18 +1,40 @@
 # TH125 handoff
 
-Updated after reward-pool source reconstruction and review of its live callbacks. The earlier cleanup
+Updated after complete reward-update reconstruction and exact charge dependency. The earlier cleanup
 baseline is Web checkpoint `b8085b7`.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
 ## Authoritative state
 
-- Current totals: **113 exact owners / 27241 compared bytes / 918 bound
-  fields**. Origin/boundary review covers **244 / 2056 candidates (11.87%)**;
+- Current totals: **114 exact owners / 27298 compared bytes / 919 bound
+  fields**. Origin/boundary review covers **245 / 2056 candidates (11.92%)**;
   the full authored-code denominator and whole-product closure remain open.
+- `src/BulletRewardUpdate.cpp` implements the entire **1134-byte** reward
+  update at `0x41F3E0`. Complete primary source is **1020 bytes**, all **40**
+  address fields bound, with **1022 differences**; three duplicated charge
+  constants are contracted relative to the original 43 fields. It is nonexact.
+- Charge dependency `0x41EFF0` is authored in `src/BulletRewardCharge.cpp`:
+  **57 bytes / one global field exact**, with a cold primary producer and eight
+  linked Oracle controls. The first comparison resumed after registering its
+  reviewed metadata; the same verified cold artifacts are retained. Only new
+  selector `add-bullet-reward-charge` needed cold build; no earlier accepted
+  recipe consumes this turn's files. Evidence: `.analysis/reward-update/`.
+- **7200 full reward-update cases** and **972 charge cases** pass under three
+  x87 precisions/four rounding modes. They compare all guarded reward/player
+  storage, document, **65 VM-manager pages**, RNG, sound and critical depths.
+  Full 200-item pickup batches use real pool allocation/initialization/registry;
+  normalizing homing uses the same Wine D3DX DLL on both sides. Null/busy/future
+  scripts, nonfinite values, unordered bounds, thresholds, counter wrapping,
+  saturated sound and timer scales are exercised. Existing integrated suites
+  also pass; full ANM-opcode/backend/product closure remains open.
+- Reward view names pickup-effect ID +0x4BC, manager charge scale +0x3DEBC
+  and task pointers +0x3DEC0/+0x3DEC4; complete manager size is 0x3DEC8.
+  Old allocation-only candidate receipts are historical after the view change;
+  current runtime proof includes source allocation and all prior owners.
 - `src/BulletReward.cpp` implements the complete **464-byte** original
   allocation owner `0x41FA20`: the 200-slot cursor scan (including its slot-zero
   wrap behavior), two RNG samples, polar velocity, timer reset, VM/script 0x4F
-  initialization, color publication and count. Primary source is **457 bytes**,
+  initialization, color publication and count. Its earlier primary source was **457 bytes**,
   with **406 differences**, 15 real-symbol fields and one anonymous pi literal
   attested only for diagnostics. It is nonexact and gains no exact credit.
 - **2304 direct reward cases** pass across three x87 precisions and four
@@ -31,13 +53,10 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   `void` declaration is corrected to `int`; only the eight accepted selectors
   consuming `BulletUpdate.hpp` were cold-replayed and controlled. Earlier
   candidate receipts/proof hashes that consume that header are historical.
-- Next substantial TH095-family frontier is `UpdateBulletRewards` at
-  `0x41F3E0`: its full boundary and charge/collection/effect routes are reviewed.
-  TH125 uses a 40-frame drift and its own charge thresholds/scaling, player
-  fields +0x37D0..+0x3890 and script 0x50 pickup effects. Draw `0x41F850`
-  resolves the stored pickup-effect VM before drawing live reward items.
-  Neither has source or runtime equivalence yet; keep prior register-only
-  draw/capture-selection candidates parked.
+- Next TH095-family frontier is reward draw `0x41F850` (**380 bytes**),
+  which resolves the stored pickup-effect VM before drawing live reward items.
+  Its full boundary is reviewed, but source/runtime equivalence remains open.
+  Keep prior register-only draw/capture-selection candidates parked.
 - `src/BulletManager.cpp` implements complete manager update, bucket draw and
   both registered callbacks. Update `0x408740` is **283 bytes / six fields**
   exact; tick `0x408950` is **40 / two** exact. Selective cold replay and eight

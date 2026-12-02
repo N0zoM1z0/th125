@@ -112,3 +112,4 @@ begin-bullet-capture-restore,0x0040B340,118,src/BulletCancel.cpp,exact
 remove-bullet,0x00407260,162,src/BulletCapture.cpp,exact
 update-bullet-manager,0x00408740,283,src/BulletManager.cpp,exact
 tick-bullet-manager,0x00408950,40,src/BulletManager.cpp,exact
+add-bullet-reward-charge,0x0041EFF0,57,src/BulletRewardCharge.cpp,exact

@@ -1732,3 +1732,80 @@ registration disassembly, `runtime.cpp`, `run-runtime.py`, `runtime-proof.json`,
 Current totals stay **113 exact owners / 27241 bytes / 918 fields**; review
 reaches **244 / 2056 provisional candidates (11.87%)**, including the two newly
 restored callbacks.
+
+
+## Complete reward update and exact charge dependency
+
+`src/BulletRewardUpdate.cpp` implements the complete **1134-byte** owner at
+`0x41F3E0`, including drift, homing, collection, charging, sound, pickup effects
+and timer advancement. Its full primary source is **1020 bytes**, with all
+**40** address fields bound and **1022 differences**. Native has 43 fields:
+source coalesces the duplicated indexed/fixed charge expressions. It gains
+no exact credit. No registers/fictional arguments, code bytes, padding or
+owner truncation are used.
+
+Active items below timer four only tick. Timers 4..39 drift using staged float
+products and **promoted float 0.025f**, not an exact double 1/40; weight is
+`float(40.0 - fraction)`. Later items normalize the player-to-item vector,
+scale by the saved acceleration, add to position and increase acceleration
+by promoted **0.3f** only while below 8. Collection keeps the original strict
+outside tests, so unordered bounds do not exclude the item. It clears active,
+decrements count, optionally charges, queues sound **0x26** unless scene bit
+0x200 is set, and creates script **0x50** at layer 23. Pickup stores the new
+VM ID at item +0x4BC and skips that item's timer tick. Other live items run
+their VM before ticking. Every complete update returns one.
+
+For character zero, charging thresholds are **0.35f** with camera flag one
+and **0.55f** without; other characters use **0.6f / 0.75f**. Only strictly
+lower charge permits an addition. Indexed amount is
+`float((photoIndex * double(0.0001f) + double(0.0008f)) * chargeScale)`;
+fixed amount is `float(chargeScale * double(0.003f))`. New camera partial view
+pins charge +0x37D0, photo index +0x3834, flags +0x3844 and bounds
++0x3880/+0x3884/+0x388C/+0x3890 without changing the lifecycle view.
+
+The real charge dependency at `0x41EFF0` is independently authored in
+`src/BulletRewardCharge.cpp`. It adds amount to current charge, stores the
+rounded result and clamps only a strictly greater result to one; NaN remains
+NaN. The entire **57-byte** primary owner is exact, with its sole global
+field at offset two bound to g_PlayerSystem. Cold production completed before
+the initial comparator required reviewed metadata; comparison resumed after
+registration against the same receipt-verified artifacts. Full formal Oracle
+comparison and eight positive/negative controls pass. Boundary review covers
+all 16 instructions, one local branch, both RET4 exits and seven following
+INT3 bytes. The adjacent getter at 0x41F030 remains separate/provisional.
+No earlier accepted recipe consumes this turn's changed/new inputs, so only
+`add-bullet-reward-charge` needed a cold producer.
+
+**7200 direct update cases** pass across three x87 precisions and four rounding
+modes, comparing complete guarded 0x3E000 reward and 0x4000 player storage,
+document, all **65** committed animation-manager pages, RNG, sound and critical
+depths. The real pool is expanded to support all **200 pickups in one call**;
+full batches test actual allocation, VM initialization and registration.
+Samples include drift/homing/frame boundaries, float scale thresholds, signed
+zero/subnormal/NaN/infinite values, strict and unordered bounds, character/
+photo-index/charge thresholds, manager charge scaling, sound saturation,
+registry-ID wrap and both critical-section states. **972** direct charge
+cases independently compare full player storage under the same FP modes.
+
+Live nonempty VM scripts are established through the original initializer;
+manually setting a script pointer alone left the fixture timer scale null.
+Null, busy and future-timed scripts exercise the actual initializer/interpreter
+without dispatching arbitrary ANM opcodes. Original D3DX normalization, pool,
+VM initialization, registry and interpreter dependencies run against fixture
+imports/data; source supplies charge and positioned sound. All previous suites
+also pass, including 2304 reward allocations, 1344 captured clears and 2124
+bullet-manager cases. Windows/Wine backend fidelity, other opcode/callback
+domains and whole-product closure remain open. No original instructions or
+game files are modified.
+
+The reward view now names pickupEffectId +0x4BC, chargeScale +0x3DEBC and task
+pointers +0x3DEC0/+0x3DEC4, with complete manager size **0x3DEC8**. Previous
+allocation-only producer receipts are historical after this header change;
+the new runtime proof refreshes allocation and the earlier owners. Private
+reproduction is `.analysis/reward-update/`: `build.py`, `unit.json`, complete
+`comparison.json`, `source.asm`, `runtime.cpp`, `run-runtime.py`,
+`runtime-proof.json`, `charge-boundary.json`, `canonical-charge.json`,
+`replay.log`, `controls.log` and `affected-units.json`.
+Totals are **114 exact owners / 27298 bytes / 919 fields**; origin/boundary
+review is **245 / 2056 provisional candidates (11.92%)**. The reviewed
+380-byte reward-draw owner remains the next source frontier.

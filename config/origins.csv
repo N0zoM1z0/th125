@@ -287,14 +287,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041EA60,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0041EA80,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0041EF20,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0041EFF0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0041EFF0,authored,bullet-reward,include,target-and-source-observed,add-bullet-reward-charge
 0x0041F080,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0041F0A0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0041F0D0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0041F1B0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0041F2D0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0041F3C0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0041F3E0,authored,bullet-reward,include,target-and-reference-observed,bullet-reward-manager-boundary-review
+0x0041F3E0,authored,bullet-reward,include,target-and-source-observed,bullet-reward-update-source-and-native-review
 0x0041F850,authored,bullet-reward,include,target-and-reference-observed,bullet-reward-manager-boundary-review
 0x0041F9D0,authored,bullet-reward,include,target-and-reference-observed,bullet-reward-manager-boundary-review
 0x0041FA00,authored,bullet-reward,include,target-and-reference-observed,bullet-reward-manager-boundary-review
