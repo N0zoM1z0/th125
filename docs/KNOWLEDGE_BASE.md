@@ -1205,8 +1205,30 @@ For a circle hit, count increments when flag 0x1000000 is clear and either no
 0xC014A0 exclusion bit is set, or 0x100 overrides with 0x1000 clear. Every hit
 adds its signed photo points regardless of count exclusion. Blocked aliases can
 change flags/points during scanning; preserve post-block reads and manager
-reload after overlap. Initial 1152 full-buffer pairs cover all 256 relevant
-flag combinations, blocking/VM/target/sprite gates, geometry, up to 64 links,
-duplicate enemies and scalar/vector aliases. Expanded live-release/FP/callback
-proof remains pending. Bounded valid-target/null-script inputs and whole-game/
-GPU/FP-exception/dirty-stack scoring errno limits remain explicit.
+reload after overlap.
+
+Current proofs pass **51648** full-buffer pairs: main **47040** (27648 direct,
+3072 live release, 15360 existing release and 960 state-one callers), callback
+**3840** and guaranteed-overlap alias **768**. Main/alias each run 24 fresh
+math/precision/rounding shards; callbacks retain twelve legacy-math shards.
+Both CRT math paths and all x87 precision/rounding combinations run. Unrelated
+standalone score/target/photo/bonus and exhaustion banks were not replayed.
+All recorded hashes are current; the read-only audit finds 67 current manifest-
+linked producer receipts and 44 current /25 historical proof records.
+
+Tests cover all 256 semantic flag combinations, first missing-VM ID clear,
+blocked/null-target/null-sprite gates, rotated/boundary/negative geometry,
+duplicate enemies and populations through 64. Live releases feed real enemy
+counts/points into authored target/scoring/photo/camera code. The alias sibling
+forces overlap before flag/photo-point writes and supplies signed point
+sequences that reopen the manager-points block gate. Full 65 enemy buffers,
+links, points/blocked/returns, VM/world storage and native CRT TLS/locks/heap/
+allocation-free traces compare without masks. Real AABB/circle helpers and
+source VM lookup run. Laser callbacks exercise the complete source owner in the
+prior empty-list/busy-HUD domain, including frozen angle observations through
+fixture-only symbol renaming/native data guards. Original instructions stay
+read-only. The private source mutant which drops flag-0x20 points fails case
+five at manager+0x20, exercising independent count/points behavior. Deep target
+VMs/sprites remain valid; bounded/null-script data, arbitrary dirty-stack score
+errno, full FP exceptions, arbitrary ANM programs, real GPU/photo resources and
+whole-game fidelity retain their explicit limits.

@@ -18,7 +18,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **27521 / 932** |
 | Origin and boundary reviewed | **259 / 2056 provisional candidates (12.60%)** |
 | Retained manifest-linked producer families | **67**, all receipts current |
-| Runtime proof records | **41 recorded-hash current / 25 historical** |
+| Runtime proof records | **44 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -73,8 +73,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Sixty-six retained proof records
-have **41 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Sixty-nine retained proof records
+have **44 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -412,12 +412,31 @@ captured/reloaded manager pointers and post-block flags/points are preserved.
 Count exclusion flags and point accumulation are independent: every circle hit
 adds enemy+0x3A78 points, including enemies excluded from the count.
 
-Evidence is `.analysis/player-camera-enemy-capture/`. Initial **1152** paired
-cases pass: all 256 combinations of the eight semantic flag bits, missing enemy
-VM/target/sprite gates, preset blocking, rotated/boundary/negative geometry,
-duplicate nodes, populations through 64 and blocked/geometry aliases. Live
-release and all math/precision/rounding/callback validation are in progress.
-Standalone score/target/photo/bonus proofs are retained without unrelated replay.
+Current proofs pass **51648** paired cases: main
+`.analysis/player-camera-enemy-capture/runtime-proof.json` has **47040** in 24
+math/precision/rounding shards (27648 direct selection, 3072 live release,
+15360 existing release and 960 affected state-one callers); callback sibling
+adds **3840** in twelve legacy-math shards, alias sibling **768** in 24 shards.
+Both CRT math modes and every x87 precision/rounding pair run in fresh processes.
+All recorded hashes are current. Standalone score/target/photo/bonus and unrelated
+exhaustion banks were retained without replay.
+
+Coverage includes all 256 semantic flag combinations, missing enemy VM/target/
+sprite gates, preset blocking, rotated/boundary/negative geometry, duplicates,
+up to 64 linked enemies and live release integration. Guaranteed-overlap alias
+cases cover post-block photo-point reads, flag writes and point accumulators
+which close/reopen the block gate. Full 65 enemy buffers, links, points/blocked/
+returns, VM/world buffers and native CRT TLS/locks/heap/trace compare without
+masks. Actual AABB/circle helpers and authored VM lookup run. Original laser
+callbacks exercise frozen selection angles with the complete authored selection
+owner; fixture-only symbol renaming observes ordinary-ABI arguments, while a
+native isolated data guard observes the original entry. No original code patch.
+A private source mutant omitting flag-0x20 enemies' points fails source case five
+on manager+0x20, confirming independent count/points semantics are exercised.
+Evidence and controls are in `.analysis/player-camera-enemy-capture*`. The deep
+sprite path requires valid target VMs/sprites. Bounded/null-script data,
+arbitrary dirty-stack score errno, full FP exceptions, arbitrary programs,
+real GPU/photo resources and whole-game fidelity retain their limits.
 
 Next dependency is laser capture `0x420620` (136 bytes).
 Actual photo-pixel/resource creation remains in the later update path, not this
