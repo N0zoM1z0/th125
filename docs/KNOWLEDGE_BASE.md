@@ -898,5 +898,15 @@ reference multiplicities after all fields are bound. This is nonexact. Evidence
 is `.analysis/player-camera-start/`; its producer includes authored camera,
 animation/charge/lookup/creation/retirement and the real camera caller. The
 selective exact-unit dependency scan is empty; no unrelated replay is needed.
-A focused native/source runtime fixture is being completed for this owner and
-its affected state-zero/three callers. Previous camera proofs remain current.
+The focused `.analysis/player-camera-start/runtime-proof.json` passes **7776
+paired cases** in three 2592-case precision shards, all four rounding modes.
+There are 4608 direct start cases and 3168 affected state-zero/three/radius/
+input/charge cases. Authored retirement plus generic creation/registration run.
+Direct cases cover inactive state guards, timer flag initialization versus
+preserving its scale pointer, missing/aliased ready IDs, children/child mode,
+scene sound gate, busy versus null-script documents, critical section nine and
+HUD callbacks after timer reset and ID cleanup. Full storage/interrupt payloads
+compare; native code remains read-only. Finite inputs/null scripts, arbitrary
+programs, GPU and pointer swaps remain limits. Previous camera proofs remain
+current without replay. The read-only audit finds 67 current manifest-linked
+receipts, 38 current-hash proofs and 18 historical records.

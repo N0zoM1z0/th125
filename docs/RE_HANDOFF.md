@@ -15,7 +15,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **27521 / 932** |
 | Origin and boundary reviewed | **253 / 2056 provisional candidates (12.31%)** |
 | Retained manifest-linked producer families | **67**, all receipts current |
-| Runtime proof records | **37 recorded-hash current / 18 historical** |
+| Runtime proof records | **38 recorded-hash current / 18 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -70,8 +70,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Fifty-five retained proof records
-have **37 matching explicit hash sets, 18 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Fifty-six retained proof records
+have **38 matching explicit hash sets, 18 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -199,7 +199,15 @@ with matching external multiplicities, 355 differences. No tables/EH and no
 exact credit. The independent producer includes authored camera, animation,
 charge, VM lookup, generic creation and retirement. No exact selector depends
 on the new file. Evidence: `.analysis/player-camera-start/`; its focused
-runtime proof is in progress. Release `0x438C00` and exhaustion `0x438FF0`
+runtime proof passes **7776 paired cases** in three 2592-case precision shards,
+with all four rounding modes: 4608 direct start cases and 3168 affected
+state-zero/three/radius/input/charge cases. Authored retirement and generic
+creation/registration run alongside the camera family. State guards, lazy timer
+initialization/preservation, missing/aliased ready IDs, child retirement modes,
+scene sound gate, busy documents, critical section nine and HUD callbacks after
+cleanup all compare with complete storage/trace bytes. Null scripts, finite
+values, GPU/program/pointer-swap limits remain; no exact credit. Older camera
+proof hashes remain current without replay. Release `0x438C00` and exhaustion `0x438FF0`
 remain the next substantive dependencies; keep the camera family together.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
