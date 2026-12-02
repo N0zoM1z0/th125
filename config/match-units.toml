@@ -2600,3 +2600,19 @@ size = 57
 linkages = [
   { offset = 2, type = "DIR32", symbol = "?g_PlayerSystem@@3PAUPlayerSystemView@@A", target = 0x4b68c8 },
 ]
+
+[units.draw-bullet-reward-callback]
+artifact_kind = "linked-pe"
+source = "src/BulletRewardDraw.cpp"
+support_sources = ["src/BulletRewardUpdate.cpp", "src/BulletRewardCharge.cpp", "src/BulletReward.cpp", "src/BulletManager.cpp", "src/BulletCapture.cpp", "src/BulletCancel.cpp", "src/AnimationVmLookup.cpp", "src/BulletMotionExtra.cpp", "src/BulletSpawn.cpp", "src/Random.cpp", "src/BulletUpdate.cpp", "src/BulletMotion.cpp", "src/BulletTransform.cpp", "src/BulletSoundQueue.cpp", "src/BulletTweenTime.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerAdd.cpp", "src/AngleMath.cpp", "src/AnimationVmReset.cpp", "src/AnimationVmInitialize.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmRegistration.cpp", "probes/bullet-update-context.cpp", "probes/bullet-spawn-context.cpp", "probes/bullet-motion-extra-context.cpp", "probes/bullet-cancel-context.cpp", "probes/bullet-capture-context.cpp", "probes/bullet-manager-context.cpp", "probes/bullet-reward-context.cpp", "probes/bullet-reward-update-context.cpp", "probes/bullet-reward-draw-context.cpp"]
+output_dir = "build/match-linked/BulletRewardDraw"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletRewardDrawProbe@8"
+functions = ["BulletRewardDrawCallback"]
+symbol = "?BulletRewardDrawCallback@@YIHPAX@Z"
+target_address = 0x41fa00
+size = 25
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_SceneController@@3PAUSceneLifecycleView@@A", target = 0x4b6898 },
+  { offset = 21, type = "REL32", symbol = "?DrawBulletRewards@@YGHPAUBulletRewardManagerView@@@Z", target = 0x41f850 },
+]

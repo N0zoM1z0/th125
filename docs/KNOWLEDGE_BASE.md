@@ -1809,3 +1809,82 @@ reproduction is `.analysis/reward-update/`: `build.py`, `unit.json`, complete
 Totals are **114 exact owners / 27298 bytes / 919 fields**; origin/boundary
 review is **245 / 2056 provisional candidates (11.92%)**. The reviewed
 380-byte reward-draw owner remains the next source frontier.
+
+
+## Reward draw, registered callbacks and lifecycle EH review
+
+`src/BulletRewardDraw.cpp` supplies all three complete owners:
+
+| Owner | Target / source bytes | Bound fields | Full differences |
+| --- | ---: | ---: | ---: |
+| Draw `0x41F850` | 380 / 269 | 12 | 369 |
+| Tick callback `0x41F9D0` | 46 / 40 | 2 | 46 |
+| Draw callback `0x41FA00` | 25 / 25 | 2 | 0 |
+
+Draw and tick remain nonexact. Draw's two extra call fields bind the real
+source FindVm owner `0x460B50`; native contains two inline searches. The
+registered draw callback passes canonical cold primary replay and eight
+positive/negative linked Oracle checks. No earlier accepted recipe consumes
+these new files; unrelated selectors were not rebuilt.
+
+Drawing resolves each pickup-effect ID before checking item active or timer.
+Missing/zero IDs are cleared; live IDs are resolved again, then receive
+player-relative X/Y offsets at VM +0x414/+0x418, using rounded screen-space
+player coordinates minus effect position. Active items from timer four publish
+origin = position + (320,16,0), retaining the separate 128/192 additions.
+The animation-manager pointer is cached across lookup work and refreshed after
+each actual renderer call. Tick suppresses scene bits 1/4/0x400; draw suppresses
+bit 4. Both callbacks unconditionally dereference the existing scene, matching
+target behavior. No null-scene fallback or invented ABI is added.
+
+**5760 native draw/callback cases** pass under three x87 precisions/four
+rounding modes, with **59016 recorded original D3D calls** and **1872 cases**
+that switch animation manager and player state from a renderer texture call.
+Full guarded reward/player storage, both 65-page animation managers, generated
+quad/submission storage, global manager identity and every event/payload byte
+are compared. Cases cover all 200 items in a batch, active/secondary/head/mid/
+tail/missing/high-bit IDs, inactive/pre-four effects, nonfinite inputs, HRESULT
+failures and callback gates. A packed payload arena preserves the whole D3D
+trace while bounding fixture memory; it supports full 200-quad flushes.
+**1152** direct tick callback cases compare real updates, charging, allocation,
+registry, sound and critical depths. All previous suites also pass. Actual
+original renderer/geometry/submit/flush mode two runs; other renderer modes,
+arbitrary ANM opcodes, Windows/Wine fidelity and whole product remain open.
+
+Lifecycle review adds four complete live owners, with target call references
+confirmed independently in Ghidra:
+
+| Entry | Bytes / instructions | Boundary / exception evidence |
+| --- | ---: | --- |
+| Initialize `0x41F0D0` | 209 / 69 | Four branches, one RET4, 15 following INT3 bytes; no EH |
+| Destroy storage `0x41F1B0` | 276 / 67 | Six branches, one RET4, 12 following INT3 bytes; one unwind state |
+| Create `0x41F2D0` | 198 / 61 | Four branches, two RETs, ten following INT3 bytes; one unwind state |
+| Global delete `0x41F3C0` | 28 / 11 | One branch, one RET, four following INT3 bytes; no EH |
+
+Initialization allocates/registers tasks at priorities **0x18/0x1B**, publishes
+both task pointers, count zero and charge scale one. Destruction removes both
+tasks under critical section zero when required, clears g_BulletRewardManager,
+then destroys 200 items. Creation allocates **0x3DEC8**, constructs 200 elements,
+clears full storage, sets flag two/publishes the global and initializes tasks;
+its explicit initializer-failure path destroys/frees a nonnull manager. Global
+delete checks that global and calls destruction/free. Allocation-null behavior
+is not silently strengthened by these boundary findings.
+
+Destruction's handler **0x495B1C** uses FuncInfo **0x4AA50C**, unwind map
+**0x4AA504**, and a 28-byte action **0x495B00** which destroys 200 elements of
+stride 0x4F4 through item destructor 0x41F0A0. Creation's handler **0x495E3B**
+uses FuncInfo **0x4AA754**, map **0x4AA74C**, and an 11-byte action **0x495E30**
+which frees the saved allocation. Both 27-byte cookie-checking handlers tail
+into the VC9 frame handler; both FuncInfo records have one state mapping to
+-1, no try blocks or IP map, and flags one. Item constructor 0x41F080 calls
+exact VM constructor 0x403240 then clears timer flag one; destructor 0x41F0A0
+frees ownedBuffer +0x480 and clears it. These are dependency observations,
+not extra source/exact credits. Unreferenced 0x41F3A0 stays provisional.
+
+Private evidence is `.analysis/reward-draw/`: `unit.json`, `build.py`, complete
+`comparison.json`, `runtime.cpp`/`run-runtime.py`/`runtime-proof.json`,
+`replay.log`, `controls.log`, `affected-units.json`, `lifecycle-xrefs.txt`,
+`lifecycle-boundaries.json` and per-owner/handler/action disassembly.
+Totals are **115 exact owners / 27323 bytes / 921 fields**; review reaches
+**249 / 2056 provisional candidates (12.11%)**. Lifecycle source reconstruction
+is the next TH095-family frontier; VC9 layouts, arrays and EH remain TH125-specific.

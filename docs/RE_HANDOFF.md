@@ -1,14 +1,42 @@
 # TH125 handoff
 
-Updated after complete reward-update reconstruction and exact charge dependency. The earlier cleanup
+Updated after reward drawing, exact draw callback and lifecycle EH review. The earlier cleanup
 baseline is Web checkpoint `b8085b7`.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
 ## Authoritative state
 
-- Current totals: **114 exact owners / 27298 compared bytes / 919 bound
-  fields**. Origin/boundary review covers **245 / 2056 candidates (11.92%)**;
+- Current totals: **115 exact owners / 27323 compared bytes / 921 bound
+  fields**. Origin/boundary review covers **249 / 2056 candidates (12.11%)**;
   the full authored-code denominator and whole-product closure remain open.
+- `src/BulletRewardDraw.cpp` implements complete draw plus both registered
+  reward callbacks. Draw `0x41F850` is **380 / 269 bytes**, **12** bound fields,
+  **369 differences**; source keeps two out-of-line authored FindVm calls
+  where native inlines lookup. Tick `0x41F9D0` is **46 / 40**, two fields,
+  46 differences. Both remain nonexact. Draw callback `0x41FA00` is **25 / 25,
+  two fields exact**, with selective cold replay and eight Oracle controls.
+- **5760 drawing/callback cases**, **59016 real D3D events** and **1872
+  renderer-driven manager/player swaps** pass across three precisions/four
+  rounding modes. Compare all reward/player bytes, two **65-page** animation
+  managers, quad/submission storage and every event/payload byte; includes
+  200-item batches, active/secondary/missing IDs, frame gates, nonfinite values
+  and HRESULT failures. **1152** tick scene-gate/real-update cases also pass.
+  Earlier integrated suites remain green. Renderer mode two and bounded
+  null/future/busy scripts are exercised; other modes/backend/product remain open.
+- Each pickup-effect ID is resolved/cleared before testing item active/time.
+  Live effects receive player-relative offsets +0x414/+0x418. Manager pointer
+  is cached until a renderer call, then refreshed. Both callbacks require an
+  existing scene; tick gates bits 1/4/0x400, draw gates bit 4. No earlier exact
+  producer consumes the new files, so only the new callback was cold-replayed.
+- Four live lifecycle owners gain full origin/boundary review: initialization
+  **209**, storage destruction **276**, creation **198**, global deletion **28**
+  bytes. Both VC9 handlers, FuncInfo/unwind records and array/free actions are
+  inspected; no lifecycle source/exact credit. Evidence: `.analysis/reward-draw/`.
+  Next source frontier is this lifecycle, with task priorities 0x18/0x1B,
+  200 item constructors/destructors, full manager clearing and failure cleanup.
+  Item construction calls exact VM constructor `0x403240` then clears timer
+  flag one; item destruction frees ownedBuffer +0x480. Private unreferenced
+  helper `0x41F3A0` remains outside the reviewed inventory.
 - `src/BulletRewardUpdate.cpp` implements the entire **1134-byte** reward
   update at `0x41F3E0`. Complete primary source is **1020 bytes**, all **40**
   address fields bound, with **1022 differences**; three duplicated charge
@@ -46,17 +74,15 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 - Review extends over reward update **1134**, draw **380**, XY polar helper
   **30**, and missing registered callbacks **46/25** bytes at
   `0x41F9D0`/`0x41FA00`. Registration stores are `0x41F114`/`0x41F16C`.
-  The inventory gains two real entries; no callback/helper source credit.
+  The inventory gained two real entries at that earlier checkpoint; their
+  new source/acceptance is described above. The XY helper still lacks source.
   Unlike bullet-manager callbacks, both require an existing scene pointer;
   reward tick also suppresses bit 0x400. Evidence: `.analysis/bullet-reward/`.
 - The original reward returns zero on every exit. Its former provisional
   `void` declaration is corrected to `int`; only the eight accepted selectors
   consuming `BulletUpdate.hpp` were cold-replayed and controlled. Earlier
   candidate receipts/proof hashes that consume that header are historical.
-- Next TH095-family frontier is reward draw `0x41F850` (**380 bytes**),
-  which resolves the stored pickup-effect VM before drawing live reward items.
-  Its full boundary is reviewed, but source/runtime equivalence remains open.
-  Keep prior register-only draw/capture-selection candidates parked.
+- Keep prior register-only draw/capture-selection candidates parked.
 - `src/BulletManager.cpp` implements complete manager update, bucket draw and
   both registered callbacks. Update `0x408740` is **283 bytes / six fields**
   exact; tick `0x408950` is **40 / two** exact. Selective cold replay and eight
