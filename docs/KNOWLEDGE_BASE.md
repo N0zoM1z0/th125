@@ -656,17 +656,24 @@ current-rounding-mode pixel snapping, four VM corner caches, UV repetition,
 viewport rejection, texture/vertex-mode flush order, uniform/gradient color
 selection, channel saturation and the real state/append call sites.
 
-The generic-manager /GL diagnostic candidate is **1692 bytes**. All 107
-address fields are decoded: **98 external** bind through actual MAP symbols
-and addends, **five local** fields retain their genuine owner offsets, and
-**four source-only rounding calls** have no corresponding native function
-boundary. The latter are explicitly unbound; normalization is incomplete,
-and no exactness credit is claimed. The native uses four FRNDINT instructions.
-The current ordinary C++ helper implements finite current-mode rounding with
-floor/ceil and tie-to-even handling; it does not impose an x87 register ABI.
-An `/fp:fast` floor/ceil control still emits calls, so that flag alone is not
-a solution. State application and batch append are now exact in their
-primary context below. The full renderer remains nonexact.
+The current generic-manager /GL candidate is **1600 bytes**, including the
+complete four-entry table, with **505 differing byte positions**. All **100
+fields** resolve: 95 external identities/multiplicities agree with an
+independent native operand scan, and five owner-relative fields preserve
+their actual offsets. No local differences are masked and no rounding calls
+remain unmatched. This is still a complete mismatch, not exactness credit.
+The former 1692-byte C++ floor/ceil implementation is historical.
+
+The source preserves the four-edge FRNDINT/half-pixel operation as a bounded
+x87 numerical block. Typed vertex size/member offsets and the actual quad
+symbol determine its data operands; there are no raw opcode bytes, fixed GPR
+parameters, fabricated stack arguments or code writes. The public read-only
+half-pixel constant's float payload matches original `0x4A1D60`. Ordinary C++
+handles the surrounding offsets, caches, UVs, viewport comparisons and color/
+state/batch behavior. Drawing flags are now ordinary `int`, and the color
+selector uses the promoted 32-bit flag expression. The real source symbol
+and its wrapper linkage follow that interface. Private D3DCOLOR typedef
+substitution reproduces 1600/505 and is not adopted.
 
 The private `.analysis/animation-quad-draw/` fixture passes **1536 finite
 pre-submission cases** through all four viewport rejection planes, three
@@ -674,10 +681,10 @@ x87 precisions and all four rounding modes. It compares all VM, global quad
 and manager bytes after offsets, snapping, corner caches and UV writes.
 A separate **65536-pair** check covers every byte input/factor of the actual
 25-byte channel helper. These checks do not execute texture changes, color
-placement, render-state application, append or GPU submission. Special NaN/
-infinity behavior is also open. The source-only rounding helper and linked
-artifacts are diagnostic, not acceptance evidence. Only the affected sprite
-setter was cold-replayed; it remains 93/93 exact with four Oracle controls.
+placement, render-state application, append or GPU submission. The broader
+chain and single-payload tests below cover additional paths. The old C++
+rounding-helper comparison remains historical; the field-complete hardware
+candidate and four affected selectors are verified below.
 
 A shared MainRuntime camera-storage control emits the same nonexact 806-byte
 initializer as the separate-root view. Neither that control nor vector-value
@@ -870,8 +877,8 @@ A separate diagnostic batched pixel operation accesses only the real quad,
 typed vertex offsets and a public read-only half-pixel constant (payload
 checked against `0x4A1D60`). Its complete /GL draw owner is **1592/1616**, with
 **102 decoded/resolved fields** (97 external, five local), no unmatched
-rounding calls, and **1507 differing byte positions**. It is not exact and
-has not replaced the maintained source or passed the native draw suite.
+rounding calls, and **1507 differing byte positions**. That initial control is not exact and
+was not adopted; the later typed/current variant below passed native checks.
 Sources, compiler output and complete comparison remain private under
 `.analysis/pixel-rounding/x87-return-control*`, `quad-batch-control*`,
 `build-batch-control.py` and `compare-batch-control.py`. This identifies a
@@ -901,8 +908,34 @@ The prior inside-only 12288 cases did not expose the viewport counterexample.
 Only the four affected accepted selectors were cold-replayed; all remain
 exact with their existing Oracle controls. The finite full-draw, unsnapped
 and rotated chain fixtures were refreshed against this source and pass.
-The complete draw candidate remains 1692 bytes with four unmatched rounding
-calls; this behavioral fix adds no exactness credit. A private ordinary-int
-mode/packed-color candidate is 1600 bytes with all 100 fields resolved;
-its 95 external identity/multiplicity pairs agree with an independent native
-scan, but 505 complete-span differences remain and it is not adopted.
+This behavioral fix adds no exactness credit. The hardware/ordinary-int
+variant described above is now maintained after its relevant native and
+selective cold checks; the complete draw owner remains nonexact.
+
+
+### Current pixel operation verification
+
+After replacing the compatibility rounding helper and restoring the integer
+flag interface, all four affected accepted selectors remain cold exact:
+sprite selection, quad state, triangle append and the unsnapped wrapper.
+Their existing 4/9/4/8 Oracle controls pass. The wrapper recipe binds the
+actual new ordinary-int symbol at the same original target address; no
+calling-convention or register annotation is invented.
+
+Current-source native tests pass **64512 + 1536** full draw/rounding cases,
+**24576 + 6144** unsnapped-chain cases, **13824 + 3456** rotated-chain cases,
+and **61440** one-coordinate payload/viewport cases including reported FP
+exception flags. The direct snapped/unsnapped/rotated geometry tests and
+pre-submission/channel fixture were refreshed for the new header and pass.
+The exception tests use masked exceptions; unmasked trap timing, multiple
+simultaneous payloads, arbitrary field overlap and actual GPU remain open.
+Current reports/hashes are the existing per-area private proof files and
+`.analysis/pixel-rounding/special-proof-maintained.json`.
+
+The residual instruction comparison localizes differences to addition operand
+selection, temporary lifetime and packed-color register allocation (the
+candidate retains the second color where native retains the color mode).
+All tables/fields and the full owner remain compared. Do not turn the
+remaining size gap into an eight-byte-only claim: 505 positions differ.
+Further work should inspect actual color-value/caller structure rather than
+force registers or permute local names. No exact ledger count changed.

@@ -1,6 +1,6 @@
 # TH125 handoff
 
-Updated after correcting unordered-Y culling against expanded native viewport cases. The earlier cleanup
+Updated after field-complete hardware pixel rounding, integer flags and selective replay. The earlier cleanup
 baseline is Web checkpoint `b8085b7`.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
@@ -33,25 +33,25 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   Natural /GL inputs agree with the observed ESI/EBX/EDI plus two stack slots;
   prior unresolved-submission context recovered alignment with 576 differences;
   actual state/append bodies change the clobber context and frame again.
-- Quad draw `0x458850`: complete 1592/1692 generic-context candidate including
-  its four-entry table; 98 external/five local fields bind, four source-only
-  rounding calls remain unbound. 1536 pre-submission finite cases and all
-  65536 channel-input pairs pass. The full real-source chain additionally
-  passes 64512 draw and 1536 full-path rounding native cases; NaN/infinity
-  payloads, arbitrary field overlap and actual GPU output remain open.
+- Quad draw `0x458850`: complete 1592/1600-byte candidate, 505 differences.
+  All 100 fields resolve (95 external identities/multiplicities match
+  independent native scan; five owner-relative); no unmatched rounding calls.
+  The source preserves the hardware four-edge operation and ordinary int
+  flags. Four affected accepted selectors cold-replay exact with controls.
+  All relevant native draw/geometry/chain tests were refreshed and pass,
+  including 61440 single-coordinate payload/viewport/FP-status cases.
 - New exact dependencies: state `0x4586A0` is 416/416 including all seven
   table entries and 21 fields; append `0x458FB0` is 142/142 with zero fields.
   Nine/four Oracle controls, 31104 state and 639 append native cases pass.
   Only these selectors and the affected sprite setter were cold-replayed.
-- Next pixel candidate is private: batched x87 operation yields a complete
-  1592/1616-byte draw comparison, all 102 fields resolved and no unmatched
-  rounding calls; 1507 differences remain. It is not adopted or native-tested.
-  See `.analysis/pixel-rounding/quad-batch-comparison.json`; verify native
-  behavior and the affected accepted closures before any source replacement.
+- Current draw frontier: addition operand/temporary scheduling and packed
+  color lifetime. The candidate retains the second color in EBP while
+  native retains color mode; no register-forcing workaround is accepted.
+  The earlier 1616-byte/private and 1692-byte/fallback cases are historical.
 - Latest negative controls: `/fp:fast` plus `/QIfist` and explicit floor
   intrinsic declarations do not generate FRNDINT in VC9 /GL output. A
   constructor-based quad vector worsens the full owner to 1479 bytes and
-  is not adopted. Current source, recipes and exact totals are unchanged.
+  is not adopted. Those controls do not alter accepted compiler profiles.
 - Camera Apply remains 361/361 with four residual bytes; initialization
   remains 807/806 with all 69 fields bound and 5328 native cases passing.
 - Japanese v1.00a target: 743424 bytes, SHA-256
@@ -234,8 +234,8 @@ order. The new text-queue pass is exact; remaining camera frontier
 `0x459080` is complete and behavior-tested but nonexact; drawing callee
 `0x458850` is also authored but nonexact. Its state/append dependencies
 `0x4586A0/0x458FB0` are now exact. The finite full draw path is now
-validated; current-mode rounding lowering and the remaining geometry/local
-scheduling differences are the exactness frontier. The complete unsnapped
+validated; field-complete pixel/color scheduling and the remaining geometry/
+local scheduling differences are the exactness frontier. The complete unsnapped
 geometry at `0x459560` supplies a second 1081/1098-byte comparison with the
 same parent/vector scheduling issue. See the knowledge base.
 Other remaining relationships include original gradient callers,
