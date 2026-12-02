@@ -125,8 +125,20 @@ EH handlers, FuncInfo records and unwind maps/actions compare exactly, separatel
 from primary bytes. The constructor runs both arrays before zeroing the entire
 object and publishing it. Destruction removes tick/main/overlay tasks, marks both
 external VM lists by document pointer, clears the global, then destroys thirty
-bonus and two base VMs. Preserve array order and cleanup states; runtime/throwing
-validation remains open. Evidence: `.analysis/player-photo-storage/`.
+bonus and two base VMs. Preserve array order and cleanup states.
+
+The current storage runtime proof passes **4608** paired construct/destroy/create
+cases, with authored initialization/task operations/document marking and all 32
+VM constructor/destructors, real native CRT/array helpers and cached ANM loading.
+Two separate snapshots cover created and destroyed states. Complete object,
+canaries, task/VM lists, heap, documents, globals/TLS/locks and allocation/free
+records compare in twelve FP modes. All/sparse VM-owned buffers and task masks
+exercise reverse cleanup; every free records the global photo pointer. Clearing
+that pointer before task removal fails case 130. The 128-event bounded trace
+retains the full 32-VM allocation/free case rather than dropping buffers. Cached
+success is proved; new/load failure, actual throwing, first-load resources/GPU
+and whole-link partition remain open. Evidence: `.analysis/player-photo-storage/`
+and its runtime/control siblings.
 
 `PlayerPhotoLifecycle.cpp` now authors the complete initialization owner:
 420 target/405 source bytes, all twenty fields resolved with equal native

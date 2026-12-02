@@ -20,7 +20,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **28006 / 951** |
 | Origin and boundary reviewed | **265 / 2056 provisional candidates (12.89%)** |
 | Retained manifest-linked producer families | **70**, all receipts current |
-| Runtime proof records | **55 recorded-hash current / 25 historical** |
+| Runtime proof records | **56 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -75,8 +75,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Eighty retained proof records
-have **55 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Eighty-one retained proof records
+have **56 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -573,8 +573,10 @@ Photo initialization `0x430400` now has complete source in
 branches**, both RET4 exits, twelve following INT3 and one external entry call;
 no observed interior entries/table/tail/EH. Cold `/Ob1` primary: **420 target /405
 source bytes**, all **20 fields bound** with matching native multiplicities,
-**407 differences**; nonexact. Selector consumers are empty, so accepted exact
-units needed no replay. Its independent producer is `.analysis/player-photo-lifecycle/`.
+**407 differences**; nonexact. Its initial checkpoint had no exact consumer,
+so no accepted unit needed replay. The later storage context consumes this header
+(but not the initializer CPP); derive the two new selectors on header edits.
+Its independent producer is `.analysis/player-photo-lifecycle/`.
 
 The initializer loads ANM slot 30, installs tick/main/overlay tasks at priorities
 0x12/0x38/0x20, then resets/initializes embedded VMs with scripts 0x53/0x54 from
@@ -604,9 +606,22 @@ every field bound. EH bytes are separate from primary-owner coverage. The
 constructor's two/thirty typed VM arrays precede the full 0xA3F4 memset and global
 publication. The destructor removes three tasks, marks document VMs, clears the
 global and destroys bonus/base arrays in reverse order. Creation retains the
-native initialize/delete/error path. Runtime validation is in progress; allocation/
-load failure and actual throwing remain separate. Evidence:
-`.analysis/player-photo-storage/`. The new accepted context includes task cleanup/
+native initialize/delete/error path. Evidence: `.analysis/player-photo-storage/`.
+
+Current `.analysis/player-photo-storage-runtime/runtime-proof.json` passes
+**4608** pairs in twelve FP modes: direct construction, direct destruction, and
+cached successful creation followed by destruction/delete. Authored storage,
+initializer, task registration/removal, document marking and all 32 VM constructor/
+destructors run with real native arrays/CRT/new/free and cached loader/interpreter.
+Full owner/canaries, two VM lists, tasks, heap, documents, globals, CRT TLS/locks
+and every allocator event compare; created and final states use separate snapshots.
+Tests cover all eight task-presence masks, owned/unowned modes, all/sparse VM
+buffers, prior lists and lock zero on/off. Free events record the published pointer, distinguishing
+task removal from later VM destruction. An early-global-clear mutant fails case
+130 on heap trace+0xB8. No original instruction patch or runtime byte mask. These
+bounds exclude new/load failure, first-load GPU/resources and actual throwing;
+exact code, runtime coverage and original whole-link closure remain separate.
+The new accepted context includes task cleanup/
 removal and VM construct/destroy inputs; derive affected selectors on future edits.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
