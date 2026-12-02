@@ -1,8 +1,8 @@
 # TH125 reconstruction progress
 
 - Function inventory rows: 2,044 (includes provisional and runtime/library entries).
-- Reviewed exact source owners: 79.
-- Complete compared owner bytes: 18,676.
+- Reviewed exact source owners: 80.
+- Complete compared owner bytes: 19,193.
 - Authored-code denominator and whole-product closure: not established.
 
 | Unit | Target | Bytes |
@@ -86,11 +86,4 @@
 | tick-scene-message-pulse | `0x00451350` | 175 |
 | draw-scene-message-rectangle | `0x00450CB0` | 499 |
 | flush-animation-draw-batch | `0x00458ED0` | 213 |
-
-
-### 2026-12-02 — Scene asset worker and queue leaves
-
-- `ProcessSceneAssetQueue` remains the active large owner (`0x445FF0`, target 1,587 bytes). The packed-photo request source shape recovers the target photo-success block; the natural VC9 LTCG candidate is 1,585 bytes. No exact credit is claimed.
-- Three neighboring queue leaves now pass complete linked-PE cold replay: `Pop` 106/106, `PushPointer` 22/22, `PushWord` 22/22.
-- VC9 C2 COM dispatch is traced through `DllGetObjHandler` and the function-object interface. The allocator/optimizer pass responsible for the two-byte worker residual is not yet isolated.
-- Added `scripts/repo-python` to enforce the repository's hash-pinned Capstone 5.0.6 decoder for local analysis/replay.
+| draw-scene-message-gradient-rectangle | `0x00450EC0` | 517 |

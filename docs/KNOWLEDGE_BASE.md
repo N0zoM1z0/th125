@@ -483,3 +483,19 @@ For diagnostic GDB runs, a focused no-PDB LTCG link avoids the linker/PDB RPC
 hang while retaining the same pinned VC9 C2 and LTCG code-generation path.
 The C2 module base is ASLR-dependent; derive it from `info sharedlibrary`
 and use the C2 PE image RVA, not a hard-coded runtime address.
+
+## Four-corner scene-message rectangle (2026-12-02)
+
+`DrawSceneMessageGradientRectangle` at `0x450EC0` has a complete 517-byte
+body (161 instructions, final `ret 16`, eleven following INT3 bytes). It
+flushes the current animation batch, constructs four XYZRHW/diffuse vertices
+in top-left, top-right, bottom-left, bottom-right order, submits a two-primitive
+triangle strip and invalidates the same cache as the uniform rectangle. Each
+corner has an independent color. The inherited aggregate-position assignments
+and chained RHW assignment reproduce the VC9 x87 temporaries. Four color
+arguments occupy the stack while LTCG chooses EDI for the rectangle pointer;
+the diagnostic stdcall probe retains all five independent source inputs.
+The selected full cold replay matched 517/517 bytes with all 14 address fields
+resolved and zero differences; eight linked oracle controls passed. There
+is no claim that the probe is an original caller or that the original TU
+partition or runtime behavior of the full game has been recovered.

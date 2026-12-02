@@ -9,7 +9,7 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 - Source checkpoint: `2f8aeed` (`gpt-6.1-sol: match rectangle rendering and animation batch submission`).
 - Japanese v1.00a target: 743424 bytes, SHA-256
   `4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c`.
-- **79 exact owners, 18676 complete compared bytes, 622 resolved fields**.
+- **80 exact owners, 19193 complete compared bytes, 636 resolved fields**.
   Inventory has 2044 rows, including provisional and library entries.
   Authored-code denominator, 100% exactness and whole-product closure are open.
 - `config/matches.csv` is the ledger; `config/match-units.toml` contains the
@@ -22,6 +22,12 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   when connected to this exact target. No Factory receipts are required.
 
 ## Latest completed work
+
+The four-corner gradient rectangle at `0x450EC0` is exact: 517 bytes,
+14 resolved fields, eight positive/negative oracle checks. The natural C++
+implementation lives in `src/SceneMessageGradient.cpp`; the independent-input
+probe recovers the target register/stack ABI under VC9 LTCG without register
+constraints. Original callers and original TU partition remain unknown.
 
 Pulse tick `0x451350` is exact across 175 bytes/five fields (`04b88dc`).
 Uniform rectangle `0x450CB0` and batch Flush `0x458ED0` independently match
@@ -150,9 +156,8 @@ technical findings are consolidated in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md).
 | Active/secondary VM updates | `0x4601E0/0x4602D0` | 228/244 / 223/247 | All 12/11 fields resolved; dynamic stack alignment and call scheduling differ |
 | Message draw callbacks | `0x4510D0/0x4511F0/0x451400/0x4512C0/0x451300` | 132/74/81/64/74, equal source sizes | Latest primary render graph: seven stack-layout differences in base, two in each other callback; all fields resolved |
 | Message destruction | `0x451C60` | 166 / 166 | Ob2 primary: 19 fields, four call-register differences; Ob1 may outline cleanup |
-| Per-corner-color rectangle | `0x450EC0` | 517 / not authored | Separate from accepted uniform-color rectangle |
 
-Useful next evidence lies in the real per-corner rectangle caller graph,
+Useful next evidence lies in the original per-corner rectangle caller graph,
 remaining message lifetime/initialization relationships, player/scene action
 callees and interpreter `0x454430`. Main/window/audio startup, large provisional
 photo owners, complete data placement and product linking remain open.

@@ -78,3 +78,4 @@ tick-scene-message-linear-shake,0x00451460,265,src/SceneMessageCallbacks.cpp,exa
 tick-scene-message-pulse,0x00451350,175,src/SceneMessageCallbacks.cpp,exact
 draw-scene-message-rectangle,0x00450CB0,499,src/SceneMessageRendering.cpp,exact
 flush-animation-draw-batch,0x00458ED0,213,src/AnimationBatchRendering.cpp,exact
+draw-scene-message-gradient-rectangle,0x00450EC0,517,src/SceneMessageGradient.cpp,exact
