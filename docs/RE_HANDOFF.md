@@ -13,7 +13,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **27521 / 932** |
 | Origin and boundary reviewed | **249 / 2056 provisional candidates (12.11%)** |
 | Retained manifest-linked producer families | **67**, latest lifecycle receipt verified |
-| Runtime proof records | **32 recorded-hash current / 18 historical** |
+| Runtime proof records | **33 recorded-hash current / 18 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -68,8 +68,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Fifty retained proof records
-have **32 matching explicit hash sets, 18 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Fifty-one retained proof records
+have **33 matching explicit hash sets, 18 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -93,7 +93,18 @@ Initialize is 209/209 bytes with 55 differences; destroy 276/276 with four
 ECX/EDX transfer differences; create 198/198 with zero; delete 28/29 with 28.
 All primary fields are bound. Both EH handlers/FuncInfo/unwind maps/actions
 also compare completely after exhaustive symbol binding; see
-`.analysis/reward-lifecycle/eh-review.json`. New lifecycle source has no runtime proof.
+`.analysis/reward-lifecycle/eh-review.json`.
+
+Lifecycle runtime proof is `.analysis/reward-lifecycle/runtime-proof.json`: 768
+paired item-construction/initialize/create/destroy/delete/null-delete cases. It
+compares the full deterministic 1 MiB allocation arena, complete task-manager
+storage, allocation/free trace and critical depth, with 200-item buffers, eight
+initial patterns, lock on/off and eight task modes. Native array helpers and
+CRT system-heap/new/delete/free run. Original code is mapped read-only at its
+preferred base, with only IAT data rebound. Source allocation/free seams use
+the original CRT; HeapAlloc/HeapFree are instrumented. Callback addresses are
+canonicalized, never executed. Allocation failure, throwing unwind, concurrent
+tasks and whole-game behavior remain open; runtime passes give no exact credit.
 
 Start with `.analysis/reward-draw/lifecycle-boundaries.json`,
 `lifecycle-xrefs.txt` and the address-named disassemblies. Destroy's handler /

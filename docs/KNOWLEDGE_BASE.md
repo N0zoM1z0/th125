@@ -678,7 +678,7 @@ Initialize's load schedule and global delete's register choice remain open.
 The diagnostic probe keeps initialization address-observable and gives task
 registration variable priorities; this is a retained comparison context, not
 proof of the original TU partition. Both one-state EH graphs were reviewed in
-the preceding target boundary pass. New lifecycle source has no runtime proof.
+the preceding target boundary pass. A later lifecycle runtime proof is described below.
 
 Create is now accepted as `create-bullet-reward-manager`: selective cold replay
 compares all 198 bytes/11 fields, with eight Oracle controls. Both lifecycle EH
@@ -686,3 +686,26 @@ handlers (27 bytes each), FuncInfo records (36), unwind maps (8) and cleanup
 actions (28/11) also compare completely after explicit symbol binding in
 `.analysis/reward-lifecycle/audit-eh.py`. These auxiliary checks grant no extra
 owner credit. Only the new selector depends on the added source/header/probe.
+
+
+The dedicated lifecycle fixture now passes **768 paired cases**, in
+`.analysis/reward-lifecycle/runtime-proof.json`. It checks all bytes of a 1 MiB
+deterministic allocation arena and task-manager storage, plus allocation/free
+events and critical depth. Cases span item construction, initialization,
+creation, destruction, global deletion and null deletion, eight initial byte
+patterns, lock on/off and eight task/buffer modes across all 200 items. The
+post-create snapshot is also compared before adding owned buffers. Native
+CRT/new/delete/free, array helpers and task code execute; source allocator/free
+seams use the original CRT and HeapAlloc/HeapFree are deterministic test imports.
+Only task callback pointer identities are canonicalized; callbacks never run.
+
+Wine's early locale mapping occupies the original base in an ordinary fixture
+process. The fixture launches a suspended child, reserves 0x400000..0x4FFFFF
+before loader initialization, then releases that reservation and maps the
+original SEC_IMAGE at its preferred base before starting its CRT. Original
+instructions remain read-only and immediate array callback/EH pointers remain
+valid; only IAT data is writable/rebound. No game file or instruction bytes are
+changed. This bounded normal-path proof does not cover allocation failure,
+throwing cleanup, concurrent task mutation, arbitrary aliases or whole-game
+fidelity. The read-only receipt/hash audit finds 67 current linked receipts and
+33 current-hash /18 historical runtime records.
