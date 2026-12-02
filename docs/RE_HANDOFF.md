@@ -1,14 +1,33 @@
 # TH125 handoff
 
-Updated after complete cancellation/capture owners and callback-boundary correction. The earlier cleanup
+Updated after captured-clear reconstruction and real reward-pool verification. The earlier cleanup
 baseline is Web checkpoint `b8085b7`.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
 ## Authoritative state
 
-- Current totals: **110 exact owners / 26756 compared bytes / 908 bound
-  fields**. Origin/boundary review covers **236 / 2054 candidates (11.49%)**;
+- Current totals: **111 exact owners / 26918 compared bytes / 910 bound
+  fields**. Origin/boundary review covers **237 / 2054 candidates (11.54%)**;
   the full authored-code denominator and whole-product closure remain open.
+- `src/BulletCapture.cpp` implements complete captured clear (`0x40BD20`,
+  **687 / 659 bytes, 24 bound fields, 533 differences**) and retirement
+  (`0x407260`, **162 bytes / two fields exact**). Only new selector
+  `remove-bullet` needed cold replay; all eight Oracle controls pass.
+- **1344** captured-clear cases compare full manager/document/guarded VM,
+  guarded reward storage, RNG, sound and critical depths. Real original reward
+  allocation now runs with free, nearly full, full and wrapping pools; item
+  position/color publication is compared. **28** direct retirement cases and
+  all existing integrated suites also pass. Scripts remain null and capture
+  effect allocations are bounded to three; this is not whole-game closure.
+- Captured clear uses fixed effect script **0x62**, preserves default VM color
+  for a null sprite, chooses among the actual 16/8/4-color palettes and clears
+  captured-next before spawning the reward. Its axis-aligned outside tests
+  retain unordered acceptance. No callback is dispatched during retirement.
+- Latest evidence/graph is `.analysis/bullet-capture/`. The 464-byte original
+  reward dependency gains a complete boundary/origin review, including its
+  immediately adjacent vector helper; no reward-source or exact credit.
+  Earlier accepted producers consume none of the new files and remain
+  current. Palette data placement and reward-source reconstruction remain open.
 - `src/BulletCancel.cpp` adds seven complete owners totaling **3307 target
   bytes**: despawn/capture restore, two radial cancellations, rotated rectangle
   cancellation, captured-list selection and proximity points. Restore at
@@ -27,7 +46,7 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   that old entry is its internal block. Missing registered draw callback
   **0x408980** is restored. Their complete sizes are 40/44 bytes, with no
   source or exact credit. This changes the provisional inventory to 2054.
-- Current graph/evidence: `.analysis/bullet-cancel/`. Despawn is **522 / 495
+- Cancellation graph/evidence: `.analysis/bullet-cancel/`. Despawn is **522 / 495
   bytes, 21 fields, 474 differences**. Captured selection is **334 / 334,
   six fields, six initial-publication scheduling differences**; keep it parked
   rather than repeating local-order experiments. Update/transform support

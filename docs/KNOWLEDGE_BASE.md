@@ -1514,3 +1514,61 @@ four affected accepted selectors pass selective cold replay and controls;
 only the new producer was replayed again after connecting authored lookup.
 Totals are **110 exact owners / 26756 bytes / 908 fields**. Corrected inventory
 has 2054 candidates, with **236 / 2054 (11.49%)** origin/boundary reviewed.
+
+
+## Captured clear and actual reward allocation
+
+`src/BulletCapture.cpp` implements the complete **687-byte** captured-clear
+owner at `0x40BD20` and its real **162-byte** retirement dependency at
+`0x407260`. TH095's `ClearCapturedBullets` supplies the algorithm vocabulary;
+TH125 uses fixed effect script **0x62**, its own palettes, 2000 slots and the
+actual VC9 timer/VM layouts. The source clear candidate is **659 bytes** with
+all **24** address fields bound and **533** differences. Native has 25 fields;
+LTCG still contracts the animation-manager argument to source `FindVm`.
+No clear-owner exactness credit is claimed.
+
+Retirement clears state and resets both final timers while preserving upper
+flag bits and an already initialized scale pointer. `remove-bullet` passes
+complete selective cold replay at **162/162 bytes**, two resolved fields and
+eight positive/negative linked Oracle controls. No earlier accepted producer
+consumes the new files, so no unrelated cold replay was needed.
+
+Clear computes the stored capture rectangle's half extents, tests the bullet's
+unscaled two-component radius and excludes states 0/3, flag 0x20 and nonzero
+cull delay. Its outside comparisons are strict; unordered operands do not
+exclude a bullet. After retirement it creates/registers the effect, finds the
+VM through authored lookup, chooses the target 16/8/4-color palette for widths
+<=16/<=32/otherwise, clears captured-next and spawns the reward with the effect
+color. NaN width selects the last palette. A null sprite preserves the VM's
+initialized default color. Retirement does not dispatch the bullet callback.
+
+**1344 native cases** compare all manager bytes, the document, five guarded
+animation-manager pages, guarded 0x3E000-byte reward storage, RNG, sound and
+critical-depth counters across three x87 precisions. Actual original reward
+allocation runs with free, nearly full, full and wrapping pools, so reward
+positions, colors, velocity state, counts and RNG consumption are observed.
+Cases sample state/filter combinations, first/middle/last slots, touching
+bounds, nonfinite bounds/radii and width thresholds, null sprites and colors
+0..3. **28 direct retirement cases** compare full bullets/guards with all seven
+sampled states and both timers' initialization flags. Existing 17640 motion,
+37500 extra-motion, 3528 cancellation, 37278 update and 2100 spawn cases also
+pass using source retirement. Scripts remain null; effect allocations are
+bounded to three selected bullets. Other script/VM/reward runtime domains and
+Windows/Wine dependency fidelity remain separate.
+
+The reward dependency `0x41FA20` gains complete authored-origin/boundary review:
+**464 bytes**, 110 instructions, seven internal branches and two RET4 exits.
+All branch targets are local, with no table, shared tail or EH actions. The
+separately called direction-vector helper at `0x41FBF0` follows immediately,
+without INT3 padding. The owner reserves from a 200-item pool, samples RNG for
+velocity, resets the item VM, initializes script 0x4F, publishes color and
+increments count; every exit returns zero. It still has no independently
+authored source or exact credit. Palette declarations name the actual target
+data addresses; complete data placement remains open.
+
+Private reproduction is `.analysis/bullet-capture/`: `clear.asm`, `remove.asm`,
+`reward.asm`, `reward-boundary.json`, `build.py`, `unit.json`, `compare.py`,
+`comparison.json`, `runtime.cpp`, `run-runtime.py`, `runtime-proof.json` and
+`replay.log`. Original instructions stay read-only; only fixture-owned data,
+imports and tables are adapted. Totals are **111 exact owners / 26918 bytes /
+910 fields**, with **237 / 2054 candidates (11.54%)** origin/boundary reviewed.

@@ -255,3 +255,4 @@ address,span_end,state,evidence
 0x00408880,0x00408941,reviewed,"DrawBulletBucket: complete 194-byte target owner; 45 instructions, 4 internal branches and 1 RET exits reviewed; 14 following INT3 bytes; no local table, shared tail or EH actions"
 0x00408950,0x00408977,reviewed,"BulletManagerTickCallback: complete 40-byte target owner; 16 instructions, 2 internal branches and 2 RET exits reviewed; 8 following INT3 bytes; no local table, shared tail or EH actions"
 0x00408980,0x004089AB,reviewed,"BulletManagerDrawCallback: complete 44-byte target owner; 19 instructions, 3 internal branches and 1 RET exits reviewed; 4 following INT3 bytes; no local table, shared tail or EH actions"
+0x0041FA20,0x0041FBEF,reviewed,"Complete 464-byte reward spawn; 110 instructions, seven internal branches and both RET4 exits reviewed; no local table, shared tail or EH actions; next separately called 0x41FBF0 helper follows without INT3 gap"

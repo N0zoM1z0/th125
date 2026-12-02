@@ -53,7 +53,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00406EB0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00406FF0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00407120,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00407260,authored,bullet-spawn,include,target-observed,bullet-spawn-source-and-boundary-review
+0x00407260,authored,bullet-capture,include,target-and-compiler-observed,remove-bullet
 0x00407310,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x004073C0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00407410,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
@@ -95,7 +95,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040B510,authored,bullet-capture,include,target-and-source-observed,bullet-cancellation-origin-and-boundary-review
 0x0040B790,authored,bullet-capture,include,target-and-source-observed,bullet-cancellation-origin-and-boundary-review
 0x0040BA20,authored,bullet-capture,include,target-and-source-observed,bullet-cancellation-origin-and-boundary-review
-0x0040BD20,authored,bullet-capture,include,target-and-reference-observed,bullet-cancellation-origin-and-boundary-review
+0x0040BD20,authored,bullet-capture,include,target-and-compiler-observed,captured-clear-source-and-native-review
 0x0040BFD0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040C010,authored,bullet-capture,include,target-and-source-observed,bullet-cancellation-origin-and-boundary-review
 0x0040C170,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
@@ -296,7 +296,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041F3C0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0041F3E0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0041F850,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0041FA20,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0041FA20,authored,bullet-reward,include,target-and-runtime-observed,captured-clear-reward-dependency-review
 0x0041FBF0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0041FCA0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0041FCB0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c

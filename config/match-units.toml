@@ -2533,3 +2533,19 @@ size = 118
 linkages = [
   { offset = 80, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b5308 },
 ]
+
+[units.remove-bullet]
+artifact_kind = "linked-pe"
+source = "src/BulletCapture.cpp"
+support_sources = ["src/BulletCancel.cpp", "src/AnimationVmLookup.cpp", "src/BulletMotionExtra.cpp", "src/BulletSpawn.cpp", "src/Random.cpp", "src/BulletUpdate.cpp", "src/BulletMotion.cpp", "src/BulletTransform.cpp", "src/BulletSoundQueue.cpp", "src/BulletTweenTime.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerAdd.cpp", "src/AngleMath.cpp", "src/AnimationVmReset.cpp", "src/AnimationVmInitialize.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmRegistration.cpp", "probes/bullet-update-context.cpp", "probes/bullet-spawn-context.cpp", "probes/bullet-motion-extra-context.cpp", "probes/bullet-cancel-context.cpp", "probes/bullet-capture-context.cpp"]
+output_dir = "build/match-linked/BulletCapture"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletCaptureProbe@8"
+functions = ["RemoveBullet"]
+symbol = "?RemoveBullet@@YGXPAUBulletTransformView@@@Z"
+target_address = 0x407260
+size = 162
+linkages = [
+  { offset = 55, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b5308 },
+  { offset = 129, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b5308 },
+]
