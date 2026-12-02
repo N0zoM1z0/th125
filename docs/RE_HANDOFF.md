@@ -1,7 +1,8 @@
 # TH125 handoff
 
-Latest source frontier: `PlayerCameraUpdate.cpp` and `PlayerCameraAnimations.cpp`; the lifecycle
-create owner remains accepted and lifecycle runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
+Latest source frontier: camera update, animation update and charging in
+`PlayerCameraUpdate.cpp`, `PlayerCameraAnimations.cpp` and `PlayerCameraCharge.cpp`.
+The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
 
@@ -12,8 +13,8 @@ owners. Register/pixel/local-order grinding is parked.
 | Complete exact owners | **116** |
 | Compared owner bytes / bound fields | **27521 / 932** |
 | Origin and boundary reviewed | **251 / 2056 provisional candidates (12.21%)** |
-| Retained manifest-linked producer families | **67**, latest lifecycle receipt verified |
-| Runtime proof records | **35 recorded-hash current / 18 historical** |
+| Retained manifest-linked producer families | **67**, all receipts current |
+| Runtime proof records | **36 recorded-hash current / 18 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -68,8 +69,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Fifty-three retained proof records
-have **35 matching explicit hash sets, 18 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Fifty-four retained proof records
+have **36 matching explicit hash sets, 18 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -158,11 +159,22 @@ Its 867-byte boundary, all 206 instruction starts, 31 internal jumps, three
 returns and following gap are reviewed; no tables, EH or observed external
 interior references. Cold primary: 867 target /828 source bytes, 40 fields
 bound, 761 differences. Source generic animation creation inlines in this
-`/Ob2` producer; it remains nonexact. The initial 2304 direct charge cases pass.
-Expanded rate/time-scale/signed-timer tests and a cumulative fixture with
-source generic creation/VM registration are being refreshed under
-`.analysis/player-camera-charge/`. Finish that comparison before moving on;
-photo capture `0x430AD0` /8051 remains a later frontier.
+`/Ob2` producer; it remains nonexact. The current cumulative proof is
+`.analysis/player-camera-charge/runtime-proof.json`: **18000** paired cases in
+three 6000-case precision shards, including **9216** direct charge cases. It
+runs authored charge, camera/animation/lookup, generic creation (flags zero/one)
+and registration. Direct cases add five/60/70-frame boundaries, four time
+scales, signed ready-timer parity, suppression, full-charge clamp and real
+critical-section nine on/off. Full storage and prior callback payloads compare.
+All recorded hashes are current; older camera proofs remain current and retain
+their original dependency scope. Earlier null-script/finite-input, empty-world
+release and GPU/program/pointer-swap limits still apply. No exact selector
+includes the new file, so no unrelated cold replay was required.
+
+Next source dependency: camera movement `0x438550` (1698-byte provisional
+inventory extent). Review its full boundary and input-direction tables before
+reconstructing it; its decompile is already in `target.c`. Keep the camera
+family together; photo capture `0x430AD0` /8051 remains a later frontier.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.

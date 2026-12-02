@@ -824,7 +824,19 @@ Cold primary comparison: **867 target /828 source bytes, 40 bound fields,
 zero unbound, 761 complete-span differences**. It remains nonexact; original
 TU partition is not established. Evidence is `.analysis/player-camera-charge/`.
 The new fixture also uses authored generic creation and VM registration,
-retaining native pool/init/math/remaining camera dependencies. The initial
-2304 direct charge cases pass; independent time-scale and signed-ready-timer
-banks and the cumulative camera proof are being refreshed. No existing exact
-selector depends on the new file, so no unrelated cold replay was needed.
+retaining native pool/init/math/remaining camera dependencies. The cumulative
+`.analysis/player-camera-charge/runtime-proof.json` passes **18000 paired
+cases**, split into three 6000-case x87-precision shards with all four rounding
+modes. These retain the earlier 8784 cases and add **9216** direct charge cases:
+held counters around 5/60/70 (also negative values), scales 0.25/0.5/0.7/1,
+signed even/odd ready timers, repeated/advanced ticks, suppression, clamp and
+critical-section nine on/off. All recorded recursive input hashes are current.
+The fixture now runs authored generic creation (flags zero/one) and VM
+registration as well as the three camera owners and lookup; remaining native
+dependencies execute unchanged. Complete storage and prior interrupt callback
+payloads compare. Earlier null-script/finite-value, empty-world release and
+unproved GPU/arbitrary-program/player-pointer-swap scope remain. The older
+proofs stay hash-current but retain their original native dependency scopes.
+No existing exact selector depends on the added file, so no unrelated cold
+replay was needed. The read-only audit finds 67 current linked receipts and
+36 current-hash /18 historical runtime records.

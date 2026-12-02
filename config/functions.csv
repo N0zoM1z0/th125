@@ -515,7 +515,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00438FF0,298,0x00439119,FUN_00438ff0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00439120,2627,0x00439B62,FUN_00439120,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00439B70,589,0x00439DBC,FUN_00439b70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00439DC0,867,0x0043A122,FUN_00439dc0,ChargePlayerCamera,player-camera,candidate,0.00,,,false,src/PlayerCameraCharge.cpp,Complete cold primary owner 867 target / 828 source bytes; all 40 fields bound; 761 differences,,Complete camera charging source; source generic animation creation inlines in retained Ob2 context; initial 2304 direct cases pass; expanded/native cumulative proof pending; no exact credit
+0x00439DC0,867,0x0043A122,FUN_00439dc0,ChargePlayerCamera,player-camera,candidate,0.00,,,false,src/PlayerCameraCharge.cpp,Complete cold primary owner 867 target / 828 source bytes; all 40 fields bound; 761 differences,,"18000 native/source cases including 9216 direct charge cases; four time scales, signed ready timers, held-frame boundaries, suppression, clamp and critical-section on/off; source generic creation/registration; complete storage and callback traces; nonexact"
 0x0043A130,314,0x0043A269,FUN_0043a130,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043A270,324,0x0043A3B3,FUN_0043a270,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043A3C0,207,0x0043A48E,FUN_0043a3c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
