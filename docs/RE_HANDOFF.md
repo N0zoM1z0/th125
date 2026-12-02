@@ -9,7 +9,7 @@ Latest source frontier: camera update, animation update and charging in
 `PlayerCameraLaserNearby.cpp`, `PlayerPhotoUpdate.cpp`, `PlayerPhotoLifecycle.cpp`,
 `PlayerPhotoStorage.cpp`, `PlayerPhotoTasks.cpp`, `PlayerPhotoDraw.cpp`,
 `PhotoFrameRectangle.cpp`, `AnimationVmDraw.cpp`, `AnimationVmMode8.cpp` and
-`AnimationVmMode6.cpp`.
+`AnimationVmMode6.cpp` and `AnimationVmMode7.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
@@ -20,7 +20,7 @@ owners. Register/pixel/local-order grinding is parked.
 | --- | ---: |
 | Complete exact owners | **120** |
 | Compared owner bytes / bound fields | **28006 / 951** |
-| Origin and boundary reviewed | **272 / 2056 provisional candidates (13.23%)** |
+| Origin and boundary reviewed | **274 / 2056 provisional candidates (13.33%)** |
 | Retained manifest-linked producer families | **70**, all receipts current |
 | Runtime proof records | **77 recorded-hash current / 25 historical** |
 
@@ -857,6 +857,17 @@ stack slots in this helper. Review `.analysis/animation-vm-projection/NOTES.txt`
 and its complete disassembly before replacing it; no invented default or
 separate exact/source credit. This limit does not affect the mode-eight owner,
 whose anchor-three behavior is independently covered.
+
+Mode-seven `0x45A9C0` and its shared world-matrix helper `0x45A830` now have
+complete source in `AnimationVmMode7.cpp`. Cold primary compares **534/544**
+bytes with **506 differences, 19/19 fields bound**, and **344/363** with **350
+differences, 6/6 fields bound**, respectively. All native fields are included;
+quad color/end byte-pointer addends differ explicitly in the draw owner, while
+helper multiplicities agree. Both complete boundaries/instruction starts,
+sole returns, following INT3 and observed entry callers were reviewed; no
+observed interior entry/table/shared tail/EH. Both remain nonexact. Source and
+comparison evidence: `.analysis/animation-vm-mode7/`. No accepted selector
+includes the new inputs. Runtime equivalence remains pending.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.
