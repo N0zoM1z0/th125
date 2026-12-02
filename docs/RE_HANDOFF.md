@@ -20,7 +20,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **28006 / 951** |
 | Origin and boundary reviewed | **269 / 2056 provisional candidates (13.08%)** |
 | Retained manifest-linked producer families | **70**, all receipts current |
-| Runtime proof records | **61 recorded-hash current / 25 historical** |
+| Runtime proof records | **63 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -75,8 +75,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Eighty-six retained proof records
-have **61 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Eighty-eight retained proof records
+have **63 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -715,10 +715,16 @@ and VM renderer mode two, geometry/submit/flush. Full owner/text/manager/world/
 CRT state, all D3D payloads and submitted vertices compare without masks. Cases
 include all eleven maximum slots, ties/nonpositive/extreme scores, shot-count
 bounds, queue capacity/ID wrap, alpha gating, finite transforms, padding and
-ignored HRESULT failures. Live callback swaps, arbitrary renderer modes/programs,
-nonfinite/full FP exceptions, GPU output and product closure remain open. New
-files have no accepted exact consumer; no unrelated replay. Evidence:
-`.analysis/player-photo-draw/` and its runtime sibling.
+ignored HRESULT failures. D3D Clear/state/texture callbacks replace the player,
+device, global HUD and animation-manager root and mutate VM scales. Both full
+managers, submitted buffers and alternate worlds compare, with callback execution
+assertions. The frame preserves the original center for VM positions, then uses
+the current player for the rectangle. A late-center mutant fails case 162 at
+HUD+0x4A1; choosing the last equal maximum fails case four in text color. These
+negative controls are separate from code acceptance. Arbitrary renderer modes/
+programs/callbacks, nonfinite/full FP exceptions, GPU output and product closure
+remain open. New files have no accepted exact consumer; no unrelated replay.
+Evidence: `.analysis/player-photo-draw/` and its runtime sibling.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.

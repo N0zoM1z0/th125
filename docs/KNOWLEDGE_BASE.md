@@ -202,6 +202,40 @@ or original instruction edits; no accepted exact consumer changed. Evidence:
 arbitrary programs/callbacks, allocation failure/throwing and product closure
 remain open.
 
+`PlayerPhotoDraw.cpp` authors complete score draw **0x432E70** (347 target/306
+source, ten fields bound, 315 differences) and frame draw **0x433000** (490/492,
+thirty-four fields bound, 335 differences). Both remain nonexact. All 91/132
+instructions, six/two internal branches, returns, five/six INT3 gaps and registered
+callback entry references are reviewed, without observed interior entries/table/
+shared tail/EH. Separate 45-byte 0x432FD0 loops over thirty bonus VMs but has no
+observed entry/loop xrefs or literal entry pointer; retain it as provisional,
+without source/review/exact credit.
+
+Score draw scans eleven signed values at +0xB20/stride 0xEC, keeping the first
+strictly positive maximum and defaulting to index zero for nonpositive values.
+It emits the current shot count with two-column x=112/624, y=448-80*(i%5), font
+seven and the highlighted maximum color, then restores all four defaults even
+for count zero. Frame draw gates on base-VM-zero's color alpha. It captures player
+x+192/y before clearing viewport depth, then executes all seven real flushes,
+rectangle/two VM draws and four depth-state calls in order. Rectangle parameters
+use the current player x+320/y+16, width/height/angle. Each base VM's position uses
+its own scale040 and the captured center, with x/y offsets 128/16 and z=0.5.
+
+The current **6144**-pair proof uses six fresh CRT math/precision processes and
+all rounding modes. Both authored owners run with actual native styled integer
+formatter/queue, rectangle, renderer mode two, geometry/submit/flush. Full text,
+HUD, both managers, submitted vertices, all D3D events/payloads, original/alternate
+worlds and CRT state compare without masks. Tests include eleven maximum slots,
+ties/nonpositive/extreme integers, shot count -2..11, queue capacity/ID wrap,
+alpha gating, finite transforms and ignored HRESULT failures. D3D Clear/state/
+texture callbacks replace player/device/HUD/manager and mutate VM scales; explicit
+assertions confirm execution. Preserve the pre-Clear center across these callbacks.
+The late-center control fails case 162 at HUD+0x4A1; the last-equal-maximum control
+fails case four in text color. Evidence is `.analysis/player-photo-draw/` and its
+runtime sibling. Original code stays read-only, and no accepted exact input
+changed. Arbitrary rendering/programs/callbacks, nonfinite/full FP exceptions,
+actual GPU output and product closure remain open.
+
 The photo update now has complete source in `PlayerPhotoUpdate.cpp`; cold whole
 comparison is 8051/6545 bytes, 112 bound fields, 7660 differences (nonexact).
 Fresh xrefs confirm 2169 instructions, 241 branches, one external entry call
