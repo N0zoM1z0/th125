@@ -1,8 +1,8 @@
 # TH125 reconstruction progress
 
-- Function inventory rows: 2,044 (includes provisional and runtime/library entries).
-- Reviewed exact source owners: 81.
-- Complete compared owner bytes: 20,780.
+- Function inventory rows: 2,045 (includes provisional and runtime/library entries).
+- Reviewed exact source owners: 82.
+- Complete compared owner bytes: 20,805.
 - Authored-code denominator and whole-product closure: not established.
 
 | Unit | Target | Bytes |
@@ -88,10 +88,4 @@
 | flush-animation-draw-batch | `0x00458ED0` | 213 |
 | draw-scene-message-gradient-rectangle | `0x00450EC0` | 517 |
 | process-scene-asset-queue | `0x00445FF0` | 1587 |
-
-
-### 2026-12-02 — Transparent-pixel large owner
-
-- `FixAnimationTextureTransparentPixels` (`0x45E050`, 1,866 bytes) now has a complete linked VC9 candidate with the same extent, same 30-byte switch-index table, and matching switch-table base relocations.
-- The first format case pointer is exact; the remaining four case destinations drift by `-8`, `-16`, `-20`, and `+2` bytes respectively. The target frame is `0x44`; the current best instruction-sequence candidate uses `0x4C`.
-- Scalar/reference helper experiments reproduce the target frame but worsen whole-body instruction alignment, so they remain analysis-only and the existing helper/struct source stays active.
+| push-scene-asset-word-clamped | `0x00449AB0` | 25 |

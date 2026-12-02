@@ -9,8 +9,8 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 - Source checkpoint: `2f8aeed` (`gpt-6.1-sol: match rectangle rendering and animation batch submission`).
 - Japanese v1.00a target: 743424 bytes, SHA-256
   `4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c`.
-- **81 exact owners, 20780 complete compared bytes, 747 resolved fields**.
-  Inventory has 2044 rows, including provisional and library entries.
+- **82 exact owners, 20805 complete compared bytes, 747 resolved fields**.
+  Inventory has 2045 rows, including provisional and library entries.
   Authored-code denominator, 100% exactness and whole-product closure are open.
 - `config/matches.csv` is the ledger; `config/match-units.toml` contains the
   complete recipes; [PROGRESS.md](PROGRESS.md) is generated. All 42 retained
@@ -22,6 +22,11 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   when connected to this exact target. No Factory receipts are required.
 
 ## Latest completed work
+
+The previously omitted clamped queue insertion at `0x449AB0` is exact
+across 25 bytes; four linked oracle controls passed. It replaces the last
+slot when full, unlike the rejecting push helpers. Positive capacity is a
+precondition; original callers and method identity remain unknown.
 
 The scene asset worker at `0x445FF0` is exact across 1587 bytes and 111
 resolved fields; two queue push leaves share its primary translation unit

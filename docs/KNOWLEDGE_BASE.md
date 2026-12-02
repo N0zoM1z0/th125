@@ -550,3 +550,30 @@ candidate's corresponding locals are shifted/recolored. Do not register this
 as an exact replay unit until the five local case-pointer destinations and
 whole body match; a deliberately failing candidate unit would poison the
 exact-only unit registry.
+
+### Alternative queue template experiment
+
+An explicitly instantiated class template, declared in the caller header
+and defined in a separate LTCG translation unit, also reproduced the
+1587-byte worker in a diagnostic linked comparison. The template experiment
+was not retained: a dummy tag and original template identity are unsupported
+by target evidence, and the committed class-inline implementation already
+replays exactly. The template patch is preserved in private scratch. The
+current class-inline worker and affected accepted queue/animation units
+were rechecked against the restored sources.
+
+## Scene asset clamped insertion (2026-12-02)
+
+The omitted `0x449AB0` owner loads capacity, clamps count to capacity minus
+one when full, inserts a word and returns the incremented count. Positive
+valid capacity is required. Its complete 25-byte extent includes the local
+branch and sole return; seven following INT3 bytes are outside the owner.
+A direct-call and absolute-reference scan found no original callers. The
+standalone source name and diagnostic caller do not assert original member
+identity. The pinned VC9 LTCG cold replay matches all 25 bytes with no
+address fields; four oracle controls pass.
+
+The two runtime critical-section helpers remain one SIB byte short of
+exactness: candidate 0x37 versus target 0x3e at offset 31. Equivalent
+subscript and pointer expressions canonicalize identically; no exact credit
+is claimed.

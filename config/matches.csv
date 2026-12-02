@@ -80,3 +80,4 @@ draw-scene-message-rectangle,0x00450CB0,499,src/SceneMessageRendering.cpp,exact
 flush-animation-draw-batch,0x00458ED0,213,src/AnimationBatchRendering.cpp,exact
 draw-scene-message-gradient-rectangle,0x00450EC0,517,src/SceneMessageGradient.cpp,exact
 process-scene-asset-queue,0x00445FF0,1587,src/SceneAssets.cpp,exact
+push-scene-asset-word-clamped,0x00449AB0,25,src/SceneAssetQueueOverflow.cpp,exact
