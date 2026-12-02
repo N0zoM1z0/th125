@@ -2192,3 +2192,40 @@ linkages = [
   { offset = 46, type = "DIR32", symbol = "?g_SceneAvailableCounts@@3PAHA", target = 0x4b0b7c },
   { offset = 64, type = "DIR32", symbol = "?g_SceneAvailableCounts@@3PAHA", target = 0x4b0b7c, addend = 52 },
 ]
+
+[units.is-scene-group-unlocked]
+artifact_kind = "linked-pe"
+source = "src/ScoreProgress.cpp"
+inputs = []
+support_sources = ["probes/score-progress-context.cpp"]
+output_dir = "build/match-linked/ScoreProgress"
+profile = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
+entry = "ScoreProgressProbe@16"
+functions = ["IsSceneGroupUnlocked"]
+symbol = "?IsSceneGroupUnlocked@@YGHPAUScoreDataView@@H@Z"
+target_address = 0x43de90
+size = 316
+linkages = [
+  { offset = 22, type = "REL32", symbol = "?CountCapturedScenes@@YGHPAUScoreDataView@@H@Z", target = 0x43e000 },
+  { offset = 28, type = "DIR32", symbol = "?g_SceneUnlockCaptureRequirements@@3PAHA", target = 0x4b0b0c, addend = 52 },
+  { offset = 42, type = "REL32", symbol = "?CountCapturedScenesInGroup@@YGHPAUScoreDataView@@H@Z", target = 0x43e080 },
+  { offset = 48, type = "DIR32", symbol = "?g_SceneUnlockGroupCaptureRequirements@@3PAHA", target = 0x4b0b44, addend = 52 },
+  { offset = 65, type = "REL32", symbol = "?CountCapturedScenes@@YGHPAUScoreDataView@@H@Z", target = 0x43e000 },
+  { offset = 72, type = "DIR32", symbol = "?g_SceneUnlockCaptureRequirements@@3PAHA", target = 0x4b0b0c },
+  { offset = 82, type = "REL32", symbol = "?CountCapturedScenesInGroup@@YGHPAUScoreDataView@@H@Z", target = 0x43e080 },
+  { offset = 89, type = "DIR32", symbol = "?g_SceneUnlockGroupCaptureRequirements@@3PAHA", target = 0x4b0b44 },
+  { offset = 101, type = "REL32", symbol = "?CountCapturedScenesInGroup@@YGHPAUScoreDataView@@H@Z", target = 0x43e080 },
+  { offset = 120, type = "REL32", symbol = "?CountCapturedScenesInGroup@@YGHPAUScoreDataView@@H@Z", target = 0x43e080 },
+  { offset = 139, type = "REL32", symbol = "?CountCapturedScenesInGroup@@YGHPAUScoreDataView@@H@Z", target = 0x43e080 },
+  { offset = 158, type = "REL32", symbol = "?CountCapturedScenesInGroup@@YGHPAUScoreDataView@@H@Z", target = 0x43e080 },
+  { offset = 177, type = "REL32", symbol = "?CountCapturedScenesInGroup@@YGHPAUScoreDataView@@H@Z", target = 0x43e080 },
+  { offset = 192, type = "REL32", symbol = "?CountCapturedScenesInGroup@@YGHPAUScoreDataView@@H@Z", target = 0x43e080 },
+  { offset = 207, type = "REL32", symbol = "?CountCapturedScenesInGroup@@YGHPAUScoreDataView@@H@Z", target = 0x43e080 },
+  { offset = 222, type = "REL32", symbol = "?CountCapturedScenesInGroup@@YGHPAUScoreDataView@@H@Z", target = 0x43e080 },
+  { offset = 237, type = "REL32", symbol = "?CountCapturedScenesInGroup@@YGHPAUScoreDataView@@H@Z", target = 0x43e080 },
+  { offset = 252, type = "REL32", symbol = "?CountCapturedScenesInGroup@@YGHPAUScoreDataView@@H@Z", target = 0x43e080 },
+  { offset = 267, type = "REL32", symbol = "?CountCapturedScenesInGroup@@YGHPAUScoreDataView@@H@Z", target = 0x43e080 },
+  { offset = 282, type = "REL32", symbol = "?CountCapturedScenesInGroup@@YGHPAUScoreDataView@@H@Z", target = 0x43e080 },
+  { offset = 296, type = "REL32", symbol = "?CountCapturedScenes@@YGHPAUScoreDataView@@H@Z", target = 0x43e000 },
+  { offset = 302, type = "DIR32", symbol = "?g_SceneUnlockCaptureRequirements@@3PAHA", target = 0x4b0b0c, addend = 48 },
+]

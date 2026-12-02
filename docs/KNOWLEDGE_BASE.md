@@ -356,12 +356,18 @@ fourteen groups, separate availability/unlock tables and 140 entries per
 character. Ordinary scalar source loops are unrolled by VC9, not by hand.
 The 185-byte group-attempt query was omitted from the automatic inventory.
 
-Unlock `0x43DE90` remains a complete 316-byte target / 324-byte candidate.
-Group zero opens; group thirteen requires both thresholds; ordinary groups
-require either threshold; group twelve requires captures in all groups 0..11
-and the total threshold. Twelve explicit short-circuit prerequisites match
-the twelve native calls. Remaining differences are final predicate and return
-merging. Its exact highest-group caller does not accept the unlock owner.
+Unlock `0x43DE90` is exact across its complete 316-byte owner and 22 fields
+(seventeen calls and five table addresses). Group zero opens; group thirteen
+requires both thresholds; ordinary groups require either threshold; group
+twelve requires captures in all groups 0..11 and the total threshold.
+Shared `locked`/`unlocked` exits preserve conditional branches instead of the
+previous candidate's two SETGE return sequences. The first two final compares
+jump to the final group's JGE; that flags-dependent shared tail is included.
+All 83 instructions, twenty local branches, both returns and following INT3
+were reviewed. No switch table or EH closure is present. Cold replay passes
+for this owner and all six other ScoreProgress owners; eight linked-oracle
+controls pass. This does not establish the original source partition or
+whole-game runtime fidelity.
 
 ## Score parser and compiler frontier
 

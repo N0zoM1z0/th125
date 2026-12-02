@@ -549,7 +549,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043D550,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0043DAF0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0043DDC0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0043DE90,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0043DE90,authored,photo-storage,include,target-and-compiler-observed,is-scene-group-unlocked
 0x0043DFD0,authored,photo-storage,include,target-and-compiler-observed,find-highest-unlocked-scene-group
 0x0043E000,authored,photo-storage,include,target-and-compiler-observed,count-captured-scenes
 0x0043E080,authored,photo-storage,include,target-and-compiler-observed,count-captured-scenes-in-group

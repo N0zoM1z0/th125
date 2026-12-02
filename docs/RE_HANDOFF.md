@@ -1,15 +1,16 @@
 # TH125 handoff
 
-Refreshed after Web checkpoint `b8085b7` for cleanup and agent handoff.
-This pass changes documentation and reproducible scratch storage only.
+Updated after completing the scene-group unlock rule. The earlier cleanup
+baseline is Web checkpoint `b8085b7`.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
 ## Authoritative state
 
-- Source checkpoint: `b8085b7` (`gpt-web: validate compiler traces with relocated real symbols`).
+- Latest source work: complete exact scene-group unlock rule `0x43DE90`;
+  selective cold replay of all seven ScoreProgress owners passes.
 - Japanese v1.00a target: 743424 bytes, SHA-256
   `4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c`.
-- **94 exact owners, 23863 complete compared bytes, 801 resolved fields**.
+- **95 exact owners, 24179 complete compared bytes, 823 resolved fields**.
   Inventory has 2047 rows, including provisional and library entries.
   Authored-code denominator, 100% exactness and whole-product closure are open.
 - `config/matches.csv` is the ledger; `config/match-units.toml` contains the
@@ -43,8 +44,9 @@ runtime and data-placement closure remain open.
 
 The active frontier is score parser `0x43D3E0`: complete target/candidate
 367 bytes, seven resolved call fields and seventeen residual instruction bytes.
-Unlock rule `0x43DE90` remains 316 target / 324 candidate bytes; the six exact
-queries do not accept that callee. Shared checksum arguments are now
+Unlock rule `0x43DE90` is now exact: 316 bytes and 22 resolved fields. Shared
+locked/unlocked returns recover the native flags-dependent tail; all seven
+ScoreProgress owners pass selective cold replay. Shared checksum arguments are now
 `(data, bytes)`, with all call sites updated.
 
 [scripts/trace-vc9-allocator.py](../scripts/trace-vc9-allocator.py) observes
@@ -86,9 +88,9 @@ taskset --cpu-list 5 scripts/repo-python scripts/replay-exact-units.py \
   --unit next-random-32
 ```
 
-At this checkpoint `BestShotData.hpp` reaches twenty accepted selectors;
+At this checkpoint `BestShotData.hpp` reaches twenty-one accepted selectors;
 `ScoreRecordLoad.cpp` reaches the constructor/factory pair; `ScoreProgress.cpp`
-reaches six queries. Derive the closure again after edits, rather than relying
+reaches seven owners. Derive the closure again after edits, rather than relying
 on these snapshot counts.
 
 Canonical accepted recipes are in the manifest, not private diagnostic
@@ -139,7 +141,6 @@ technical findings are consolidated in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md).
 | Alpha inversion / color repair | `0x44C600` / `0x44C290` | 165 / 152; 872 / 847 | Behavior tested; code nonexact |
 | Preview consumer | `0x443290` | 1306 / 1281 | 51 fields each; frame 16 versus 12 |
 | Score record parser | `0x43D3E0` | 367 / 367 | All seven call fields resolved; 17 remaining byte differences in call scheduling and register allocation |
-| Scene-group unlock rule | `0x43DE90` | 316 / 324 | Final predicate materialization and branch/return merging; no exact credit |
 | Photo loader | `0x43DAF0` | 720 / 705 | Complete owner mismatch |
 | Photo upload | `0x43DDC0` | 207 / 207 | Last recorded 13 frame/stack-byte differences |
 | Photo save | `0x43D550` | 1440 / 1440 | 72 versus 70 fields; last 744 differences |
@@ -172,8 +173,8 @@ technical findings are consolidated in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md).
 | Message destruction | `0x451C60` | 166 / 166 | Ob2 primary: 19 fields, four call-register differences; Ob1 may outline cleanup |
 
 Prioritize the parser's decompression argument lifetimes and register-request
-order, and the unlock rule's final predicates. Other remaining relationships
-include original gradient callers, message lifecycle, player/scene actions
+order. Other remaining relationships include original gradient callers,
+message lifecycle, player/scene actions
 and interpreter `0x454430`. Main/window/audio startup, large provisional
 photo owners, complete data placement and product linking remain open.
 Do not repeat parameter/local-order matrices or infer exactness from prefixes.

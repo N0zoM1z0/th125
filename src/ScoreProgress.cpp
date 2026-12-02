@@ -7,33 +7,38 @@ int __stdcall IsSceneGroupUnlocked(ScoreDataView *data, int group)
     if (group == 13)
     {
         if (CountCapturedScenes(data, 0) < g_SceneUnlockCaptureRequirements[13])
-            return 0;
-        if (CountCapturedScenesInGroup(data, group - 1) >= g_SceneUnlockGroupCaptureRequirements[13])
-            return 1;
-        return 0;
+            goto locked;
+        if (CountCapturedScenesInGroup(data, group - 1) < g_SceneUnlockGroupCaptureRequirements[13])
+            goto locked;
     }
-    if (group != 12)
+    else if (group != 12)
     {
         if (CountCapturedScenes(data, 0) >= g_SceneUnlockCaptureRequirements[group])
-            return 1;
-        if (CountCapturedScenesInGroup(data, group - 1) >= g_SceneUnlockGroupCaptureRequirements[group])
-            return 1;
-        return 0;
+            goto unlocked;
+        if (CountCapturedScenesInGroup(data, group - 1) < g_SceneUnlockGroupCaptureRequirements[group])
+            goto locked;
     }
-    if (CountCapturedScenesInGroup(data, 0) >= 1 &&
-        CountCapturedScenesInGroup(data, 1) >= 1 &&
-        CountCapturedScenesInGroup(data, 2) >= 1 &&
-        CountCapturedScenesInGroup(data, 3) >= 1 &&
-        CountCapturedScenesInGroup(data, 4) >= 1 &&
-        CountCapturedScenesInGroup(data, 5) >= 1 &&
-        CountCapturedScenesInGroup(data, 6) >= 1 &&
-        CountCapturedScenesInGroup(data, 7) >= 1 &&
-        CountCapturedScenesInGroup(data, 8) >= 1 &&
-        CountCapturedScenesInGroup(data, 9) >= 1 &&
-        CountCapturedScenesInGroup(data, 10) >= 1 &&
-        CountCapturedScenesInGroup(data, 11) >= 1 &&
-        CountCapturedScenes(data, 0) >= g_SceneUnlockCaptureRequirements[12])
-        return 1;
+    else
+    {
+        if (!(CountCapturedScenesInGroup(data, 0) >= 1 &&
+            CountCapturedScenesInGroup(data, 1) >= 1 &&
+            CountCapturedScenesInGroup(data, 2) >= 1 &&
+            CountCapturedScenesInGroup(data, 3) >= 1 &&
+            CountCapturedScenesInGroup(data, 4) >= 1 &&
+            CountCapturedScenesInGroup(data, 5) >= 1 &&
+            CountCapturedScenesInGroup(data, 6) >= 1 &&
+            CountCapturedScenesInGroup(data, 7) >= 1 &&
+            CountCapturedScenesInGroup(data, 8) >= 1 &&
+            CountCapturedScenesInGroup(data, 9) >= 1 &&
+            CountCapturedScenesInGroup(data, 10) >= 1 &&
+            CountCapturedScenesInGroup(data, 11) >= 1))
+            goto locked;
+        if (CountCapturedScenes(data, 0) < g_SceneUnlockCaptureRequirements[12])
+            goto locked;
+    }
+unlocked:
+    return 1;
+locked:
     return 0;
 }
 
