@@ -66,7 +66,7 @@ int __stdcall InitializePlayerPhoto(PhotoCameraView *camera)
     photo->document=LoadAnimationDocumentSlot(30,g_PhotoHudAnmPath);
     if (!photo->document)
     {
-        AppendErrorLog(&g_RuntimeLog,g_PhotoHudLoadError);
+        AppendLog(&g_RuntimeLog.buffer,g_PhotoHudLoadError);
         return -1;
     }
     photo->multiplier=1.0f;

@@ -136,8 +136,9 @@ records compare in twelve FP modes. All/sparse VM-owned buffers and task masks
 exercise reverse cleanup; every free records the global photo pointer. Clearing
 that pointer before task removal fails case 130. The 128-event bounded trace
 retains the full 32-VM allocation/free case rather than dropping buffers. Cached
-success is proved; new/load failure, actual throwing, first-load resources/GPU
-and whole-link partition remain open. Evidence: `.analysis/player-photo-storage/`
+success is proved here; the separate miss proof below covers first-load failure.
+New failure, actual throwing, populated resources/GPU and whole-link partition
+remain open. Evidence: `.analysis/player-photo-storage/`
 and its runtime/control siblings.
 
 `PlayerPhotoLifecycle.cpp` now authors the complete initialization owner:
@@ -151,8 +152,29 @@ not the loaded slot-30 photo document. The wrong-document control fails case two
 The draw-task pointer at +0xC overlaps the photo-update view's unused indicator
 index zero; real indicator slots begin at +0x10. Do not clear eleven independent
 IDs there. Initialization does not publish the global (the separate constructor
-does). First-load/error/allocation-failure and create/destroy runtime remain open.
+does). The separate 4608-pair miss proof below covers first-load failure and
+owning cleanup; allocation failure/throwing and populated resources remain open.
 Following unreferenced 0x4305B0/0x4305C0 code is recorded privately as provisional.
+
+The missing-photo-resource proof (`.analysis/player-photo-storage-failure/`)
+adds **4608** pairs for direct initialization failure, failed owning creation,
+and first-failure/second-cached-success/deletion. It runs the real native ANM
+loader/archive miss/document allocation/logger and authored photo/task/VM owners.
+The miss allocates/caches a zeroed 0x138-byte document but returns null; the
+second attempt succeeds from that empty cache. Full state, allocator events and
+publication timing compare at each phase without masks. Null document VMs,
+strict log-capacity edges, preserved nonzero error flags, prior lists, locks and
+twelve FP modes are covered with explicit allocation/free assertions.
+
+The initializer must call ordinary `AppendLog` **0x463660**, with no write to
+`g_RuntimeLog.hasError`; `AppendErrorLog` **0x463740** sets that byte. The previous
+source called the latter; its retained negative control fails the very first
+missing-resource case. Production now passes `&g_RuntimeLog.buffer` to `AppendLog`.
+The fresh 420/405-byte full comparison still has twenty bound fields and 407
+differences. Cached-init/owning proofs and the wrong-base-document control were
+refreshed; no accepted exact input changed, hence no unrelated replay. Runtime
+coverage is separate from exactness. Populated resources/GPU, new failure,
+actual throwing, concurrency and whole-product closure remain open.
 
 The photo update now has complete source in `PlayerPhotoUpdate.cpp`; cold whole
 comparison is 8051/6545 bytes, 112 bound fields, 7660 differences (nonexact).

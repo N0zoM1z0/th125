@@ -20,7 +20,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **28006 / 951** |
 | Origin and boundary reviewed | **265 / 2056 provisional candidates (12.89%)** |
 | Retained manifest-linked producer families | **70**, all receipts current |
-| Runtime proof records | **56 recorded-hash current / 25 historical** |
+| Runtime proof records | **58 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -75,8 +75,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Eighty-one retained proof records
-have **56 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Eighty-three retained proof records
+have **58 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -585,8 +585,9 @@ runtime proof passes **1536** cached-load pairs in twelve FP modes, with authore
 task registration, real native loader/CRT/new/VM interpreter, complete task/heap/
 HUD/document/manager/global/TLS/lock buffers, prior lists and critical section zero
 on/off. Null/future/active scripts and busy base documents run. The wrong-document
-mutant fails case two at HUD+0x6C. Allocation/load failure, first-load resources,
-GPU and lifecycle create/destroy are still open. The separate 0x4305B0 eight-byte
+mutant fails case two at HUD+0x6C. The failure proof below now covers a real
+first-load miss and owning cleanup; populated resources/GPU, allocation failure
+and runtime throwing remain open. The separate 0x4305B0 eight-byte
 wrapper and 0x4305C0 76-byte delete/document-release code have no observed entry
 references; retain them as provisional, without source/exact/review credit.
 
@@ -619,10 +620,34 @@ Tests cover all eight task-presence masks, owned/unowned modes, all/sparse VM
 buffers, prior lists and lock zero on/off. Free events record the published pointer, distinguishing
 task removal from later VM destruction. An early-global-clear mutant fails case
 130 on heap trace+0xB8. No original instruction patch or runtime byte mask. These
-bounds exclude new/load failure, first-load GPU/resources and actual throwing;
+bounds exclude new/load failure; the separate first-load-miss proof below now
+covers load failure. Populated GPU/resources and actual throwing remain open;
 exact code, runtime coverage and original whole-link closure remain separate.
 The new accepted context includes task cleanup/
 removal and VM construct/destroy inputs; derive affected selectors on future edits.
+
+The missing-resource path is now validated by **4608** additional pairs in
+`.analysis/player-photo-storage-failure/runtime-proof.json`. Both sides run the
+actual native first-load loader, archive miss, document allocation and logging,
+with authored initialization/create/destruction and task/VM dependencies. A miss
+still allocates/caches a zeroed document, returns null to initialization, logs the
+message and deletes the owning photo. A second creation sees that empty cached
+document and succeeds; preserve this behavior. Direct failure, failed creation
+and fail/retry/delete use separate full-state snapshots. Cases vary six log end
+positions around the strict capacity boundary, nonzero error flags, VM documents
+including null, prior tasks, allocator fill, native locks and all twelve FP modes.
+Allocation/free counts and the published pointer have execution assertions.
+
+This exposed and fixed the initializer's use of `AppendErrorLog`: its real call
+is ordinary `AppendLog` at **0x463660**, preserving `g_RuntimeLog.hasError`. The
+old source using error-marking **0x463740** fails case one. The original call ABI
+is respected only by fixture bridges; production uses ordinary source ABIs.
+Fresh whole-owner comparison remains 420/405 bytes, twenty fields bound and
+407 differences (nonexact). The 1536 cached-init and 4608 cached-owning proofs
+and wrong-base-document control were refreshed. No accepted exact recipe consumes
+the changed CPP; headers and exact inputs stayed unchanged, so none were replayed.
+No original instructions were patched. New failure/throwing, populated resource/
+GPU paths, concurrency and full-product fidelity remain open.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.
