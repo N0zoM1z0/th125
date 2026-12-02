@@ -5,6 +5,7 @@
 
 struct CreatedAnimationVmView;
 struct AnimationDocumentView;
+struct AnimationSpriteView;
 struct BulletTransformView;
 struct BulletVectorView
 {
@@ -67,7 +68,11 @@ struct BulletTransformView
 {
     unsigned int flags;
     int offscreenCullDelay;
-    unsigned char vmPrefix[0x484];
+    unsigned char vmPrefix[0x3fc];
+    AnimationSpriteView *sprite;
+    unsigned int unknown408;
+    int animationActivated;
+    unsigned char unknown410[0x48c - 0x410];
     unsigned int vmFlags;
     unsigned char unknown490[0x4bc - 0x490];
     void (__fastcall *vmCallback)(CreatedAnimationVmView *);
@@ -75,10 +80,13 @@ struct BulletTransformView
     BulletVectorView position, velocity;
     float speed, angle, radius, radiusCopy;
     int ownerTag;
-    unsigned char unknown4f0[0x504 - 0x4f0];
+    unsigned char unknown4f0[0x500 - 0x4f0];
+    int collisionDelay;
     int despawnScript;
     unsigned int activeFlags;
-    unsigned char unknown50c[0x520 - 0x50c];
+    unsigned char unknown50c[6];
+    short state;
+    unsigned char unknown514[12];
     int transformSound, transformIndex;
     unsigned int unknown528;
     BulletTransformRecord transforms[18];
@@ -132,7 +140,9 @@ struct BulletTransformView
     unsigned char unknown978[12];
     BulletVectorTween positionTween;
     BulletScalarTween scalarTween;
-    unsigned char unknown9fc[0xa2c - 0x9fc];
+    float scale;
+    StageTimerView despawnTime, lifetime;
+    unsigned int unknowna28;
     short type, color;
 
     void AdvanceTransformProgram();
@@ -169,3 +179,7 @@ typedef char BulletMoveTimeOffset[(offsetof(BulletTransformView, moveTime) == 0x
 typedef char BulletPositionTweenOffset[(offsetof(BulletTransformView, positionTween) == 0x984) ? 1 : -1];
 typedef char BulletScalarTweenOffset[(offsetof(BulletTransformView, scalarTween) == 0x9d0) ? 1 : -1];
 typedef char BulletTypeOffset[(offsetof(BulletTransformView, type) == 0xa2c) ? 1 : -1];
+
+typedef char BulletSpriteOffset[(offsetof(BulletTransformView, sprite) == 0x404) ? 1 : -1];
+typedef char BulletStateOffset[(offsetof(BulletTransformView, state) == 0x512) ? 1 : -1];
+typedef char BulletLifetimeOffset[(offsetof(BulletTransformView, lifetime) == 0xa14) ? 1 : -1];

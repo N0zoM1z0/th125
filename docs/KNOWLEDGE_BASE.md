@@ -1155,3 +1155,67 @@ Evidence is under `.analysis/bullet-sound/` (`replay.log`, `oracle.log`,
 native proof checks the current source hashes. Only `queue-bullet-sound` was
 replayed for acceptance; no older accepted selector consumes these new files.
 Current totals are 105 exact owners, 26134 compared bytes and 899 fields.
+
+### Complete per-bullet update and real transform caller
+
+`src/BulletUpdate.cpp` reconstructs the full `0x407900` owner, using TH095's
+per-bullet work in `PhotoBulletManagerView::Update` as a semantic reference.
+TH125 has its own state dispatch, capture restoration, transform-progress
+loop, scaled collisions and death effects. The view now identifies sprite
++0x404, animation activation +0x40C, collision delay +0x500, state +0x512,
+scale +0x9FC, despawn timer +0xA00 and lifetime timer +0xA14.
+
+Lifetime advances before the removal flag is tested. A ready state-2 spawn
+moves at half speed and can then enter state 1 and move again during the same
+tick. The transform loop sums completion results and repeats on nonzero;
+its cull-delay decrement and the later common decrement are distinct.
+Freezing normal gameplay skips the usual movement/wrapping/counters, while
+state 5 has a separate capture reward, restoration and half-movement path.
+Death effects allocate and register real VMs, retain document creation count,
+convert world coordinates and optionally install a thirty-frame vector tween.
+
+Native comparison found two important capture branches: width **<=16** uses
+one reward, and unordered width continues through the 32/64 comparisons into
+integer conversion. A NaN width in the tested SSE2 CRT state yields no scatter.
+Using equality for the first threshold or reversing the later comparisons
+changes RNG consumption even when the bullet's final bytes agree.
+
+| Complete owner/context | Target/candidate bytes | Bound fields | Differing positions |
+| --- | ---: | ---: | ---: |
+| Update primary TU | 3636 / 3464 | 154, including 14 local | 3421 |
+| Transform support in that real caller context | 3284 / 3364 | 83, including 23 local | 3085 |
+| Transform standalone primary context | 3284 / 3356 | 80, including 23 local | 3092 |
+
+The update's 3585 instruction bytes, three alignment bytes and 7/5-entry tables
+are all compared; native has 159 fields. Source retains two fewer rectangle
+call sites and different metadata addressing/lifetimes. The real caller still
+does not recover the native ECX entry/EBP self allocation. These complete
+mismatches receive no exact credit and do not establish original TU partitioning.
+
+The **37278-case** native proof compares full bullet/guard bytes, five writable
+animation-manager pages in otherwise inaccessible storage, the document,
+RNG, sound, returned status and critical-depth counters. It spans seven sampled state values,
+five despawn ages, normal/frozen operation, sixteen transform-mask inputs,
+seven control masks, three game speeds/precisions and both effect settings.
+Capture restoration covers all seven sprite dispatch modes plus small, large,
+NaN, signed-zero and infinite widths. Both source owners and source sound
+queues run; remaining helpers execute original read-only native code through
+fixture ABI bridges. Animation scripts are disabled/null, the player is
+protected from actual death, and the reward pool is full. Reward positions,
+live callbacks, unmasked FP and whole-game behavior remain open. The affected
+**39984-case** transform proof was refreshed without repeating unrelated queue
+checks. No accepted selector consumes the changed files.
+
+Fixture details matter at the resource boundary: document-header storage ends
+at +0x130, while creation count is at +0x130, so its backing allocation must
+cover at least 0x134 bytes. RNG uses critical section ten in addition to the
+allocation section nine. A VC9 inline-assembly bridge returning an `AnimationVmId`
+should capture the native RVO result in a plain word first; the compiler can
+alias a class local with its hidden return pointer, changing what LEA addresses.
+These are fixture corrections, not reconstructed game workarounds.
+
+Current private evidence is in `.analysis/bullet-update/`: `build.py`, `unit.json`,
+`compare.py`, `comparison.json`, `transform-in-caller-comparison.json`,
+`runtime.cpp`, `run-runtime.py`, `runtime-proof.json`, `recheck-transform.py`
+and `transform-layout-proof.json`. Both cold contexts and proof source hashes
+are current. Exact totals remain 105 owners / 26134 bytes / 899 fields.

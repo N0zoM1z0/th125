@@ -1,11 +1,27 @@
 # TH125 handoff
 
-Updated after exact sound-queue recovery and expanded native comparisons. The earlier cleanup
+Updated after full per-bullet update source and native state-transition verification. The earlier cleanup
 baseline is Web checkpoint `b8085b7`.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
 ## Authoritative state
 
+- New real caller: `UpdateBullet`, `0x407900`, is fully authored in
+  `src/BulletUpdate.cpp`. Cold complete primary owner is 3636 / 3464 bytes,
+  all 154 candidate fields bound (14 owner-relative), 3421 differences;
+  native has 159 fields. Both local dispatch tables remain in the comparison.
+- 37278 native cases pass across normal/frozen states, active transformations,
+  lifetime/cull timing, scalar scale, seven capture-restore sprite modes and
+  real VM allocation/registration/lookup/tween setup. Full bullet/guards,
+  five guarded animation-manager pages, document, RNG and sound are compared.
+  Player death is protected, animation scripts disabled/null and the reward
+  pool full. This is bounded owner verification, not whole-game closure.
+- Native testing corrected two capture decisions: widths **<=16** produce
+  one reward; NaN width reaches integer conversion and produces no scatter
+  in the tested CRT state. The threshold expression must retain unordered
+  behavior. Shared layout now names sprite +0x404, activation +0x40C,
+  collision delay +0x500, state +0x512, scale +0x9FC and both final timers.
+  The affected 39984-case transform proof is refreshed and passes.
 - Current operator priority: expand origin/boundary review, then implement
   easier substantial owners using TH095 source as a semantic reference.
   Keep pixel register-allocation work parked. The review classifies 76
@@ -38,11 +54,12 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   original remaining helpers run; child patterns have zero counts, despawn takes its
   inactive-state guard and animation scripts are null. This establishes the
   tested interpreter behavior rather than whole-game fidelity.
-- Resume this owner through its real dependency/caller context. Current
-  diagnostic LTCG caller chooses EBX for self; native enters through ECX and
-  keeps self in EBP. Do not force registers. Original per-bullet update
-  `0x407900` and actual helper bodies are the next context evidence. Keep
-  the full index map and all three tables in every comparison.
+- The real update caller is now present, but the coupled diagnostic build
+  still selects EBX for the transform self parameter. Native enters through
+  ECX and keeps self in EBP. Its complete support owner is 3284 / 3364 bytes,
+  83 bound fields and 3085 differences; the standalone primary context above
+  remains distinct. Continue with real dependency bodies and source lifetime
+  evidence, without forcing registers or hiding complete-owner fields.
 - See the final section of [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) for the
   large-owner routes and TH095 differences. The full ANM interpreter is
   13288 bytes; the high ECL dispatcher is 17800 bytes, including local data.
