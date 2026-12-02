@@ -174,7 +174,9 @@ technical findings are consolidated in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md).
 | Message destruction | `0x451C60` | 166 / 166 | Ob2 primary: 19 fields, four call-register differences; Ob1 may outline cleanup |
 
 Prioritize the parser's decompression argument lifetimes and register-request
-order. Other remaining relationships include original gradient callers,
+order. The new text-queue frontier is pass `0x4018B0` with real camera
+callee `0x42A6E0` and entry renderer `0x401A10`; see the knowledge base.
+Other remaining relationships include original gradient callers,
 message lifecycle, player/scene actions
 and interpreter `0x454430`. Main/window/audio startup, large provisional
 photo owners, complete data placement and product linking remain open.

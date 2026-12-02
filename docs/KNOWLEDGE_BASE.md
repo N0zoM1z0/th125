@@ -488,3 +488,14 @@ normal inline operation recovers its actual load scheduling. Header storage
 views and several member names remain provisional. Source-owner exactness
 does not close the original TU partition, manager data placement, complete
 sound-test controller or whole-game runtime behavior.
+
+The next queue owner `0x4018B0` (340 provisional bytes) filters entries at
++0x134 and switches the integer camera mode at +0x128. Ghidra's inferred
+float parameters/comparisons here are incorrect: native CMP instructions
+establish integer semantics. It flushes the existing exact animation batch,
+selects camera storage `0x4D0ED4/0x4D0FEC`, applies camera state through
+`0x42A6E0` (361 provisional bytes), sets the D3D viewport at camera +0xCC,
+and calls entry renderer `0x401A10` (2983 provisional bytes). Full camera,
+entry-renderer and queue-pass source comparison remain open; do not force
+the provisional EDI camera input with a custom ABI. The target-pinned
+queue-pass decompile is private in `.analysis/debug-text-update-decompile.c`.
