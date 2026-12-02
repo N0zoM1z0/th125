@@ -12,7 +12,7 @@ owners. Register/pixel/local-order grinding is parked.
 | --- | ---: |
 | Complete exact owners | **116** |
 | Compared owner bytes / bound fields | **27521 / 932** |
-| Origin and boundary reviewed | **251 / 2056 provisional candidates (12.21%)** |
+| Origin and boundary reviewed | **252 / 2056 provisional candidates (12.26%)** |
 | Retained manifest-linked producer families | **67**, all receipts current |
 | Runtime proof records | **36 recorded-hash current / 18 historical** |
 
@@ -171,10 +171,17 @@ their original dependency scope. Earlier null-script/finite-input, empty-world
 release and GPU/program/pointer-swap limits still apply. No exact selector
 includes the new file, so no unrelated cold replay was required.
 
-Next source dependency: camera movement `0x438550` (1698-byte provisional
-inventory extent). Review its full boundary and input-direction tables before
-reconstructing it; its decompile is already in `target.c`. Keep the camera
-family together; photo capture `0x430AD0` /8051 remains a later frontier.
+Camera movement `0x438550` now has complete source in `PlayerCameraMove.cpp`.
+Its 1698-byte boundary, 480 instruction starts, 41 internal branches, sole RET
+and gap are reviewed, with no local table/EH or observed external interior
+references. The separate 72-byte direction table also compares equal. Cold
+`/Ob1` primary: 1698 target /1577 source bytes, 41 fields bound and 1635
+differences; `/Ob2` inlined ten real VM-lookup calls and is retained only as a
+negative diagnostic. No exact credit. Direct 24-bit/four-rounding tests pass
+2048 cases; full-precision movement and the 480 affected caller cases are being
+checked under `.analysis/player-camera-move/`. Other camera banks and exact
+selectors do not depend on this new file, so they are retained without replay.
+Finish this comparison before selecting the next camera helper.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.

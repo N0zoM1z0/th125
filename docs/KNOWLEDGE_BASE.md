@@ -840,3 +840,27 @@ proofs stay hash-current but retain their original native dependency scopes.
 No existing exact selector depends on the added file, so no unrelated cold
 replay was needed. The read-only audit finds 67 current linked receipts and
 36 current-hash /18 historical runtime records.
+
+## Camera movement source
+
+`PlayerCameraMove.cpp` authors the complete `0x438550` owner: direction-key
+priority, character-specific motion and clamping, charge-dependent extents,
+four rotated frame VMs and the scaling/position indicator. Boundary review
+covers 1698 bytes/480 instructions, 41 internal jumps, the sole RET and fourteen
+following INT3 bytes; no local tables/tails or EH. References to every
+instruction start show only the entry call at `0x43799D`, with no observed
+external interior reference. The separate nine-pair/72-byte direction table at
+`0x49F9F0` matches the authored table; it adds no code-owner credit. Native
+diagonal speeds are 2.33347487449646 and 0.7071135640144348, not textbook values.
+
+The `/Ob2` diagnostic inlined ten FindVm calls into loops (2106 source bytes).
+The retained `/Ob1` context preserves those real call boundaries: **1698 target
+/1577 source bytes, 41 bound fields, zero unbound, 1635 differences**. Three
+native references to a double-zero depth literal remain absent in this source
+schedule; no padding or depth operations were inserted to hide the mismatch.
+Original TU partition and exactness remain open. Evidence lives under
+`.analysis/player-camera-move/`. The first 2048 direct movement cases pass at
+24-bit x87 precision/four rounding modes; affected caller and wider-precision
+checks are pending. Only 480 existing state-one/release/exhaust caller cases
+are affected by substituting this helper; the other camera fixture banks are
+retained unchanged rather than replayed. No exact selector uses the new file.
