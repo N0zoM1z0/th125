@@ -635,7 +635,7 @@ The first linked candidate measured 354 bytes. Under the pinned VC9 profile,
 enabling intrinsic clearing produced 363 bytes. The separately checked common
 header-free path and ordinary fixed-size value initialization produced 367
 bytes. Both typed record cursor and explicit checksum forms retain that size;
-switch dispatch reorders the cases and is worse. The maintained source has
+switch dispatch reorders the cases and is worse. The initial full-size source had
 30 differing bytes after independently replaying all seven named call fields
 in the full 367-byte primary owner. Remaining differences concentrate on
 decompression-argument scheduling, the next header load, signature compare
@@ -695,3 +695,23 @@ save writer in the existing linked contexts preserves their extents
 (705 and 1440) and slightly improves diagnostic instruction correspondence.
 Neither receives additional exact credit. Original source declaration
 order remains a reconstruction hypothesis.
+
+## Score checksum parameter-order recovery (2026-12-02)
+
+The TH125 native aligned-word checksum has data in ECX and byte count in
+EAX; this machine ABI does not determine the original C++ parameter order.
+An independent compile-only overload experiment reversed the two ordinary
+source parameters and reproduced all 77 checksum bytes, while moving the
+two parser call setups into the target order. Reversing the decoder
+parameters did not change its scheduling. The maintained source now uses
+one data-first checksum declaration and updates all ten real calls; the
+temporary duplicate overload was not retained. The current complete
+367-byte parser comparison resolves all seven call fields and has 17
+differences, down from 30. Both photo loader and saver retain their
+previous extents, field counts, and out-of-line checksum call offsets in
+the rebuilt producer contexts. Neither is claimed exact. All nine existing
+exact units affected by the checksum interface change cold-replay exact,
+including the complete 1587-byte scene worker and the checksum owner.
+The remaining parser residual is the decompression argument scheduling,
+the following header load, and two register selections in record dispatch
+and copy. The original source parameter order remains a hypothesis.
