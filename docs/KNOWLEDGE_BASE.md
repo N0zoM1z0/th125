@@ -125,9 +125,9 @@ Time one clips the outer quad against the playfield and queues one of four
 40-byte texture-copy requests at the animation manager root; time two creates
 the photo VM, clears captured objects, records best-shot metadata and edits the
 locked surface. Times ten/thirty-five update the indicators and release scene
-flags. Preserve count-zero extrema (999/-999), raw-coordinate comparisons followed by min-minus-one/max-plus-one integer
-conversion,
-37-DWORD forward header copying, reloads after dependencies and the late slot-ten
+flags. Preserve count-zero extrema (999/-999), raw-coordinate comparisons followed
+by min-minus-one/max-plus-one integer conversion, 37-DWORD forward header copying,
+reloads after dependencies and the late slot-ten
 readback branch. COM order is GetSurfaceLevel, LockRect, GetDesc, UnlockRect,
 Release. Both straight and rotated border paths belong to this owner.
 
@@ -136,16 +136,26 @@ three x87 precisions/four rounding modes, with the real null-program interpreter
 and source lookup. Full relevant buffers compare, including all 30 bonus VMs,
 text IDs/fallback, alpha timers and menu child visibility. Right-side avoidance
 includes anchor X==320 and player X==signed zero; the centerline mutant fails
-case 26. The successful frame-one sibling now adds **12288** pairs with actual native
+case 26. The successful frame-one sibling adds **12288** pairs with actual native
 geometry helpers, all sixteen copy-queue masks, rotated/edge/outside/empty quads
 and odd/zero/negative sizes. The original comparison was missing four x87
 operations absent from Ghidra's displayed call arguments: extrema casts use
 coordinate minus one for minima/plus one for maxima, after comparing the raw
 coordinate to the current integer extremum. The retained pre-fix source fails
 case 17 with width 31 versus native 32. Both current proofs pass after correction.
-The old centerline control retains pre-crop source hashes. Phase-two pixel/save/
-COM/live-program and complete FP/GPU/product fidelity remain open. Evidence: `.analysis/player-photo-update/` and
-its control sibling; exact ledgers are unchanged.
+The old centerline control retains pre-crop source hashes.
+
+The pixel sibling adds **6144** phase-two pairs with the failed-photo flag:
+actual native VM allocation/registry/reset, a sprite/stop script, geometry and
+fixture COM vtables over full deterministic pixel storage. Two/four-byte pixels,
+padded pitch, all sixteen side masks, straight/rotated borders and ignored method
+failures compare in all twelve FP modes. The complete five-event COM trace and
+all relevant buffers compare, without masks or original instruction writes.
+The 19-to-20 alpha-step control fails case four on the pixel buffer. Total current
+photo-update scope is **24576** pairs, still excluding successful phase-two world/
+flash/metadata/save/readback, arbitrary programs/callbacks, GPU and full product/
+FP-exception fidelity. Evidence: `.analysis/player-photo-update/`, its capture/
+pixels siblings and controls. Exact ledgers are unchanged.
 
 Score-manager profile is +8 (0x474 bytes), 280 scene records begin +0x47C
 (stride 0x48), and best-shot records +0x533C (stride 0xF4). Each character

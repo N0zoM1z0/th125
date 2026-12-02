@@ -19,7 +19,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **27713 / 934** |
 | Origin and boundary reviewed | **261 / 2056 provisional candidates (12.69%)** |
 | Retained manifest-linked producer families | **69**, all receipts current |
-| Runtime proof records | **50 recorded-hash current / 25 historical** |
+| Runtime proof records | **51 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -74,8 +74,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Seventy-five retained proof records
-have **50 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Seventy-six retained proof records
+have **51 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -547,9 +547,23 @@ pre-fix candidate fails case 17 (width 31 versus native 32). The correction also
 passes the 6144 tail cases; both proof hashes are current. The independent source
 header has no accepted exact consumer; no unrelated replay or exact credit.
 
-Next work stays on photo update: add COM surface, pixel and save-stage runtime
-coverage. Live scripts/callbacks, nonfinite inputs,
-full FP exceptions, GPU/Windows parity and product closure remain open. Register
+The `.analysis/player-photo-update-pixels/runtime-proof.json` adds **6144**
+phase-two pairs with the failed-photo flag, across the same twelve FP modes.
+Real original pool/registry/reset and a two-instruction sprite/stop program create
+the VM; source lookup/retirement run. Genuine fixture COM interfaces exercise
+GetSurfaceLevel, LockRect, GetDesc, UnlockRect and Release, recording all event
+payloads. Two/four-byte pixels, padded pitch, all sixteen clipped-side masks,
+straight/rotated border paths, eleven slots and ignored HRESULT failures pass.
+Full pixel buffer, HUD, VM/manager, document/sprite/texture/script/COM storage,
+native globals and trace compare without masks. A private alpha-ramp mutant
+using 20 instead of 19 fails case four at pixel buffer+0x136F. No production
+source changed for this fixture; the cold comparison remains current.
+
+These three current proofs total **24576** pairs. Pixel tests use deterministic
+in-memory surfaces, not an actual GPU. Next work stays on successful phase two:
+world clearing/flash creation, clock/quality/best-shot metadata and save/readback
+integration. Arbitrary live scripts/callbacks, nonfinite inputs, full FP exceptions,
+GPU/Windows parity and product closure remain open. Register
 and pixel scheduling alone stays parked; do not split or shrink this owner.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
