@@ -540,7 +540,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0043CCC0,82,0x0043CD11,FUN_0043ccc0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043CF40,150,0x0043CFD5,FUN_0043cf40,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043D060,95,0x0043D0BE,FUN_0043d060,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0043D1A0,32,0x0043D1BF,FUN_0043d1a0,GetBestShotRecord,photo-storage,candidate,0.00,,,false,src/BestShotAccess.cpp,Native 32-byte accessor reviewed; shared 0xF4 stride and 140-slot character banks,,No exact credit; dependency of real preview consumer
+0x0043D1A0,32,0x0043D1BF,FUN_0043d1a0,GetBestShotRecord,photo-storage,exact,100.00,,,false,src/BestShotAccess.cpp,Cold complete primary PE/MAP/PDB owner; all 32 bytes and one global address field exact; eight oracle controls pass,,Returns selected photo record in the shared 140-entry character bank; original name and source partition unknown
 0x0043D1C0,240,0x0043D2AF,FUN_0043d1c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043D2B0,118,0x0043D325,FUN_0043d2b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043D330,96,0x0043D38F,FUN_0043d330,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

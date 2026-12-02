@@ -82,3 +82,4 @@ draw-scene-message-gradient-rectangle,0x00450EC0,517,src/SceneMessageGradient.cp
 process-scene-asset-queue,0x00445FF0,1587,src/SceneAssets.cpp,exact
 push-scene-asset-word-clamped,0x00449AB0,25,src/SceneAssetQueueOverflow.cpp,exact
 fix-animation-texture-transparent-pixels,0x0045E050,1866,src/AnimationTransparentPixels.cpp,exact
+get-best-shot-record,0x0043D1A0,32,src/BestShotAccess.cpp,exact

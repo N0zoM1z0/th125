@@ -597,3 +597,14 @@ constraints, extra ABI arguments, fabricated calls or machine-byte source
 are used. Signed pitch division, unchanged alpha, ignored COM results and
 unsupported-format cleanup are retained. GPU and whole-game behavior and
 original source attribution are not proven.
+
+## Best-shot record accessor (2026-12-02)
+
+The reviewed 32-byte owner at `0x43D1A0` computes the record address from
+character times 140 plus scene and the 0xf4 record stride. Compiling the real
+scene-preview and upload source alongside the independent-argument probe
+recovers EAX character and a stack scene argument without ABI constraints.
+The selected canonical cold replay resolves the single g_ScoreData field
+and matches all 32 bytes; eight oracle controls pass. The same caller
+context leaves the upload's distinct four-byte frame reservation difference
+unresolved (207-byte owner in both cases).

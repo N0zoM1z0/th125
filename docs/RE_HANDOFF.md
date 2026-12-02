@@ -9,7 +9,7 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 - Source checkpoint: `2f8aeed` (`gpt-6.1-sol: match rectangle rendering and animation batch submission`).
 - Japanese v1.00a target: 743424 bytes, SHA-256
   `4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c`.
-- **83 exact owners, 22671 complete compared bytes, 754 resolved fields**.
+- **84 exact owners, 22703 complete compared bytes, 755 resolved fields**.
   Inventory has 2045 rows, including provisional and library entries.
   Authored-code denominator, 100% exactness and whole-product closure are open.
 - `config/matches.csv` is the ledger; `config/match-units.toml` contains the
@@ -22,6 +22,10 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   when connected to this exact target. No Factory receipts are required.
 
 ## Latest completed work
+
+The best-shot record accessor at `0x43D1A0` now matches 32/32 bytes and
+one global field in a bounded LTCG context containing the actual scene
+preview caller and photo upload implementation. Eight oracle checks passed.
 
 The ANM transparent pixel fixer at `0x45E050` is exact across 1866 bytes
 including the local pointer and selector tables, with seven resolved fields
