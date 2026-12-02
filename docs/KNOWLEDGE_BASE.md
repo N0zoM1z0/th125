@@ -802,8 +802,12 @@ The opt-in diagnostic verifies the fresh producer receipt and the specific
 C2 hash, serializes Wine work through the existing TH125 runner, filters by
 exact decorated function name, and writes JSONL under `.analysis/`. It
 relinks the real existing objects without PDB generation, under GDB, and
-requires the selected ordinary PDB-bounded code range and address to remain
-byte-identical. The 367-byte parser passes this check; the debugger link
+requires the selected ordinary PDB-bounded code range and address to agree.
+The 367-byte parser passes raw-byte identity; for a manifest owner whose
+linked data sections move, the diagnostic rebinds only exhaustive decoded
+fields with the exact existing source symbols/addends to ordinary-link
+addresses before comparing every byte. Nonmanifest support owners still
+require raw-byte identity. The debugger link
 is never an exactness producer. No compiler binary, game image, or register
 state is modified. The canonical producer remains untouched.
 
@@ -813,3 +817,12 @@ addition all retain the same 17 parser residual bytes. SDK allocation
 annotations, /Oi, /EHsc, and /Ob2 controls likewise leave the residual.
 None is adopted. Prioritize the decompression argument lifetimes and
 request order before attempting to change the later comparison register.
+
+The 197-byte scene-attempt summation is a second verified trace: omitting
+PDB generation moves four real global references by one page, while all
+ordinary instructions and field positions remain identical. The
+diagnostic validates the four fields through their exact MAP symbols and
+manifest addends, then reproduces all 197 ordinary bytes. Six allocation
+requests and three cursor updates are recorded. Wrong-symbol, missing-field,
+changed-instruction and changed-address controls reject the diagnostic.
+No canonical comparator changes or acceptance credit are involved.
