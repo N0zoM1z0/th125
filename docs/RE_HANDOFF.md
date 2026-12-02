@@ -23,6 +23,14 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
 ## Latest completed work
 
+The live VC9 LTCG register allocator is now traceable by exact function name
+with `scripts/trace-vc9-allocator.py`. The score parser's 367 ordinary code
+bytes remain identical under the debugger; 13 register requests and 10
+cursor updates are captured. Its remaining 17 target residual bytes are
+localized to decoder argument scheduling and downstream register choices.
+See [the knowledge base](KNOWLEDGE_BASE.md#live-vc9-register-request-tracing-2026-12-02)
+for the pinned compiler RVAs and reproduction command.
+
 Six score-progress queries now match completely (668 bytes, 18 fields).
 The full 316-byte unlock rule is authored as a 324-byte candidate; its
 highest-unlocked-group caller is exact independently. The 185-byte

@@ -760,3 +760,56 @@ Residuals are final predicate materialization and branch/return merging.
 The unlock rule remains a candidate, with no exact credit. All fourteen
 previous exact units affected by the score-field header refinement
 cold-replay exact; all six new queries pass eight oracle controls each.
+
+## Live VC9 register-request tracing (2026-12-02)
+
+The compiler's real per-function LTCG path is now observable, rather than
+only the front-end/COM metadata path. The TH075 VC7.1 cursor dispatch and
+update routines provided an instruction-pattern hypothesis, independently
+located in TH125's pinned VC9 RTM optimizer. The addresses below are RVAs
+from the observed C2 preferred image base 0x51030000, not VC7.1 addresses.
+The debugger obtains the actual loaded base at runtime.
+
+| C2 RVA | Observed role |
+| --- | --- |
+| 0x2262e0 | Current compiler function record; name pointer at record +4 |
+| 0x1240d0 | Per-function code-generation phase entry |
+| 0x0f7570 | Local register-allocation driver |
+| 0x0f7b30 | Register request: stack arguments operand, node |
+| 0x1c7600 / 0x1c7660 | Register cursor read / dispatch |
+| 0x1c7675 | Cursor update (EAX cursor pointer, EBX selected register ID) |
+| 0x223798 / 0x2215c8 | General-purpose cursor pointer / choice table |
+
+The choice table starts with IDs 1, 2, 3, 7, 8, 4, 6, 0. The observed
+register choices 1/2/3 are EAX/ECX/EDX respectively. At a request the IR
+node opcode is at +4 and source/destination operand pointers at +0x28/+0x2c.
+For the score parser, 13 requests and 10 updates occur. Request 2 allocates
+EDX for the compressed-size load; request 3 allocates EAX for the following
+header reload, leaving the cursor at ECX. Request 4 loads the 0x4353 record
+magic into ECX (native target uses EDX); request 6 allocates EDX for the
+record address calculation (native uses EAX). Request 7 loads 0x5453 into
+ECX as in the target. This identifies the dependent choices instead of
+assuming the final register difference originates in the record-copy
+expression. The original compiler IR and full original link remain unknown.
+
+Reproduce after a selected cold build:
+
+```sh
+scripts/repo-python scripts/trace-vc9-allocator.py --unit construct-score-data --symbol '?LoadScoreRecords@@YGHPAUScoreDataView@@@Z'
+```
+
+The opt-in diagnostic verifies the fresh producer receipt and the specific
+C2 hash, serializes Wine work through the existing TH125 runner, filters by
+exact decorated function name, and writes JSONL under `.analysis/`. It
+relinks the real existing objects without PDB generation, under GDB, and
+requires the selected ordinary PDB-bounded code range and address to remain
+byte-identical. The 367-byte parser passes this check; the debugger link
+is never an exactness producer. No compiler binary, game image, or register
+state is modified. The canonical producer remains untouched.
+
+Independent candidate builds with a local signature snapshot, separate
+index variable, bank pointer, pointer subscript rearrangement, or commuted
+addition all retain the same 17 parser residual bytes. SDK allocation
+annotations, /Oi, /EHsc, and /Ob2 controls likewise leave the residual.
+None is adopted. Prioritize the decompression argument lifetimes and
+request order before attempting to change the later comparison register.
