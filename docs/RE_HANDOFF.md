@@ -11,7 +11,7 @@ owners. Register/pixel/local-order grinding is parked.
 | --- | ---: |
 | Complete exact owners | **116** |
 | Compared owner bytes / bound fields | **27521 / 932** |
-| Origin and boundary reviewed | **250 / 2056 provisional candidates (12.16%)** |
+| Origin and boundary reviewed | **251 / 2056 provisional candidates (12.21%)** |
 | Retained manifest-linked producer families | **67**, latest lifecycle receipt verified |
 | Runtime proof records | **35 recorded-hash current / 18 historical** |
 
@@ -153,11 +153,16 @@ empty-projectile/busy-HUD release scope; arbitrary programs, player-pointer
 swaps, GPU output and whole-game proof remain open. No exact selectors depend
 on the new file.
 
-Next source dependency: camera charging `0x439DC0` (867-byte provisional
-inventory extent). Review its complete boundary and all branches before
-reconstructing it; the current `target.c` includes its decompile and the
-cumulative fixture already exercises the native dependency. Keep this camera
-family together; photo capture `0x430AD0` /8051 remains a later frontier.
+Camera charging `0x439DC0` now has complete source in `PlayerCameraCharge.cpp`.
+Its 867-byte boundary, all 206 instruction starts, 31 internal jumps, three
+returns and following gap are reviewed; no tables, EH or observed external
+interior references. Cold primary: 867 target /828 source bytes, 40 fields
+bound, 761 differences. Source generic animation creation inlines in this
+`/Ob2` producer; it remains nonexact. The initial 2304 direct charge cases pass.
+Expanded rate/time-scale/signed-timer tests and a cumulative fixture with
+source generic creation/VM registration are being refreshed under
+`.analysis/player-camera-charge/`. Finish that comparison before moving on;
+photo capture `0x430AD0` /8051 remains a later frontier.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.

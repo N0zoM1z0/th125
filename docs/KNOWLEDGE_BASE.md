@@ -807,3 +807,24 @@ player-pointer swaps, arbitrary ANM programs and GPU output. The earlier
 helper. The read-only audit now finds 67 current receipts and 35 current-hash
 /18 historical runtime records. Source counts and runtime checks grant no exact
 credit.
+
+## Camera charge source
+
+`PlayerCameraCharge.cpp` now authors the complete `0x439DC0` charging owner.
+Review covers 867 bytes/206 instructions, 31 internal jumps, three RET exits,
+13 following INT3 bytes, no local tables/tails or EH. Ghidra references to all
+instruction starts show one external entry call (`0x437B52`) and no external
+interior references. The source preserves five-frame activation, held-frame
+counter +0x13C4, >60-frame/even-ready-tick spark cadence, the 70-frame rate
+split, full-charge termination and passive timer update. A spark is ordinary
+`CreateDocumentAnimation(document, 0x60, 0x17, 1, playerPosition)`; the real
+source generic creation helper inlines in the retained `/Ob2` context.
+
+Cold primary comparison: **867 target /828 source bytes, 40 bound fields,
+zero unbound, 761 complete-span differences**. It remains nonexact; original
+TU partition is not established. Evidence is `.analysis/player-camera-charge/`.
+The new fixture also uses authored generic creation and VM registration,
+retaining native pool/init/math/remaining camera dependencies. The initial
+2304 direct charge cases pass; independent time-scale and signed-ready-timer
+banks and the cumulative camera proof are being refreshed. No existing exact
+selector depends on the new file, so no unrelated cold replay was needed.
