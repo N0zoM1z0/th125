@@ -852,6 +852,46 @@ replay. Counts three/four, bounded programs/callbacks and finite values limit th
 proof; arbitrary buffers/programs, full FP exceptions, Windows/GPU and product
 closure remain open.
 
+The mode-eight leaf **0x45ABE0** is now complete in `AnimationVmMode8.cpp`:
+1411 target/1429 source bytes, all twenty-nine fields resolved with matching
+native multiplicities, 1342 differences, nonexact. Fresh review covers all 396
+instructions, 37 local branches, both RET4 exits, thirteen INT3 and both main-
+dispatch entry calls, without observed interior entries/tables/shared tails/EH.
+It gates active/visible/primary alpha, preserving the caller's retirement policy.
+Dirty matrix rebuild copies +0x304 to +0x344, scales only the two diagonal cells,
+then applies XYZ rotations and clears the native flag bits; frozen mode retains
+both matrix and dirty flags. Anchor value three preserves the cached coordinate.
+
+World XY is captured before state callbacks; Z is reloaded after factor-state
+updates. ARGB channels multiply by their manager factors, shift seven and clamp
+to 255. Sprite is reloaded after texture binding. The native UV-cache test checks
+U twice and omits V, so V-only changes with unit repeats/cached sprite issue no
+texture transform. Stream caches belong to the captured manager; final stage
+mode belongs to the current global root. The leaf does not increment the 2D draw
+counter for its final DrawPrimitive call. These details are target behavior.
+
+The current **39936**-pair proof combines **21504** direct mode-eight calls with
+**18432** dispatcher/photo cases using five authored owners. All sixteen anchor
+pairs, dirty/clean/frozen states, XYZ rotation masks, noninteger centers/scales,
+ARGB clamp endpoints, UV/stream/cache hits and gate cases run across all twelve
+FP modes in six processes. Actual D3DX and native state/flush/other leaves run.
+D3D callbacks change sprites/device/roots and late Z/colors at distinct phases;
+execution assertions, full owners/dual managers/matrices/API payloads and native
+CRT storage compare without masks or original instruction writes.
+
+| Retained source control | First rejection |
+| --- | --- |
+| Recompute anchor-three X | Case 772, D3D trace+0x1C38 |
+| Add V-only cache invalidation | Case 1281, 13 versus 14 events |
+| Cache Z before state callbacks | Case 1285, D3D trace+0x1C42 |
+| Store final stage mode on captured manager | Case 1297, manager+0x4BD64F |
+
+Evidence is `.analysis/animation-vm-mode8/` and its runtime sibling. Old proof
+families remain current and unchanged; new files have no accepted exact consumer,
+so no unrelated replay ran. Arbitrary programs/callbacks/nonfinite values, full
+FP exceptions, actual GPU/Windows and original whole-link/product closure remain
+open. Runtime success gives no exact credit.
+
 The reviewed lifecycle is the next implementation frontier:
 
 | Entry | Bytes | Target behavior |

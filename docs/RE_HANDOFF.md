@@ -6,8 +6,8 @@ Latest source frontier: camera update, animation update and charging in
 `PlayerCameraShotRelease.cpp`, `PlayerCameraShotScore.cpp` and
 `PlayerCameraPhoto.cpp`, `PlayerCameraPhotoBonuses.cpp`, `PlayerCameraTarget.cpp`,
 `PlayerCameraEnemyCapture.cpp`, `PlayerCameraLaserCapture.cpp` and
-`PlayerCameraLaserNearby.cpp`, `PlayerPhotoUpdate.cpp`, `PlayerPhotoLifecycle.cpp`
-and `PlayerPhotoStorage.cpp`, `PlayerPhotoTasks.cpp`, `PlayerPhotoDraw.cpp` and
+`PlayerCameraLaserNearby.cpp`, `PlayerPhotoUpdate.cpp`, `PlayerPhotoLifecycle.cpp`,
+`PlayerPhotoStorage.cpp`, `PlayerPhotoTasks.cpp`, `PlayerPhotoDraw.cpp`,
 `PhotoFrameRectangle.cpp`, `AnimationVmDraw.cpp` and `AnimationVmMode8.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
@@ -21,7 +21,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **28006 / 951** |
 | Origin and boundary reviewed | **271 / 2056 provisional candidates (13.18%)** |
 | Retained manifest-linked producer families | **70**, all receipts current |
-| Runtime proof records | **68 recorded-hash current / 25 historical** |
+| Runtime proof records | **73 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -76,8 +76,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Ninety-three retained proof records
-have **68 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Ninety-eight retained proof records
+have **73 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -800,9 +800,29 @@ anchor values, texture-factor modulation, texture/sprite/stream state and the
 captured/global cache distinction. Anchor three preserves cached translation;
 V offset alone does not invalidate the native UV cache (the target tests U twice).
 Only active/visible/primary-alpha gate this leaf; retirement is tested by its
-caller. Runtime proof is pending. New files have no accepted exact consumer,
-so no accepted units were replayed. Original TU/link and product closure remain
-open.
+caller. New files have no accepted exact consumer, so no accepted units were
+replayed. Original TU/link and product closure remain open.
+
+Current `.analysis/animation-vm-mode8-runtime/runtime-proof.json` passes **39936**
+pairs: **21504** direct mode-eight cases plus the **18432** dispatcher/photo
+family cases, with five authored owners. All sixteen XY anchors, dirty/clean/
+frozen matrices, every XYZ rotation mask, noninteger centers/scales, ARGB clamp
+endpoints, UV/cache states and active/visible/primary-alpha/retired cases run.
+Actual D3DX, native state/flush/other draw leaves and genuine fixture D3D methods
+execute; complete owners, both managers, all matrices/stream/texture parameters,
+API payloads and native CRT state compare without masks in six math-flag/precision
+processes and four rounding modes.
+
+Callbacks replace sprites after WORLD/texture binding, change Z/colors during
+state setup and swap device/global manager during stream and stage calls. The
+source preserves captured XY, reloads late Z and the sprite, and writes the final
+stage cache through the current global root. Callback execution has assertions.
+Four source controls fail: anchor-three fallback at **772** (D3D trace+0x1C38),
+V-only invalidation at **1281** (13 versus 14 events), early Z at **1285** (trace+
+0x1C42), and captured-root stage store at **1297** (manager+0x4BD64F, three versus
+one). All original instructions stay read-only. Earlier proof families were
+retained unchanged. Arbitrary programs/callbacks/nonfinite values, full FP
+exceptions, GPU/Windows parity and whole-product closure remain open.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.
