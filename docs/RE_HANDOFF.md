@@ -17,7 +17,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **27521 / 932** |
 | Origin and boundary reviewed | **257 / 2056 provisional candidates (12.50%)** |
 | Retained manifest-linked producer families | **67**, all receipts current |
-| Runtime proof records | **37 recorded-hash current / 25 historical** |
+| Runtime proof records | **38 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -72,8 +72,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Sixty-two retained proof records
-have **37 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Sixty-three retained proof records
+have **38 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -335,12 +335,26 @@ Native's `0x8000` row passes **integer zero** to `*%2.2f`, leaving the high doub
 word in unspecified caller-stack storage. The source retains this invalid
 variadic call; arbitrary-stack text/errno/floating behavior is unproved.
 
-Evidence is `.analysis/player-camera-bonuses/`. The first **1792** paired cases
-pass with full HUD/VM/queue/CRT/world storage. Static VM creation requires the
-fixture's real future-time ANM script 0x26 and a nonbusy document; a null script
-makes the original helper dereference a null VM document. Animated cases include
-null/future scripts. Native pool/registry/interpreter, formatter and text Add
-bodies run. Expanded precision/rounding/caller validation is in progress.
+Current proof `.analysis/player-camera-bonuses/runtime-proof.json` passes
+**62400 paired cases** in 24 fresh math/precision/rounding shards: **24576** direct
+bonus, **18432** direct photo and **19392** release/exhaust/state-one callers.
+Both CRT math paths run, with all three x87 precisions/four rounding modes.
+Direct bonus coverage includes all 29 rows, zero/all flags, signed values,
+float/signed-zero multipliers, queue counts zero/319/320, ID wrap and inherited/
+restored text defaults. Complete HUD/VM/queue/CRT TLS/locks/heap/trace/world bytes
+compare without masks. All recorded hashes are current.
+
+Static VM creation requires the fixture's real future-time ANM script 0x26 and
+a nonbusy document; a null script makes the original helper dereference a null
+VM document. Animated cases include null/future/busy scripts. Native pool/
+registry/interpreter/sprite/formatter/Add bodies run; ordinary-ABI fixture
+adapters do not patch original instructions. The `0x8000` invalid vararg passes
+only on the tested caller stacks, not arbitrary stack contents. A private source
+mutant reversing static/animated selection fails source case 33 on full manager
+storage; the regression detector is active. Tests retain finite inputs; arbitrary
+ANM programs, dirty-stack scoring errno, full FP exceptions, real GPU/pixel/resource
+creation and whole-product fidelity remain open. Evidence and control
+are in `.analysis/player-camera-bonuses/` and its control sibling.
 
 Next dependencies are target query
 `0x439B70` (589), enemy capture `0x4129C0` and laser capture `0x420620`.

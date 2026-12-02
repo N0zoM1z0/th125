@@ -1110,11 +1110,26 @@ formatter reads eight bytes; the other word is caller-stack storage. Preserve
 the natural invalid call and keep arbitrary-stack equivalence open. Do not
 substitute a double zero or add padding to force a stack value.
 
-Initial 1792 full-storage pairs pass. Real static creation crashes with a null
-script because subsequent sprite selection reads the cleared VM's null document.
-Its valid fixture domain supplies the actual future-time script 0x26 and a
-nonbusy document. Native interpreter/pool/registry/sprite/formatter/Add all run.
-The fixture forwards ordinary C++ varargs to native vsprintf and Add; its private
-ABI bridge uses an explicitly volatile output word so VC9 reloads the value
-written by inline assembly. Production has no inline assembly or forced ABI.
-Expanded runtime validation remains pending.
+Current runtime proof passes **62400** full-storage pairs in 24 fresh-process
+math/precision/rounding shards: 24576 direct bonus, 18432 direct photo and 19392
+release/exhaust/state-one callers. Direct bonus cases exercise all 29 rows,
+zero/all flags, signed report values, float/signed-zero multipliers, inherited
+and restored defaults, queue counts 0/319/320 and ID wrap. Legacy/SSE2 CRT math
+both run under all three x87 precisions/four rounding modes. Full HUD/VM/queue,
+world buffers and native CRT TLS/locks/heap bytes/allocation-free traces compare
+without masks. The original malformed vararg agrees for these caller stacks;
+this does not establish arbitrary-stack text/errno/FP behavior or whole-game
+fidelity. No exact credit. All recorded hashes are current; audit has 67 current
+manifest-linked producer receipts and 38 current /25 historical proof records.
+
+Real static creation crashes with a null script because subsequent sprite
+selection reads the cleared VM's null document. Its valid fixture domain uses
+the actual future-time script 0x26 and a nonbusy document. Animated cases cover
+null/future/busy scripts. Native interpreter/pool/registry/sprite/formatter/Add
+all run. The fixture forwards ordinary C++ varargs to native vsprintf and Add;
+its private ABI bridge uses an explicitly volatile output word so VC9 reloads
+the value written by inline assembly. Production has no inline assembly or
+forced ABI. A private source mutant reversing static/animated selection fails
+at source case 33 on manager storage +0xA0, exercising the real initialization
+path. Arbitrary ANM programs, dirty-stack score errno, complete FP exceptions
+and actual GPU/photo-pixel/resource creation remain open.
