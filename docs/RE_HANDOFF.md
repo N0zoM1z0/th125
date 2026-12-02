@@ -6,7 +6,8 @@ Latest source frontier: camera update, animation update and charging in
 `PlayerCameraShotRelease.cpp`, `PlayerCameraShotScore.cpp` and
 `PlayerCameraPhoto.cpp`, `PlayerCameraPhotoBonuses.cpp`, `PlayerCameraTarget.cpp`,
 `PlayerCameraEnemyCapture.cpp`, `PlayerCameraLaserCapture.cpp` and
-`PlayerCameraLaserNearby.cpp`, `PlayerPhotoUpdate.cpp` and `PlayerPhotoLifecycle.cpp`.
+`PlayerCameraLaserNearby.cpp`, `PlayerPhotoUpdate.cpp`, `PlayerPhotoLifecycle.cpp`
+and `PlayerPhotoStorage.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
@@ -15,10 +16,10 @@ owners. Register/pixel/local-order grinding is parked.
 
 | Item | Current state |
 | --- | ---: |
-| Complete exact owners | **118** |
-| Compared owner bytes / bound fields | **27713 / 934** |
-| Origin and boundary reviewed | **262 / 2056 provisional candidates (12.74%)** |
-| Retained manifest-linked producer families | **69**, all receipts current |
+| Complete exact owners | **120** |
+| Compared owner bytes / bound fields | **28006 / 951** |
+| Origin and boundary reviewed | **265 / 2056 provisional candidates (12.89%)** |
+| Retained manifest-linked producer families | **70**, all receipts current |
 | Runtime proof records | **55 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -587,6 +588,27 @@ GPU and lifecycle create/destroy are still open. The separate 0x4305B0 eight-byt
 wrapper and 0x4305C0 76-byte delete/document-release code have no observed entry
 references; retain them as provisional, without source/exact/review credit.
 
+Photo owning storage now lives in `PlayerPhotoStorage.cpp` / `.hpp`.
+Three complete native owners and every EH graph have fresh target-pinned review:
+
+| Owner | Target/source bytes | Bound fields | Complete comparison |
+| --- | ---: | ---: | --- |
+| Constructor `0x430370` | 143/143 | 10 | **Exact**, selector `construct-player-photo-storage` |
+| Destructor `0x430610` | 392/394 | 37 | 96 differences; nonexact |
+| Create `0x4307A0` | 150/150 | 7 | **Exact**, selector `create-player-photo` |
+
+Only these two new selectors were cold-replayed; each passes eight Oracle
+positive/negative controls. All three 27-byte EH handlers, nine-DWORD FuncInfo
+records, one/two/one-state unwind maps and all four actions compare exactly with
+every field bound. EH bytes are separate from primary-owner coverage. The
+constructor's two/thirty typed VM arrays precede the full 0xA3F4 memset and global
+publication. The destructor removes three tasks, marks document VMs, clears the
+global and destroys bonus/base arrays in reverse order. Creation retains the
+native initialize/delete/error path. Runtime validation is in progress; allocation/
+load failure and actual throwing remain separate. Evidence:
+`.analysis/player-photo-storage/`. The new accepted context includes task cleanup/
+removal and VM construct/destroy inputs; derive affected selectors on future edits.
+
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.
 TH12 supplies VC9 infrastructure. Larger reviewed capture/camera/result/scene
@@ -612,7 +634,7 @@ Docs-only edits need diff review and `python3 scripts/progress.py --check`.
 
 ## Retained storage and history
 
-- **All 69 manifest-linked families**, normal COFF artifacts and every runtime
+- **All 70 manifest-linked families**, normal COFF artifacts and every runtime
   probe family remain. Source, manifests, proof hashes, reports, decompiles,
   fixture sources/runners and useful negative findings are retained.
 - `ScoreRecordLoadCurrent` and `BulletRewardUpdate` nonmanifest candidate

@@ -2671,3 +2671,48 @@ size = 56
 linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_PlayerCameraLaserScore@@3PAUPlayerCameraLaserScoreView@@A", target = 0x4b68a4 },
 ]
+
+[units.construct-player-photo-storage]
+artifact_kind = "linked-pe"
+source = "src/PlayerPhotoStorage.cpp"
+support_sources = ["src/CallbackTaskCleanup.cpp", "src/CallbackTaskRemoval.cpp", "src/AnimationVmConstruct.cpp", "src/AnimationVmDestroy.cpp", "probes/player-photo-storage-context.cpp"]
+output_dir = "build/match-linked/PlayerPhotoStorage"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PlayerPhotoStorageProbe@4"
+functions = ["ConstructPlayerPhotoStorage"]
+symbol = "??0OwnedPlayerPhoto@@QAE@XZ"
+target_address = 0x430370
+size = 143
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__ehhandler$??0OwnedPlayerPhoto@@QAE@XZ", target = 0x4959a9, addend = 0, eh_static = true },
+  { offset = 16, type = "DIR32", symbol = "___security_cookie", target = 0x4ac138, addend = 0 },
+  { offset = 38, type = "DIR32", symbol = "??1CreatedAnimationVmView@@QAE@XZ", target = 0x403140, addend = 0 },
+  { offset = 43, type = "DIR32", symbol = "??0CreatedAnimationVmView@@QAE@XZ", target = 0x403240, addend = 0 },
+  { offset = 59, type = "REL32", symbol = "??_L@YGXPAXIHP6EX0@Z1@Z", target = 0x46b99b, addend = 0 },
+  { offset = 64, type = "DIR32", symbol = "??1CreatedAnimationVmView@@QAE@XZ", target = 0x403140, addend = 0 },
+  { offset = 69, type = "DIR32", symbol = "??0CreatedAnimationVmView@@QAE@XZ", target = 0x403240, addend = 0 },
+  { offset = 96, type = "REL32", symbol = "??_L@YGXPAXIHP6EX0@Z1@Z", target = 0x46b99b, addend = 0 },
+  { offset = 109, type = "REL32", symbol = "_memset", target = 0x475b00, addend = 0 },
+  { offset = 118, type = "DIR32", symbol = "?g_PhotoCamera@@3PAUPhotoCameraView@@A", target = 0x4b68c4, addend = 0 },
+]
+
+[units.create-player-photo]
+artifact_kind = "linked-pe"
+source = "src/PlayerPhotoStorage.cpp"
+support_sources = ["src/CallbackTaskCleanup.cpp", "src/CallbackTaskRemoval.cpp", "src/AnimationVmConstruct.cpp", "src/AnimationVmDestroy.cpp", "probes/player-photo-storage-context.cpp"]
+output_dir = "build/match-linked/PlayerPhotoStorage"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PlayerPhotoStorageProbe@4"
+functions = ["CreatePlayerPhoto"]
+symbol = "?CreatePlayerPhoto@@YAPAUOwnedPlayerPhoto@@XZ"
+target_address = 0x4307a0
+size = 150
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__ehhandler$?CreatePlayerPhoto@@YAPAUOwnedPlayerPhoto@@XZ", target = 0x495fcb, addend = 0, eh_static = true },
+  { offset = 17, type = "DIR32", symbol = "___security_cookie", target = 0x4ac138, addend = 0 },
+  { offset = 40, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46b53c, addend = 0 },
+  { offset = 65, type = "REL32", symbol = "??0OwnedPlayerPhoto@@QAE@XZ", target = 0x430370, addend = 0 },
+  { offset = 85, type = "REL32", symbol = "?InitializePlayerPhoto@@YGHPAUPhotoCameraView@@@Z", target = 0x430400, addend = 0 },
+  { offset = 99, type = "REL32", symbol = "??1OwnedPlayerPhoto@@QAE@XZ", target = 0x430610, addend = 0 },
+  { offset = 105, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46b5a1, addend = 0 },
+]

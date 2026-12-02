@@ -116,6 +116,18 @@ normal-reset support and forced-inline delete trials did not close it.
 Photo resource initialization is `0x430400`; photo pointer `0x4B68C4`.
 Allocation requests 0xA3F4 bytes. The complete 8051-byte photo-update owner at
 `0x430AD0` and 6340-byte bonus-presentation owner at `0x433C20` are reviewed.
+`PlayerPhotoStorage.hpp/.cpp` now owns the exact 0xA3F4 allocation and typed
+arrays: two base VMs at +0x68, thirty bonus VMs at +0x14D8. Constructor
+`0x430370` (**143 bytes /ten fields**) and create `0x4307A0` (**150 /seven**) are
+exact after selective cold replay and eight controls each. Destructor `0x430610`
+is a complete 392/394-byte candidate, 37 fields bound, 96 differences. All three
+EH handlers, FuncInfo records and unwind maps/actions compare exactly, separately
+from primary bytes. The constructor runs both arrays before zeroing the entire
+object and publishing it. Destruction removes tick/main/overlay tasks, marks both
+external VM lists by document pointer, clears the global, then destroys thirty
+bonus and two base VMs. Preserve array order and cleanup states; runtime/throwing
+validation remains open. Evidence: `.analysis/player-photo-storage/`.
+
 `PlayerPhotoLifecycle.cpp` now authors the complete initialization owner:
 420 target/405 source bytes, all twenty fields resolved with equal native
 multiplicities, 407 differences (nonexact). Full review covers 128 instructions,

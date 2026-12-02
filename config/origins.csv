@@ -465,10 +465,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00430270,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x004302B0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00430340,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00430370,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00430370,authored,photo-capture,include,target-and-source-observed,construct-player-photo-storage
 0x00430400,authored,photo-capture,include,target-and-source-observed,player-photo-initialization-complete-review
-0x00430610,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x004307A0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00430610,authored,photo-capture,include,target-and-source-observed,player-photo-storage-complete-review
+0x004307A0,authored,photo-capture,include,target-and-source-observed,create-player-photo
 0x00430880,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00430990,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00430AD0,authored,photo-capture,include,target-and-source-observed,photo-update-source-boundary-review

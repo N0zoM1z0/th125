@@ -117,3 +117,5 @@ draw-bullet-reward-callback,0x0041FA00,25,src/BulletRewardDraw.cpp,exact
 create-bullet-reward-manager,0x0041F2D0,198,src/BulletRewardLifecycle.cpp,exact
 capture-player-camera-lasers,0x00420620,136,src/PlayerCameraLaserCapture.cpp,exact
 count-nearby-camera-laser-points,0x004207C0,56,src/PlayerCameraLaserNearby.cpp,exact
+construct-player-photo-storage,0x00430370,143,src/PlayerPhotoStorage.cpp,exact
+create-player-photo,0x004307A0,150,src/PlayerPhotoStorage.cpp,exact
