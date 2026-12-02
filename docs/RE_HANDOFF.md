@@ -8,7 +8,8 @@ Latest source frontier: camera update, animation update and charging in
 `PlayerCameraEnemyCapture.cpp`, `PlayerCameraLaserCapture.cpp` and
 `PlayerCameraLaserNearby.cpp`, `PlayerPhotoUpdate.cpp`, `PlayerPhotoLifecycle.cpp`,
 `PlayerPhotoStorage.cpp`, `PlayerPhotoTasks.cpp`, `PlayerPhotoDraw.cpp`,
-`PhotoFrameRectangle.cpp`, `AnimationVmDraw.cpp` and `AnimationVmMode8.cpp`.
+`PhotoFrameRectangle.cpp`, `AnimationVmDraw.cpp`, `AnimationVmMode8.cpp` and
+`AnimationVmMode6.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
@@ -19,7 +20,7 @@ owners. Register/pixel/local-order grinding is parked.
 | --- | ---: |
 | Complete exact owners | **120** |
 | Compared owner bytes / bound fields | **28006 / 951** |
-| Origin and boundary reviewed | **271 / 2056 provisional candidates (13.18%)** |
+| Origin and boundary reviewed | **272 / 2056 provisional candidates (13.23%)** |
 | Retained manifest-linked producer families | **70**, all receipts current |
 | Runtime proof records | **73 recorded-hash current / 25 historical** |
 
@@ -823,6 +824,18 @@ V-only invalidation at **1281** (13 versus 14 events), early Z at **1285** (trac
 one). All original instructions stay read-only. Earlier proof families were
 retained unchanged. Arbitrary programs/callbacks/nonfinite values, full FP
 exceptions, GPU/Windows parity and whole-product closure remain open.
+
+Mode-six `0x45A1A0` now has complete source in `AnimationVmMode6.cpp`.
+Automatic inventory omitted its four-entry jump table: reviewed extent is
+**1668 bytes**, including 1650 code bytes and two-byte alignment. All 427
+instruction starts/table cells, four returns, sole dispatcher entry and twelve
+following INT3 were checked; no observed external interior entry/shared tail/EH.
+Cold primary is **1668 target /1728 source**, **48/48 candidate fields bound**,
+1637 differences; native 62 fields and all five local fields are included.
+Different quad byte-store multiplicities and submit sites remain explicit.
+This is nonexact; it adds no matches. Evidence is `.analysis/animation-vm-mode6/`.
+New independent source/headers affect no accepted selector; no unrelated replay.
+Runtime equivalence remains to be tested in its own sibling fixture.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.
