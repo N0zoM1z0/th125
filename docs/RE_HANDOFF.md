@@ -1,19 +1,20 @@
 # TH125 handoff
 
-Updated after completing the text queue camera-selection pass. The earlier cleanup
+Updated after reconstructing the complete text-entry renderer and exact sprite setter. The earlier cleanup
 baseline is Web checkpoint `b8085b7`.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
 ## Authoritative state
 
-- Latest source work: exact text-queue pass, 340 bytes and 23 fields;
-  one new context passed selective cold replay and eight Oracle controls.
-  Real camera Apply is complete at 361/361 bytes with four residual bytes.
-  Initialization at `0x42A850` is now a complete 807/806-byte candidate,
-  all 69 fields bound, with 5328 guarded native cases passing; no exact credit.
+- Latest source work: complete text-entry renderer, 3124 target / 3028
+  candidate bytes including all four tables; 68 external and 39 local
+  fields accounted, not exact. Its real 93-byte sprite/UV setter cold-matches
+  with four Oracle controls. Older accepted inputs were not changed.
+- Camera Apply remains 361/361 with four residual bytes; initialization
+  remains 807/806 with all 69 fields bound and 5328 native cases passing.
 - Japanese v1.00a target: 743424 bytes, SHA-256
   `4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c`.
-- **100 exact owners, 25306 complete compared bytes, 871 resolved fields**.
+- **101 exact owners, 25399 complete compared bytes, 871 resolved fields**.
   Inventory has 2049 rows, including provisional and library entries.
   Authored-code denominator, 100% exactness and whole-product closure are open.
 - `config/matches.csv` is the ledger; `config/match-units.toml` contains the
@@ -180,7 +181,8 @@ technical findings are consolidated in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md).
 Prioritize the parser's decompression argument lifetimes and register-request
 order. The new text-queue pass is exact; remaining camera frontier
 `0x42A6E0` differs in four multiplication operand bytes, with entry renderer
-`0x401A10` still open. See the knowledge base.
+`0x401A10` now a complete 3124/3028-byte candidate. Its geometry/draw
+callees `0x459080/0x458850` are the next real dependency frontier. See the knowledge base.
 Other remaining relationships include original gradient callers,
 message lifecycle, player/scene actions
 and interpreter `0x454430`. Main/window/audio startup, large provisional

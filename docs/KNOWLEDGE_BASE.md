@@ -495,8 +495,8 @@ float parameters/comparisons here are incorrect: native CMP instructions
 establish integer semantics. It flushes the existing exact animation batch,
 selects camera storage `0x4D0ED4/0x4D0FEC`, applies camera state through
 `0x42A6E0` (361 provisional bytes), sets the D3D viewport at camera +0xCC,
-and calls entry renderer `0x401A10` (2983 provisional bytes). The queue-pass comparison is now closed below; camera exactness and
-entry-renderer reconstruction remain open; do not force
+and calls entry renderer `0x401A10` (now reviewed as 3124 bytes including four tables). The queue-pass comparison is now closed below; camera and
+entry-renderer exactness remain open; do not force
 the provisional EDI camera input with a custom ABI. The target-pinned
 queue-pass decompile is private in `.analysis/debug-text-update-decompile.c`.
 
@@ -568,3 +568,42 @@ Current diagnostic initializer reproduction is `build-initialize.py` with
 `compare-initialize.py` in the same private directory. The one affected
 accepted selector, `render-debug-text-pass`, cold-replays exact after the
 new camera declaration; unrelated owners were not replayed.
+
+### Complete text-entry owner and sprite selection
+
+`RenderDebugTextEntry` at `0x401A10` owns **3124 bytes**, not the old 2983-byte
+instruction-only inventory extent: 2983 instruction bytes, one compiler NOP,
+and four contiguous jump tables of 9/8/8/10 entries. All 778 instructions,
+143 direct local jumps, four indexed transfers and 35 table destinations
+are reviewed, followed by twelve INT3 bytes before the next function. There
+is no EH closure. No owner was shortened to improve a match.
+
+The full renderer is now authored in `DebugTextEntry.cpp`, including delay,
+all ten font modes, alignment, punctuation atlas selection, newline/space
+state, UV selection, sprite metrics and shadow/foreground passes. Native
+x87 operations require double-width alignment expressions through each
+position store; an intermediate float width would round too soon. Preserve
+font-8 A/E alignment widths separately from rendering widths, previous-glyph
+space advance, numeric-font Y resets and the half-alpha black shadow.
+
+The complete linked candidate is 3028 bytes. Its 68 external fields all bind
+through source symbols/addends, and their identities/multiplicities agree
+with an independent native scan. All 39 owner-relative fields, including
+35 table entries, are decoded and retain their actual offsets during
+rebasing; no local differences are masked. Both owners include all four
+tables. Full-span comparison has 2867 differing byte positions and no
+unbound fields. It is not exact or runtime-validated: real quad generation
+`0x459080` and drawing `0x458850` bodies/private conventions remain open.
+The ordinary source declarations deliberately do not force those registers.
+Reproduction and reports remain private in `.analysis/debug-text-entry/`.
+
+The real dependency `SetAnimationVmSprite` at `0x402BC0` is independently
+exact: all 93 bytes, 24 instructions, the final RET, no address fields, and
+three following INT3 bytes reviewed. It sets the sprite and eight UV-cache
+values; chained assignments recover the native float materialization and
+store order. One cold primary context and four positive/negative Oracle
+checks pass. This gives no acceptance credit to the parent renderer.
+
+A shared MainRuntime camera-storage control emits the same nonexact 806-byte
+initializer as the separate-root view. Neither that control nor vector-value
+construction resolves the camera scheduling frontier; neither is adopted.
