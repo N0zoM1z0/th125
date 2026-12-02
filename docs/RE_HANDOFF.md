@@ -1,174 +1,64 @@
 # TH125 handoff
 
-Updated after full single/pattern bullet spawning and native integration verification. The earlier cleanup
+Updated after complete remaining bullet-motion owners and three exact acceptances. The earlier cleanup
 baseline is Web checkpoint `b8085b7`.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
 ## Authoritative state
 
-- `src/BulletSpawn.cpp` now reconstructs complete single/pattern spawning.
-  `0x4089B0` includes 2059 code bytes, one alignment byte and both 9/7-entry
-  tables: **2124 / 2068 bytes**, all **55** source fields bound (18 local),
-  **1824** differences. `0x409EE0` is **136 / 146 bytes**, four bound fields,
-  **140** differences. Both remain nonexact; no ledger credit.
-- 2100 native spawn cases compare all 0x4FD000 manager bytes, document, RNG,
-  sound, descriptor and return values, covering aim modes 0..8/default, pool
-  wrap/full, exclusion, offsets, sprite modes and ordinary/spawn transforms.
-  Existing exact `NextRandom32` runs in source, with real locking sampled.
-  Script and callback behavior remains bounded to null/disabled script cases.
-  The same fixture refreshes all 17640 motion and 37278 update cases.
-- Spawn inspection corrected descriptor names: angle/step at +0x10/+0x14,
-  speeds at +0x18/+0x1C; the child-transform assignments preserve their actual
-  bytes. The bullet stride is 0xA34, including four previously unnamed tail
-  bytes; the manager has 2000 slots and one sentinel starting at +0x64.
-  A separate 39984-case transform proof is refreshed after these view changes.
-- Three more origin/boundary reviews include the removal helper. Coverage is
-  now **214 / 2053 (10.42%)**. Exact totals remain **106 / 26289 bytes / 904
-  fields**. Only affected selector `step-bullet-polar-acceleration` was replayed;
-  all 155 bytes/five fields and eight Oracle controls still pass.
-- Latest cold source graph/evidence is `.analysis/bullet-spawn/`. Its update
-  support is 3636 / 3436 bytes, 154 bound fields, 3432 differences; transform
-  support is 3284 / 3364, 83 bound fields, 3085 differences. Older standalone
-  receipts are historical after the shared-header update; do not treat their
-  hashes as fresh. The new graph and canonical polar receipt are current.
-- Seven complete motion owners (`0x409F70` through `0x40A530`, 1755 bytes)
-  are authored in `src/BulletMotion.cpp` and origin/boundary reviewed.
-  Polar acceleration `0x40A220` is exact: 155 bytes, five resolved fields,
-  selective cold replay and eight linked Oracle controls pass. Totals are
-  **106 exact owners / 26289 bytes / 904 fields**; review at that checkpoint was **211 / 2053
-  (10.28%)**. The other six remain complete nonexact candidates.
-- 17640 direct motion cases pass with full bullet/guard/sound comparisons,
-  three x87 precisions and four rounding modes, sampled finite/NaN/Inf values,
-  timer initialization/completion and queue saturation. The 37278-case update
-  proof also passes with all seven source motion helpers replacing native
-  bridges. Exceptions remain masked and the prior fixture-domain limits apply.
-  Evidence: `.analysis/bullet-acceleration/`; no unrelated selectors replayed.
-- Motion completion returns before timer advancement. Direction completion
-  resets the timer, publishes final velocity, clears its active bit and returns
-  without ticking that reset timer. TH095 supplies semantic vocabulary, not
-  TH125 timing or layout. Keep vector branch-tail duplication and singleton
-  sound-call contraction visible; do not force the native private ABI.
-- New real caller: `UpdateBullet`, `0x407900`, is fully authored in
-  `src/BulletUpdate.cpp`. Cold complete primary owner is 3636 / 3464 bytes,
-  all 154 candidate fields bound (14 owner-relative), 3421 differences;
-  native has 159 fields. Both local dispatch tables remain in the comparison.
-- 37278 native cases pass across normal/frozen states, active transformations,
-  lifetime/cull timing, scalar scale, seven capture-restore sprite modes and
-  real VM allocation/registration/lookup/tween setup. Full bullet/guards,
-  five guarded animation-manager pages, document, RNG and sound are compared.
-  Player death is protected, animation scripts disabled/null and the reward
-  pool full. This is bounded owner verification, not whole-game closure.
-- Native testing corrected two capture decisions: widths **<=16** produce
-  one reward; NaN width reaches integer conversion and produces no scatter
-  in the tested CRT state. The threshold expression must retain unordered
-  behavior. Shared layout now names sprite +0x404, activation +0x40C,
-  collision delay +0x500, state +0x512, scale +0x9FC and both final timers.
-  The affected 39984-case transform proof is refreshed and passes.
-- Current operator priority: expand origin/boundary review, then implement
-  easier substantial owners using TH095 source as a semantic reference.
-  Keep pixel register-allocation work parked. The review classifies 76
-  source-backed unknown origins and six newly inspected large authored owners.
-  Eight new complete boundary reviews include two missed interpreter tables;
-  the inventory expands by 1467 bytes without changing exact totals.
-- The next review adds six large gameplay/result owners, 344 more table and
-  alignment bytes, and three omitted result helpers. A previously reviewed
-  five-byte ANM forwarder is restored to the inventory with origin unknown.
-  Origin/boundary coverage at that checkpoint was 204 / 2053 candidates (9.94%).
-- New exact dependency: ordinary sound queue `0x452AE0`, 123 bytes and
-  one bound metadata field. `queue-bullet-sound` passes selective cold replay
-  and eight Oracle controls. Positioned queue `0x452B60` remains a complete
-  164 / 167-byte candidate with thirteen bound fields and 141 differences.
-- Both queue bodies pass 103488 direct native cases, including signed
-  priorities, first-hole/duplicate selection, negative and saturated counts,
-  finite/extreme/NaN pan values, three x87 precisions, four rounding modes
-  and both CRT SSE2 conversion paths. The 39984-case transform proof now
-  uses these real source queue bodies rather than original sound bridges.
-- Current substantial owner: `AdvanceBulletTransformProgram`, `0x409200`.
-  The complete natural C++ candidate is now in `src/BulletTransform.cpp`,
-  using the TH095 scheduling algorithm with TH125's real layout, sentinel
-  bands and added operations. Cold primary PE/MAP/PDB comparison is
-  3284 / 3356 bytes, all 80 candidate fields bound (23 owner-relative),
-  3092 differing positions. Native has 88 fields; differing multiplicities
-  and owner offsets remain visible. No match-ledger credit.
-- 39984 native cases compare full bullet/guard and sound-queue bytes against
-  original read-only code across all tested operations, flags, timer states,
-  index boundaries and three x87 precisions. Source sound dependencies and
-  original remaining helpers run; child patterns have zero counts, despawn takes its
-  inactive-state guard and animation scripts are null. This establishes the
-  tested interpreter behavior rather than whole-game fidelity.
-- The real update caller is now present, but the coupled diagnostic build
-  still selects EBX for the transform self parameter. Native enters through
-  ECX and keeps self in EBP. Its complete support owner is 3284 / 3364 bytes,
-  83 bound fields and 3085 differences; the standalone primary context above
-  remains distinct. Continue with real dependency bodies and source lifetime
-  evidence, without forcing registers or hiding complete-owner fields.
-- See the final section of [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) for the
-  large-owner routes and TH095 differences. The full ANM interpreter is
-  13288 bytes; the high ECL dispatcher is 17800 bytes, including local data.
-  TH095's timer/interpolation layout and monolithic ECL dispatcher cannot be
-  transplanted. Bullet transformations, photo capture and scene asset routines
-  are stronger initial reuse leads than the changed opcode interpreters.
-- Corrected the initial max-Y expression to preserve native unordered
-  operand behavior. A quiet-NaN/viewport case previously drew twelve COM
-  calls instead of returning. All 61440 single-coordinate payload/viewport
-  cases now pass, including FP exception flags. Four affected selectors
-  cold-replay exact; finite draw, unsnapped and rotated suites are refreshed.
-- Rotated geometry `0x459A60`: complete 705/705 bytes, one bound field and
-  492 differences; 6912 direct, 13824 integrated and 3456 precision cases
-  pass against original native execution. It preserves
-  FSINCOS using four numerical operations on compiler-owned locals.
-  Its 45-byte caller at `0x459D30` is diagnostic-zero, without ledger credit.
-  Existing accepted inputs and exact totals are unchanged.
-- New path: unsnapped geometry `0x459560`, complete 1081/1098 bytes, one
-  bound field and 533 differences; native 12288 direct cases plus 24576
-  integrated chain and 6144 precision cases pass.
-- Its real mode-zero draw wrapper `0x4599A0` is cold exact 54/54 bytes with
-  six fields and eight Oracle controls. Only the new selector was replayed;
-  older accepted inputs did not change.
-- Latest source work: complete text-entry renderer, 3124 target / 3048
-  candidate bytes including all four tables; 66 external and 39 local
-  fields accounted, not exact. Its real 93-byte sprite/UV setter cold-matches
-  with four Oracle controls after selective replay in the expanded context.
-- Quad calculation `0x459080`: complete 1181/1199 bytes; all three fields
-  bound, 1089 byte positions differ in the full submission context; 12288 guarded
-  finite native cases pass.
-  Natural /GL inputs agree with the observed ESI/EBX/EDI plus two stack slots;
-  prior unresolved-submission context recovered alignment with 576 differences;
-  actual state/append bodies change the clobber context and frame again.
-- Quad draw `0x458850`: complete 1592/1600-byte candidate, 505 differences.
-  All 100 fields resolve (95 external identities/multiplicities match
-  independent native scan; five owner-relative); no unmatched rounding calls.
-  The source preserves the hardware four-edge operation and ordinary int
-  flags. Four affected accepted selectors cold-replay exact with controls.
-  All relevant native draw/geometry/chain tests were refreshed and pass,
-  including 61440 single-coordinate payload/viewport/FP-status cases.
-- New exact dependencies: state `0x4586A0` is 416/416 including all seven
-  table entries and 21 fields; append `0x458FB0` is 142/142 with zero fields.
-  Nine/four Oracle controls, 31104 state and 639 append native cases pass.
-  Only these selectors and the affected sprite setter were cold-replayed.
-- Current draw frontier: addition operand/temporary scheduling and packed
-  color lifetime. The candidate retains the second color in EBP while
-  native retains color mode; no register-forcing workaround is accepted.
-  The earlier 1616-byte/private and 1692-byte/fallback cases are historical.
-- Latest negative controls: `/fp:fast` plus `/QIfist` and explicit floor
-  intrinsic declarations do not generate FRNDINT in VC9 /GL output. A
-  constructor-based quad vector worsens the full owner to 1479 bytes and
-  is not adopted. Those controls do not alter accepted compiler profiles.
-- Camera Apply remains 361/361 with four residual bytes; initialization
-  remains 807/806 with all 69 fields bound and 5328 native cases passing.
-- Japanese v1.00a target: 743424 bytes, SHA-256
-  `4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c`.
-- **105 exact owners, 26134 complete compared bytes, 899 resolved fields**.
-  Inventory has 2053 rows, including provisional and library entries.
-  Authored-code denominator, 100% exactness and whole-product closure are open.
-- `config/matches.csv` is the ledger; `config/match-units.toml` contains the
-  complete recipes; [PROGRESS.md](PROGRESS.md) is generated. The new photo-repair context and eleven affected older selectors passed
-  selective cold replay.
-- VC9 RTM 15.00.21022.08. Shared tool payloads are immutable. TH125 owns its
-  prefix, heavy-tool lock, Ghidra project and scratch. Use CPU 5, serialized
-  bounded jobs, local English `gpt-6.1-sol: ...` commits and no push.
-- REA is prohibited. Local scripts/Ghidra are available; IDA is permitted only
-  when connected to this exact target. No Factory receipts are required.
+- Current totals: **109 exact owners / 26638 compared bytes / 907 bound
+  fields**. Origin/boundary review covers **224 / 2053 candidates (10.91%)**;
+  the full authored-code denominator and whole-product closure remain open.
+- Operator priority remains origin/boundary review and easier substantial
+  owners reusable from TH095. Keep pixel/register micro-grinding parked.
+  TH095 supplies algorithms, never TH125 layout, bytes or VC9 profiles.
+- `src/BulletMotionExtra.cpp` now covers ten complete owners, **2643 target
+  bytes**: four edge reflectors, bounce, both wraps, position tween, extra
+  displacement and directional offscreen waiting. All boundaries, direct
+  branches, exits, following gaps and address fields were reviewed.
+- New accepted selectors: `reflect-bullet-top` **61 bytes / zero fields**,
+  `reflect-bullet-bottom` **81 / one**, and `step-bullet-extra-displacement`
+  **207 / two**. Their selective cold replay and 4/8/8 linked Oracle controls
+  pass. Affected `step-bullet-polar-acceleration` remains **155 / five** exact
+  with eight controls; no unrelated selectors were replayed.
+- Left/right reflectors are diagnostic-zero at **103 bytes / four fields
+  each**, including attested anonymous pi payloads. The canonical comparator
+  requires unique symbol binding; these pi literals have no usable MAP name.
+  They receive no exact credit. Other complete candidates and source-field
+  multiplicities remain visible in the knowledge base and private reports.
+- The extra-displacement timer resets to zero on each active step; completion
+  clears bits **0xA**, retaining its own active bit. Preserve this native
+  behavior. Wraps decrement only on a crossing after the full-sprite outside
+  check. `bounceSpeed` replaces the misleading former field name; wrap return
+  declarations are now `int`, matching their complete native bodies.
+- **37500** direct extra-motion cases pass, comparing full bullet/guards,
+  sound and returned status across three x87 precisions, finite/extreme/NaN
+  samples, edges, timers, bounce masks and tween modes. Original tween/math
+  dependencies run, with the same Wine D3DX normalization on both sides.
+  The fixture also refreshes **17640** prior motion, **37278** update and
+  **2100** full-manager spawn cases with the new source bodies.
+- The fixture initializes the original easing jump table and dedicated CRT
+  TLS state/imports, enabling native nonfinite tween/atan2 error paths. Only
+  fixture-owned data changes; the mapped original instructions stay read-only.
+  FP exceptions are masked. Scripts/callbacks remain disabled/null, player
+  death protected and reward storage full; whole-game fidelity is unproven.
+- Latest cold graph/evidence: `.analysis/bullet-motion-extra/`. Update support
+  is **3636 / 3444 bytes, 154 fields, 3426 differences**; transform support
+  is **3284 / 3364, 83 fields, 3085 differences**. Its receipt and the canonical
+  polar receipt are current. Earlier standalone candidate receipts/proof hashes
+  are historical after the shared-header rename; the prior 39984-case direct
+  transform suite was not repeated for that name-only change.
+- `src/BulletSpawn.cpp` retains complete single/pattern spawning: **2124 / 2068
+  bytes, 55 fields, 1824 differences** and **136 / 146, four fields, 140
+  differences** in its earlier primary context. Full single ownership includes
+  the 9/7-entry tables. Neither is exact. The 2000-slot pool plus sentinel has
+  stride 0xA34; descriptor angle/speed offsets and timer completion differences
+  are target-specific. Exact source `NextRandom32` runs in the native fixture.
+- Earlier rendering, camera, scene and parser candidates remain separate
+  frontiers, documented below and in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md).
+  The high ECL dispatcher owns 17800 bytes and the ANM interpreter 13288,
+  including local data. Do not infer their whole-source fidelity from the
+  smaller exact dependencies or transplant TH095's interpreter partition.
 
 ## Latest completed work
 

@@ -1352,3 +1352,83 @@ the new graph and canonical polar receipt are fresh. Only the affected polar
 selector was cold-replayed, still exact at 155 bytes/five fields with eight
 Oracle controls. Totals remain 106 exact owners / 26289 bytes / 904 fields;
 origin/boundary coverage becomes 214 / 2053 candidates (10.42%).
+
+
+## Remaining bullet motion and edge reflection
+
+`src/BulletMotionExtra.cpp` reconstructs ten complete owners totaling **2643
+bytes**. All instructions, direct branches, RET exits, following INT3 gaps,
+literals and calls were reviewed against the pinned target. None owns local
+switch data, a shared tail or EH actions. The gap at `0x40AA80` contains an
+unclaimed three-byte zero-return sequence, separated from wrap-Y by four INT3
+bytes and from position tween by thirteen. No absolute/near-call/jump reference
+was found; it receives no source, inventory or exact credit.
+
+| Owner | Address | Target/candidate bytes | Bound fields | Differences |
+| --- | --- | ---: | ---: | ---: |
+| Left reflection | `0x40A680` | 103 / 103 | 4 | 0, diagnostic only |
+| Right reflection | `0x40A6F0` | 103 / 103 | 4 | 0, diagnostic only |
+| Top reflection | `0x40A760` | 61 / 61 | 0 | **0, accepted** |
+| Bottom reflection | `0x40A7A0` | 81 / 81 | 1 | **0, accepted** |
+| Bounce | `0x40A800` | 263 / 247 | 8 | 228 |
+| Horizontal wrap | `0x40A910` | 166 / 179 | 8 | 165 |
+| Vertical wrap | `0x40A9C0` | 188 / 196 | 6 | 139 |
+| Position tween | `0x40AA90` | 409 / 411 | 5 | 183 |
+| Extra displacement | `0x40AC30` | 207 / 207 | 2 | **0, accepted** |
+| Directional offscreen wait | `0x40AD00` | 1062 / 1063 | 28 | 1034 |
+
+Top/bottom reflection and extra displacement pass complete canonical cold
+replay and 4/8/8 positive/negative linked checks. The affected polar selector
+also remains exact after selective replay and eight controls. Left/right's
+anonymous promoted-float pi payloads match actual native data, but have no
+unique MAP public for the current canonical symbol contract. They remain
+outside the match ledger; no arbitrary nearby-symbol alias is substituted.
+
+TH095 supplies bounce/wrap vocabulary, while TH125 splits four reflection
+helpers and supports an edge-mask bit that counts contact without changing
+position/angle. Corner contact increments the bounce count once. The +0x7C0
+field is speed, now named `bounceSpeed`; values greater than -990 replace the
+current speed even when no enabled edge reflects. Wrapping first checks the
+whole sprite outside the field, then shifts by field size plus sprite extent.
+Only a real crossing subtracts from its timer and queues sound; a qualifying
+outside check can still expire an already nonpositive timer without crossing.
+
+Position tween publishes velocity from the actual three-component tween
+result minus the previous position, conditionally updates angle and zeros Z.
+Completion restores the saved speed and exact target position without ticking
+the movement timer. Extra displacement has unusual but verified native
+behavior: an active step moves by the scaled vector and resets its own timer
+to zero; completion clears **0xA**, retaining its own 0x8000000 flag. Preserve
+this behavior rather than substituting the analogous acceleration algorithm.
+
+The 1062-byte wait subtracts time first. With its option enabled and the sprite
+fully outside, it normalizes vectors to all four expanded field corners and
+compares their signed cross products and forward dot products against the
+flight direction. If either side has no eligible forward corner, it expires
+early. Preserve the first-corner/nonnegative and later strict-positive tests.
+D3DX normalization remains an external dependency; no approximation replaces it.
+
+**37500 native cases** compare returned status, full bullet storage/guards and
+sound across three x87 precisions, sampled edge/corner positions, finite,
+signed-zero, subnormal, extreme, infinite and NaN values, reflection masks,
+initial timer states and tween modes. Original tween/math helpers execute;
+source and target share the installed Wine D3DX normalization. Its DLL hash is
+recorded, without claiming Windows D3DX fidelity. The same fixture passes
+17640 prior motion, 37278 integrated update and 2100 full-manager spawn cases.
+Scripts/callbacks, player/reward domains and unmasked FP remain open.
+
+The wider tween coverage exposed two fixture omissions: the original easing
+jump table, and the CRT errno path's TLS/import initialization. The fixture
+now uses dedicated TLS slots/thread storage and real Get/SetLastError plus
+TLS imports. All adaptations affect fixture-owned data; original target
+instructions remain mapped read-only. Nonfinite tween cases are retained.
+
+Current evidence is `.analysis/bullet-motion-extra/`: `target.c`/Ghidra log,
+address-named disassemblies, `boundaries.json`, `build.py`, `unit.json`,
+`compare.py`, `comparison.json`, `compare-update.py`, `compare-transform.py`,
+`runtime.cpp`, `run-runtime.py`, `runtime-proof.json` and `replay.log`. Current
+update/transform support candidates are 3636 / 3444 bytes (154 fields; 3426
+differences) and 3284 / 3364 (83 fields; 3085 differences). Older standalone
+receipts/direct transform hashes are historical after the name-only shared
+header change. Totals are **109 exact owners / 26638 bytes / 907 fields**;
+origin/boundary review is **224 / 2053 (10.91%)**.

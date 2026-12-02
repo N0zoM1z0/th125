@@ -111,7 +111,7 @@ struct BulletTransformView
     unsigned char unknown794[12];
     int directionInterval, directionRepeat, directionCompleted;
     unsigned char unknown7ac[0x7c0 - 0x7ac];
-    float bounceAngle;
+    float bounceSpeed;
     unsigned char unknown7c4[16];
     int bouncesCompleted, bounceLimit, bounceFlags;
     StageTimerView waitTime;

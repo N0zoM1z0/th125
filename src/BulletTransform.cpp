@@ -113,7 +113,7 @@ nextRecord:
         break;
     case 0x100:
         activeFlags |= record->kind;
-        bounceAngle = record->value0;
+        bounceSpeed = record->value0;
         bounceLimit = record->argument0;
         bouncesCompleted = 0;
         bounceFlags = record->argument1;

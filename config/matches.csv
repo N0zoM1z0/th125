@@ -105,3 +105,6 @@ append-animation-quad,0x00458FB0,142,src/AnimationQuadSubmission.cpp,exact
 draw-unsnapped-animation-vm,0x004599A0,54,src/AnimationQuadUnsnapped.cpp,exact
 queue-bullet-sound,0x00452AE0,123,src/BulletSoundQueue.cpp,exact
 step-bullet-polar-acceleration,0x0040A220,155,src/BulletMotion.cpp,exact
+reflect-bullet-top,0x0040A760,61,src/BulletMotionExtra.cpp,exact
+reflect-bullet-bottom,0x0040A7A0,81,src/BulletMotionExtra.cpp,exact
+step-bullet-extra-displacement,0x0040AC30,207,src/BulletMotionExtra.cpp,exact

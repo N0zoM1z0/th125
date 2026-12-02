@@ -33,5 +33,5 @@ int __stdcall StepBulletBounce(BulletTransformView *bullet);
 int __stdcall StepBulletPositionTween(BulletTransformView *bullet);
 int __stdcall StepBulletAngleSpeed(BulletTransformView *bullet);
 int __stdcall StepBulletSpecial(BulletTransformView *bullet);
-void __stdcall StepBulletWrap0(BulletTransformView *bullet);
-void __stdcall StepBulletWrap1(BulletTransformView *bullet);
+int __stdcall StepBulletWrap0(BulletTransformView *bullet);
+int __stdcall StepBulletWrap1(BulletTransformView *bullet);
