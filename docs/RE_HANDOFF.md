@@ -19,7 +19,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **27713 / 934** |
 | Origin and boundary reviewed | **261 / 2056 provisional candidates (12.69%)** |
 | Retained manifest-linked producer families | **69**, all receipts current |
-| Runtime proof records | **46 recorded-hash current / 25 historical** |
+| Runtime proof records | **48 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -74,8 +74,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Seventy-one retained proof records
-have **46 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Seventy-three retained proof records
+have **48 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -497,11 +497,22 @@ capture recipe, so no existing exact selector needed replay.
 
 The owner captures head and each next node before genuine thiscall vtable slot
 ten. It skips only state one, delegates even with active byte zero, sums signed
-callback returns, and does not reset/write manager points or geometry. Initial
-128 direct mutating-callback cases pass; full precision/rounding and existing
-release-callback validation are in progress. Evidence is
-`.analysis/player-camera-laser-nearby/`. Keep exact code context separate from
-arbitrary callback, runtime/FP/GPU and whole-product closure.
+callback returns, and does not reset/write manager points or geometry.
+
+Current proofs pass **6912** pairs: **3072** direct nearby cases in 24 fresh
+math/precision/rounding shards and **3840** real release-callback cases in twelve
+legacy-math shards. Full manager/node/callback/world/CRT buffers compare without
+masks. Cases include active-zero delegation, original position/radius payloads,
+preexisting points/geometry, future/current links/state/vtable changes, root/head
+swaps, bounded revisits, signed returns and retired current-node NOACCESS pages.
+The source capture loop is retained unchanged; unrelated banks were not replayed.
+A private active-gate mutant fails case 25, so nearby and capture eligibility
+remain distinct. All hashes are current. Evidence/controls are in
+`.analysis/player-camera-laser-nearby*`. This bounded callback/finite-radius
+proof includes raw nonfinite position bits; full FP exceptions, arbitrary
+callback/programs, dirty-stack scoring errno and Windows/GPU/product closure
+remain open. Future selected camera inputs now affect both accepted contexts;
+derive consumers rather than relying on earlier no-consumer notes.
 
 Next camera-family work is the actual 8051-byte photo update `0x430AD0`.
 Actual photo-pixel/resource creation remains in the later update path, not this

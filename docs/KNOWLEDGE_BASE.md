@@ -1303,6 +1303,22 @@ The captured head is manager+0x18, next is laser+8 and state +0xC. State one is
 skipped, while active +0x7D is deliberately irrelevant here. Real thiscall slot
 ten (vtable+0x28) receives original position pointer and radius. Saved next
 survives callback changes/current-object retirement. Signed callback results
-are aggregated, and this owner does not reset points or copy geometry. Initial
-128 direct cases pass; full callback/FP-domain validation remains pending.
-Evidence is `.analysis/player-camera-laser-nearby/`.
+are aggregated, and this owner does not reset points or copy geometry.
+
+Current runtime proofs pass **6912** full-buffer pairs: **3072** direct query
+cases in 24 fresh math/precision/rounding shards and **3840** real release-callback
+cases in twelve legacy-math shards. Both CRT math modes/all x87 modes run in the
+direct bank. Actual thiscall members exercise empty/single/64-node lists,
+active-zero delegation, original position/radius values, preserved manager
+points/geometry, current/future next/state/vtable mutations, head/root swaps,
+bounded revisits, signed returns and NOACCESS retired current-node pages. Both
+nearby and capture callbacks now enter source dispatch in release. Complete
+nodes/managers/payloads/world/CRT TLS/locks/heap compare without masks. Existing
+capture source/producer and unrelated runtime banks are unchanged. A private
+source mutant importing capture's active-byte filter fails case 25 at manager
++0x48C; zero active must still delegate here. Evidence/controls are under
+`.analysis/player-camera-laser-nearby*`. All recorded hashes are current: 69
+linked receipts, 48 current /25 historical runtime records. Bounded callbacks,
+finite radius, raw nonfinite position bits, arbitrary FP/program/dirty-stack
+errno/Windows/GPU/product limits remain explicit. Future shared selected camera
+inputs require both accepted context selectors; whole-link/TU closure is open.
