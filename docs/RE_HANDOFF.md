@@ -20,7 +20,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **28006 / 951** |
 | Origin and boundary reviewed | **267 / 2056 provisional candidates (12.99%)** |
 | Retained manifest-linked producer families | **70**, all receipts current |
-| Runtime proof records | **58 recorded-hash current / 25 historical** |
+| Runtime proof records | **60 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -75,8 +75,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Eighty-three retained proof records
-have **58 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Eighty-five retained proof records
+have **60 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -665,9 +665,26 @@ creates script-13 markers in two columns. Disable clears task bit-twos and
 retires/zeros two ten-ID banks, propagating flags only to immediate children
 when child mode is zero. The arrays begin at +0x10/+0x3C; the update view's
 index-zero entries overlap other fields. Only a five-byte load/store ordering
-difference remains in disable; scheduling grinding stays parked. Runtime proof
-is pending. New files have no accepted exact consumers, so none were replayed.
-Evidence is `.analysis/player-photo-task-state/`.
+difference remains in disable; scheduling grinding stays parked. New files have
+no accepted exact consumers, so none were replayed. Evidence is
+`.analysis/player-photo-task-state/`.
+
+Current `.analysis/player-photo-task-state-runtime/runtime-proof.json` passes
+**4608** full-buffer pairs: enable, disable, and enable-then-disable in all twelve
+FP modes. Authored owners and VM lookup run with real native texture clearing,
+marker creation/pool/registry/interpreter and genuine fixture COM methods. All
+fifty-five COM events per enable and complete padded two/four-byte pixel buffers
+compare, including ignored HRESULT failures. Ten-slot ID banks include null,
+missing, duplicate, signed, active/secondary and child-mode cases; stock limits
+-2 through ten and active/future/null marker scripts run. A COM Release changes
+the published HUD/player/refresh and original HUD's document after the first
+texture clear. The captured HUD destination remains, while subsequent texture
+calls reload that HUD's document. Cached-document source control fails case 65
+at pixel buffer+0x15000. Full original/alternate worlds, VMs/lists/tasks/documents/
+heap/globals/TLS/locks compare without masks or original instruction patches.
+Markers have explicit creation-count assertions. Actual GPU/populated resources,
+arbitrary programs/callbacks, allocation failure/throwing, concurrency and product
+closure remain open.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.

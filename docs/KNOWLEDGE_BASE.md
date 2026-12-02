@@ -176,6 +176,32 @@ refreshed; no accepted exact input changed, hence no unrelated replay. Runtime
 coverage is separate from exactness. Populated resources/GPU, new failure,
 actual throwing, concurrency and whole-product closure remain open.
 
+`PlayerPhotoTasks.cpp` reconstructs complete enable `0x430880` (262/262 bytes,
+all ten fields bound, 160 differences) and disable `0x430990` (309/309, both fields
+bound, five differences). Both remain nonexact. Full Ghidra instruction xrefs,
+branches, sole RETs, gaps and scene entry calls are reviewed, without observed
+interior entries/tables/shared tails/EH. Disable differs only in a reordered
+secondary-ID load and primary-ID clear; scheduling grinding remains parked.
+Enable sets task bit two, clears all eleven photo textures and creates script-13
+markers at x=64/576, y=400-80*(index%5). Disable clears task bit two, retires IDs
+and immediate child VMs when child mode is zero, and zeros both ten-ID banks.
+The actual banks begin at +0x10/+0x3C; index zero in the update's eleven-entry
+views overlaps the draw task/unused field and must not be treated as an ID.
+
+Its current runtime proof passes **4608** pairs over twelve FP modes, with
+native texture clear and marker pool/registry/interpreter, genuine fixture COM,
+and authored enable/disable/lookup. All fifty-five COM events and full per-texture
+padded pixels, worlds, task/VM/child lists, documents, heap and CRT state compare.
+ID banks include missing/signed/duplicate/active/secondary cases and child modes;
+stock limits -2..10, null/future/active scripts and ignored HRESULT failures run.
+The first surface Release can replace HUD/player/refresh globals and the captured
+HUD's document. Subsequent texture calls reload that document; marker output
+still uses the captured HUD. Caching the document fails case 65 at pixel buffer+0x15000. Enable-then-disable also observes the new global HUD. No runtime masks
+or original instruction edits; no accepted exact consumer changed. Evidence:
+`.analysis/player-photo-task-state/` and its runtime sibling. Actual GPU/resources,
+arbitrary programs/callbacks, allocation failure/throwing and product closure
+remain open.
+
 The photo update now has complete source in `PlayerPhotoUpdate.cpp`; cold whole
 comparison is 8051/6545 bytes, 112 bound fields, 7660 differences (nonexact).
 Fresh xrefs confirm 2169 instructions, 241 branches, one external entry call
