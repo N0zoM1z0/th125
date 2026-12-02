@@ -7,7 +7,7 @@ Latest source frontier: camera update, animation update and charging in
 `PlayerCameraPhoto.cpp`, `PlayerCameraPhotoBonuses.cpp`, `PlayerCameraTarget.cpp`,
 `PlayerCameraEnemyCapture.cpp`, `PlayerCameraLaserCapture.cpp` and
 `PlayerCameraLaserNearby.cpp`, `PlayerPhotoUpdate.cpp`, `PlayerPhotoLifecycle.cpp`
-and `PlayerPhotoStorage.cpp` and `PlayerPhotoTasks.cpp`.
+and `PlayerPhotoStorage.cpp`, `PlayerPhotoTasks.cpp` and `PlayerPhotoDraw.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
@@ -18,9 +18,9 @@ owners. Register/pixel/local-order grinding is parked.
 | --- | ---: |
 | Complete exact owners | **120** |
 | Compared owner bytes / bound fields | **28006 / 951** |
-| Origin and boundary reviewed | **267 / 2056 provisional candidates (12.99%)** |
+| Origin and boundary reviewed | **269 / 2056 provisional candidates (13.08%)** |
 | Retained manifest-linked producer families | **70**, all receipts current |
-| Runtime proof records | **60 recorded-hash current / 25 historical** |
+| Runtime proof records | **61 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -75,8 +75,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. Eighty-five retained proof records
-have **60 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. Eighty-six retained proof records
+have **61 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -685,6 +685,40 @@ heap/globals/TLS/locks compare without masks or original instruction patches.
 Markers have explicit creation-count assertions. Actual GPU/populated resources,
 arbitrary programs/callbacks, allocation failure/throwing, concurrency and product
 closure remain open.
+
+Photo score/frame draw owners are complete in `PlayerPhotoDraw.cpp`:
+
+| Owner | Target/source bytes | Fields | Differences |
+| --- | ---: | ---: | ---: |
+| Scores `0x432E70` | 347/306 | 10 | 315 |
+| Frame `0x433000` | 490/492 | 34 | 335 |
+
+Both remain nonexact; all primary fields are bound with native multiplicities.
+Review covers all 91/132 instructions, six/two branches, sole returns and five/
+six following INT3, with no observed interior entry/table/shared tail/EH. Actual
+registered draw callbacks enter these owners. Separate 45-byte `0x432FD0` draws
+thirty bonus VMs but has no observed entry/loop xrefs or literal entry pointer;
+it stays provisional, without source/review/exact credit.
+
+Scores scans all eleven signed values at +0xB20/stride 0xEC before drawing the
+current shot count, preserving the first strictly positive maximum and using
+index zero for all nonpositive values. Styled text uses two columns and restores
+the four native defaults even when no line is drawn. Frame gates on the first
+base VM color alpha, captures the original player center, clears viewport depth,
+then performs all seven batch flushes, rectangle/two VM draws and four depth
+state calls in order. Actual source interfaces use ordinary ABIs.
+
+Current `.analysis/player-photo-draw-runtime/runtime-proof.json` passes **6144**
+pairs across six fresh math/precision processes and every x87 rounding mode.
+Authored owners run with real native styled integer formatting/queue, rectangle
+and VM renderer mode two, geometry/submit/flush. Full owner/text/manager/world/
+CRT state, all D3D payloads and submitted vertices compare without masks. Cases
+include all eleven maximum slots, ties/nonpositive/extreme scores, shot-count
+bounds, queue capacity/ID wrap, alpha gating, finite transforms, padding and
+ignored HRESULT failures. Live callback swaps, arbitrary renderer modes/programs,
+nonfinite/full FP exceptions, GPU output and product closure remain open. New
+files have no accepted exact consumer; no unrelated replay. Evidence:
+`.analysis/player-photo-draw/` and its runtime sibling.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.

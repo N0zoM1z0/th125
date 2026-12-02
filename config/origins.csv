@@ -474,8 +474,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00430AD0,authored,photo-capture,include,target-and-source-observed,photo-update-source-boundary-review
 0x00432A50,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00432AB0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00432E70,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00433000,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00432E70,authored,photo-capture,include,target-and-source-observed,player-photo-draw-complete-review
+0x00433000,authored,photo-capture,include,target-and-source-observed,player-photo-draw-complete-review
 0x004332D0,authored,player-camera,include,target-and-source-observed,player-camera-photo-source-review
 0x004339C0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00433A50,authored,photo-storage,include,target-and-source-observed,source-owner-origin-review
