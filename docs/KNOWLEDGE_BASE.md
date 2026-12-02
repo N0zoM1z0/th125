@@ -679,3 +679,10 @@ The diagnostic probe keeps initialization address-observable and gives task
 registration variable priorities; this is a retained comparison context, not
 proof of the original TU partition. Both one-state EH graphs were reviewed in
 the preceding target boundary pass. New lifecycle source has no runtime proof.
+
+Create is now accepted as `create-bullet-reward-manager`: selective cold replay
+compares all 198 bytes/11 fields, with eight Oracle controls. Both lifecycle EH
+handlers (27 bytes each), FuncInfo records (36), unwind maps (8) and cleanup
+actions (28/11) also compare completely after explicit symbol binding in
+`.analysis/reward-lifecycle/audit-eh.py`. These auxiliary checks grant no extra
+owner credit. Only the new selector depends on the added source/header/probe.

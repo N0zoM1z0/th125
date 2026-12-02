@@ -1,7 +1,7 @@
 # TH125 handoff
 
-Source checkpoint: **`f095757`**. This cleanup changes documentation/storage;
-it does not change reconstruction behavior. Read [AGENTS.md](../AGENTS.md) first.
+Lifecycle source checkpoint: **`3aaa408`**; subsequent acceptance adds the
+complete create owner. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
 
@@ -9,10 +9,10 @@ owners. Register/pixel/local-order grinding is parked.
 
 | Item | Current state |
 | --- | ---: |
-| Complete exact owners | **115** |
-| Compared owner bytes / bound fields | **27323 / 921** |
+| Complete exact owners | **116** |
+| Compared owner bytes / bound fields | **27521 / 932** |
 | Origin and boundary reviewed | **249 / 2056 provisional candidates (12.11%)** |
-| Retained manifest-linked producer families | **66**, all receipts verified |
+| Retained manifest-linked producer families | **67**, latest lifecycle receipt verified |
 | Runtime proof records | **32 recorded-hash current / 18 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -78,20 +78,22 @@ fixture; old menu/player/scene/photo proofs still retain their original limits.
 
 The four real entries below have complete origin/boundary review, including
 all branches, returns, following gaps and both EH graphs. All now have source
-in `BulletRewardLifecycle.cpp`; create has a zero-difference diagnostic and
-awaits selective acceptance. Other complete candidates remain nonexact.
+in `BulletRewardLifecycle.cpp`; create is accepted after selective cold replay
+and eight Oracle controls. Other complete candidates remain nonexact.
 
 | Owner | Entry / bytes | Target behavior |
 | --- | --- | --- |
 | Initialize | `0x41F0D0` /209 | Register tasks at priorities 0x18/0x1B, publish pointers/count zero/charge scale one |
 | Destroy storage | `0x41F1B0` /276 | Remove tasks under critical section zero, clear global, destroy 200 items |
-| Create | `0x41F2D0` /198 | Allocate 0x3DEC8, construct 200 items, clear full storage, set flag two/global, initialize; failure cleanup |
+| Create (exact) | `0x41F2D0` /198 | Allocate 0x3DEC8, construct 200 items, clear full storage, set flag two/global, initialize; failure cleanup |
 | Global delete | `0x41F3C0` /28 | Guard global, destroy, free |
 
 Current candidate comparisons are in `.analysis/reward-lifecycle/comparison.json`.
 Initialize is 209/209 bytes with 55 differences; destroy 276/276 with four
 ECX/EDX transfer differences; create 198/198 with zero; delete 28/29 with 28.
-All primary fields are bound. New lifecycle source has no runtime proof.
+All primary fields are bound. Both EH handlers/FuncInfo/unwind maps/actions
+also compare completely after exhaustive symbol binding; see
+`.analysis/reward-lifecycle/eh-review.json`. New lifecycle source has no runtime proof.
 
 Start with `.analysis/reward-draw/lifecycle-boundaries.json`,
 `lifecycle-xrefs.txt` and the address-named disassemblies. Destroy's handler /
@@ -127,7 +129,7 @@ Docs-only edits need diff review and `python3 scripts/progress.py --check`.
 
 ## Retained storage and history
 
-- **All 66 manifest-linked families**, normal COFF artifacts and every runtime
+- **All 67 manifest-linked families**, normal COFF artifacts and every runtime
   probe family remain. Source, manifests, proof hashes, reports, decompiles,
   fixture sources/runners and useful negative findings are retained.
 - `ScoreRecordLoadCurrent` and `BulletRewardUpdate` nonmanifest candidate
