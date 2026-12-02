@@ -1,6 +1,6 @@
 # TH125 reconstruction progress
 
-- Function inventory rows: 2,049 (includes provisional and runtime/library entries).
+- Function inventory rows: 2,053 (includes provisional and runtime/library entries).
 - Reviewed exact source owners: 104.
 - Complete compared owner bytes: 26,011.
 - Authored-code denominator and whole-product closure: not established.

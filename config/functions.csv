@@ -64,12 +64,12 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00407800,28,0x0040781B,FUN_00407800,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00407820,103,0x00407886,FUN_00407820,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00407890,103,0x004078F6,FUN_00407890,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00407900,3585,0x00408700,FUN_00407900,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00407900,3636,0x00408733,FUN_00407900,UpdateBullet,bullet,reviewed,0.00,,,false,,Pinned instruction/table review and TH095 source-family routing; docs/KNOWLEDGE_BASE.md,,Complete owner reviewed; no source or exact credit
 0x00408740,283,0x0040885A,FUN_00408740,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00408880,194,0x00408941,FUN_00408880,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040896E,10,0x00408977,FUN_0040896e,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004089B0,2059,0x004091BA,FUN_004089b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00409200,3142,0x00409E45,FUN_00409200,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00409200,3284,0x00409ED3,FUN_00409200,AdvanceBulletTransformProgram,bullet,reviewed,0.00,,,false,,Pinned instruction/table review and TH095 source-family routing; docs/KNOWLEDGE_BASE.md,,Complete owner reviewed; no source or exact credit
 0x00409EE0,136,0x00409F67,FUN_00409ee0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00409F70,113,0x00409FE0,FUN_00409f70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00409FF0,270,0x0040A0FD,FUN_00409ff0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -446,9 +446,12 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0042C7D0,3521,0x0042D590,FUN_0042c7d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042D5E0,551,0x0042D806,FUN_0042d5e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042D810,130,0x0042D891,FUN_0042d810,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0042D8B0,3663,0x0042E6FE,FUN_0042d8b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0042D8B0,3716,0x0042E733,FUN_0042d8b0,TickResultStates13To21,result-screen,reviewed,0.00,,,false,,Pinned instruction/table review and TH095 source-family routing; docs/KNOWLEDGE_BASE.md,,Complete owner reviewed; no source or exact credit
+0x0042E740,130,0x0042E7C1,FUN_0042e740,FinishResultTransition,result-screen,reviewed,0.00,,,false,,Previously omitted target entry; complete instruction and INT3 boundary review,,No source or exact credit
 0x0042E7D0,843,0x0042EB1A,FUN_0042e7d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0042EB20,3688,0x0042F987,FUN_0042eb20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0042EB20,3748,0x0042F9C3,FUN_0042eb20,TickResultStates22To28,result-screen,reviewed,0.00,,,false,,Pinned instruction/table review and TH095 source-family routing; docs/KNOWLEDGE_BASE.md,,Complete owner reviewed; no source or exact credit
+0x0042F9D0,27,0x0042F9EA,FUN_0042f9d0,IsResultState22To28,result-screen,reviewed,0.00,,,false,,Previously omitted target entry; complete instruction and INT3 boundary review,,No source or exact credit
+0x0042F9F0,27,0x0042FA0A,FUN_0042f9f0,IsResultState13To21,result-screen,reviewed,0.00,,,false,,Previously omitted target entry; complete instruction and INT3 boundary review,,No source or exact credit
 0x0042FA10,752,0x0042FCFF,FUN_0042fa10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042FD00,291,0x0042FE22,FUN_0042fd00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042FE30,186,0x0042FEE9,FUN_0042fe30,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -500,7 +503,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00436BB0,106,0x00436C19,FUN_00436bb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00436C20,548,0x00436E43,FUN_00436c20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00436E50,1031,0x00437256,FUN_00436e50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00437260,3635,0x00438092,FUN_00437260,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00437260,3656,0x004380A7,FUN_00437260,UpdatePlayerCamera,player-camera,reviewed,0.00,,,false,,Pinned instruction/table review and TH095 source-family routing; docs/KNOWLEDGE_BASE.md,,Complete owner reviewed; no source or exact credit
 0x004380B0,628,0x00438323,FUN_004380b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00438330,146,0x004383C1,FUN_00438330,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004383D0,380,0x0043854B,FUN_004383d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -604,7 +607,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00445F80,104,0x00445FE7,FUN_00445f80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00445FF0,1587,0x00446622,manual_00445ff0,ProcessSceneAssetQueue,photo-assets,exact,100.00,,,false,src/SceneAssets.cpp,Cold complete primary PE/MAP/PDB owner; 1587 bytes and 111 fields exact; eight oracle controls pass,,Natural C++ class-inline queue helper definitions and exit store scheduling; original TU partition and concurrent runtime behavior not proven
 0x00446630,1250,0x00446B11,FUN_00446630,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00446B20,3259,0x004477DA,FUN_00446b20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00446B20,3276,0x004477EB,FUN_00446b20,TickSceneSelectionSubmenu,photo-assets,reviewed,0.00,,,false,,Pinned instruction/table review and TH095 source-family routing; docs/KNOWLEDGE_BASE.md,,Complete owner reviewed; no source or exact credit
 0x004477F0,2748,0x004482AB,FUN_004477f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004482B0,478,0x0044848D,FUN_004482b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00448490,294,0x004485B5,FUN_00448490,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -797,6 +800,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00458640,59,0x0045867A,FUN_00458640,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00458680,25,0x00458698,FUN_00458680,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004586A0,416,0x0045883F,FUN_004586a0,ApplyAnimationQuadState,animation-render,exact,100.00,,,false,src/AnimationQuadSubmission.cpp,Cold complete 416-byte primary owner; 21 resolved fields; nine linked Oracle controls pass,,387 instruction bytes plus NOP and seven-entry table; all local destinations included; 31104 guarded state/Flush/COM cases; separate five-byte forwarder at 0x458840 excluded
+0x00458840,5,0x00458844,FUN_00458840,ForwardAnimationQuadState,animation-render,reviewed,0.00,,,true,,Separate five-byte direct jump to state owner 0x4586a0 with eleven following INT3; not part of state owner,,Origin remains unknown; separate forwarder with no source or exact credit
 0x00458850,1592,0x00458E87,FUN_00458850,DrawDebugTextVm,animation-render,candidate,0.00,,,false,src/AnimationQuadDraw.cpp,Complete owner/table and all 100 fields compared; finite full chains and 61440 payload/viewport/FP-status cases pass,,1573 code bytes plus three-byte alignment and four table entries; complete 1600-byte candidate differs at 505 positions; 95 external identities/multiplicities match native and five local fields retain offsets; native current-mode pixel operation and int flags restored; state/append exact; no draw exactness credit
 0x00458E90,56,0x00458EC7,FUN_00458e90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00458ED0,213,0x00458FA4,FUN_00458ed0,AnimationDrawBatchView::Flush,animation-render,exact,100.00,,,false,src/AnimationBatchRendering.cpp,Cold complete primary PE/MAP/PDB owner; all 213 bytes and eight fields exact; eight oracle controls pass,,"17640 bounded native render cases; full D3D method and vertex traces; sparse committed manager pages, manager/device mutation and HRESULT failure paths; no GPU or whole-game claim"

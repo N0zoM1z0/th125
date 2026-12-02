@@ -12,12 +12,24 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   source-backed unknown origins and six newly inspected large authored owners.
   Eight new complete boundary reviews include two missed interpreter tables;
   the inventory expands by 1467 bytes without changing exact totals.
+- The next review adds six large gameplay/result owners, 344 more table and
+  alignment bytes, and three omitted result helpers. A previously reviewed
+  five-byte ANM forwarder is restored to the inventory with origin unknown.
+  Origin/boundary coverage is now 202 / 2053 candidates (9.84%).
+- Next substantial implementation: `AdvanceBulletTransformProgram` at
+  `0x409200`, complete 3284 bytes. TH095
+  `PhotoBulletView::AdvanceTransformProgram` is a confirmed semantic donor:
+  the eighteen 24-byte records and main transformation operations correspond.
+  TH125 adds active-kind exclusion, a wait-mask exception, new operations and
+  different timer/VM layouts. Recover those from TH125 before compiling a
+  complete natural C++ candidate. Keep the entire code, index map and three
+  jump tables in its comparison; do not split off convenient switch arms.
 - See the final section of [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) for the
-  six large-owner routes and TH095 differences. The full ANM interpreter is
+  large-owner routes and TH095 differences. The full ANM interpreter is
   13288 bytes; the high ECL dispatcher is 17800 bytes, including local data.
   TH095's timer/interpolation layout and monolithic ECL dispatcher cannot be
-  transplanted. Photo capture and scene asset routines are stronger initial
-  reuse leads than the changed opcode interpreters.
+  transplanted. Bullet transformations, photo capture and scene asset routines
+  are stronger initial reuse leads than the changed opcode interpreters.
 - Corrected the initial max-Y expression to preserve native unordered
   operand behavior. A quiet-NaN/viewport case previously drew twelve COM
   calls instead of returning. All 61440 single-coordinate payload/viewport
@@ -69,7 +81,7 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 - Japanese v1.00a target: 743424 bytes, SHA-256
   `4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c`.
 - **104 exact owners, 26011 complete compared bytes, 898 resolved fields**.
-  Inventory has 2049 rows, including provisional and library entries.
+  Inventory has 2053 rows, including provisional and library entries.
   Authored-code denominator, 100% exactness and whole-product closure are open.
 - `config/matches.csv` is the ledger; `config/match-units.toml` contains the
   complete recipes; [PROGRESS.md](PROGRESS.md) is generated. The new photo-repair context and eleven affected older selectors passed

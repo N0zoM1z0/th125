@@ -961,7 +961,7 @@ source-family routes do not establish matching types or original TU boundaries.
 | --- | ---: | --- | --- |
 | `0x413110` | 17800 | High enemy-script opcode dispatcher | `src/ecl/EclRun*.inl` gives operand and gameplay vocabulary. TH125 dispatches opcodes 256 through 612 in this owner; TH095's complete interpreter is a different partition. |
 | `0x454430` | 13288 | Animation instruction execution and VM update | `src/AnmManager.cpp::ExecuteScript` explains script time, interrupt fallback, motion and color updates. TH125 uses separately typed tween records and a different opcode set; reuse the algorithm selectively. |
-| `0x430AD0` | 8051 | Photo capture/texture update | TH095 `PhotoCamera.cpp` and `PhotoFront.cpp` are routes for capture state and geometry. TH125's photo-storage owner is distinct from the player camera; identify the matching TH095 owner before adapting it. |
+| `0x430AD0` | 8051 | Photo capture/texture update | TH095 `PhotoStage.cpp::PhotoStageStateView::Update` provides capture-frame, texture publication and display phases. TH125's rotated capture adds masking and geometry paths; its storage owner is distinct from the player camera. |
 | `0x433C20` | 6340 | Photo bonus presentation | Repeated flag tests create bonus ANMs and formatted score text. TH095 scoring flags help interpret concepts, but this is presentation rather than the captured-bullet scoring function. |
 | `0x441CE0` | 5544 | Scene-selection tick | `SceneSelectUpdate.cpp`, `SceneSelectAssets*` and `ScenePreview.cpp` explain the worker/preview lifecycle. Existing TH125 source and exact worker already provide real local types and dependencies. |
 | `0x4437B0` | 5096 | Scene-selection display refresh | Selection changes update animation IDs, score/unlock display and queues. Reuse the TH095 state-flow vocabulary after mapping the TH125 controller's fields. |
@@ -989,3 +989,52 @@ log, `.analysis/review-*.asm`, and `.analysis/reuse-review.py`. TH095 was read
 only; no reference build, prefix or analyzer state was touched. The next
 implementation should start with a complete capture/scene owner whose TH095
 counterpart is confirmed, rather than importing an interpreter wholesale.
+
+### Bullet, camera and result-owner review
+
+The second batch reviews six more substantial owners. Every indexed branch
+has a preceding bounded selector. Complete decoding, all direct branch
+instruction boundaries, all table destinations, alignment and following INT3
+runs were checked against the pinned target. None has local EH actions; the
+two result dispatchers retain their real GS checks.
+
+| TH125 entry | Code bytes | Complete bytes | Local data | Source-family route |
+| --- | ---: | ---: | --- | --- |
+| `0x407900` | 3585 | 3636 | 7/5-entry tables | Per-bullet update; TH095 `BulletManager.cpp` combines related work in its manager loop and separate transform helpers. |
+| `0x409200` | 3142 | 3284 | 5-entry table, 64-byte index map, 7/7-entry tables | TH095 `PhotoBulletView::AdvanceTransformProgram`, `0x4062B0`, is the strongest next implementation donor. |
+| `0x42D8B0` | 3663 | 3716 | 9/4-entry tables | Result states 13 through 21, including replay filenames, menu choices and photo-bonus display. Consult TH095 `ResultScreen.cpp` after mapping the state IDs. |
+| `0x42EB20` | 3688 | 3748 | 7/4/4-entry tables | Result states 22 through 28. This is a separate callable owner, not another range of `0x42D8B0`. |
+| `0x437260` | 3635 | 3656 | 5-entry table | Player camera state update; TH095 `UpdatePhotoCamera` provides charge/input/capture vocabulary with different player fields. |
+| `0x446B20` | 3259 | 3276 | 4-entry table | Scene-selection submenu navigation and animation changes; route through TH095 front-end selection code. |
+
+The corrected extents add 344 local-data/alignment bytes. The apparent gap
+after the result-state tables also contains three real, previously omitted
+entries. `0x42E740` is a 130-byte transition finalizer: it sets result state
+28, resets the timer, interrupts two VMs, restores animation speed and samples
+the clock outside replay mode. `0x42F9D0` and `0x42F9F0` are independent
+27-byte predicates for the two state ranges, reading result root `0x4B68C0`.
+The known five-byte state forwarder at `0x458840` was missing from the function
+and origin inventory despite having a reviewed boundary; it is now present,
+with source origin still unknown. None receives source or exact credit.
+
+For `AdvanceBulletTransformProgram`, the target uses index `+0x524`, record
+array `+0x52C`, kind at record `+0x10` and an allow-while-active word at `+0x14`.
+The signed index check is `<18`; records have 24-byte stride. An inactive kind
+ends processing, as does an already-active kind. A zero allow word blocks
+when active flags at `+0x508`, except bit `0x400`, are set. Kind `0x80000000`
+advances the cursor. TH095 confirms the remaining source vocabulary: vector
+and polar acceleration, three direction-change modes, bounce/wrap, waiting,
+sprite changes, sound, child patterns and cursor jumps. Its transform flags
+and state/timer offsets are reference facts, not TH125 declarations.
+
+TH125 additionally has different angle sentinel handling, sprite metadata
+with `0x114` stride, extra movement/tween commands and two independent sprite
+reset dispatches. The three full target tables contain 19 pointers; the
+64-byte map ranges from 0 to 4. Preserve the full 3284-byte owner and all of
+these fields when comparing the new candidate. Do not transplant TH095's
+VC7.1 emission locals, profiles, VM size or timer layout.
+
+Private evidence: `.analysis/gameplay-reuse-review.c`, its attested Ghidra
+log, `.analysis/gameplay-review.py` and the address-named disassemblies. The
+reviewed-origin total is 202 of 2053 provisional inventory rows (9.84%). This
+expands the review base; the authored-code denominator remains open.
