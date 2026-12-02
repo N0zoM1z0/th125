@@ -18,9 +18,14 @@ struct ScoreRecordHeaderView
 
 struct ScoreProfileView
 {
-    unsigned char unknown000[8];
-    unsigned int checksum;
-    unsigned char unknown00c[0x474 - 0xc];
+    unsigned short magic, version;
+    unsigned int size, checksum;
+    char initialName[9];
+    unsigned char unknown015[0x44 - 0x15];
+    unsigned int flags;
+    unsigned char unknown048[4];
+    unsigned int unknown04c, unknown050;
+    unsigned char unknown054[0x474 - 0x54];
 };
 
 // Serialized records contain four-byte-aligned 64-bit timestamps.
@@ -73,6 +78,7 @@ struct ScoreDataView
     SceneScoreRecordView scores[280];
     BestShotRecordView bestShots[280];
 
+    ScoreDataView();
     ~ScoreDataView();
     void ReleaseBestShot(int character, int scene);
 };
@@ -141,3 +147,8 @@ typedef char ScoreDataScoresOffset[(offsetof(ScoreDataView, scores) == 0x47c) ? 
 typedef char ScoreDataBestShotsOffset[(offsetof(ScoreDataView, bestShots) == 0x533c) ? 1 : -1];
 typedef char PhotoDocumentOffset[(offsetof(PhotoCameraView, document) == 0xa3e4) ? 1 : -1];
 typedef char CapturedPhotoStride[(sizeof(CapturedPhotoRecordView) == 0xec) ? 1 : -1];
+
+typedef char ScoreDataSize[(sizeof(ScoreDataView) == 0x15e1c) ? 1 : -1];
+typedef char ScoreProfileNameOffset[(offsetof(ScoreProfileView, initialName) == 0xc) ? 1 : -1];
+typedef char ScoreProfileFlagsOffset[(offsetof(ScoreProfileView, flags) == 0x44) ? 1 : -1];
+typedef char ScoreProfileDefaultsOffset[(offsetof(ScoreProfileView, unknown04c) == 0x4c) ? 1 : -1];

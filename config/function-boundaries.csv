@@ -176,3 +176,4 @@ address,span_end,state,evidence
 0x0043D2B0,0x0043D325,reviewed,ReleaseScoreDataBuffers complete 118-byte body; local branches and four calls plus ten following INT3 bytes reviewed
 0x0043D3E0,0x0043D54E,reviewed,LoadScoreRecords complete 367-byte owner; all local branches and returns plus following INT3 reviewed
 0x0043D390,0x0043D3B5,reviewed,DestroyScoreData complete 38-byte owner; guard and return plus ten following INT3 bytes reviewed
+0x0043D1C0,0x0043D2AF,reviewed,ConstructScoreData complete 240-byte constructor; all branches and calls and adjacent cleanup start reviewed

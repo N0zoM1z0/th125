@@ -696,22 +696,20 @@ save writer in the existing linked contexts preserves their extents
 Neither receives additional exact credit. Original source declaration
 order remains a reconstruction hypothesis.
 
-## Score checksum parameter-order recovery (2026-12-02)
+## Score-data construction (2026-12-02)
 
-The TH125 native aligned-word checksum has data in ECX and byte count in
-EAX; this machine ABI does not determine the original C++ parameter order.
-An independent compile-only overload experiment reversed the two ordinary
-source parameters and reproduced all 77 checksum bytes, while moving the
-two parser call setups into the target order. Reversing the decoder
-parameters did not change its scheduling. The maintained source now uses
-one data-first checksum declaration and updates all ten real calls; the
-temporary duplicate overload was not retained. The current complete
-367-byte parser comparison resolves all seven call fields and has 17
-differences, down from 30. Both photo loader and saver retain their
-previous extents, field counts, and out-of-line checksum call offsets in
-the rebuilt producer contexts. Neither is claimed exact. All nine existing
-exact units affected by the checksum interface change cold-replay exact,
-including the complete 1587-byte scene worker and the checksum owner.
-The remaining parser residual is the decompression argument scheduling,
-the following header load, and two register selections in record dispatch
-and copy. The original source parameter order remains a hypothesis.
+The native constructor at `0x43D1C0` is a complete 240-byte owner (61
+instructions). TH095's lifecycle supplied a hypothesis, independently
+verified against the TH125 allocation, offsets, calls and literals.
+The ordinary C++ constructor zeroes the 0x15e1c-byte object, copies the
+save-directory prefix, appends the score filename, loads the file, sets
+the ST header/version/size, initializes the eight-space profile name and
+clears the observed low flag bits and two DWORD fields before parsing.
+A real new-expression caller under VC9 /EHsc /Oi yields the original ESI
+receiver and EAX return. Both literal payloads are independently verified;
+all 15 linked fields, including the seven interior literal references
+and bases, are resolved by real source symbols and addends. All eight
+oracle controls and twelve affected existing exact units pass. The
+constructor's callee parser is still a separate 17-byte residual frontier.
+The factory has its own EH funclet/handler/data closure, not credited
+merely by matching its 96-byte main body.
