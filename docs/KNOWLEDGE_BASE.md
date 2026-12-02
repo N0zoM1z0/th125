@@ -1219,3 +1219,65 @@ Current private evidence is in `.analysis/bullet-update/`: `build.py`, `unit.jso
 `runtime.cpp`, `run-runtime.py`, `runtime-proof.json`, `recheck-transform.py`
 and `transform-layout-proof.json`. Both cold contexts and proof source hashes
 are current. Exact totals remain 105 owners / 26134 bytes / 899 fields.
+
+
+## Bullet motion owners and exact polar acceleration
+
+`src/BulletMotion.cpp` reconstructs seven complete native owners, using the
+TH095 motion algorithms only as a semantic reference. Each TH125 boundary was
+checked through both returns, every local branch and the following INT3 gap;
+none has a table, shared tail or owner-local EH actions. These are 1755 target
+bytes and seven newly classified authored origins.
+
+| Owner | Address | Target/candidate bytes | Bound fields | Differences |
+| --- | --- | ---: | ---: | ---: |
+| Deceleration | `0x409F70` | 113 / 116 | 4 | 106 |
+| Vector acceleration | `0x409FF0` | 270 / 274 | 6 | 259 |
+| Speed change | `0x40A100` | 273 / 277 | 6 | 261 |
+| Polar acceleration | `0x40A220` | 155 / 155 | 5 | **0** |
+| Relative direction | `0x40A2C0` | 308 / 295 | 5 | 250 |
+| Absolute direction | `0x40A400` | 302 / 289 | 5 | 245 |
+| Aimed direction | `0x40A530` | 334 / 321 | 7 | 307 |
+
+`step-bullet-polar-acceleration` passes canonical selective cold replay and
+eight positive/negative linked Oracle checks. All five fields resolve in the
+complete primary PDB contribution. The recipe keeps the real UpdateBullet
+caller and all motion owners; it does not establish the original TU partition.
+Totals are now 106 exact owners, 26289 bytes and 904 fields. Reviewed origin
+and boundary coverage is 211 / 2053 provisional candidates (10.28%).
+
+Completion is part of update scheduling: deceleration finishes only after
+current frame 16; vector/polar/speed-change finish at their duration. All
+return 1 without advancing the timer when complete. The deceleration magnitude
+uses fractional time and rounded float intermediate storage. Vector integration
+rounds the scaled three-component vector before addition, tests against the
+double promotion of `0.0001f`, then conditionally calls the CRT `_CIatan2`.
+The source vector owners duplicate the final timer-call site in this context;
+the target shares it. This field-count difference is retained.
+
+Directions decelerate from fractional time until the integer interval is met.
+On a turn they optionally queue sound, increment completion, change angle,
+publish the configured speed and reset the timer. The final turn publishes
+velocity and clears its active bit before returning 1 without advancing that
+reset timer. Relative angle addition, absolute angle assignment and aimed
+angle normalization are distinct operations. LTCG contracts the source sound
+call to the singleton owner in this context, omitting the native explicit
+sound-object address; the comparisons retain that difference.
+
+The **17640-case** direct native proof compares return values, full bullet
+storage/guards and every sound-queue byte across three x87 precision modes and
+four rounding modes. It samples finite values, threshold neighbors, signed
+zero, subnormal, extreme, infinite and NaN payloads, timer flags, completion
+boundaries, repeats and sound queue saturation. The **37278-case** integrated
+update proof also passes with the seven source helpers replacing their original
+bridges. Original vector/angle/aim/timer dependencies still execute through
+fixture ABI bridges; FP exceptions are masked. Existing script/player/reward
+fixture limits still apply, and full runtime closure remains open.
+
+The same linked context contains a complete update support candidate of
+3636 / 3436 bytes, all 154 source fields bound (14 local), with 3432 differences;
+no exact credit. Earlier standalone update evidence remains separate and valid.
+Private reproduction: `.analysis/bullet-acceleration/{build.py,unit.json,
+compare.py,comparison.json,compare-update.py,update-comparison.json,runtime.cpp,
+run-runtime.py,runtime-proof.json,replay.log}`. This pass replayed only the new
+polar selector; other exact recipes do not consume these new files.

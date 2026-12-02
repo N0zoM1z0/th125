@@ -2454,3 +2454,22 @@ size = 123
 linkages = [
   { offset = 8, type = "DIR32", symbol = "?g_BulletSoundMetadata@@3QBUBulletSoundMetadata@@B", target = 0x004AD280, addend = 10 },
 ]
+
+[units.step-bullet-polar-acceleration]
+artifact_kind = "linked-pe"
+source = "src/BulletMotion.cpp"
+support_sources = ["src/BulletUpdate.cpp", "src/BulletTransform.cpp", "src/BulletSoundQueue.cpp", "src/BulletTweenTime.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerAdd.cpp", "src/AngleMath.cpp", "src/AnimationVmReset.cpp", "src/AnimationVmInitialize.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmRegistration.cpp", "probes/bullet-update-context.cpp", "probes/bullet-motion-context.cpp"]
+output_dir = "build/match-linked/BulletMotion"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletMotionProbe@4"
+functions = ["StepBulletPolarAcceleration"]
+symbol = "?StepBulletPolarAcceleration@@YGHPAUBulletTransformView@@@Z"
+target_address = 0x0040A220
+size = 155
+linkages = [
+  { offset = 44, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b5308 },
+  { offset = 70, type = "REL32", symbol = "?AddAngles@@YGMMM@Z", target = 0x463a80 },
+  { offset = 97, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b5308 },
+  { offset = 135, type = "REL32", symbol = "?FromAngleMagnitude@BulletVectorView@@QAEXMM@Z", target = 0x40c6a0 },
+  { offset = 146, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x463ec0 },
+]

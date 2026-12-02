@@ -1,11 +1,28 @@
 # TH125 handoff
 
-Updated after full per-bullet update source and native state-transition verification. The earlier cleanup
+Updated after complete bullet-motion reconstruction and exact polar-acceleration acceptance. The earlier cleanup
 baseline is Web checkpoint `b8085b7`.
 Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 
 ## Authoritative state
 
+- Seven complete motion owners (`0x409F70` through `0x40A530`, 1755 bytes)
+  are authored in `src/BulletMotion.cpp` and origin/boundary reviewed.
+  Polar acceleration `0x40A220` is exact: 155 bytes, five resolved fields,
+  selective cold replay and eight linked Oracle controls pass. Totals are
+  **106 exact owners / 26289 bytes / 904 fields**; review is **211 / 2053
+  (10.28%)**. The other six remain complete nonexact candidates.
+- 17640 direct motion cases pass with full bullet/guard/sound comparisons,
+  three x87 precisions and four rounding modes, sampled finite/NaN/Inf values,
+  timer initialization/completion and queue saturation. The 37278-case update
+  proof also passes with all seven source motion helpers replacing native
+  bridges. Exceptions remain masked and the prior fixture-domain limits apply.
+  Evidence: `.analysis/bullet-acceleration/`; no unrelated selectors replayed.
+- Motion completion returns before timer advancement. Direction completion
+  resets the timer, publishes final velocity, clears its active bit and returns
+  without ticking that reset timer. TH095 supplies semantic vocabulary, not
+  TH125 timing or layout. Keep vector branch-tail duplication and singleton
+  sound-call contraction visible; do not force the native private ABI.
 - New real caller: `UpdateBullet`, `0x407900`, is fully authored in
   `src/BulletUpdate.cpp`. Cold complete primary owner is 3636 / 3464 bytes,
   all 154 candidate fields bound (14 owner-relative), 3421 differences;
@@ -31,7 +48,7 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
 - The next review adds six large gameplay/result owners, 344 more table and
   alignment bytes, and three omitted result helpers. A previously reviewed
   five-byte ANM forwarder is restored to the inventory with origin unknown.
-  Origin/boundary coverage is now 204 / 2053 candidates (9.94%).
+  Origin/boundary coverage at that checkpoint was 204 / 2053 candidates (9.94%).
 - New exact dependency: ordinary sound queue `0x452AE0`, 123 bytes and
   one bound metadata field. `queue-bullet-sound` passes selective cold replay
   and eight Oracle controls. Positioned queue `0x452B60` remains a complete
