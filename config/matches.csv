@@ -94,3 +94,4 @@ count-scene-attempts,0x0043E0C0,197,src/ScoreProgress.cpp,exact
 count-scene-group-attempts,0x0043E190,185,src/ScoreProgress.cpp,exact
 count-available-scenes,0x0043E250,71,src/ScoreProgress.cpp,exact
 is-scene-group-unlocked,0x0043DE90,316,src/ScoreProgress.cpp,exact
+repair-stored-best-shot-edges,0x0043E2A0,18,src/PhotoPixelRepair.cpp,exact

@@ -185,3 +185,4 @@ address,span_end,state,evidence
 0x0043E0C0,0x0043E184,reviewed,CountSceneAttempts complete 197-byte owner; all branches and returns plus following INT3 reviewed
 0x0043E190,0x0043E248,reviewed,CountSceneGroupAttempts complete 185-byte owner; all branches and returns plus following INT3 reviewed
 0x0043E250,0x0043E296,reviewed,CountAvailableScenes complete 71-byte owner; all branches and returns plus following INT3 reviewed
+0x0043E2A0,0x0043E2B1,reviewed,Stored-photo wrapper; all six instructions and sole call/return plus 14 following INT3 bytes reviewed; no local data/EH

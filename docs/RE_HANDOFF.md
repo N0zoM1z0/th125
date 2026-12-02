@@ -10,12 +10,12 @@ Read [AGENTS.md](../AGENTS.md) before resuming reconstruction.
   selective cold replay of all seven ScoreProgress owners passes.
 - Japanese v1.00a target: 743424 bytes, SHA-256
   `4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c`.
-- **95 exact owners, 24179 complete compared bytes, 823 resolved fields**.
-  Inventory has 2047 rows, including provisional and library entries.
+- **96 exact owners, 24197 complete compared bytes, 824 resolved fields**.
+  Inventory has 2048 rows, including provisional and library entries.
   Authored-code denominator, 100% exactness and whole-product closure are open.
 - `config/matches.csv` is the ledger; `config/match-units.toml` contains the
-  complete recipes; [PROGRESS.md](PROGRESS.md) is generated. All 51 retained
-  linked producer contexts passed read-only receipt verification at handoff.
+  complete recipes; [PROGRESS.md](PROGRESS.md) is generated. The new photo-repair context and eleven affected older selectors passed
+  selective cold replay.
 - VC9 RTM 15.00.21022.08. Shared tool payloads are immutable. TH125 owns its
   prefix, heavy-tool lock, Ghidra project and scratch. Use CPU 5, serialized
   bounded jobs, local English `gpt-6.1-sol: ...` commits and no push.
@@ -144,7 +144,7 @@ technical findings are consolidated in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md).
 | Photo loader | `0x43DAF0` | 720 / 705 | Complete owner mismatch |
 | Photo upload | `0x43DDC0` | 207 / 207 | Last recorded 13 frame/stack-byte differences |
 | Photo save | `0x43D550` | 1440 / 1440 | 72 versus 70 fields; last 744 differences |
-| Capture / edge repair | `0x433A50` / `0x43E2C0` | 350 / 351; 809 / 863 | Frame and data-flow differences |
+| Capture / edge repair | `0x433A50` / `0x43E2C0` | 350 / 351; 809 / 809 | Capture frame difference; edge repair only +0xA0 register-selection byte |
 | Replay encoder | `0x44ADD0` | 795 / 793 | Cursor/match-length lifetimes |
 | Document animation creation | `0x4607A0` | 386 / 390 | All 18 fields resolved; first 234 bytes agree; remaining owner differs |
 | Active/secondary prepend | `0x4604D0/0x4605D0` | 118/118 / 100/100 | Target retains next-node check; private registers differ |

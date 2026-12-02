@@ -419,3 +419,25 @@ were not adopted. Queue overflow/clamped insertion `0x449AB0` is a separate
 exact 25-byte owner: positive capacity is required and original callers/member
 identity remain unknown. Generic runtime lock helpers still retain a one-byte
 SIB encoding difference; exact callers do not grant them credit.
+
+
+### Stored-photo repair and edge loop
+
+The omitted complete wrapper at `0x43E2A0` now matches 18/18 bytes with its
+single resolved call to `FixBestShotEdges` at `0x43E2C0`. Eight linked
+Oracle controls pass. This is an independent exact owner, not evidence of
+complete callee matching.
+
+In the genuine score-save caller context the 809-byte edge routine now
+compiles to 809 bytes (previous candidate 863), frame 0x1c, native ret 8,
+three resolved calls, and exactly one residual byte, offset 0xA0. The
+target compares the column stack slot against EDI after clearing the
+accumulators; the candidate compares against EBP. Both registers are
+zero there. Signed integer sums/divisions, direct indexed neighbor reads,
+averaging before RGB writes, in-place alpha expansion, and ordinary local
+initialization order account for the recovered frame and instruction
+sequence. Preserve the native width-based lower alpha check separately
+from the stride-based RGB reads. The 809-byte candidate is not counted
+as exact. All eleven existing dependent selectors cold-match; the score
+factory EH closure still matches (11-byte action, 27-byte handler and
+44-byte data contribution).
