@@ -699,7 +699,7 @@ CRT/new/delete/free, array helpers and task code execute; source allocator/free
 seams use the original CRT and HeapAlloc/HeapFree are deterministic test imports.
 Only task callback pointer identities are canonicalized; callbacks never run.
 
-Wine's early locale mapping occupies the original base in an ordinary fixture
+Wine's early startup mapping occupies the original base in an ordinary fixture
 process. The fixture launches a suspended child, reserves 0x400000..0x4FFFFF
 before loader initialization, then releases that reservation and maps the
 original SEC_IMAGE at its preferred base before starting its CRT. Original
@@ -709,3 +709,13 @@ changed. This bounded normal-path proof does not cover allocation failure,
 throwing cleanup, concurrent task mutation, arbitrary aliases or whole-game
 fidelity. The read-only receipt/hash audit finds 67 current linked receipts and
 33 current-hash /18 historical runtime records.
+
+
+Adding the real `CallbackTaskDispatch.cpp` / `RuntimeThread.cpp` callers to an
+independent `/Ob2` lifecycle diagnostic did not change any complete owner
+comparison: initialize 55 differences, destroy four, create zero, delete 28.
+All fields and both EH graphs still bind. Evidence is retained under
+`.analysis/reward-lifecycle-context/`; its nonmanifest producer is diagnostic,
+not an additional accepted family. Keep the ECX/EDX mismatch parked and move
+next to a substantial reviewed photo/camera owner rather than repeat this
+context-only experiment.
