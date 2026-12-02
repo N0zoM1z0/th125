@@ -4,7 +4,7 @@ Latest source frontier: camera update, animation update and charging in
 `PlayerCameraUpdate.cpp`, `PlayerCameraAnimations.cpp`, `PlayerCameraCharge.cpp`,
 `PlayerCameraMove.cpp`, `PlayerCameraShotStart.cpp` and
 `PlayerCameraShotRelease.cpp`, `PlayerCameraShotScore.cpp` and
-`PlayerCameraPhoto.cpp`.
+`PlayerCameraPhoto.cpp` and `PlayerCameraPhotoBonuses.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
@@ -318,7 +318,31 @@ had these names reversed; its diagnostic bindings are corrected. Full-span
 movement differences stay 1635, with 41 fields bound. Production/runtime source
 is unchanged and no cold replay or exact acceptance used this retained context.
 
-Next dependencies are bonus display `0x433C20` (6340 bytes), target query
+Bonus display `0x433C20` now has complete source in
+`PlayerCameraPhotoBonuses.cpp`. The existing 6340-byte boundary was rechecked:
+1428 instructions, 89 local branches, sole RET8, twelve following INT3 and nine
+observed external entry calls, with no interior references/tables/EH. Cold
+`/Ob1` primary is **6340 target /6464 source bytes**, **238 bound fields** and
+**6192 differences**. Native has 28 additional global debug-manager references;
+all source relocations are bound and the complete span compares. No exact
+credit. No accepted selector depends on the new file.
+
+The 29 conditional rows include static registered VMs, animated embedded VMs,
+base/total scores, fixed/color/nearby/direction/clear bonuses and six multiplier
+labels. Source preserves row/layer ordering, original-HUD text-ID ownership,
+live HUD reloads, signed values, float-rounded 1.2 constant and final text defaults.
+Native's `0x8000` row passes **integer zero** to `*%2.2f`, leaving the high double
+word in unspecified caller-stack storage. The source retains this invalid
+variadic call; arbitrary-stack text/errno/floating behavior is unproved.
+
+Evidence is `.analysis/player-camera-bonuses/`. The first **1792** paired cases
+pass with full HUD/VM/queue/CRT/world storage. Static VM creation requires the
+fixture's real future-time ANM script 0x26 and a nonbusy document; a null script
+makes the original helper dereference a null VM document. Animated cases include
+null/future scripts. Native pool/registry/interpreter, formatter and text Add
+bodies run. Expanded precision/rounding/caller validation is in progress.
+
+Next dependencies are target query
 `0x439B70` (589), enemy capture `0x4129C0` and laser capture `0x420620`.
 Actual photo-pixel/resource creation remains in the later update path, not this
 submission owner. Keep the camera family together.

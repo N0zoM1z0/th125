@@ -480,7 +480,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004339C0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00433A50,authored,photo-storage,include,target-and-source-observed,source-owner-origin-review
 0x00433BB0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00433C20,authored,photo-capture,include,target-observed,th095-reuse-origin-boundary-review
+0x00433C20,authored,player-camera,include,target-and-source-observed,player-camera-bonuses-source-review
 0x004354F0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x004355A0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00435740,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c

@@ -1083,3 +1083,38 @@ FSIN (0x48D17D), while 0x48D240 executes FCOS (0x48D2AD). Its old comparator had
 cos/sin names swapped. The retained historical producer now has correct bindings;
 41 fields and 1635 full-span differences remain. Source/runtime behavior is
 unchanged. This read-only correction is not a cold exact replay or acceptance.
+
+## Camera photo bonus display source
+
+`PlayerCameraPhotoBonuses.cpp` reconstructs complete `0x433C20` (6340 bytes),
+including all 29 conditional rows, both VM creation paths and manager-default
+restoration. Cold comparison: 6464 source bytes, 238 bound fields, 6192 differences.
+Native has 28 extra debug-manager global loads; no source field is unresolved.
+Nine observed external entry references and no interior references, tables or EH;
+all 1428 instructions, 89 branches, RET8 and twelve following INT3 are reviewed.
+This is a complete candidate, with no exact credit. Exact manifest inputs are
+unaffected. Evidence is `.analysis/player-camera-bonuses/`.
+
+Rows begin at input Y+16, with X+135 numeric text, 12-pixel line advance and
+layer increments of four. A six-pixel gap precedes multipliers and a twelve-pixel
+gap precedes total score. Embedded rows use HUD+0x14D8, stride 0x4BC, script 0x24;
+static rows create script 0x26 and store IDs at HUD+0xA2E0. Both ID arrays have
+30 entries; text IDs stay with the captured HUD while later images/end position
+use the reloaded global. Final count stays with the captured HUD. Native integer
+row amounts include 300/900/2100/100/0/666 and observed report fields; multiplier
+rows use distance, float-rounded 1.2, 1.5, health and angle.
+
+The remaining multiplier flag 0x8000 has a real invalid vararg: instruction
+0x43532B pushes one integer zero before the floating format at 0x49F8E8. The
+formatter reads eight bytes; the other word is caller-stack storage. Preserve
+the natural invalid call and keep arbitrary-stack equivalence open. Do not
+substitute a double zero or add padding to force a stack value.
+
+Initial 1792 full-storage pairs pass. Real static creation crashes with a null
+script because subsequent sprite selection reads the cleared VM's null document.
+Its valid fixture domain supplies the actual future-time script 0x26 and a
+nonbusy document. Native interpreter/pool/registry/sprite/formatter/Add all run.
+The fixture forwards ordinary C++ varargs to native vsprintf and Add; its private
+ABI bridge uses an explicitly volatile output word so VC9 reloads the value
+written by inline assembly. Production has no inline assembly or forced ABI.
+Expanded runtime validation remains pending.
