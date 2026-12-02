@@ -334,7 +334,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00420510,73,0x00420558,FUN_00420510,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00420560,62,0x0042059D,FUN_00420560,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004205A0,119,0x00420616,FUN_004205a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00420620,136,0x004206A7,FUN_00420620,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00420620,136,0x004206A7,FUN_00420620,CapturePlayerCameraLasers,player-camera,exact,100.00,,,false,src/PlayerCameraLaserCapture.cpp,Complete cold primary PE/MAP/PDB owner; all 136 bytes and sole address field exact; selective cold replay and eight Oracle controls pass,,"Natural vector assignments preserve native integer geometry copies; saved head/next, state/active gates and genuine thiscall slot-8 dispatch; runtime mutation/alias validation in progress; exact context does not establish whole link or product fidelity"
 0x004206B0,121,0x00420728,FUN_004206b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00420730,92,0x0042078B,FUN_00420730,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00420790,48,0x004207BF,FUN_00420790,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

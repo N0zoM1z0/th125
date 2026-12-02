@@ -1232,3 +1232,32 @@ five at manager+0x20, exercising independent count/points behavior. Deep target
 VMs/sprites remain valid; bounded/null-script data, arbitrary dirty-stack score
 errno, full FP exceptions, arbitrary ANM programs, real GPU/photo resources and
 whole-game fidelity retain their explicit limits.
+
+## Exact virtual laser photo selection
+
+`PlayerCameraLaserCapture.cpp` reconstructs `0x420620`, all 136 bytes. The sole
+address field binds `g_PlayerCameraLaserScore` to 0x4B68A4. A cold complete
+primary-PE/MAP/PDB comparison and the selective manifest replay both give zero
+differences; eight positive/negative Oracle controls pass. Selector is
+`capture-player-camera-lasers`. Forty-six instructions, four branches, RET8 and
+eight following INT3 are reviewed, with only the release entry call observed;
+no interior references/tables/tails/EH. Exact ledger is now 117 owners /27657
+bytes /933 fields; this does not recover original whole-link/TU partition.
+
+The real manager uses head +0x18, center +0x470, extent +0x47C and points +0x48C.
+Head is captured before points reset and the two forward vector copies. Laser
+objects have vtable +0, next +8, state +0xC and active byte +0x7D. State one or
+zero active suppresses dispatch; all other states/nonzero byte values qualify.
+Next is saved before each callback. Vtable byte offset 0x20 is a real thiscall
+method taking original center/extent pointers, angle, one/one and blocked.
+Callback returns, not the point accumulator, form the count. Root/head/geometry
+are not reloaded between callbacks; callback mutations of future objects remain
+visible when those nodes are reached.
+
+The first scalar-coordinate source generated x87 loads/stores, yielding exactly
+24 differences in an otherwise identical 136-byte owner. Natural whole-vector
+assignments emit the original integer moves, yielding zero differences. This
+recovers bit-copy behavior without inert padding, forced registers, fake ABIs
+or machine bytes in source. Opaque unused vtable slots have no source stubs.
+Evidence is `.analysis/player-camera-laser-capture/`; the scalar-copy candidate
+is retained privately. Runtime alias/mutating callback validation is pending.

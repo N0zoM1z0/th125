@@ -115,3 +115,4 @@ tick-bullet-manager,0x00408950,40,src/BulletManager.cpp,exact
 add-bullet-reward-charge,0x0041EFF0,57,src/BulletRewardCharge.cpp,exact
 draw-bullet-reward-callback,0x0041FA00,25,src/BulletRewardDraw.cpp,exact
 create-bullet-reward-manager,0x0041F2D0,198,src/BulletRewardLifecycle.cpp,exact
+capture-player-camera-lasers,0x00420620,136,src/PlayerCameraLaserCapture.cpp,exact

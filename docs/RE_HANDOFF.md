@@ -5,7 +5,7 @@ Latest source frontier: camera update, animation update and charging in
 `PlayerCameraMove.cpp`, `PlayerCameraShotStart.cpp` and
 `PlayerCameraShotRelease.cpp`, `PlayerCameraShotScore.cpp` and
 `PlayerCameraPhoto.cpp`, `PlayerCameraPhotoBonuses.cpp`, `PlayerCameraTarget.cpp`
-and `PlayerCameraEnemyCapture.cpp`.
+`PlayerCameraEnemyCapture.cpp` and `PlayerCameraLaserCapture.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
@@ -14,10 +14,10 @@ owners. Register/pixel/local-order grinding is parked.
 
 | Item | Current state |
 | --- | ---: |
-| Complete exact owners | **116** |
-| Compared owner bytes / bound fields | **27521 / 932** |
-| Origin and boundary reviewed | **259 / 2056 provisional candidates (12.60%)** |
-| Retained manifest-linked producer families | **67**, all receipts current |
+| Complete exact owners | **117** |
+| Compared owner bytes / bound fields | **27657 / 933** |
+| Origin and boundary reviewed | **260 / 2056 provisional candidates (12.65%)** |
+| Retained manifest-linked producer families | **68**, all receipts current |
 | Runtime proof records | **44 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -438,7 +438,30 @@ sprite path requires valid target VMs/sprites. Bounded/null-script data,
 arbitrary dirty-stack score errno, full FP exceptions, arbitrary programs,
 real GPU/photo resources and whole-game fidelity retain their limits.
 
-Next dependency is laser capture `0x420620` (136 bytes).
+Laser photo selection `0x420620` is now **exact** in
+`PlayerCameraLaserCapture.cpp`: complete **136-byte** cold `/Ob1` primary,
+its sole global address field resolved, selective replay plus **eight Oracle
+positive/negative controls** pass. Review covers all 46 instructions, four
+internal branches, sole RET8, eight following INT3 and the release entry call;
+no interior references, tables, shared tails or EH. The new manifest selector
+is `capture-player-camera-lasers`; unrelated selectors were not replayed.
+
+The manager head is captured before points reset and geometry copies. Each next
+pointer is saved before the state/active gate and genuine thiscall vtable slot
+eight, passing original vector pointers, angle, fixed flags one/one and blocked.
+The count sums callback returns; points remain callback-owned after reset.
+Initial scalar coordinate assignments generated 24 differing x87-copy bytes.
+Natural vector assignments emit the native integer copies and recover all bytes
+without padding, code patching or register/ABI tricks. C++ vtable views describe
+the real member-call ABI and do not invent unused method implementations.
+
+Evidence is `.analysis/player-camera-laser-capture/`, with the retained scalar
+copy hypothesis, complete owner comparison, cold replay and Oracle logs. Direct
+alias/mutating-callback and affected release/laser-callback validation is in
+progress. Exactness describes this producer context; original TU/link partition,
+arbitrary callback behavior and whole-product/GPU/FP fidelity remain separate.
+
+Next camera-family work is nearby laser selection and the actual photo update.
 Actual photo-pixel/resource creation remains in the later update path, not this
 submission owner. Keep the camera family together.
 
