@@ -877,3 +877,32 @@ Sources, compiler output and complete comparison remain private under
 `build-batch-control.py` and `compare-batch-control.py`. This identifies a
 field-complete next candidate; adoption still requires relevant native
 checks and selective replay of the affected accepted input closures.
+
+
+### Unordered Y culling correction
+
+An expanded native fixture found a real source mismatch: with quiet NaN
+`0x7FC00001` in vertex zero's Y coordinate, mode zero and a viewport above
+the other vertices, the original returns without COM calls while the former
+`y0 <= y1 ? y1 : y0` expression issued twelve. The native initial maximum
+selects `y0 > y1 ? y0 : y1`, including unordered operands. The maintained
+source now uses that expression; finite equivalence was insufficient.
+
+The corrected source passes **61440** one-coordinate cases: 32 binary32
+payloads in eight XY slots, inside and four rejection planes, four modes,
+three x87 precisions and four rounding modes. Signed zeros, subnormals,
+rounding boundaries, large finite values, infinities and quiet/signaling NaNs
+are covered. Complete guarded bytes, COM traces and `_statusfp` exception
+flags agree. Evidence is private in `.analysis/pixel-rounding/special-*`,
+`special-runtime.cpp` and `run-special-runtime.py`. Multiple simultaneous
+payload perturbations, arbitrary field overlap and GPU output remain open.
+The prior inside-only 12288 cases did not expose the viewport counterexample.
+
+Only the four affected accepted selectors were cold-replayed; all remain
+exact with their existing Oracle controls. The finite full-draw, unsnapped
+and rotated chain fixtures were refreshed against this source and pass.
+The complete draw candidate remains 1692 bytes with four unmatched rounding
+calls; this behavioral fix adds no exactness credit. A private ordinary-int
+mode/packed-color candidate is 1600 bytes with all 100 fields resolved;
+its 95 external identity/multiplicity pairs agree with an independent native
+scan, but 505 complete-span differences remain and it is not adopted.

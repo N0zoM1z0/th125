@@ -107,8 +107,8 @@ int __stdcall DrawDebugTextVm(AnimationManagerView *manager,
         g_DebugTextQuad.vertices[0].position.x : g_DebugTextQuad.vertices[1].position.x;
     if (maxX < g_DebugTextQuad.vertices[2].position.x) maxX = g_DebugTextQuad.vertices[2].position.x;
     if (maxX < g_DebugTextQuad.vertices[3].position.x) maxX = g_DebugTextQuad.vertices[3].position.x;
-    float maxY = g_DebugTextQuad.vertices[0].position.y <= g_DebugTextQuad.vertices[1].position.y ?
-        g_DebugTextQuad.vertices[1].position.y : g_DebugTextQuad.vertices[0].position.y;
+    float maxY = g_DebugTextQuad.vertices[0].position.y > g_DebugTextQuad.vertices[1].position.y ?
+        g_DebugTextQuad.vertices[0].position.y : g_DebugTextQuad.vertices[1].position.y;
     if (maxY < g_DebugTextQuad.vertices[2].position.y) maxY = g_DebugTextQuad.vertices[2].position.y;
     if (maxY < g_DebugTextQuad.vertices[3].position.y) maxY = g_DebugTextQuad.vertices[3].position.y;
     float minX = g_DebugTextQuad.vertices[0].position.x < g_DebugTextQuad.vertices[1].position.x ?
