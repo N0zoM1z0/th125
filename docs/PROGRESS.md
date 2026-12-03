@@ -1,8 +1,8 @@
 # TH125 reconstruction progress
 
-- Function inventory rows: 2,059 (includes provisional and runtime/library entries).
-- Reviewed exact source owners: 130.
-- Complete compared owner bytes: 28,796.
+- Function inventory rows: 2,060 (includes provisional and runtime/library entries).
+- Reviewed exact source owners: 131.
+- Complete compared owner bytes: 28,815.
 - Authored-code denominator and whole-product closure: not established.
 
 | Unit | Target | Bytes |
@@ -137,3 +137,4 @@
 | draw-laser-manager | `0x00420350` | 45 |
 | draw-laser-manager-callback | `0x004203E0` | 25 |
 | release-curved-laser | `0x00425880` | 96 |
+| curved-laser-color-script | `0x00428130` | 19 |
