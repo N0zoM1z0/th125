@@ -186,3 +186,6 @@ rebuild-bgm-buffers,0x00465CD0,353,src/BgmBufferRebuild.cpp,exact
 destroy-bgm-sound,0x00465E40,133,src/SoundPlayerOwner.cpp,exact
 delete-bgm-sound,0x00465CB0,30,src/SoundPlayerOwner.cpp,exact
 delete-bgm-streaming-sound,0x00466580,36,src/SoundPlayerOwner.cpp,exact
+construct-bgm-sound,0x00465C30,119,src/SoundPlayerConstruct.cpp,exact
+construct-bgm-streaming-sound,0x00466550,48,src/SoundPlayerConstruct.cpp,exact
+play-bgm-looped,0x00466250,133,src/BgmPlayback.cpp,exact

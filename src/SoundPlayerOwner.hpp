@@ -4,6 +4,8 @@
 class CSound
 {
 public:
+    CSound(BgmSoundBufferView *const *initial, DWORD bytes, BgmStreamView *archive,
+        unsigned int count);
     virtual ~CSound();
 
     BgmSoundBufferView **buffers;
@@ -21,6 +23,8 @@ public:
 class CStreamingSound : public CSound
 {
 public:
+    CStreamingSound(BgmSoundBufferView *buffer, DWORD bytes, BgmStreamView *archive,
+        DWORD notifySize);
     ~CStreamingSound();
 
     DWORD lastPlayCursor, playedBytes, lockCursor;

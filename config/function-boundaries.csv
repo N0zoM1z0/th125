@@ -83,6 +83,8 @@ address,span_end,state,evidence
 0x00466A20,0x00466B01,reviewed,Complete 226-byte body; five local branches and four returns; two observed entry calls and no interior references; fourteen following INT3; no table or EH
 0x00466B10,0x00466B91,reviewed,Complete 130-byte body; three local branches and three returns; three observed entry calls and no interior references; fourteen following INT3; no table or EH
 0x00466470,0x004664BC,reviewed,Complete 77-byte body; two local branches and two returns; one observed entry call and no interior references; three following INT3; no table or EH
+0x00465C30,0x00465CA6,reviewed,Complete 119-byte base constructor; sole RET12 and nine following INT3; single derived entry caller and no observed interior references; no table or EH
+0x00466550,0x0046657F,reviewed,Complete 48-byte derived constructor; sole RET8 ends immediately before deleting owner; two factory entry calls and no observed interior references; no table or EH
 0x00465CB0,0x00465CCD,reviewed,Complete 30-byte CSound scalar deleting owner; one branch and one RET4; vtable slot at 0x4A2644; two following INT3; no EH
 0x00465E40,0x00465EC4,reviewed,Complete 133-byte CSound cleanup; six local branches and sole return; both deleting owners call the entry; eleven following INT3; no table or EH
 0x00466580,0x004665A3,reviewed,Complete 36-byte CStreamingSound scalar deleting owner; one branch and one RET4; vtable slot at 0x4A264C; twelve following INT3; no EH

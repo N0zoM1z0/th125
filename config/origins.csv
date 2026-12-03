@@ -975,7 +975,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00465590,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x004656A0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00465990,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00465C30,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00465C30,authored,bgm,include,target-and-source-observed,construct-bgm-sound
 0x00465CB0,authored,bgm,include,target-and-source-observed,delete-bgm-sound
 0x00465CD0,authored,bgm,include,target-and-source-observed,rebuild-bgm-buffers
 0x00465E40,authored,bgm,include,target-and-source-observed,destroy-bgm-sound
@@ -989,7 +989,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004663F0,authored,bgm,include,target-and-source-observed,pause-bgm-playback
 0x00466470,authored,bgm,include,target-and-source-observed,resume-bgm-playback
 0x004664C0,authored,audio,include,target-and-source-observed,rewind-bgm-buffers
-0x00466550,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00466550,authored,bgm,include,target-and-source-observed,construct-bgm-streaming-sound
 0x00466580,authored,bgm,include,target-and-source-observed,delete-bgm-streaming-sound
 0x004666D0,authored,audio,include,target-and-source-observed,bgm-stream-pump-complete-review
 0x004668F0,authored,audio,include,target-and-source-observed,bgm-stream-prime-complete-review

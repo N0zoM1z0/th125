@@ -8,11 +8,11 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **187** |
-| Accepted owner bytes / resolved fields | **36069 / 1336** |
-| Origin and boundary reviewed | **354 / 2061 candidates (17.18%)** |
-| Manifest-linked producer families | **111**, receipts current |
-| Runtime proof records | **48 recorded-hash current / 92 historical** |
+| Complete exact owners | **190** |
+| Accepted owner bytes / resolved fields | **36369 / 1346** |
+| Origin and boundary reviewed | **356 / 2061 candidates (17.27%)** |
+| Manifest-linked producer families | **113**, receipts current |
+| Runtime proof records | **49 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -146,6 +146,17 @@ Skipping invalidation fails case 257; clearing a stale table fails
 case 129. The unreferenced 11-byte derived destructor body is not
 credited. This does not establish the original RTTI or link layout.
 
+The `CSound` and `CStreamingSound` constructors at `0x465C30` and
+`0x466550` are exact (167 bytes, five fields) in the streaming
+factory context. VC9 specializes the base count to one buffer.
+The constructor publishes the base vtable and stream, refills,
+rewinds the live buffer regardless of the refill result, and clears
+playing/resume state. The derived constructor publishes its own
+vtable and zeros the four streaming counters. Across 2,048 paired
+cases with the real refill bodies and fake DirectSound, skipping
+refill fails case 1 and rewinding a stale buffer fails case 129.
+No allocation-failure or actual audio path was exercised.
+
 `StopPlayerCameraSound` at `0x452C50` is exact (133 bytes, six
 fields). Negative indices stop all 69 voices immediately, saving
 only the playing bit and reloading the buffer after its status call.
@@ -173,7 +184,6 @@ are retained under `build/match-linked/`.
 | `AnimationDocumentLoad.cpp`, resource factory `0x45EDE0` | 454 /450 | 84 /20 | `.analysis/laser-manager/` |
 | `BgmFade.cpp`, fade step `0x42B620` | 255 /245 | 191 /8 | Same |
 | `SoundEffectPlayback.cpp`, play voice `0x4531F0` | 200 /200 | 10 /4 | `.analysis/vm-interrupt/production-sound-play-comparison.log` |
-| `BgmPlayback.cpp`, looped start `0x466250` | 133 /132 | 18 /5 | Same; dispatcher command probe |
 | `BgmBufferRefill.cpp`, PCM refill `0x465ED0` | 588 /575 | 547 /8 | Same |
 | `BgmStreamRead.cpp`, stream read `0x466CD0` | 192 /167 | 180 /2 | Same |
 | `BgmStreamPrime.cpp`, reset/rewind `0x4668F0` | 228 /225 | 179 /4 | Same |
@@ -276,12 +286,12 @@ one rand call) is also exact. Using the COM virtual call recovers the
 ordering around the local status initialization. This helper reloads the
 selected slot after GetStatus and uses one random draw when it finds no
 idle slot. Seeded native/source CRT pairs verify that fallback; forcing
-slot zero fails case 2433. Looped start clears the fade before applying
-volume and sets playback flags before Play. The two command-2 play arms
-and their shared refill path recover the EAX entry and reduce looped start
-to 18 differing bytes. The remaining difference is the refill call: the
-candidate passes the player on the stack instead of in EBX. That also
-changes the EBX save/restore around the lost-buffer check.
+slot zero fails case 2433. Looped start `0x466250` is now exact
+(133 bytes, five fields). Linking the real sound constructors with
+the variable-repeat refill caller and fade paths recovers the refill's
+EBX player argument. Looped start clears the fade before applying
+volume and sets playback flags before Play. This does not match the
+refill body itself.
 
 The authored refill handles one locked region and either reads more
 copies of the clip or fills its tail with silence (`0x80` for 8-bit PCM).
@@ -310,8 +320,8 @@ regions, seeks to the loop point on short reads and advances the ring
 position modulo its size. It writes silence while draining and stops
 once the playback count reaches the clip length. A stale prime buffer
 fails case 4145; skipping ring wrap fails case 5329. Both callers remain
-nonexact; adding them to the linked context did not resolve the
-looped-start refill ABI.
+nonexact; the constructor and looped-start matches do not establish
+their codegen or the refill body.
 
 ## Animation VM lookup
 

@@ -975,7 +975,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00465590,272,0x0046569F,FUN_00465590,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004656A0,698,0x00465959,FUN_004656a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00465990,665,0x00465C28,FUN_00465990,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00465C30,119,0x00465CA6,FUN_00465c30,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00465C30,119,0x00465CA6,FUN_00465c30,CSound::CSound,bgm,candidate,0.00,,,false,src/SoundPlayerConstruct.cpp,Complete base constructor including refill and seek; native specializes buffer count to one,,
 0x00465CB0,30,0x00465CCD,FUN_00465cb0,CSound scalar deleting destructor,bgm,candidate,0.00,,,false,src/SoundPlayerOwner.cpp,Complete owner and original RTTI class observed; native deleting wrappers bind to their vtables,,
 0x00465CD0,353,0x00465E30,FUN_00465cd0,RebuildBgmBuffers,bgm,candidate,0.00,,,false,src/BgmBufferRebuild.cpp,Complete old buffer release and notification-backed recreation; failure and callback paths retained,,
 0x00465E40,133,0x00465EC4,FUN_00465e40,CSound::~CSound,bgm,candidate,0.00,,,false,src/SoundPlayerOwner.cpp,Complete owner and original RTTI class observed; native deleting wrappers bind to their vtables,,
@@ -983,13 +983,13 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00466120,93,0x0046617C,FUN_00466120,RestoreBgmBuffer,audio,candidate,0.00,,,false,src/BgmPlayback.cpp,Complete lost-buffer status check and restore loop,,
 0x00466180,100,0x004661E3,FUN_00466180,FindIdleBgmBuffer,audio,candidate,0.00,,,false,src/BgmPlayback.cpp,Complete ordered idle lookup and random fallback,,
 0x004661F0,19,0x00466202,FUN_004661f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00466250,133,0x004662D4,FUN_00466250,PlayBgmLooped,audio,candidate,0.00,,,false,src/BgmPlayback.cpp,Cold complete 133 / 132 bytes; 18 differences with all five fields bound,,Native refill takes player in EBX rather than on the stack
+0x00466250,133,0x004662D4,FUN_00466250,PlayBgmLooped,audio,exact,100.00,,,false,src/BgmPlayback.cpp,Complete cold match in sound constructor and playback contexts; all five fields resolved,,Native refill player argument in EBX recovered without changing the source ABI
 0x004662E0,125,0x0046635C,FUN_004662e0,SetBgmFadeVolume,audio,exact,100.00,,,false,src/BgmVolume.cpp,Cold complete x87 master-volume and fade composition; four resolved fields including both percentage references,,6144 paired direct gain and mute cases with fake DirectSound; set-bgm-fade-volume
 0x00466360,129,0x004663E0,FUN_00466360,StopBgmPlayback,audio,exact,100.00,,,false,src/BgmStop.cpp,Cold complete playback stop; one resolved CloseHandle field; reload after Stop and combine both results,,6144 direct paired cases with buffer replacement and controlled file handles; stop-bgm-playback
 0x004663F0,117,0x00466464,FUN_004663f0,PauseBgmPlayback,bgm,candidate,0.00,,,false,src/BgmPause.cpp,Complete guarded pause and stream position publication; one dispatcher entry call,,
 0x00466470,77,0x004664BC,FUN_00466470,ResumeBgmPlayback,bgm,candidate,0.00,,,false,src/BgmClip.cpp,Complete archive open and resume chain; all code and address fields compared,,
 0x004664C0,52,0x004664F3,FUN_004664c0,RewindBgmBuffers,audio,candidate,0.00,,,false,src/BgmPlayback.cpp,Complete buffer rewind loop with no address fields,,
-0x00466550,48,0x0046657F,FUN_00466550,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00466550,48,0x0046657F,FUN_00466550,CStreamingSound::CStreamingSound,bgm,candidate,0.00,,,false,src/SoundPlayerConstruct.cpp,Complete streaming constructor with base call and counter initialization,,
 0x00466580,36,0x004665A3,FUN_00466580,CStreamingSound scalar deleting destructor,bgm,candidate,0.00,,,false,src/SoundPlayerOwner.cpp,Complete owner and original RTTI class observed; native deleting wrappers bind to their vtables,,
 0x004666D0,543,0x004668EE,FUN_004666d0,PumpBgmStream,audio,candidate,0.00,,,false,src/BgmStreamPump.cpp,Cold complete 543 / 545 bytes; 514 differences with all six fields bound,,Pumps one locked ring-buffer segment and updates playback cursors
 0x004668F0,228,0x004669D3,FUN_004668f0,PrimeBgmStream,audio,candidate,0.00,,,false,src/BgmStreamPrime.cpp,Cold complete 228 / 225 bytes; 179 differences with all four fields bound,,Restores then rewinds the live primary buffer

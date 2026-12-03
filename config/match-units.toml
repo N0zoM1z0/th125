@@ -835,6 +835,61 @@ linkages = [
   { offset = 206, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x4970a0 },
 ]
 
+[units.construct-bgm-sound]
+artifact_kind = "linked-pe"
+source = "src/SoundPlayerConstruct.cpp"
+support_sources = ["probes/sound-player-construct-context.cpp", "src/SoundPlayerOwner.cpp", "src/BgmBufferRefill.cpp", "src/BgmPlayback.cpp", "src/BgmVolume.cpp", "src/BgmFade.cpp"]
+normal_support_sources = ["src/SoundPlayerOwner.cpp"]
+output_dir = "build/match-linked/SoundPlayerConstruct"
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "SoundPlayerConstructProbe@24"
+functions = ["CSound"]
+symbol = "??0CSound@@QAE@PBQAUBgmSoundBufferView@@KPAUBgmStreamView@@I@Z"
+target_address = 0x465c30
+size = 119
+linkages = [
+  { offset = 20, type = "DIR32", symbol = "??_7CSound@@6B@", target = 0x4a2644 },
+  { offset = 30, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46b53c },
+  { offset = 80, type = "REL32", symbol = "?RefillBuffer@BgmFadePlayerView@@QAEJPAUBgmSoundBufferView@@H@Z", target = 0x465ed0 },
+]
+
+[units.construct-bgm-streaming-sound]
+artifact_kind = "linked-pe"
+source = "src/SoundPlayerConstruct.cpp"
+support_sources = ["probes/sound-player-construct-context.cpp", "src/SoundPlayerOwner.cpp", "src/BgmBufferRefill.cpp", "src/BgmPlayback.cpp", "src/BgmVolume.cpp", "src/BgmFade.cpp"]
+normal_support_sources = ["src/SoundPlayerOwner.cpp"]
+output_dir = "build/match-linked/SoundPlayerConstruct"
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "SoundPlayerConstructProbe@24"
+functions = ["CStreamingSound"]
+symbol = "??0CStreamingSound@@QAE@PAUBgmSoundBufferView@@KPAUBgmStreamView@@K@Z"
+target_address = 0x466550
+size = 48
+linkages = [
+  { offset = 11, type = "REL32", symbol = "??0CSound@@QAE@PBQAUBgmSoundBufferView@@KPAUBgmStreamView@@I@Z", target = 0x465c30 },
+  { offset = 35, type = "DIR32", symbol = "??_7CStreamingSound@@6B@", target = 0x4a264c },
+]
+
+[units.play-bgm-looped]
+artifact_kind = "linked-pe"
+source = "src/BgmPlayback.cpp"
+support_sources = ["probes/sound-player-construct-context.cpp", "src/SoundPlayerOwner.cpp", "src/BgmBufferRefill.cpp", "src/SoundPlayerConstruct.cpp", "src/BgmVolume.cpp", "src/BgmFade.cpp"]
+normal_support_sources = ["src/SoundPlayerOwner.cpp"]
+output_dir = "build/match-linked/BgmLoopedPlay"
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "SoundPlayerConstructProbe@24"
+functions = ["PlayBgmLooped"]
+symbol = "?PlayBgmLooped@@YGJPAUBgmFadePlayerView@@@Z"
+target_address = 0x466250
+size = 133
+linkages = [
+  { offset = 23, type = "REL32", symbol = "?FindIdleBgmBuffer@@YGPAUBgmSoundBufferView@@PAUBgmFadePlayerView@@@Z", target = 0x466180 },
+  { offset = 49, type = "REL32", symbol = "?RestoreBgmBuffer@@YGJPAUBgmSoundBufferView@@PAH@Z", target = 0x466120 },
+  { offset = 68, type = "REL32", symbol = "?RefillBuffer@BgmFadePlayerView@@QAEJPAUBgmSoundBufferView@@H@Z", target = 0x465ed0 },
+  { offset = 77, type = "REL32", symbol = "?RewindBgmBuffers@@YGJPAUBgmFadePlayerView@@@Z", target = 0x4664c0 },
+  { offset = 95, type = "REL32", symbol = "?SetBgmFadeVolume@@YGXPAUBgmFadePlayerView@@H@Z", target = 0x4662e0 },
+]
+
 [units.destroy-bgm-sound]
 artifact_kind = "coff"
 source = "src/SoundPlayerOwner.cpp"
