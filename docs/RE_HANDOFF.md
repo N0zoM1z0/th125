@@ -56,43 +56,49 @@ not hand-coded ABIs. A bound diagnostic comparison is not acceptance when
 any byte differs or the owner is incomplete. Do not execute anchor-linked
 comparison binaries; runtime fixtures link their own executables.
 
-## Suggested next owner: BGM memory-player construction
+## Active frontier: audio command dispatch
 
-`0x465990` is the unaccepted 665-byte inventory candidate that creates a
-memory-backed streaming player. Its caller `0x452830` branches to the exact
-named selector at `0x4525E0` or creates the event and worker before calling
-the factory. The still-unreconstructed command consumer `0x452CE0` calls the
-launch path. Neither factory nor launcher has a reviewed boundary row.
+`DispatchAudioCommands` at `0x452CE0` owns **1,292 bytes**: 1,260
+instruction/alignment bytes plus eight absolute switch destinations. The
+inventory previously stopped after the last RET. The command loop advances
+a live cursor while shifting entries; it does not restart at the head after
+a preload. Its other half drains up to twelve pending voice slots, including
+status capture before a stop and signed pan averaging before play.
 
-- Retained local work: `.analysis/vm-interrupt/BgmMemoryPlayer.{cpp,hpp}`,
-  `BgmTrackLaunch.cpp`, `bgm-memory-player-context.cpp`,
-  `build-bgm-memory-player.py`, and `compare-bgm-memory-player.py` in that
-  directory. These are scratch experiments, not maintained source. Native
-  evidence is `launch-bg-465990.asm`, `bgm-control-452830.asm` and
-  `native-audio-dispatch.asm` there.
-- Diagnostic build `BgmMemoryVariable` (under `build/match-linked/`) bound
-  11 factory address fields, including references to the EH handler and GS
-  cookie/check. It emitted 630 versus 665 bytes (599 differences). The launch
-  candidate emitted 297 versus 277 (280 differences). Neither has a runtime
-  fixture. Binding the EH handler reference did not compare the handler or
-  unwind action. Review those extents separately before acceptance.
-- Factory leads: EDX carries the PCM pointer, ECX the output slot and the
-  device slot is on the stack. Inspect the GS parameter copies, distinct
-  exception cleanup for the player allocation, and notification allocation:
-  native emits an overflow-checking multiply even though the retained
-  caller uses 16 entries. The current compiler folds it. The native cleanup
-  paths differ after Create/Query and notification failure; do not silently
-  repair them in reconstruction source. Review the scratch type views, call
-  order and live reloads against native before adopting them.
-- Reuse the accepted `CSound`/`CStreamingSound` constructors from
-  `src/SoundPlayerConstruct.cpp` and their caller context in
-  `probes/sound-player-construct-context.cpp`. The constructors specialize
-  the base count to one. Linking them with the variable-repeat refill caller
-  and fade/playback paths recovers the refill player's EBX argument and makes
-  `PlayBgmLooped` at `0x466250` exact. This does not match the refill body.
-  Constructor, destruction and buffer-rebuild fixtures are under
-  `.analysis/bgm-sound-constructor-runtime/`,
-  `.analysis/bgm-sound-lifetime-runtime/` and `.analysis/bgm-buffer-rebuild-runtime/`.
+| Candidate | Target / candidate bytes | Bound candidate fields |
+| --- | ---: | ---: |
+| Dispatcher `0x452CE0` | 1292 / 1288 | 90 |
+| Preload `0x452630` | 505 / 489 | 45 |
+| Launch `0x452830` | 277 / 282 | 27 |
+| Memory-player construction `0x465990` | 665 / 653 | 16 |
+
+These are target-pinned diagnostic comparisons, not exact matches.
+`BgmCommandDispatchScratch` under `build/match-linked/` retains the
+PE/MAP/PDB, receipt and annotated extents. The local recipes
+`.analysis/vm-interrupt/dispatch-{build,compare}.py` build and compare just
+this audio context. The dispatcher emits much of the same control flow,
+but the launch and voice argument registers differ, moving spills and
+branch targets. Review the single native calls to both helpers before
+changing the source calling context. Keep all eight table entries in
+future comparisons.
+
+`.analysis/bgm-command-dispatch-runtime/run.py` passed **23,136 native/source
+pairs** against the pinned image. The fixture separately links the maintained
+code and compares the queue/voice backing, player and stream state,
+critical-section depths, and fake buffer callback traces. It covers
+guarded phases, cached and missing-file preload, and effects. It does not
+start the worker, successfully preload an archive, run active teardown
+or rebuild a device buffer. No comparison binary is executed.
+
+The factory's separate handler, unwind action and EH metadata match
+**95 bytes and seven bound fields** in this diagnostic context
+(`.analysis/vm-interrupt/dispatch-factory-eh.py`). The body does not match.
+It must preserve the raw player allocation cleanup on constructor unwind
+and distinct COM/error paths. In particular, native checks an overflowing
+notification-array multiplication even though it passes sixteen entries;
+VC9 folds that allocation in the current candidate. Native takes the output
+slot in ECX and the PCM pointer in EDX with the device slot on the stack.
+The factory's successful and exceptional paths still need runtime coverage.
 
 ## Other useful frontiers
 

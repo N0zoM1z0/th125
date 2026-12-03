@@ -376,3 +376,6 @@ address,span_end,state,evidence
 0x004258E0,0x00425E8F,reviewed,"Complete 1456-byte virtual slot 2; all 436 instruction starts queried, 50 local jumps and three RET exits; slot at 0x49EF74 and next owner starts immediately at 0x425E90; no observed interior reference/table/shared tail/EH"
 0x00428400,0x0042841D,reviewed,"Complete 30-byte polar leaf; all eleven instruction starts queried and sole RET8 followed by two INT3; 44 entry calls including two from slot 2; no observed interior reference/table/shared tail/EH"
 0x00465990,0x00465C28,reviewed,665 bytes and 203 decoded instructions; one RET36 and seven following INT3; direct caller at 0x45292D; separately bounded GS handler and one unwind action plus their x86 EH records
+0x00452630,0x00452828,reviewed,505 bytes and 160 decoded instructions; four RET4 exits and seven following INT3; two direct dispatch calls and no observed interior entry
+0x00452830,0x00452944,reviewed,277 bytes and 81 decoded instructions; two RET exits and tail jump to named selector; eleven following INT3; sole observed call from dispatcher
+0x00452CE0,0x004531EB,reviewed,1260 bytes and 343 decoded instructions plus eight DIR32 switch targets all at local instruction starts; four following INT3; two observed direct entry calls and no observed outside interior entry; no local EH
