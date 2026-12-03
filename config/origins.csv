@@ -856,9 +856,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045EBD0,authored,animation-document,include,target-and-compiler-observed,create-animation-embedded-texture
 0x0045ECF0,authored,animation-document,include,target-and-compiler-observed,create-animation-empty-texture
 0x0045ED40,authored,animation-document,include,target-and-compiler-observed,create-animation-render-target
-0x0045ED90,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0045ED90,authored,animation-document,include,target-and-source-observed,load-immediate-animation-document-review
 0x0045EDE0,authored,animation-document,include,target-and-source-observed,source-owner-origin-review
-0x0045EFB0,authored,animation-document,include,target-and-source-observed,source-owner-origin-review
+0x0045EFB0,authored,animation-document,include,target-and-source-observed,load-animation-document-slot
 0x0045F030,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0045F110,authored,animation-document,include,target-and-compiler-observed,advance-animation-document
 0x0045F1F0,authored,animation-document,include,target-and-compiler-observed,decode-animation-chunk

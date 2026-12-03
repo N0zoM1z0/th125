@@ -18,6 +18,7 @@ struct AnimationDocumentStorageView
     AnimationDocumentStorageView() { memset(this, 0, sizeof(*this)); }
 };
 
+AnimationDocumentView *__stdcall LoadAnimationDocumentNow(const char *filename);
 AnimationDocumentView *__stdcall LoadAnimationDocumentSlot(int index,
     const char *filename);
 AnimationDocumentView *__stdcall CreateAnimationDocument(

@@ -77,11 +77,27 @@ AnimationDocumentView *__stdcall LoadAnimationDocumentSlot(int index,
     AnimationDocumentView *file = CreateAnimationDocument(manager, index, filename);
     if (!file) return 0;
     file->busy = 1;
-    while (!(g_MainRuntime.flags & 0x180))
+    do
     {
+        if (g_MainRuntime.flags & 0x180) break;
         Sleep(1);
-        if (!file->busy) break;
-    }
+    } while (file->busy);
     TraceAnimationLoad(g_AnimationReadyTraceFormat, filename);
+    return file;
+}
+
+extern const char g_AnimationImmediateTraceFormat[];
+
+AnimationDocumentView *__stdcall LoadAnimationDocumentNow(const char *filename)
+{
+    AnimationDocumentSlotsView *manager = reinterpret_cast<AnimationDocumentSlotsView *>(g_AnimationManager);
+    TraceAnimationLoad(g_AnimationImmediateTraceFormat, filename);
+    AnimationDocumentView *file = CreateAnimationDocument(manager, 23, filename);
+    if (file)
+    {
+        file->busy = 1;
+        while (file->busy)
+            file = AdvanceAnimationDocument(file);
+    }
     return file;
 }

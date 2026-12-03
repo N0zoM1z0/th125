@@ -8,11 +8,11 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **139** |
-| Accepted owner bytes / resolved fields | **30058 / 1082** |
-| Origin and boundary reviewed | **304 / 2060 candidates (14.76%)** |
-| Manifest-linked producer families | **82**, receipts current |
-| Runtime proof records | **56 recorded-hash current / 68 historical** |
+| Complete exact owners | **140** |
+| Accepted owner bytes / resolved fields | **30182 / 1090** |
+| Origin and boundary reviewed | **305 / 2060 candidates (14.81%)** |
+| Manifest-linked producer families | **83**, receipts current |
+| Runtime proof records | **55 recorded-hash current / 69 historical** |
 | Missing recorded proof inputs | **0** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -35,7 +35,8 @@ are retained under `build/match-linked/`.
 
 | Source / target | Target / source bytes | Differences / bound fields | Private evidence |
 | --- | ---: | ---: | --- |
-| `LaserManagerInitialize.cpp`, `0x41FF80` | 250 /223 | 248 /11 | `.analysis/laser-manager/` |
+| `LaserManagerInitialize.cpp`, `0x41FF80` | 250 /250 | 19 /11 | `.analysis/laser-manager/` |
+| `AnimationDocumentLoad.cpp`, immediate loader `0x45ED90` | 69 /74 | 71 /5 | Same |
 | `LaserManagerUpdate.cpp`, traversal `0x420220` | 296 /292 | 252 /6 | Same |
 | Same, tick callback `0x420380` | 92 /87 | 89 /6 | Same |
 | `CurvedLaserInitialize.cpp`, `0x425240` | 1490 /1305 | 1438 /27 | `.analysis/curved-laser-initialize/` |
@@ -62,7 +63,7 @@ Current runtime records, with their own dependency/domain limits:
 
 | Proof directory under `.analysis/` | Paired cases | Distinguishing scope |
 | --- | ---: | --- |
-| `laser-manager-runtime` | 24576 | 12 precision/rounding processes; 18432 cached lifecycle and mutable callback cases plus 6144 direct curved-release cases |
+| `laser-manager-runtime` | 30720 | 12 precision/rounding processes; 18432 cached lifecycle and mutable callback cases, 6144 direct curved-release cases and 6144 direct cached slot loads |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
 | `curved-laser-initialize-runtime` | 26112 | Prior 21504 initialization/ANM/motion pairs plus 4608 slot-2 updates with controlled action virtuals |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
@@ -106,9 +107,23 @@ The 0x494-byte object constructs the sentinel at +0x10, then clears the
 whole manager, seeds the ID at 0x10000 and publishes the global. The
 initializer loads `bullet.anm` in slot 6, logs the native failure via
 `AppendLog`, registers tick/draw at 0x16/0x1D and installs the sentinel tail.
-Its full candidate is not exact. The destructor at `0x420080` is exact
-(231 bytes, 21 fields). It removes both callback tasks, caches traversal
-next before virtual release, and unlinks using each node's live neighbors.
+Its full candidate is 250 bytes with 19 differences, all before the
+post-load store: the candidate loads the manager into EBP after the call,
+whereas the target loads it before. Real player/photo loader calls recover
+ECX/EBX for the load and ESI/EBX for task registration. The destructor at
+`0x420080` is exact (231 bytes, 21 fields). It removes both callback tasks,
+caches traversal next before virtual release, and unlinks using each node's
+live neighbors.
+
+`LoadAnimationDocumentSlot` at `0x45EFB0` is exact (124 bytes, eight fields)
+in that combined context. A cached document returns without clearing its
+busy counter; the reset mutant fails case 2. A new document sets busy and
+checks runtime flags before each sleep. The immediate slot-23 loader at
+`0x45ED90` advances synchronously and is not exact. The new caller recovers
+the native filename-in-ECX factory input in the slot loader. Separately, the
+factory itself still differs (454 target / 448 source bytes, 195
+differences in this context, 20 fields bound). Uncached and immediate
+loading were not exercised by the paired runtime tests.
 
 The task-removal callee at `0x461C40` is also exact (125 bytes, one field)
 in normal COFF. The native ABI is manager in ECX and task in EDX, which
