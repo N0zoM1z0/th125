@@ -156,6 +156,9 @@ address,span_end,state,evidence
 0x00435E20,0x00435E22,reviewed,Previously omitted complete three-byte XOR EAX/EAX and RET; thirteen following INT3 bytes reviewed; no source or exact credit
 0x0043ABA0,0x0043AF4B,reviewed,ResetPlayerState complete 940-byte body; all branches/calls/return and internal alignment plus four following INT3 bytes reviewed in read-only Ghidra; no EH/tables
 0x00460C90,0x00460CD1,reviewed,Complete 66-byte retirement; all 20 instruction starts queried; RET4 followed by fourteen INT3; 43 entry calls and no observed outside interior reference
+0x00460CE0,0x00460D10,reviewed,Complete 49-byte placement; all 13 instruction starts queried; RET4 followed by fifteen INT3; two entry calls and no outside interior reference
+0x00460EA0,0x00460EB4,reviewed,Complete 21-byte ID resolution; all eight instruction starts queried; RET followed by eleven INT3; 31 entry calls and no outside interior reference
+0x00461020,0x0046104C,reviewed,Complete 45-byte handle placement; all 13 instruction starts queried; RET followed by three INT3; twelve entry calls and no outside interior reference
 0x0043AF50,0x0043AF6D,reviewed,Previously omitted complete 30-byte predicate; both returns plus two following INT3 bytes reviewed; no source or exact credit
 0x0040E170,0x0040E201,reviewed,AdvanceMainMenuInput complete 146-byte body including three-byte loop alignment; all branches and return plus fourteen following INT3 bytes reviewed in read-only Ghidra and pinned disassembly; no EH/tables
 0x0040D950,0x0040DDFB,reviewed,MainMenuWorkerView Tick complete 1196-byte body; every branch/call and sole return including internal alignment plus four following INT3 bytes reviewed in read-only Ghidra; cookie is an ordinary call; no EH/tables

@@ -155,3 +155,6 @@ initialize-laser-manager,0x0041FF80,250,src/LaserManagerInitialize.cpp,exact
 find-animation-vm,0x00460B50,79,src/AnimationVmLookup.cpp,exact
 set-animation-interrupt,0x00460BA0,102,src/AnimationVmInterrupt.cpp,exact
 retire-animation-vm,0x00460C90,66,src/AnimationVmRetire.cpp,exact
+resolve-animation-vm-id,0x00460EA0,21,src/AnimationVmPlacement.cpp,exact
+set-animation-vm-position,0x00460CE0,49,src/AnimationVmPlacement.cpp,exact
+set-animation-vm-position-from-handle,0x00461020,45,src/AnimationVmPlacement.cpp,exact

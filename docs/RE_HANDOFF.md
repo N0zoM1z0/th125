@@ -8,10 +8,10 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **156** |
-| Accepted owner bytes / resolved fields | **32072 / 1148** |
-| Origin and boundary reviewed | **322 / 2061 candidates (15.62%)** |
-| Manifest-linked producer families | **94**, receipts current |
+| Complete exact owners | **159** |
+| Accepted owner bytes / resolved fields | **32187 / 1154** |
+| Origin and boundary reviewed | **325 / 2061 candidates (15.77%)** |
+| Manifest-linked producer families | **95**, receipts current |
 | Runtime proof records | **34 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -72,7 +72,7 @@ Current runtime records, with their own dependency/domain limits:
 | --- | ---: | --- |
 | `laser-manager-runtime` | 42240 | 12 precision/rounding processes; 38400 prior cases plus 3072 published-player releases and 768 failed laser initializations |
 | `bgm-runtime` | 67584 | 12 precision/rounding processes; 49152 prior pairs plus 6144 each for stream priming, seeking and ring pumping |
-| `vm-lookup-runtime` | 5120 | 2048 guarded lookup pairs plus 1024 each for interrupt delivery, immediate delivery with inactive scripts, and retirement |
+| `vm-lookup-runtime` | 8192 | 5120 lookup/interrupt/retirement pairs plus 1024 each for stale-ID resolution and the value/reference placement wrappers |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
 | `curved-laser-initialize-runtime` | 26112 | Prior 21504 initialization/ANM/motion pairs plus 4608 slot-2 updates with controlled action virtuals |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
@@ -197,6 +197,16 @@ caching the parent child mode, and retiring only the parent fail cases
 child VM before calling the interpreter. That wrapper remains nonexact:
 the candidate lacks the native aligned frame. The paired fixture uses
 the native interpreter's inactive-script path only.
+
+`ResolveAnimationVmId` at `0x460EA0` (21 bytes), value-ID placement at
+`0x460CE0` (49 bytes), and reference-ID placement at `0x461020` (45 bytes)
+are exact, with two fields each. The resolver returns the VM and clears
+only stale IDs. Both setters write the three raw position words at +0x438
+and never read coordinates on lookup failure. The dialog caller context
+and a local typed ID snapshot recover the reference setter's registers.
+Paired tests cover inaccessible coordinates on misses, duplicate IDs,
+signed zero, infinities, NaNs and subnormals. Clearing live IDs and
+omitting Z fail cases 5122 and 7170 respectively.
 
 ## Laser manager lifecycle
 
