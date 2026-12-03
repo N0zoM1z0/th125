@@ -9,7 +9,7 @@ Full previous research is preserved with
 `git show 60ad237:docs/KNOWLEDGE_BASE.md`. Search that snapshot by the section
 names below for detailed branch experiments. Its runtime/cold measurements are
 checkpoint observations; confirm freshness in the live audit before reuse.
-Six old camera cold producers were archived after receipt hashes became stale.
+Retired diagnostic builds are indexed in the [handoff storage notes](RE_HANDOFF.md#private-storage-and-history).
 Their recorded sizes are not current-source comparison results.
 
 ## Target, compiler and comparison
@@ -125,7 +125,8 @@ Matching recorded runtime hashes and a current cold producer are separate facts.
 | Camera start/release/scoring/HUD photo/bonuses | `player-camera-start`, `player-camera-release*`, `player-camera-score*`, `player-camera-photo*`, `player-camera-bonuses*` |
 | Camera target and enemy capture | `player-camera-target*`, `player-camera-enemy-capture*` |
 | Laser capture/nearby dispatch / `PlayerCameraLaser*.cpp` | `player-camera-laser-capture*`, `player-camera-laser-nearby*` |
-| Full bullet/reward pipeline | `reward-draw/runtime-proof.json`; native and authored dependency scope is recorded there |
+| Bullet update, spawn, contact, bounds and scatter | `bullet-spawn/runtime-proof.json`, `bullet-update/frontier/next.md`, `bullet-transform/frontier/next.md` |
+| Bullet reward pipeline | `reward-draw/runtime-proof.json`; native and authored dependency scope is recorded there |
 | Reward lifecycle allocation and EH | `reward-lifecycle/`, `reward-lifecycle-context/`; history: “Reward lifecycle source” |
 | Main VM draw and mode 6/7/8 | `animation-vm-draw*`, `animation-vm-mode6*`, `animation-vm-mode7*`, `animation-vm-mode8*` |
 | Strip/fan submission | `animation-vm-vertices*` |
@@ -163,6 +164,8 @@ dispatches; TH095 offsets, VC7.1 profiles and emission locals are not applicable
 | --- | --- |
 | `BulletTransform.cpp`, `BulletUpdate.cpp` | Whole program/state/capture/collision/VM paths; nonexact |
 | `BulletMotion.cpp`, `BulletMotionExtra.cpp` | Acceleration/direction, reflection/bounce, wraps/tweens/waiting |
+| `BulletBounds.cpp`, `BulletScatter.cpp`, `BulletScale.cpp` | Culling/wrap bounds, polar vector and RNG angle, scalar tween |
+| `PlayerBulletContact.cpp`, `PlayerHit.cpp` | Contact hit/graze classification and nonexact hit reaction |
 | `BulletSpawn.cpp` | Complete single/pattern spawning incl. all 9/7-pointer tables |
 | `BulletCancel.cpp` | Seven despawn/capture/radial/rectangle/selection/proximity owners |
 | `BulletCapture.cpp` | Full captured clear and retirement |
@@ -174,6 +177,11 @@ Maintain these target-specific behaviors:
 - Extra displacement resets its timer on every active step; completion clears
   bits 0xA, retaining its own bit. Wrap counts decrement only after a crossing
   and the full-sprite outside check. `bounceSpeed` is not a radius.
+  Delayed culling uses a top bound of −64, while wrap and explicit-margin
+  checks use 0. All preserve inclusive outside edges and unordered behavior.
+- `UpdateBullet` snapshots the despawn script before effect allocation.
+  `SpawnSingleBullet` rounds the squared exclusion distance to float, not
+  each coordinate delta. Do not move either read or narrowing point.
 - Captured clear excludes states 0/3, flag 0x20 and cull delay. Its strict
   outside tests accept unordered bounds. Effect script is 0x62; sprite width
   selects actual 16/8/4-color palettes. A null sprite preserves default color.
