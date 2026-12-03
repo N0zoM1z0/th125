@@ -97,9 +97,9 @@ int __stdcall LaunchBgmTrack(int slot)
     g_BgmWorkerWakeEvent = CreateEventA(0, FALSE, FALSE, 0);
     audio.thread = CreateThread(0, 0, RunBgmWorkerThread, settings.threadContext, 0, &audio.threadId);
     segmentSize -= segmentSize % blockAlign;
-    if (FAILED(CreateMemoryBgmPlayer(reinterpret_cast<CStreamingSound **>(&g_BgmFadePlayer),
-        audio.pcm[slot], audio.device, audio.pcmBytes[slot], audio.formats[slot],
-        GUID_NULL, segmentSize, g_BgmWorkerWakeEvent)))
+    if (FAILED(audio.device->CreateMemoryBgmPlayer(reinterpret_cast<CStreamingSound **>(&g_BgmFadePlayer),
+        audio.pcm[slot], audio.pcmBytes[slot], audio.formats[slot], GUID_NULL, 16,
+        segmentSize, g_BgmWorkerWakeEvent)))
         return -1;
     audio.activeTrack = slot;
     return 0;

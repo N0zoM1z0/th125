@@ -1,6 +1,11 @@
 #pragma once
 #include "SoundPlayerOwner.hpp"
 
-HRESULT __stdcall CreateMemoryBgmPlayer(CStreamingSound **out, const unsigned char *pcm,
-    BgmDirectSoundView **device, DWORD pcmBytes, const BgmStreamFormatView *format,
-    GUID algorithm, DWORD segmentSize, HANDLE event);
+struct BgmSoundDevice
+{
+    BgmDirectSoundView *directSound;
+
+    HRESULT CreateMemoryBgmPlayer(CStreamingSound **out, const unsigned char *pcm,
+        DWORD pcmBytes, const BgmStreamFormatView *format, GUID algorithm,
+        unsigned int notifyCount, DWORD segmentSize, HANDLE event);
+};

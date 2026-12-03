@@ -70,10 +70,9 @@ status capture before a stop and signed pan averaging before play.
 | Dispatcher `0x452CE0` | 1292 / 1288 | 90 |
 | Preload `0x452630` | 505 / 489 | 45 |
 | Launch `0x452830` | 277 / 282 | 27 |
-| Memory-player construction `0x465990` | 665 / 653 | 16 |
 
-These are target-pinned diagnostic comparisons, not exact matches.
-`BgmCommandDispatchScratch` under `build/match-linked/` retains the
+These diagnostics predate the factory signature refinement and do not count
+as exact matches. `BgmCommandDispatchScratch` under `build/match-linked/` retains the
 PE/MAP/PDB, receipt and annotated extents. The local recipes
 `.analysis/vm-interrupt/dispatch-{build,compare}.py` build and compare just
 this audio context. The dispatcher emits much of the same control flow,
@@ -90,15 +89,16 @@ guarded phases, cached and missing-file preload, and effects. It does not
 start the worker, successfully preload an archive, run active teardown
 or rebuild a device buffer. No comparison binary is executed.
 
-The factory's separate handler, unwind action and EH metadata match
-**95 bytes and seven bound fields** in this diagnostic context
-(`.analysis/vm-interrupt/dispatch-factory-eh.py`). The body does not match.
-It must preserve the raw player allocation cleanup on constructor unwind
-and distinct COM/error paths. In particular, native checks an overflowing
-notification-array multiplication even though it passes sixteen entries;
-VC9 folds that allocation in the current candidate. Native takes the output
-slot in ECX and the PCM pointer in EDX with the device slot on the stack.
-The factory's successful and exceptional paths still need runtime coverage.
+Memory-player construction at `0x465990` is now exact: **665 bytes and 11
+resolved fields** in `create-memory-bgm-player`; the handler, unwind action
+and EH metadata are another **95 bytes and seven fields** compared separately
+with `.analysis/vm-interrupt/dispatch-factory-eh.py BgmMemoryFactory`.
+Making the factory a device member with a notification-count parameter
+lets LTCG specialize the count to sixteen while retaining the overflow
+check. The same context puts the output slot in ECX and PCM in EDX with
+the device slot on the stack. Distinct COM failure paths and the raw
+player allocation cleanup on constructor unwind are retained. Successful
+creation and exception paths have not yet been exercised at runtime.
 
 ## Other useful frontiers
 

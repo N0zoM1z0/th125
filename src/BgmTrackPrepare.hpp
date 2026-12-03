@@ -2,12 +2,14 @@
 #include "BgmBufferRebuild.hpp"
 #include "BgmTrackLookup.hpp"
 
+struct BgmSoundDevice;
+
 // Partial views of the same audio manager and runtime used by the command queue.
 struct BgmTrackDeviceView
 {
     int ready;
     unsigned char unknown004[0xc];
-    BgmDirectSoundView **device;
+    BgmSoundDevice *device;
     DWORD threadId;
     HANDLE thread;
     unsigned char unknown01c[0x1880 - 0x1c];

@@ -870,6 +870,32 @@ linkages = [
   { offset = 35, type = "DIR32", symbol = "??_7CStreamingSound@@6B@", target = 0x4a264c },
 ]
 
+[units.create-memory-bgm-player]
+artifact_kind = "linked-pe"
+source = "src/BgmMemoryPlayer.cpp"
+support_sources = ["probes/bgm-memory-player-context.cpp", "src/SoundPlayerConstruct.cpp", "src/SoundPlayerOwner.cpp", "src/BgmBufferRefill.cpp", "src/BgmFade.cpp", "src/BgmVolume.cpp", "src/BgmPlayback.cpp"]
+normal_support_sources = ["src/SoundPlayerOwner.cpp"]
+output_dir = "build/match-linked/BgmMemoryFactory"
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GS", "/GL"]
+entry = "BgmMemoryFactoryProbe@48"
+functions = ["CreateMemoryBgmPlayer"]
+symbol = "?CreateMemoryBgmPlayer@BgmSoundDevice@@QAEJPAPAVCStreamingSound@@PBEKPBUBgmStreamFormatView@@U_GUID@@IKPAX@Z"
+target_address = 0x465990
+size = 665
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__ehhandler$?CreateMemoryBgmPlayer@BgmSoundDevice@@QAEJPAPAVCStreamingSound@@PBEKPBUBgmStreamFormatView@@U_GUID@@IKPAX@Z", target = 0x49567b, eh_static = true },
+  { offset = 18, type = "DIR32", symbol = "___security_cookie", target = 0x4ac138 },
+  { offset = 33, type = "DIR32", symbol = "___security_cookie", target = 0x4ac138 },
+  { offset = 138, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46b53c },
+  { offset = 354, type = "DIR32", symbol = "?g_BgmNotifyInterface@@3U_GUID@@B", target = 0x49882c },
+  { offset = 394, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46b53c },
+  { offset = 499, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46b5a1 },
+  { offset = 535, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46b5a1 },
+  { offset = 542, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46b53c },
+  { offset = 576, type = "REL32", symbol = "??0CStreamingSound@@QAE@PAUBgmSoundBufferView@@KPAUBgmStreamView@@K@Z", target = 0x466550 },
+  { offset = 655, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46b484 },
+]
+
 [units.play-bgm-looped]
 artifact_kind = "linked-pe"
 source = "src/BgmPlayback.cpp"

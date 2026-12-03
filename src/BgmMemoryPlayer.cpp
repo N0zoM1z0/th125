@@ -16,15 +16,15 @@ struct MemoryBgmArchive : PausableBgmStreamView
 };
 }
 
-HRESULT __stdcall CreateMemoryBgmPlayer(CStreamingSound **out, const unsigned char *pcm,
-    BgmDirectSoundView **device, DWORD pcmBytes, const BgmStreamFormatView *format,
-    GUID algorithm, DWORD segmentSize, HANDLE event)
+HRESULT BgmSoundDevice::CreateMemoryBgmPlayer(CStreamingSound **out, const unsigned char *pcm,
+    DWORD pcmBytes, const BgmStreamFormatView *format, GUID algorithm,
+    unsigned int notifyCount, DWORD segmentSize, HANDLE event)
 {
-    if (!*device)
+    if (!directSound)
         return CO_E_NOTINITIALIZED;
 
-    BgmDirectSoundNotifyView *notify = 0;
     BgmSoundBufferView *buffer = 0;
+    BgmDirectSoundNotifyView *notify = 0;
     MemoryBgmArchive *archive = new MemoryBgmArchive;
     archive->stream.format = format;
     archive->stream.data = pcm;
@@ -34,31 +34,32 @@ HRESULT __stdcall CreateMemoryBgmPlayer(CStreamingSound **out, const unsigned ch
 
     BgmBufferDescriptor descriptor;
     memset(&descriptor, 0, sizeof(descriptor));
+    const DWORD bufferBytes = segmentSize * notifyCount;
     descriptor.size = sizeof(descriptor);
     descriptor.flags = 0x18188;
-    const DWORD bufferBytes = segmentSize * 16;
     descriptor.bytes = bufferBytes;
     descriptor.algorithm = algorithm;
     descriptor.format = reinterpret_cast<tWAVEFORMATEX *>(
         reinterpret_cast<unsigned char *>(const_cast<BgmStreamFormatView *>(archive->stream.format)) + 0x20);
     // Retail leaves the archive and any returned interface live on these early failures.
-    if (FAILED((*device)->CreateSoundBuffer(&descriptor, &buffer, 0)))
+    if (FAILED(directSound->CreateSoundBuffer(&descriptor, &buffer, 0)))
         return E_FAIL;
     if (FAILED(reinterpret_cast<IUnknown *>(buffer)->QueryInterface(
         g_BgmNotifyInterface, reinterpret_cast<void **>(&notify))))
         return E_FAIL;
 
-    BgmBufferNotification *positions = new BgmBufferNotification[16];
+    BgmBufferNotification *positions = new BgmBufferNotification[notifyCount];
     if (!positions)
         return E_OUTOFMEMORY;
+    unsigned int i = 0;
     DWORD offset = segmentSize - 1;
-    for (unsigned int i = 0; i < 16; ++i)
+    for (; i < notifyCount; ++i)
     {
         positions[i].offset = offset;
         positions[i].event = event;
         offset += segmentSize;
     }
-    if (FAILED(notify->SetNotificationPositions(16, positions)))
+    if (FAILED(notify->SetNotificationPositions(notifyCount, positions)))
     {
         if (notify)
         {
@@ -77,7 +78,7 @@ HRESULT __stdcall CreateMemoryBgmPlayer(CStreamingSound **out, const unsigned ch
 
     *out = new CStreamingSound(buffer, bufferBytes, &archive->stream, segmentSize);
     (*out)->descriptor = descriptor;
-    (*out)->device = device;
+    (*out)->device = &directSound;
     (*out)->notificationEvent = event;
     (*out)->pumping = 0;
     return S_OK;
