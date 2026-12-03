@@ -37,6 +37,7 @@ are retained under `build/match-linked/`.
 | --- | ---: | ---: | --- |
 | `LaserManagerInitialize.cpp`, `0x41FF80` | 250 /250 | 19 /11 | `.analysis/laser-manager/` |
 | `AnimationDocumentLoad.cpp`, resource factory `0x45EDE0` | 454 /450 | 84 /20 | Same |
+| `PlayerDestroy.cpp`, `0x435E30` | 465 /465 | 2 /40 | `.analysis/player-destroy-native-removal-*.json` |
 | `LaserManagerUpdate.cpp`, traversal `0x420220` | 296 /292 | 252 /6 | Same |
 | Same, tick callback `0x420380` | 92 /87 | 89 /6 | Same |
 | `CurvedLaserInitialize.cpp`, `0x425240` | 1490 /1305 | 1438 /27 | `.analysis/curved-laser-initialize/` |
@@ -63,7 +64,7 @@ Current runtime records, with their own dependency/domain limits:
 
 | Proof directory under `.analysis/` | Paired cases | Distinguishing scope |
 | --- | ---: | --- |
-| `laser-manager-runtime` | 35328 | 12 precision/rounding processes; 33792 prior cases plus 1536 document-queue pairs |
+| `laser-manager-runtime` | 36864 | 12 precision/rounding processes; 33792 prior cases plus 1536 document-queue and 1536 player-teardown pairs |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
 | `curved-laser-initialize-runtime` | 26112 | Prior 21504 initialization/ANM/motion pairs plus 4608 slot-2 updates with controlled action virtuals |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
@@ -155,6 +156,14 @@ conventional member fastcall preserves. All-LTCG experimental links
 reversed those registers even with the declaration. Linking the exact
 normal object as support recovers both calls in the destructor and
 preserves the exact factory. This does not prove the original TU split.
+The same support cuts the player destructor to two differences: the
+address of the four effect VMs goes through ECX rather than EAX before
+the vector destructor call. All 40 owner fields and 103 auxiliary EH
+bytes were compared. The 1536 normal-path pairs cover task removal,
+document unload versus marking and buffer frees; omitting document
+marking fails case 2945, and leaking player data fails case 2953.
+The body remains nonexact, and exception unwinding was not executed.
+
 All 15 previously accepted units that include the changed task header
 still match. Direct callback runtime suites and the manager fixture were
 rerun; other proofs recording that header are historical until rerun.
