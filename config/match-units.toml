@@ -787,6 +787,21 @@ linkages = [
   { offset = 36, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x497084 },
 ]
 
+[units.find-idle-bgm-buffer]
+artifact_kind = "linked-pe"
+source = "src/BgmPlayback.cpp"
+support_sources = ["src/BgmVolume.cpp", "src/BgmFade.cpp"]
+output_dir = "build/match-linked/BgmPlayback"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "?PlayBgmLooped@@YGJPAUBgmFadePlayerView@@@Z"
+functions = ["FindIdleBgmBuffer"]
+symbol = "?FindIdleBgmBuffer@@YGPAUBgmSoundBufferView@@PAUBgmFadePlayerView@@@Z"
+target_address = 0x466180
+size = 100
+linkages = [
+  { offset = 82, type = "REL32", symbol = "_rand", target = 0x46cf05 },
+]
+
 [units.rewind-bgm-buffers]
 artifact_kind = "linked-pe"
 source = "src/BgmPlayback.cpp"

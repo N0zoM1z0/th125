@@ -1,6 +1,20 @@
 #include "BgmPlayback.hpp"
 #include <stdlib.h>
 
+// IDirectSoundBuffer prefix through GetStatus; this SDK lacks dsound.h.
+struct _DSBCAPS;
+struct tWAVEFORMATEX;
+struct BgmSoundBufferStatus : IUnknown
+{
+    virtual HRESULT __stdcall GetCaps(_DSBCAPS *) = 0;
+    virtual HRESULT __stdcall GetCurrentPosition(DWORD *, DWORD *) = 0;
+    virtual HRESULT __stdcall GetFormat(tWAVEFORMATEX *, DWORD, DWORD *) = 0;
+    virtual HRESULT __stdcall GetVolume(LONG *) = 0;
+    virtual HRESULT __stdcall GetPan(LONG *) = 0;
+    virtual HRESULT __stdcall GetFrequency(DWORD *) = 0;
+    virtual HRESULT __stdcall GetStatus(DWORD *) = 0;
+};
+
 HRESULT __stdcall RefillBgmBuffer(BgmFadePlayerView *player, BgmSoundBufferView *buffer, int repeat);
 
 HRESULT __stdcall RestoreBgmBuffer(BgmSoundBufferView *buffer, int *restored)
@@ -31,8 +45,7 @@ BgmSoundBufferView *__stdcall FindIdleBgmBuffer(BgmFadePlayerView *player)
         if (player->buffers[i])
         {
             DWORD status = 0;
-            BgmSoundBufferView *buffer = player->buffers[i];
-            buffer->vtable->getStatus(buffer, &status);
+            reinterpret_cast<BgmSoundBufferStatus *>(player->buffers[i])->GetStatus(&status);
             if (!(status & 1)) break;
         }
     }

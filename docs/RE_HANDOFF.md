@@ -8,8 +8,8 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **149** |
-| Accepted owner bytes / resolved fields | **31211 / 1123** |
+| Complete exact owners | **150** |
+| Accepted owner bytes / resolved fields | **31311 / 1124** |
 | Origin and boundary reviewed | **316 / 2061 candidates (15.33%)** |
 | Manifest-linked producer families | **88**, receipts current |
 | Runtime proof records | **56 recorded-hash current / 69 historical** |
@@ -38,8 +38,7 @@ are retained under `build/match-linked/`.
 | `LaserManagerInitialize.cpp`, `0x41FF80` | 250 /250 | 19 /11 | `.analysis/laser-manager/` |
 | `AnimationDocumentLoad.cpp`, resource factory `0x45EDE0` | 454 /450 | 84 /20 | Same |
 | `BgmFade.cpp`, fade step `0x42B620` | 255 /245 | 191 /8 | Same |
-| `BgmPlayback.cpp`, idle buffer `0x466180` | 100 /100 | 26 /1 | Same |
-| Same, looped start `0x466250` | 133 /136 | 127 /5 | Same |
+| `BgmPlayback.cpp`, looped start `0x466250` | 133 /136 | 127 /5 | Same |
 | `PlayerDestroy.cpp`, `0x435E30` | 465 /465 | 2 /40 | `.analysis/player-destroy-native-removal-*.json` |
 | `LaserManagerUpdate.cpp`, traversal `0x420220` | 296 /292 | 252 /6 | Same |
 | Same, tick callback `0x420380` | 92 /87 | 89 /6 | Same |
@@ -129,10 +128,14 @@ the looped-start caller context. Restore checks status, then calls Restore
 twice per retry: only a lost result from the first call sleeps, and only
 the second result ends the loop. Rewind visits all buffers and ORs their
 results. A single-Restore mutant fails case 2051; discarding earlier
-rewind results fails case 2593. Idle lookup reloads the selected slot
-after GetStatus. Looped start clears the fade before applying volume and
-sets playback flags before Play. Both callers are still nonexact. The
-paired cases do not execute random fallback or PCM refill.
+rewind results fails case 2593. Idle lookup at `0x466180` (100 bytes,
+one rand call) is also exact. Using the COM virtual call recovers the
+ordering around the local status initialization. This helper reloads the
+selected slot after GetStatus and uses one random draw when it finds no
+idle slot. Seeded native/source CRT pairs verify that fallback; forcing
+slot zero fails case 2433. Looped start clears the fade before applying
+volume and sets playback flags before Play. It remains nonexact, and
+the paired cases do not execute PCM refill.
 
 ## Laser manager lifecycle
 

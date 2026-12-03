@@ -981,7 +981,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00465E40,133,0x00465EC4,FUN_00465e40,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00465ED0,588,0x0046611B,FUN_00465ed0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00466120,93,0x0046617C,FUN_00466120,RestoreBgmBuffer,audio,candidate,0.00,,,false,src/BgmPlayback.cpp,Complete lost-buffer status check and restore loop,,
-0x00466180,100,0x004661E3,FUN_00466180,FindIdleBgmBuffer,audio,candidate,0.00,,,false,src/BgmPlayback.cpp,Cold complete 100 / 100 bytes; 26 differences with rand call bound,,Ordered idle lookup then random fallback when all buffers are busy
+0x00466180,100,0x004661E3,FUN_00466180,FindIdleBgmBuffer,audio,candidate,0.00,,,false,src/BgmPlayback.cpp,Complete ordered idle lookup and random fallback,,
 0x004661F0,19,0x00466202,FUN_004661f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00466250,133,0x004662D4,FUN_00466250,PlayBgmLooped,audio,candidate,0.00,,,false,src/BgmPlayback.cpp,Cold complete 133 / 136 bytes; 127 differences with all five fields bound,,Native refill call context not recovered
 0x004662E0,125,0x0046635C,FUN_004662e0,SetBgmFadeVolume,audio,exact,100.00,,,false,src/BgmVolume.cpp,Cold complete x87 master-volume and fade composition; four resolved fields including both percentage references,,6144 paired direct gain and mute cases with fake DirectSound; set-bgm-fade-volume
