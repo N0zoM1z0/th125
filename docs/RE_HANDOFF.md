@@ -196,7 +196,21 @@ Indexing the sprite records directly and separating scaled and unscaled
 rectangle checks restores the missing references. Using a float scatter
 radius with double arithmetic removes the over-aligned stack frame.
 The cold recipe is `.analysis/bullet-update/frontier/reviewed.json`.
-Private call setup for RNG, reward spawning, and collision still differs.
+The related `CheckBulletRectangle` at `0x43A270` is exact at 324 bytes
+with five resolved fields and eight Oracle checks. The real update and hit
+reaction sources recover the ECX position, EAX size and ESI player
+registers. The circle helper is 207/207 with 18 x87 scheduling differences;
+the 548-byte hit reaction still differs. The fixture passes 10,800
+direct contact and 384 hit-reaction pairs across all x87 precision and
+rounding modes. Hit tests compare the 33 VM creations, timer, and sound
+mutations with native animation helpers and null scripts.
+
+`BulletUpdateContactReviewed` uses both source collision helpers and
+compares the whole update owner at 3,632/3,636 bytes, all 159 fields
+bound and 3,384 positional differences. Its extent is closer, but the
+byte differences are worse than the anchor-only collision context.
+The caller now uses the native collision input registers; private
+call setup for RNG and reward spawning still differs.
 The paired fixture checks 128 direct cases, including callback writes
 to the marker. The transform passes 39,984 pairs with source sound and
 interrupt code; the update fixture also rechecked 37,278 pairs. The spawn

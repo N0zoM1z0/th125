@@ -385,3 +385,6 @@ address,span_end,state,evidence
 0x00465590,0x0046569F,reviewed,272 bytes and 78 instructions; two RET4 exits and adjacent next prologue; two observed direct calls and no observed interior reference; GS cookie and no local EH or table
 0x0040C480,0x0040C4AC,reviewed,Complete 45-byte fixed interrupt helper; 12 instructions and two RET exits followed by three INT3; 19 observed calls to entry; no interior references observed or owned table or EH
 0x0040C660,0x0040C678,reviewed,Complete 25-byte variable interrupt helper; eight instructions and sole RET followed by seven INT3; fourteen direct calls to entry and no observed foreign interior reference; no owned table or EH
+0x0043A270,0x0043A3B3,reviewed,Complete 324-byte rectangle contact owner; 103 instructions and three RET exits followed by twelve INT3; four direct entry calls from UpdateBullet and no observed foreign interior references; no owned table or EH
+0x0043A3C0,0x0043A48E,reviewed,Complete 207-byte circle contact owner; 72 instructions and three RET4 exits followed by one INT3; three direct entry calls and no observed foreign interior references
+0x00436C20,0x00436E43,reviewed,Complete 548-byte player hit reaction; 145 instructions and two RET exits followed by twelve INT3; four direct entry calls and no observed foreign interior references
