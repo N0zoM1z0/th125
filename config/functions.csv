@@ -772,7 +772,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00452A20,187,0x00452ADA,FUN_00452a20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00452AE0,123,0x00452B5A,FUN_00452ae0,BulletSoundPlayerView::Play,audio-queue,exact,100.00,__thiscall,void BulletSoundPlayerView::Play(int index),false,src/BulletSoundQueue.cpp,Cold complete primary PE/MAP/PDB owner; all 123 bytes and one metadata field exact; queue-bullet-sound selective replay and eight Oracle controls pass,,103488 direct native queue/guard cases across both CRT conversion paths plus 39984 integrated transform cases; partial sound-owner view and whole-game closure remain open
 0x00452B60,164,0x00452C03,FUN_00452b60,PlayPositionedBulletSound,audio-queue,candidate,0.00,,,false,src/BulletSoundQueue.cpp,Complete 164-byte target / 167-byte primary candidate; all thirteen fields bound; 141 differing byte positions,,"103488 direct native queue/guard cases include positioned pan payloads, priorities and saturation; no exact credit"
-0x00452C50,133,0x00452CD4,FUN_00452c50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00452C50,133,0x00452CD4,FUN_00452c50,StopPlayerCameraSound,sound-effect,candidate,0.00,,,false,src/SoundEffectStop.cpp,Complete immediate stop-all and indexed pending-stop paths,,
 0x00452CE0,1260,0x004531CB,FUN_00452ce0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004531F0,200,0x004532B7,FUN_004531f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004532C0,796,0x004535DB,FUN_004532c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

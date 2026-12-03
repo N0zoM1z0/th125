@@ -8,11 +8,11 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **175** |
-| Accepted owner bytes / resolved fields | **34373 / 1280** |
-| Origin and boundary reviewed | **341 / 2061 candidates (16.55%)** |
-| Manifest-linked producer families | **104**, receipts current |
-| Runtime proof records | **40 recorded-hash current / 92 historical** |
+| Complete exact owners | **176** |
+| Accepted owner bytes / resolved fields | **34506 / 1286** |
+| Origin and boundary reviewed | **342 / 2061 candidates (16.59%)** |
+| Manifest-linked producer families | **105**, receipts current |
+| Runtime proof records | **41 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -84,6 +84,13 @@ locking flag. The guarded fixture compared 4,096 pairs with fake lock
 callbacks, including a callback that fills the original free slot.
 Writing to slot 31 fails case 32; caching the lock flag fails case 161.
 Playback and the consumer at `0x452CE0` are outside this proof.
+
+`StopPlayerCameraSound` at `0x452C50` is exact (133 bytes, six
+fields). Negative indices stop all 69 voices immediately, saving
+only the playing bit and reloading the buffer after its status call.
+Nonnegative indices mark a pending stop at the first hole or matching
+ID. The local 4,096-pair fixture uses fake DirectSound methods;
+skipping voice 68 and stopping a stale buffer both fail case 1.
 
 ## Latest implemented frontier
 

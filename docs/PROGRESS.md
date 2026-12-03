@@ -1,8 +1,8 @@
 # TH125 reconstruction progress
 
 - Function inventory rows: 2,061 (includes provisional and runtime/library entries).
-- Reviewed exact source owners: 175.
-- Complete compared owner bytes: 34,373.
+- Reviewed exact source owners: 176.
+- Complete compared owner bytes: 34,506.
 - Authored-code denominator and whole-product closure: not established.
 
 | Unit | Target | Bytes |
@@ -182,3 +182,4 @@
 | read-animation-script-float | `0x00453FB0` | 568 |
 | select-player-camera-sprite | `0x004538C0` | 395 |
 | enqueue-bgm-command | `0x004536A0` | 151 |
+| stop-player-camera-sound | `0x00452C50` | 133 |

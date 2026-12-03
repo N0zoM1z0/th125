@@ -174,3 +174,4 @@ next-scaled-signed-random-float,0x0040F470,56,src/AnimationScriptRandom.cpp,exac
 read-animation-script-float,0x00453FB0,568,src/AnimationScriptFloat.cpp,exact
 select-player-camera-sprite,0x004538C0,395,src/AnimationSpriteSelect.cpp,exact
 enqueue-bgm-command,0x004536A0,151,src/BgmCommandQueue.cpp,exact
+stop-player-camera-sound,0x00452C50,133,src/SoundEffectStop.cpp,exact
