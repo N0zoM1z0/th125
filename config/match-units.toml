@@ -2738,7 +2738,7 @@ linkages = [
 [units.construct-laser-data]
 artifact_kind = "linked-pe"
 source = "src/LaserDataConstruct.cpp"
-support_sources = ["src/CurvedLaserConstruct.cpp", "src/LaserFactory.cpp", "probes/laser-factory-context.cpp"]
+support_sources = ["src/CurvedLaserConstruct.cpp", "src/StraightLaserConstruct.cpp", "src/LaserFactory.cpp", "probes/laser-factory-context.cpp"]
 output_dir = "build/match-linked/LaserDataConstruct"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
 entry = "LaserFactoryProbe@8"
@@ -2755,7 +2755,7 @@ linkages = [
 [units.construct-curved-laser]
 artifact_kind = "linked-pe"
 source = "src/CurvedLaserConstruct.cpp"
-support_sources = ["src/LaserDataConstruct.cpp", "src/LaserFactory.cpp", "probes/laser-factory-context.cpp"]
+support_sources = ["src/LaserDataConstruct.cpp", "src/StraightLaserConstruct.cpp", "src/LaserFactory.cpp", "probes/laser-factory-context.cpp"]
 output_dir = "build/match-linked/CurvedLaserConstruct"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
 entry = "LaserFactoryProbe@8"
@@ -2769,4 +2769,43 @@ linkages = [
   { offset = 29, type = "REL32", symbol = "_memset", target = 0x475b00 },
   { offset = 43, type = "REL32", symbol = "??0CreatedAnimationVmView@@QAE@XZ", target = 0x403240 },
   { offset = 54, type = "REL32", symbol = "??0CreatedAnimationVmView@@QAE@XZ", target = 0x403240 },
+]
+
+[units.construct-line-laser]
+artifact_kind = "linked-pe"
+source = "src/StraightLaserConstruct.cpp"
+support_sources = ["src/LaserDataConstruct.cpp", "src/CurvedLaserConstruct.cpp", "src/LaserFactory.cpp", "probes/laser-factory-context.cpp"]
+output_dir = "build/match-linked/StraightLaserConstruct"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "LaserFactoryProbe@8"
+functions = ["LineLaserView::LineLaserView"]
+symbol = "??0LineLaserView@@QAE@XZ"
+target_address = 0x4204d0
+size = 62
+linkages = [
+  { offset = 4, type = "REL32", symbol = "??0LaserDataCaptureView@@QAE@XZ", target = 0x41fe10 },
+  { offset = 24, type = "DIR32", symbol = "?g_LaserLineInfVtable@@3UCurvedLaserCaptureVtable@@B", target = 0x49ef0c },
+  { offset = 29, type = "REL32", symbol = "_memset", target = 0x475b00 },
+  { offset = 43, type = "REL32", symbol = "??0CreatedAnimationVmView@@QAE@XZ", target = 0x403240 },
+  { offset = 54, type = "REL32", symbol = "??0CreatedAnimationVmView@@QAE@XZ", target = 0x403240 },
+]
+
+[units.construct-infinite-laser]
+artifact_kind = "linked-pe"
+source = "src/StraightLaserConstruct.cpp"
+support_sources = ["src/LaserDataConstruct.cpp", "src/CurvedLaserConstruct.cpp", "src/LaserFactory.cpp", "probes/laser-factory-context.cpp"]
+output_dir = "build/match-linked/StraightLaserConstruct"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "LaserFactoryProbe@8"
+functions = ["InfiniteLaserView::InfiniteLaserView"]
+symbol = "??0InfiniteLaserView@@QAE@XZ"
+target_address = 0x420510
+size = 73
+linkages = [
+  { offset = 5, type = "REL32", symbol = "??0LaserDataCaptureView@@QAE@XZ", target = 0x41fe10 },
+  { offset = 25, type = "DIR32", symbol = "?g_LaserInfiniteInfVtable@@3UCurvedLaserCaptureVtable@@B", target = 0x49efcc },
+  { offset = 30, type = "REL32", symbol = "_memset", target = 0x475b00 },
+  { offset = 36, type = "DIR32", symbol = "__real@41000000", target = 0x4a2904 },
+  { offset = 53, type = "REL32", symbol = "??0CreatedAnimationVmView@@QAE@XZ", target = 0x403240 },
+  { offset = 64, type = "REL32", symbol = "??0CreatedAnimationVmView@@QAE@XZ", target = 0x403240 },
 ]

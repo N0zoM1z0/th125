@@ -122,3 +122,5 @@ create-player-photo,0x004307A0,150,src/PlayerPhotoStorage.cpp,exact
 laser-outside-playfield,0x004283A0,93,src/LaserPlayfield.cpp,exact
 construct-laser-data,0x0041FE10,123,src/LaserDataConstruct.cpp,exact
 construct-curved-laser,0x00420560,62,src/CurvedLaserConstruct.cpp,exact
+construct-line-laser,0x004204D0,62,src/StraightLaserConstruct.cpp,exact
+construct-infinite-laser,0x00420510,73,src/StraightLaserConstruct.cpp,exact

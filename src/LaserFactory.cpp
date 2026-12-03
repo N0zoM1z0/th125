@@ -1,9 +1,5 @@
-#include "CurvedLaserCapture.hpp"
+#include "StraightLaserConstruct.hpp"
 #include <new>
-
-// Allocation sizes are taken from the three branches of the native factory.
-LaserDataCaptureView *ConstructLaserLine(void *storage);
-LaserDataCaptureView *ConstructLaserInfinite(void *storage);
 
 namespace
 {
@@ -31,14 +27,14 @@ int __stdcall CreateLaser(int kind, void *config)
     {
     case 0:
         {
-            void *storage = ::operator new(0xfb4);
-            laser = storage ? ConstructLaserLine(storage) : 0;
+            void *storage = ::operator new(sizeof(LineLaserView));
+            laser = storage ? &(new (storage) LineLaserView)->base : 0;
         }
         break;
     case 1:
         {
-            void *storage = ::operator new(0xfd8);
-            laser = storage ? ConstructLaserInfinite(storage) : 0;
+            void *storage = ::operator new(sizeof(InfiniteLaserView));
+            laser = storage ? &(new (storage) InfiniteLaserView)->base : 0;
         }
         break;
     case 2:
@@ -52,8 +48,9 @@ int __stdcall CreateLaser(int kind, void *config)
     }
 
     laser->id = manager->nextId;
-    laser->previous = manager->tail;
-    manager->tail->next = laser;
+    LaserDataCaptureView *previous = manager->tail;
+    laser->previous = previous;
+    previous->next = laser;
     ++manager->count;
     manager->tail = laser;
     typedef void (__thiscall *Initialize)(LaserDataCaptureView *, void *);

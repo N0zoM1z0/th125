@@ -1,17 +1,17 @@
 # TH125 handoff
 
-Read [AGENTS.md](../AGENTS.md) first. The base and curved-laser constructors
-and the playfield margin check used by capture are exact.
+Read [AGENTS.md](../AGENTS.md) first. The laser base and all three derived
+constructors are exact, as is the playfield margin check used by capture.
 The broader capture/split owner remains open.
 
 ## Authoritative state
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **123** |
-| Accepted owner bytes / resolved fields | **28284 / 963** |
-| Origin and boundary reviewed | **283 / 2056 provisional candidates (13.76%)** |
-| Manifest-linked producer families | **73**, receipts current |
+| Complete exact owners | **125** |
+| Accepted owner bytes / resolved fields | **28419 / 974** |
+| Origin and boundary reviewed | **285 / 2056 provisional candidates (13.86%)** |
+| Manifest-linked producer families | **74**, receipts current |
 | Runtime proof records | **93 recorded-hash current / 25 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -36,7 +36,7 @@ are retained under `build/match-linked/`.
 | Source / target | Target / source bytes | Differences / bound fields | Private evidence |
 | --- | ---: | ---: | --- |
 | `CurvedLaserCapture.cpp`, `0x427350` | 1189 /1155 | 1076 /30 | `.analysis/curved-laser-capture/` |
-| `LaserFactory.cpp`, `0x420400` | 208 /225 | 150 /7 | `.analysis/laser-construction/` |
+| `LaserFactory.cpp`, `0x420400` | 208 /207 | 157 /7 | `.analysis/laser-construction/` |
 | `PhotoPointCapture.cpp`, `0x464740` | 218 /221 | 184 /3 | Same |
 | `CurvedLaserDraw.cpp`, `0x426690` | 911 /903 | 835 /39 | `.analysis/laser-draw/` |
 | `AnimationVertexDraw.cpp`, strip `0x45B3C0` | 294 /301 | 298 /11 | `.analysis/animation-vm-vertices/` |
@@ -101,6 +101,8 @@ The old draw view/test buffer is intentionally only the accessed prefix.
 | Embedded 0x3C-byte action node | +0xFBC through +0xFF7 |
 | Base constructor | `0x41FE10`, 123 exact bytes / 3 fields; startup timer at +0x14, 18 stride-0x34 timed records from +0x84, trailing timer at +0x438 |
 | Curve constructor | `0x420560`, 62 exact bytes / 5 fields; EAX input, base ctor, derived vtable, config clear, two VM ctors |
+| Line constructor | `0x4204D0`, 62 exact bytes / 5 fields; line vtable at `0x49EF0C` |
+| Infinite constructor | `0x420510`, 73 exact bytes / 6 fields; infinite vtable at `0x49EFCC`, 8.0f at config +0x2C, leaves +0x65C..+0x65F untouched |
 | Factory | `0x420400`, 208 reviewed bytes; config in EDI, kind on stack; line/infinite/curve allocate 0xFB4/0xFD8/0xFF8 bytes |
 | Virtual slot 0 | `0x426A20`, command interpreter; boundary/table review still required |
 | Virtual slot 1 | `0x425240`, initialization and action-chain copy; 1490 provisional bytes |
@@ -108,12 +110,12 @@ The old draw view/test buffer is intentionally only the accessed prefix.
 | Virtual slot 6 | `0x427350`, rectangle capture/split, 1189 reviewed bytes |
 
 The constructor comparisons use the factory as support. VC9 LTCG chooses
-native ESI for the base constructor and EAX for the curve constructor without
-fixed-register declarations. RTTI identifies the base vtable at `0x49EEAC`;
-the base stores it before zeroing its storage. The curve then installs its
-vtable, clears the config and constructs the two VM members. The standalone
-factory is not exact; the remaining constructor targets are `0x4204D0`
-(LaserLineInf) and `0x420510` (LaserInfiniteInf).
+native ESI for the base constructor and EAX for the three derived
+constructors without fixed-register declarations. RTTI identifies the base
+vtable at `0x49EEAC`; the base stores it before zeroing its storage. Each
+derived constructor then installs its own vtable, initializes the config and
+constructs its two VM members. The standalone factory itself is not exact.
+Its seven observed calls are from `0x421160` (four) and `0x413110` (three).
 
 Slot 6 has a full candidate. Its reward-margin dependency
 `LaserCapturePosition::OutsidePlayfield` at `0x4283A0` is exact: 93 bytes and four
