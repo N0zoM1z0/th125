@@ -1,4 +1,7 @@
 #include "SoundEffectPlayback.hpp"
+#include <intrin.h>
+
+#pragma intrinsic(_ReadWriteBarrier)
 
 typedef HRESULT (__stdcall *SetVoicePan)(BgmSoundBufferView *, LONG);
 
@@ -12,6 +15,8 @@ void __stdcall PlaySoundEffectVoice(SoundEffectPlaybackView *voice, LONG pan)
     reinterpret_cast<SetVoicePan>(voice->buffer->vtable->setPan)(voice->buffer, pan);
     voice->pan = pan;
 
+    // Publish the applied pan before sampling the live master volume.
+    _ReadWriteBarrier();
     if (g_SoundEffectVolumePercent)
     {
         float volume = static_cast<float>(g_SoundEffectVolumePercent / 100.0);

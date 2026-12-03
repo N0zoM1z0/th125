@@ -2593,6 +2593,24 @@ linkages = [
   { offset = 144, type = "DIR32", symbol = "?g_BgmFadePlayer@@3PAUBgmFadePlayerView@@A", target = 0x4d8c38 },
 ]
 
+[units.play-sound-effect-voice]
+artifact_kind = "linked-pe"
+source = "src/SoundEffectPlayback.cpp"
+support_sources = ["probes/sound-effect-play-context.cpp"]
+output_dir = "build/match-linked/SoundEffectVoice"
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "SoundEffectPlayProbe@12"
+functions = ["PlaySoundEffectVoice"]
+symbol = "?PlaySoundEffectVoice@@YGXPAUSoundEffectPlaybackView@@J@Z"
+target_address = 0x4531f0
+size = 200
+linkages = [
+  { offset = 50, type = "DIR32", symbol = "?g_SoundEffectVolumePercent@@3HA", target = 0x4d8c64 },
+  { offset = 59, type = "DIR32", symbol = "?g_SoundEffectVolumePercent@@3HA", target = 0x4d8c64 },
+  { offset = 74, type = "DIR32", symbol = "__real@4059000000000000", target = 0x4a27a8 },
+  { offset = 142, type = "REL32", symbol = "__ftol2_sse", target = 0x48ca30 },
+]
+
 [units.stop-player-camera-sound]
 artifact_kind = "linked-pe"
 source = "src/SoundEffectStop.cpp"

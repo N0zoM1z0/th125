@@ -190,3 +190,4 @@ construct-bgm-sound,0x00465C30,119,src/SoundPlayerConstruct.cpp,exact
 construct-bgm-streaming-sound,0x00466550,48,src/SoundPlayerConstruct.cpp,exact
 play-bgm-looped,0x00466250,133,src/BgmPlayback.cpp,exact
 create-memory-bgm-player,0x00465990,665,src/BgmMemoryPlayer.cpp,exact
+play-sound-effect-voice,0x004531F0,200,src/SoundEffectPlayback.cpp,exact

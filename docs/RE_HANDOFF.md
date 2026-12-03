@@ -89,6 +89,12 @@ guarded phases, cached and missing-file preload, and effects. It does not
 start the worker, successfully preload an archive, run active teardown
 or rebuild a device buffer. No comparison binary is executed.
 
+The dispatcher's voice playback leaf at `0x4531F0` is exact (200 bytes and
+four resolved fields). A compiler ordering barrier preserves the pan store
+before the independent master-volume read without emitting an instruction.
+The dedicated fixture under `.analysis/sound-effect-playback-runtime/`
+rechecked 12,288 native/source pairs across both CRT conversion paths.
+
 Memory-player construction at `0x465990` is now exact: **665 bytes and 11
 resolved fields** in `create-memory-bgm-player`; the handler, unwind action
 and EH metadata are another **95 bytes and seven fields** compared separately
@@ -115,7 +121,6 @@ See the earlier handoff snapshot for the rest of the candidates and test scope.
 | Stream read `0x466CD0` | 192 / 167 bytes. Native returns with 8 stack bytes, candidate 4; study the real refill and pump call sites before experimenting with types. | `vm-interrupt/SoundPlayerPrime-466cd0-*.asm` |
 | Stream prime `0x4668F0` | 228 / 225 bytes in the recorded baseline; constructor-context trials still differ in saving EBX, early-return layout and virtual-call scheduling. | `vm-interrupt/SoundPlayerPrime*-4668f0-*.asm` |
 | PCM refill `0x465ED0`, ring pump `0x4666D0` | Existing C++ and bounded fake-audio differential fixtures; not exact. The worker's accepted context uses the pump as normal COFF. | `laser-manager/`, `bgm-runtime/`, `bgm-worker-thread-runtime/` |
-| Voice play `0x4531F0` | 200 / 200 bytes, 10 differences: VC9 tests master volume before storing pan. | `vm-interrupt/production-sound-play-comparison.log`, `sound-effect-playback-runtime/` |
 | Packed quad dispatch `0x45BE90` | 104 / 104 bytes, 11 differences due to moved register saves. Fixture uses the same native leaves on both sides. | `vm-interrupt/production-quad-mode-comparison.log`, `animation-quad-by-mode-runtime/` |
 | Player destructor `0x435E30` | 465 / 465 bytes, two register-encoding differences, 40 bound fields and 103 exact auxiliary EH bytes. | `PlayerSystemRelease-destructor-*.json` |
 | Curved laser capture `0x427350` | Authored capture/split, not exact. Preserve hit-marker and publication order and the manager reload after initialization. | `curved-laser-capture/`, `curved-laser-capture-runtime/` |
