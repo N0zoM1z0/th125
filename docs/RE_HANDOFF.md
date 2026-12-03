@@ -139,7 +139,12 @@ comparison emits 541 of 543 target bytes with six resolved fields and
 pointer outputs, not the PCM read count. The null-checking restore
 wrapper recovers the early register saves and failure layout. The
 remaining work is scheduling the read loop and the drain/advance blocks.
-Neither fixture uses real audio hardware.
+The shared rewind call in `PrimeBgmStream` at `0x4668F0` now lets VC9
+duplicate the tail in the original register order. The complete 228-byte
+owner matches with four resolved fields and eight Oracle checks. The
+same stream fixture adds 1,024 native/source pairs covering memory and
+file priming, restore and refill errors, and rewind. The fixtures do not
+use real audio hardware.
 
 Sound-effect loading at `0x4532C0` is exact at **796 bytes and 39
 resolved fields**. All seven referenced strings, including the Shift-JIS
@@ -173,7 +178,6 @@ See the earlier handoff snapshot for the rest of the candidates and test scope.
 
 | Owner | Remaining difference or lead | Evidence under `.analysis/` |
 | --- | --- | --- |
-| Stream prime `0x4668F0` | Scratch comparison is 228 / 228 bytes and five differing register encodings at the positive-length rewind call. Maintained source is not exact. | `vm-interrupt/dispatch-variants/prime-flow-Source/` |
 | Packed quad dispatch `0x45BE90` | 104 / 104 bytes, 11 differences due to moved register saves. Fixture uses the same native leaves on both sides. | `vm-interrupt/production-quad-mode-comparison.log`, `animation-quad-by-mode-runtime/` |
 | Player destructor `0x435E30` | 465 / 465 bytes, two register-encoding differences, 40 bound fields and 103 exact auxiliary EH bytes. | `PlayerSystemRelease-destructor-*.json` |
 | Curved laser capture `0x427350` | Authored capture/split, not exact. Preserve hit-marker and publication order and the manager reload after initialization. | `curved-laser-capture/`, `curved-laser-capture-runtime/` |

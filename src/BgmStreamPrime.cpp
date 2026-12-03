@@ -16,14 +16,20 @@ HRESULT __stdcall PrimeBgmStream(BgmFadePlayerView *player)
     player->draining = 0;
 
     BgmSoundBufferView *buffer = *player->buffers;
-    if (!buffer) return CO_E_NOTINITIALIZED;
+    HRESULT result;
+    if (!buffer)
+    {
+        result = CO_E_NOTINITIALIZED;
+    RestoreFailed:
+        return result;
+    }
     int restored;
-    HRESULT result = RestoreBgmBuffer(buffer, &restored);
-    if (FAILED(result)) return result;
+    result = RestoreBgmBuffer(buffer, &restored);
+    if (FAILED(result)) goto RestoreFailed;
     if (restored)
     {
         result = player->RefillBuffer(*player->buffers, 0);
-        if (FAILED(result)) return result;
+        if (FAILED(result)) goto RestoreFailed;
     }
 
     BgmStreamView *stream = player->stream;
@@ -31,12 +37,7 @@ HRESULT __stdcall PrimeBgmStream(BgmFadePlayerView *player)
     {
         stream->readHead = stream->data;
         LONG size = stream->format->dataSize;
-        if (size > 0)
-        {
-            stream->dataSize = size;
-            buffer = *player->buffers;
-            return buffer->vtable->setCurrentPosition(buffer, 0);
-        }
+        if (size > 0) stream->dataSize = size;
     }
     else
     {
