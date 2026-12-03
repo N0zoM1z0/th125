@@ -851,7 +851,7 @@ source = "src/AnimationDocumentQueue.cpp"
 support_sources = ["src/AnimationDocumentLoad.cpp", "src/AnimationDocumentDestroy.cpp", "src/AnimationDocumentMarks.cpp", "src/AnimationChunk.cpp", "src/AnimationTexture.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "probes/animation-texture-context.cpp", "probes/animation-document-queue-context.cpp"]
 output_dir = "build/match-linked/AnimationDocumentQueue"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AnimationDocumentQueueProbe@24"
+entry = "AnimationDocumentQueueProbe@32"
 functions = ["ProcessAnimationDocumentQueue"]
 symbol = "?ProcessAnimationDocumentQueue@@YAHXZ"
 target_address = 0x45f520
@@ -861,6 +861,22 @@ linkages = [
   { offset = 47, type = "REL32", symbol = "?DestroyAnimationDocumentContents@@YGXPAUAnimationDocumentView@@@Z", target = 0x45f630 },
   { offset = 55, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46b5a1 },
   { offset = 119, type = "REL32", symbol = "?AdvanceAnimationDocument@@YGPAUAnimationDocumentView@@PAU1@@Z", target = 0x45f110 },
+]
+
+[units.discard-animation-document-slot]
+artifact_kind = "linked-pe"
+source = "src/AnimationDocumentQueue.cpp"
+support_sources = ["src/AnimationDocumentLoad.cpp", "src/AnimationDocumentDestroy.cpp", "src/AnimationDocumentMarks.cpp", "src/AnimationChunk.cpp", "src/AnimationTexture.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "probes/animation-texture-context.cpp", "probes/animation-document-queue-context.cpp"]
+output_dir = "build/match-linked/AnimationDocumentQueue"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnimationDocumentQueueProbe@32"
+functions = ["DiscardAnimationDocumentSlot"]
+symbol = "?DiscardAnimationDocumentSlot@@YGXPAUAnimationDocumentSlotsView@@I@Z"
+target_address = 0x45f5f0
+size = 51
+linkages = [
+  { offset = 18, type = "REL32", symbol = "?DestroyAnimationDocumentContents@@YGXPAUAnimationDocumentView@@@Z", target = 0x45f630 },
+  { offset = 31, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46b5a1 },
 ]
 
 [units.advance-animation-document]

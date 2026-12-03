@@ -863,6 +863,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045F110,authored,animation-document,include,target-and-compiler-observed,advance-animation-document
 0x0045F1F0,authored,animation-document,include,target-and-compiler-observed,decode-animation-chunk
 0x0045F520,authored,animation-document,include,target-and-source-observed,process-animation-document-queue
+0x0045F5F0,authored,animation-document,include,target-and-source-observed,discard-animation-document-slot
 0x0045F630,authored,animation-document,include,target-and-source-observed,source-owner-origin-review
 0x0045F760,authored,animation-document,include,target-and-compiler-observed,store-animation-sprite
 0x0045F800,authored,animation-text,include,target-and-source-observed,source-owner-origin-review

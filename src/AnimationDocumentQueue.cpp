@@ -1,5 +1,19 @@
+#include "AnimationDocumentQueue.hpp"
 #include "AnimationDocumentLifetime.hpp"
 #include <new>
+
+void __stdcall DiscardAnimationDocumentSlot(AnimationDocumentSlotsView *manager, unsigned int index)
+{
+    if (index >= 32) return;
+    AnimationDocumentView *volatile &slot = manager->documents[index];
+    if (AnimationDocumentView *file = slot)
+    {
+        DestroyAnimationDocumentContents(file);
+        // Release callbacks may have changed the slot during contents teardown.
+        ::operator delete(slot);
+        slot = 0;
+    }
+}
 
 int ProcessAnimationDocumentQueue()
 {

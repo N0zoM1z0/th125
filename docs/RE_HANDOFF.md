@@ -8,9 +8,9 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **143** |
-| Accepted owner bytes / resolved fields | **30607 / 1111** |
-| Origin and boundary reviewed | **307 / 2060 candidates (14.90%)** |
+| Complete exact owners | **144** |
+| Accepted owner bytes / resolved fields | **30658 / 1113** |
+| Origin and boundary reviewed | **308 / 2061 candidates (14.94%)** |
 | Manifest-linked producer families | **85**, receipts current |
 | Runtime proof records | **55 recorded-hash current / 69 historical** |
 | Missing recorded proof inputs | **0** |
@@ -64,7 +64,7 @@ Current runtime records, with their own dependency/domain limits:
 
 | Proof directory under `.analysis/` | Paired cases | Distinguishing scope |
 | --- | ---: | --- |
-| `laser-manager-runtime` | 36864 | 12 precision/rounding processes; 33792 prior cases plus 1536 document-queue and 1536 player-teardown pairs |
+| `laser-manager-runtime` | 38400 | 12 precision/rounding processes; 36864 prior cases plus 1536 direct document-slot discards |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
 | `curved-laser-initialize-runtime` | 26112 | Prior 21504 initialization/ANM/motion pairs plus 4608 slot-2 updates with controlled action virtuals |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
@@ -148,7 +148,13 @@ It processes at most one busy document, lowest slot first, and returns
 without decoding, and version failure; skipping slot zero and ignoring
 decode failure fail cases 2817 and 2881. The pending-destroy path is not
 exercised: the native code reloads the just-cleared slot before the flag
-store and can fault.
+store and can fault. The independent discard at `0x45F5F0` is exact
+(51 bytes, two fields); it has no observed incoming reference, but its
+cleanup/reload/delete sequence also occurs inline in teardown callers.
+The fixture covers invalid and empty slots, null source data and
+reentrant texture Release callbacks that replace or clear the slot.
+Deleting the stale pointer fails case 3078; excluding slot 31 fails case
+3197. This fixture does not run the queue's post-discard flag store.
 
 The task-removal callee at `0x461C40` is also exact (125 bytes, one field)
 in normal COFF. The native ABI is manager in ECX and task in EDX, which
