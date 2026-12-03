@@ -134,6 +134,7 @@ address,span_end,state,evidence
 0x0045EDE0,0x0045EFA5,reviewed,CreateAnimationDocument complete 454-byte body including both internal three-byte alignments; all branches/returns plus ten following INT3 bytes reviewed in read-only Ghidra; no EH/tables
 0x0045ED90,0x0045EDD4,reviewed,Complete 69-byte immediate loader; all 20 instruction starts queried; one entry call and one RET followed by eleven INT3; no observed interior references
 0x0045EFB0,0x0045F02B,reviewed,Complete 124-byte slot loader; all 38 instruction starts queried; 18 entry calls and three RET exits followed by four INT3; six internal alignment bytes included; no observed interior references
+0x0045F030,0x0045F10C,reviewed,Complete 221-byte texture-source preload; all 63 instruction starts queried; two RET4 exits followed by three INT3; one entry call and no observed interior references
 0x00461690,0x00461690,reviewed,TraceAnimationLoad complete one-byte RET plus fifteen following INT3 bytes reviewed; actual no-op receives no exact credit
 0x00435E10,0x00435E12,reviewed,Previously omitted complete three-byte XOR EAX/EAX and RET; thirteen following INT3 bytes reviewed; no source or exact credit
 0x00435E20,0x00435E22,reviewed,Previously omitted complete three-byte XOR EAX/EAX and RET; thirteen following INT3 bytes reviewed; no source or exact credit

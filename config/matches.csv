@@ -140,3 +140,4 @@ clear-callback-tasks,0x00461AF0,106,src/CallbackTaskCleanup.cpp,exact
 shutdown-callback-task-runtime,0x00461B60,43,src/CallbackTaskCleanup.cpp,exact
 load-animation-document-slot,0x0045EFB0,124,src/AnimationDocumentLoad.cpp,exact
 load-animation-document-now,0x0045ED90,69,src/AnimationDocumentLoad.cpp,exact
+load-animation-chunk-source,0x0045F030,221,src/AnimationChunk.cpp,exact

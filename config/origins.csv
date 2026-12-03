@@ -859,7 +859,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045ED90,authored,animation-document,include,target-and-source-observed,load-animation-document-now
 0x0045EDE0,authored,animation-document,include,target-and-source-observed,source-owner-origin-review
 0x0045EFB0,authored,animation-document,include,target-and-source-observed,load-animation-document-slot
-0x0045F030,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0045F030,authored,animation-document,include,target-and-compiler-observed,load-animation-chunk-source
 0x0045F110,authored,animation-document,include,target-and-compiler-observed,advance-animation-document
 0x0045F1F0,authored,animation-document,include,target-and-compiler-observed,decode-animation-chunk
 0x0045F520,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
