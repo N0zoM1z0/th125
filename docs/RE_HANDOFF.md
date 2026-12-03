@@ -12,7 +12,7 @@ The broader capture/split owner remains open.
 | Accepted owner bytes / resolved fields | **34222 / 1272** |
 | Origin and boundary reviewed | **340 / 2061 candidates (16.50%)** |
 | Manifest-linked producer families | **103**, receipts current |
-| Runtime proof records | **38 recorded-hash current / 92 historical** |
+| Runtime proof records | **39 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -65,6 +65,15 @@ fixture compared 9,216 pairs over 12 x87 modes; truncating the index
 fails case 11, and using texture width for the Y scale fails case 3.
 It uses synthetic sprites and does not exercise drawing.
 
+The packed quad dispatcher at `0x45BE90` writes four consecutive
+12-byte vectors, not four render vertices. Modes 0/1 select snapped
+and rotated geometry; 2/3 share the unsnapped path; higher modes
+leave the output alone. The source switch table and all three call
+paths match. VC9 moves the three register saves after the range guard
+instead of before it. All 12,288 native-leaf dispatch pairs passed
+(all 32 mode values); rotating mode 3 fails case 97. This compares
+the dispatch, not the three nonexact leaf implementations.
+
 ## Latest implemented frontier
 
 These are complete **nonexact** owners; measurements describe retained cold
@@ -96,6 +105,7 @@ are retained under `build/match-linked/`.
 | `PhotoIntersection.cpp`, `0x464FD0` | 353 /346 | 188 /4 | Same |
 | `PhotoPointCapture.cpp`, `0x464740` | 218 /221 | 184 /3 | Same |
 | `CurvedLaserDraw.cpp`, `0x426690` | 911 /903 | 835 /39 | `.analysis/laser-draw/` |
+| `AnimationQuadByMode.cpp`, packed quad dispatcher `0x45BE90` | 104 /104 | 11 /8 | `.analysis/vm-interrupt/production-quad-mode-comparison.log` |
 | `AnimationVertexDraw.cpp`, strip `0x45B3C0` | 294 /301 | 298 /11 | `.analysis/animation-vm-vertices/` |
 | Same, fan `0x45B820` | 246 /234 | 239 /10 | Same |
 | `AnimationVmMode7.cpp`, draw `0x45A9C0` | 534 /544 | 506 /19 | `.analysis/animation-vm-mode7/` |
