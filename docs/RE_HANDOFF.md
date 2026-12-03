@@ -10,7 +10,7 @@ The broader capture/split owner remains open.
 | --- | ---: |
 | Complete exact owners | **130** |
 | Accepted owner bytes / resolved fields | **28796 / 987** |
-| Origin and boundary reviewed | **297 / 2059 candidates (14.42%)** |
+| Origin and boundary reviewed | **298 / 2059 candidates (14.47%)** |
 | Manifest-linked producer families | **78**, receipts current |
 | Runtime proof records | **96 recorded-hash current / 25 historical** |
 | Missing recorded proof inputs | **0** |
@@ -40,6 +40,7 @@ are retained under `build/match-linked/`.
 | `LaserManagerUpdate.cpp`, traversal `0x420220` | 296 /292 | 252 /6 | Same |
 | Same, tick callback `0x420380` | 92 /87 | 89 /6 | Same |
 | `CurvedLaserInitialize.cpp`, `0x425240` | 1490 /1305 | 1438 /27 | `.analysis/curved-laser-initialize/` |
+| `AnimationBulletInitialize.cpp`, `0x453C90` | 246 /233 | 225 /4 | Same |
 | `CurvedLaserCapture.cpp`, `0x427350` | 1189 /1155 | 1076 /30 | `.analysis/curved-laser-capture/` |
 | `LaserFactory.cpp`, `0x420400` | 208 /207 | 157 /7 | `.analysis/laser-construction/` |
 | `LineLaserBounce.cpp`, `0x421160` | 974 /884 | 931 /29 | Same |
@@ -60,7 +61,7 @@ Current runtime records, with their own dependency/domain limits:
 | --- | ---: | --- |
 | `laser-manager-runtime` | 24576 | 12 precision/rounding processes; 18432 cached lifecycle and mutable callback cases plus 6144 direct curved-release cases |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
-| `curved-laser-initialize-runtime` | 4608 | 12 precision/rounding processes; full slot 1 with native ANM, point evaluation, polar and sound leaves |
+| `curved-laser-initialize-runtime` | 7680 | 4608 slot-1 cases plus 3072 direct bullet-ANM starts/clears; native point evaluation and ANM interpreter |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
 | `laser-draw-runtime` | 16896 | 24 math/precision/rounding processes; ribbon, head, raw FP, FP status/control and replaced point pages made NOACCESS |
 | `animation-vm-vertices-runtime` | 3200 | Strip/fan guards, cache/root/device callbacks, raw payloads and unsigned count boundaries |
@@ -202,9 +203,13 @@ supplied action chain or seeds the embedded default. It samples each point at
 `startFrame - index`. A shared-chain mutant fails case 2 and a fixed-frame
 mutant fails case 3. The runtime fixture checks the authored versus native
 color-hook pointer and return separately before canonicalizing that pointer
-in the object snapshot. Motion evaluation, ANM playback and sound remain
-native in this proof. The complete owner is not exact; the cold comparison
-and instruction xrefs are under `.analysis/curved-laser-initialize/`.
+in the object snapshot. Motion evaluation, the ANM interpreter and sound
+remain native. The authored bullet ANM start preserves the existing VM on
+valid scripts and clears it on busy or missing scripts. Adding a reset to
+the valid branch fails case 6. The cold curve caller naturally supplies
+ESI/EAX/ECX to this dependency, but its stack frame still differs. Both
+complete-owner comparisons and xrefs are under
+`.analysis/curved-laser-initialize/`.
 
 The rotated-point predicate now has its own full candidate. The x87 operation
 order and three address fields correspond, but temporary stack displacements
