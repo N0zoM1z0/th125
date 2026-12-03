@@ -30,8 +30,10 @@ AnimationDocumentView *__stdcall CreateAnimationDocument(
     file->data = data;
     strcpy(file->filename, filename);
 
-    int scripts = data->scriptCount, sprites = data->spriteCount, chunks = 1;
     AnimationChunkHeaderView *chunk = data;
+    int chunks = 1;
+    int scripts = data->scriptCount;
+    int sprites = data->spriteCount;
     while (chunk->nextOffset)
     {
         chunk = reinterpret_cast<AnimationChunkHeaderView *>(

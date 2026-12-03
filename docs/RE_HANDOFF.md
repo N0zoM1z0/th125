@@ -36,7 +36,7 @@ are retained under `build/match-linked/`.
 | Source / target | Target / source bytes | Differences / bound fields | Private evidence |
 | --- | ---: | ---: | --- |
 | `LaserManagerInitialize.cpp`, `0x41FF80` | 250 /250 | 19 /11 | `.analysis/laser-manager/` |
-| `AnimationDocumentLoad.cpp`, resource factory `0x45EDE0` | 454 /450 | 94 /20 | Same |
+| `AnimationDocumentLoad.cpp`, resource factory `0x45EDE0` | 454 /450 | 84 /20 | Same |
 | `LaserManagerUpdate.cpp`, traversal `0x420220` | 296 /292 | 252 /6 | Same |
 | Same, tick callback `0x420380` | 92 /87 | 89 /6 | Same |
 | `CurvedLaserInitialize.cpp`, `0x425240` | 1490 /1305 | 1438 /27 | `.analysis/curved-laser-initialize/` |
@@ -63,7 +63,7 @@ Current runtime records, with their own dependency/domain limits:
 
 | Proof directory under `.analysis/` | Paired cases | Distinguishing scope |
 | --- | ---: | --- |
-| `laser-manager-runtime` | 30720 | 12 precision/rounding processes; 18432 cached lifecycle and mutable callback cases, 6144 direct curved-release cases and 6144 direct cached slot loads |
+| `laser-manager-runtime` | 32256 | 12 precision/rounding processes; prior 30720 cases plus 1536 direct uncached factory and preload cases |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
 | `curved-laser-initialize-runtime` | 26112 | Prior 21504 initialization/ANM/motion pairs plus 4608 slot-2 updates with controlled action virtuals |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
@@ -122,9 +122,16 @@ checks runtime flags before each sleep. The immediate slot-23 loader at
 `0x45ED90` is also exact (69 bytes, five fields). The texture/chunk probe
 recovers EDI for synchronous `AdvanceAnimationDocument` calls and preserves
 the filename-in-ECX factory call in both loaders. The factory itself still
-differs (454 target / 450 source bytes, 94 differences, 20 fields bound),
-notably at the chunk scan setup and the final source-chunk loop. Uncached
-and immediate loading were not exercised by the paired runtime tests.
+differs (454 target / 450 source bytes, 84 differences, 20 fields bound):
+the scan setup now matches; the final loop omits the first native null
+test and folds the repeated test into pointer addition. Direct factory and
+uncached preload pairs cover multiple chunks, absent archive entries,
+bad chunk versions, rejected slot indices and the ordered busy/flags wait.
+The missing-entry path publishes a zeroed document before returning null.
+Moving publication after the data check fails case 2561; skipping wait
+rechecks fails case 2567. Archive reads and source-chunk parsing remain
+native on both sides; the sleep adapter is deterministic. Immediate decode,
+GPU and disk loading are outside this proof.
 
 The task-removal callee at `0x461C40` is also exact (125 bytes, one field)
 in normal COFF. The native ABI is manager in ECX and task in EDX, which
