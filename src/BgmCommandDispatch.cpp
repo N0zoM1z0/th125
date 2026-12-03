@@ -254,7 +254,7 @@ int DispatchAudioCommands()
                         pan += *sample++;
                     } while (--remaining);
                 }
-                if (count > 0) pan /= count;
+                if (count != 0) pan /= count;
                 SoundEffectPlaybackView *voice = reinterpret_cast<SoundEffectPlaybackView *>(
                     &g_BulletSoundPlayer.voices[index]);
                 *countSlot = 0;

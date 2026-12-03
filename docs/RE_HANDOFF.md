@@ -68,26 +68,28 @@ capture before a stop and signed pan averaging before play.
 
 | Candidate | Target / candidate bytes | Bound candidate fields |
 | --- | ---: | ---: |
-| Dispatcher `0x452CE0` | 1292 / 1288 | 90 |
-| Preload `0x452630` | 505 / 489 | 45 |
+| Dispatcher `0x452CE0` | 1292 / 1292 | 90 |
+| Preload `0x452630` | 505 / 503 | 45 |
 | Launch `0x452830` | 277 / 289 | 29 |
 
-`BgmDispatchReviewed` under `build/match-linked/` retains a cold
-PE/MAP/PDB, receipt and full diagnostic comparison. The private recipe is
-`.analysis/vm-interrupt/dispatch-reviewed-context.json`, built and compared
-with `dispatch-{build,compare}.py` in the same directory. The dispatcher
-differs in 133 byte positions, including its complete switch table.
-Capturing the track slot before phase testing recovers the EDI argument
-naturally; the launcher's remaining differences are around its shared
-error return and register restores. Neither owner is exact.
+`BgmDispatchPanReviewed` retains the cold PE/MAP/PDB and full diagnostic
+under `build/match-linked/`. Its private recipe is
+`.analysis/vm-interrupt/preload-frontier/dispatch-pan-reviewed.json`.
+A distinct nonzero divisor guard restores the full dispatcher extent;
+the entire switch table agrees and 58 positional differences remain.
+The real scene-preview caller keeps the lock index dynamic, restoring
+the preload's private registers through its file and error paths. Its
+29 positional differences are confined to cache publication.
+Capturing the track slot before phase testing recovers the launcher's
+EDI argument; its shared error return and register restores still differ.
 
-`.analysis/bgm-command-dispatch-runtime/run.py` passed **23,392 native/source
-pairs** against the pinned image. The fixture separately links the maintained
-code and compares the queue/voice backing, player and stream state,
-critical-section depths, and fake buffer callback traces. It covers
-guarded phases, cached and missing-file preload, 31-entry queue shifts,
-and effects. It does not start the worker, successfully preload an archive, run active teardown
-or rebuild a device buffer. No comparison binary is executed.
+The private dispatcher fixture passed **23,520 native/source pairs**
+against the pinned image. It compares the queue/voice backing, player
+and stream state, lock depths and fake buffer callbacks. Its 128 archive
+cases add successful PCM loads, short reads, cache replacement and
+allocation failure to the earlier guarded phases, cached and missing-file
+preload, 31-entry queue shifts and effects. It does not start the worker,
+run active teardown or rebuild a device buffer. No comparison binary is executed.
 
 The dispatcher's voice playback leaf at `0x4531F0` is exact (200 bytes and
 four resolved fields). A compiler ordering barrier preserves the pan store
