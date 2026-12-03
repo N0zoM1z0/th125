@@ -10,7 +10,7 @@ The broader capture/split owner remains open.
 | --- | ---: |
 | Complete exact owners | **131** |
 | Accepted owner bytes / resolved fields | **28815 / 987** |
-| Origin and boundary reviewed | **301 / 2060 candidates (14.61%)** |
+| Origin and boundary reviewed | **302 / 2060 candidates (14.66%)** |
 | Manifest-linked producer families | **79**, receipts current |
 | Runtime proof records | **96 recorded-hash current / 25 historical** |
 | Missing recorded proof inputs | **0** |
@@ -41,7 +41,8 @@ are retained under `build/match-linked/`.
 | Same, tick callback `0x420380` | 92 /87 | 89 /6 | Same |
 | `CurvedLaserInitialize.cpp`, `0x425240` | 1490 /1305 | 1438 /27 | `.analysis/curved-laser-initialize/` |
 | `AnimationBulletInitialize.cpp`, `0x453C90` | 246 /233 | 225 /4 | Same |
-| `CurvedLaserPointSelect.cpp`, `0x426610` | 122 /105 | 121 /2 | Same |
+| `CurvedLaserPointSelect.cpp`, `0x426610` | 122 /134 | 131 /2 | Same; both motion TUs linked |
+| `CurvedLaserMotionFirst.cpp`, `0x425E90` | 1065 /1105 | 1023 /12 | Same |
 | `CurvedLaserMotionNext.cpp`, `0x4262C0` | 846 /857 | 747 /9 | Same |
 | `CurvedLaserCapture.cpp`, `0x427350` | 1189 /1155 | 1076 /30 | `.analysis/curved-laser-capture/` |
 | `LaserFactory.cpp`, `0x420400` | 208 /207 | 157 /7 | `.analysis/laser-construction/` |
@@ -63,7 +64,7 @@ Current runtime records, with their own dependency/domain limits:
 | --- | ---: | --- |
 | `laser-manager-runtime` | 24576 | 12 precision/rounding processes; 18432 cached lifecycle and mutable callback cases plus 6144 direct curved-release cases |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
-| `curved-laser-initialize-runtime` | 16896 | 4608 slot-1, 3072 bullet-ANM, 4608 selection and 4608 following-point cases; native first-point motion and ANM interpreter |
+| `curved-laser-initialize-runtime` | 21504 | 4608 slot-1, 3072 bullet-ANM, 4608 selection, and 4608 direct cases for each of the two authored motion leaves |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
 | `laser-draw-runtime` | 16896 | 24 math/precision/rounding processes; ribbon, head, raw FP, FP status/control and replaced point pages made NOACCESS |
 | `animation-vm-vertices-runtime` | 3200 | Strip/fan guards, cache/root/device callbacks, raw payloads and unsigned count boundaries |
@@ -219,7 +220,11 @@ following-point leaf at `0x4262C0` is authored and nonexact: straight,
 scalar or vector acceleration, and two substeps for turning motion.
 Truncating instead of flooring the frame fails case 9. Direct pairs also
 cover output aliasing the previous point. The first-point leaf at
-`0x425E90`, the ANM interpreter and sound remain native. Complete
+`0x425E90` is likewise authored and nonexact. It integrates forward from
+the action's origin; the turning branch advances whole steps, then applies
+the remaining fraction. Dropping that remainder also fails case 9. The
+slot-1 runtime now uses both authored motion leaves. Polar, remaining ANM
+leaves, normalization, sound and CRT remain native in this proof. Complete
 comparisons and xrefs are under `.analysis/curved-laser-initialize/`.
 
 The rotated-point predicate now has its own full candidate. The x87 operation
