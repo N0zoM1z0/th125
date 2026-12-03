@@ -78,6 +78,7 @@ address,span_end,state,evidence
 0x004605D0,0x00460645,reviewed,PrependSecondaryAnimation complete 118-byte body; all branches and following INT3 gap reviewed
 0x00452C50,0x00452CD4,reviewed,Complete 133-byte body; all seven local branches and three exits reviewed; only entry calls observed from outside; eleven following INT3; no table or EH
 0x004531F0,0x004532B7,reviewed,Complete 200-byte body; all 77 instructions and three local branches; one entry call from dispatcher and no observed external interior references; eight following INT3; no table or EH
+0x004535E0,0x00453690,reviewed,Complete 177-byte worker; all 63 instructions and ten local branches; two CreateThread entry references and no observed external interior entry; fifteen following INT3; no table or EH
 0x004536A0,0x00453736,reviewed,Complete 151-byte body; all 38 instructions and six local branches plus sole RET8 reviewed; only entry calls observed from outside; nine following INT3; no table or EH
 0x004538C0,0x00453A4A,reviewed,Complete 395-byte body; both exits and two local reject branches reviewed; 48 observed entry calls; five following INT3; no table or EH
 0x00453A50,0x00453B5D,reviewed,InitializeDocumentAnimation complete 270-byte body; both returns and all branches reviewed

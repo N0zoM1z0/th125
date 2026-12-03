@@ -8,11 +8,11 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **176** |
-| Accepted owner bytes / resolved fields | **34506 / 1286** |
-| Origin and boundary reviewed | **343 / 2061 candidates (16.64%)** |
-| Manifest-linked producer families | **105**, receipts current |
-| Runtime proof records | **42 recorded-hash current / 92 historical** |
+| Complete exact owners | **177** |
+| Accepted owner bytes / resolved fields | **34683 / 1293** |
+| Origin and boundary reviewed | **344 / 2061 candidates (16.69%)** |
+| Manifest-linked producer families | **106**, receipts current |
+| Runtime proof records | **43 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -84,6 +84,17 @@ locking flag. The guarded fixture compared 4,096 pairs with fake lock
 callbacks, including a callback that fills the original free slot.
 Writing to slot 31 fails case 32; caching the lock flag fails case 161.
 Playback and the consumer at `0x452CE0` are outside this proof.
+
+The worker entry `0x4535E0` is exact (177 bytes, seven fields) in
+the thread-creation context with the actual pump as normal COFF.
+It drains the message queue even after WM_QUIT, pumps only when an
+event wakes a playing player, and clears the pumping flag on the
+newly loaded player after the call. The local fixture compared
+1,024 pairs with fake wake/message callbacks and both real pump
+bodies restricted to the write-overlap guard. Stopping the drain
+at WM_QUIT fails case 1; clearing a cached player fails case 9.
+It does not exercise real scheduling, PCM refill, or a player
+becoming null during the pump.
 
 `StopPlayerCameraSound` at `0x452C50` is exact (133 bytes, six
 fields). Negative indices stop all 69 voices immediately, saving
