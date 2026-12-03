@@ -1,6 +1,6 @@
 #include "CallbackTaskRuntime.hpp"
 
-void CallbackTaskRuntimeView::RemoveTask(CallbackTaskView *task)
+void __fastcall CallbackTaskRuntimeView::RemoveTask(CallbackTaskView *task)
 {
     if (!task) return;
     CallbackTaskLinkView *node;

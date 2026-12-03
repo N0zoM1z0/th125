@@ -131,3 +131,5 @@ draw-laser-manager-callback,0x004203E0,25,src/LaserManagerUpdate.cpp,exact
 release-curved-laser,0x00425880,96,src/CurvedLaserRelease.cpp,exact
 curved-laser-color-script,0x00428130,19,src/CurvedLaserInitialize.cpp,exact
 laser-ribbon-polar,0x00428400,30,src/LaserRibbonVector.cpp,exact
+remove-callback-task,0x00461C40,125,src/CallbackTaskRemoval.cpp,exact
+destroy-laser-manager,0x00420080,231,src/LaserManagerLifecycle.cpp,exact
