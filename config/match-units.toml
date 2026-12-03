@@ -1937,6 +1937,94 @@ linkages = [
   { offset = 30, type = "REL32", symbol = "?FindAnimationVmChildByScript@@YGPAUCreatedAnimationVmView@@PAU1@H@Z", target = 0x4613d0 },
 ]
 
+[units.read-animation-script-integer]
+artifact_kind = "linked-pe"
+source = "src/AnimationScriptOperands.cpp"
+support_sources = ["probes/animation-script-operand-context.cpp", "src/Random.cpp"]
+output_dir = "build/match-linked/AnimationScriptOperands"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "AnimationScriptOperandProbe@8"
+functions = ["ReadAnimationScriptInteger"]
+symbol = "?ReadAnimationScriptInteger@@YGHPAUAnimationScriptVmOperands@@H@Z"
+target_address = 0x004541F0
+size = 211
+linkages = [
+  { offset = 14, type = "DIR32", local = true, target = 0x004542AC },
+  { offset = 21, type = "DIR32", local = true, target = 0x0045427C },
+  { offset = 60, type = "REL32", symbol = "__ftol2_sse", target = 0x0048CA30 },
+  { offset = 71, type = "REL32", symbol = "__ftol2_sse", target = 0x0048CA30 },
+  { offset = 82, type = "REL32", symbol = "__ftol2_sse", target = 0x0048CA30 },
+  { offset = 93, type = "REL32", symbol = "__ftol2_sse", target = 0x0048CA30 },
+  { offset = 120, type = "DIR32", symbol = "?g_AnimationRandomState@@3UTextRandomStateView@@A", target = 0x004D0914 },
+  { offset = 127, type = "DIR32", symbol = "?g_TextRandomState@@3UTextRandomStateView@@A", target = 0x004D091C },
+  { offset = 132, type = "REL32", symbol = "?NextRandom32@@YGIPAUTextRandomStateView@@@Z", target = 0x00463880 },
+  { offset = 140, type = "DIR32", local = true, target = 0x00454209 },
+  { offset = 144, type = "DIR32", local = true, target = 0x00454210 },
+  { offset = 148, type = "DIR32", local = true, target = 0x00454217 },
+  { offset = 152, type = "DIR32", local = true, target = 0x0045421E },
+  { offset = 156, type = "DIR32", local = true, target = 0x00454225 },
+  { offset = 160, type = "DIR32", local = true, target = 0x00454230 },
+  { offset = 164, type = "DIR32", local = true, target = 0x0045423B },
+  { offset = 168, type = "DIR32", local = true, target = 0x00454246 },
+  { offset = 172, type = "DIR32", local = true, target = 0x00454251 },
+  { offset = 176, type = "DIR32", local = true, target = 0x00454258 },
+  { offset = 180, type = "DIR32", local = true, target = 0x0045425F },
+  { offset = 184, type = "DIR32", local = true, target = 0x00454279 },
+]
+
+[units.resolve-animation-script-float]
+artifact_kind = "linked-pe"
+source = "src/AnimationScriptOperands.cpp"
+support_sources = ["probes/animation-script-operand-context.cpp", "src/Random.cpp"]
+output_dir = "build/match-linked/AnimationScriptOperands"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "AnimationScriptOperandProbe@8"
+functions = ["ResolveAnimationScriptFloat"]
+symbol = "?ResolveAnimationScriptFloat@@YGPAMPAUAnimationScriptVmOperands@@PAM@Z"
+target_address = 0x004542D0
+size = 162
+linkages = [
+  { offset = 3, type = "REL32", symbol = "__ftol2_sse", target = 0x0048CA30 },
+  { offset = 20, type = "DIR32", local = true, target = 0x0045435C },
+  { offset = 27, type = "DIR32", local = true, target = 0x00454330 },
+  { offset = 96, type = "DIR32", local = true, target = 0x004542EF },
+  { offset = 100, type = "DIR32", local = true, target = 0x004542F6 },
+  { offset = 104, type = "DIR32", local = true, target = 0x004542FD },
+  { offset = 108, type = "DIR32", local = true, target = 0x00454304 },
+  { offset = 112, type = "DIR32", local = true, target = 0x0045430B },
+  { offset = 116, type = "DIR32", local = true, target = 0x00454312 },
+  { offset = 120, type = "DIR32", local = true, target = 0x00454319 },
+  { offset = 124, type = "DIR32", local = true, target = 0x00454320 },
+  { offset = 128, type = "DIR32", local = true, target = 0x00454324 },
+  { offset = 132, type = "DIR32", local = true, target = 0x00454328 },
+  { offset = 136, type = "DIR32", local = true, target = 0x0045432C },
+]
+
+[units.resolve-animation-script-integer]
+artifact_kind = "linked-pe"
+source = "src/AnimationScriptOperands.cpp"
+support_sources = ["probes/animation-script-operand-context.cpp", "src/Random.cpp"]
+output_dir = "build/match-linked/AnimationScriptOperands"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "AnimationScriptOperandProbe@8"
+functions = ["ResolveAnimationScriptInteger"]
+symbol = "?ResolveAnimationScriptInteger@@YGPAHPAUAnimationScriptVmOperands@@PAH@Z"
+target_address = 0x00454380
+size = 104
+linkages = [
+  { offset = 16, type = "DIR32", local = true, target = 0x004543C0 },
+  { offset = 64, type = "DIR32", local = true, target = 0x00454394 },
+  { offset = 68, type = "DIR32", local = true, target = 0x0045439B },
+  { offset = 72, type = "DIR32", local = true, target = 0x004543A2 },
+  { offset = 76, type = "DIR32", local = true, target = 0x004543A9 },
+  { offset = 80, type = "DIR32", local = true, target = 0x004543BD },
+  { offset = 84, type = "DIR32", local = true, target = 0x004543BD },
+  { offset = 88, type = "DIR32", local = true, target = 0x004543BD },
+  { offset = 92, type = "DIR32", local = true, target = 0x004543BD },
+  { offset = 96, type = "DIR32", local = true, target = 0x004543B0 },
+  { offset = 100, type = "DIR32", local = true, target = 0x004543B7 },
+]
+
 [units.mark-animation-document-vms]
 artifact_kind = "linked-pe"
 source = "src/AnimationDocumentMarks.cpp"

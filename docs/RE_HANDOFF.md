@@ -8,10 +8,10 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **165** |
-| Accepted owner bytes / resolved fields | **32596 / 1164** |
-| Origin and boundary reviewed | **331 / 2061 candidates (16.06%)** |
-| Manifest-linked producer families | **98**, receipts current |
+| Complete exact owners | **168** |
+| Accepted owner bytes / resolved fields | **33073 / 1210** |
+| Origin and boundary reviewed | **334 / 2061 candidates (16.21%)** |
+| Manifest-linked producer families | **99**, receipts current |
 | Runtime proof records | **35 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -26,6 +26,17 @@ Use VC9 RTM, CPU 5, TH125's own Wine prefix/lock and bounded jobs. No REA;
 IDA only when connected to this exact target. Keep originals, toolchains,
 prefixes and databases intact. Local English commits use `gpt-6.1-sol: ...`;
 never push without an explicit request.
+
+## Animation script operands
+
+The integer read and float/integer destination resolvers at
+`0x4541F0`, `0x4542D0` and `0x454380` are exact, including their
+switch tables and the first two index maps (477 bytes, 46 fields).
+The float resolver truncates before dispatch; both destinations
+return the original operand address for unrecognized values. The
+integer reader's random selector `10022` uses `flags2 & 2` to choose
+between the adjacent RNG states. The probe follows the interpreter's
+masked argument paths; this does not reconstruct the interpreter.
 
 ## Latest implemented frontier
 
