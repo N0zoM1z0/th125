@@ -8,11 +8,11 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **168** |
-| Accepted owner bytes / resolved fields | **33073 / 1210** |
-| Origin and boundary reviewed | **334 / 2061 candidates (16.21%)** |
-| Manifest-linked producer families | **99**, receipts current |
-| Runtime proof records | **35 recorded-hash current / 92 historical** |
+| Complete exact owners | **169** |
+| Accepted owner bytes / resolved fields | **33125 / 1212** |
+| Origin and boundary reviewed | **335 / 2061 candidates (16.25%)** |
+| Manifest-linked producer families | **100**, receipts current |
+| Runtime proof records | **36 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -37,6 +37,13 @@ return the original operand address for unrecognized values. The
 integer reader's random selector `10022` uses `flags2 & 2` to choose
 between the adjacent RNG states. The probe follows the interpreter's
 masked argument paths; this does not reconstruct the interpreter.
+
+The quad point helper at `0x4543F0` is exact (52 bytes, two double
+constants): divide by 640/480, narrow both components, then clamp
+negative results only. The local fixture compared 12,288 pairs across
+12 x87 precision/rounding combinations, including raw special values,
+exception bits, stack depth and output canaries. The wrong-height
+control fails case 5. It does not exercise GPU projection.
 
 ## Latest implemented frontier
 

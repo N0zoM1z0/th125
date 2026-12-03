@@ -789,7 +789,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004541F0,authored,animation-script,include,target-and-source-observed,read-animation-script-integer
 0x004542D0,authored,animation-script,include,target-and-source-observed,resolve-animation-script-float
 0x00454380,authored,animation-script,include,target-and-source-observed,resolve-animation-script-integer
-0x004543F0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x004543F0,authored,animation-script,include,target-and-source-observed,normalize-animation-quad-point
 0x00454430,authored,animation-script,include,target-observed,th095-reuse-origin-boundary-review
 0x00457820,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00457910,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c

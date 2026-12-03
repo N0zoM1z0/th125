@@ -167,3 +167,4 @@ resolve-animation-vm-child-by-script,0x00461460,38,src/AnimationVmChild.cpp,exac
 read-animation-script-integer,0x004541F0,211,src/AnimationScriptOperands.cpp,exact
 resolve-animation-script-float,0x004542D0,162,src/AnimationScriptOperands.cpp,exact
 resolve-animation-script-integer,0x00454380,104,src/AnimationScriptOperands.cpp,exact
+normalize-animation-quad-point,0x004543F0,52,src/AnimationQuadNormalize.cpp,exact

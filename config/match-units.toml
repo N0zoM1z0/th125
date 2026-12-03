@@ -2025,6 +2025,22 @@ linkages = [
   { offset = 100, type = "DIR32", local = true, target = 0x004543B7 },
 ]
 
+[units.normalize-animation-quad-point]
+artifact_kind = "linked-pe"
+source = "src/AnimationQuadNormalize.cpp"
+support_sources = ["probes/animation-quad-normalize-context.cpp"]
+output_dir = "build/match-linked/AnimationQuadNormalize"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "AnimationQuadNormalizeProbe@8"
+functions = ["NormalizeAnimationQuadPoint"]
+symbol = "?NormalizeAnimationQuadPoint@@YGXPBUCameraVector@@PAUAnimationScreenPoint@@@Z"
+target_address = 0x4543f0
+size = 52
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "__real@4084000000000000", target = 0x4a27e0 },
+  { offset = 15, type = "DIR32", symbol = "__real@407e000000000000", target = 0x4a27d8 },
+]
+
 [units.mark-animation-document-vms]
 artifact_kind = "linked-pe"
 source = "src/AnimationDocumentMarks.cpp"

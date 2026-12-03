@@ -789,7 +789,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004541F0,211,0x004542C2,FUN_004541f0,ReadAnimationScriptInteger,animation-script,reviewed,0.00,,,false,src/AnimationScriptOperands.cpp,Full switch owner including tables; only entry references observed,,
 0x004542D0,162,0x00454371,FUN_004542d0,ResolveAnimationScriptFloat,animation-script,reviewed,0.00,,,false,src/AnimationScriptOperands.cpp,Full switch owner including tables; only entry references observed,,
 0x00454380,104,0x004543E7,FUN_00454380,ResolveAnimationScriptInteger,animation-script,reviewed,0.00,,,false,src/AnimationScriptOperands.cpp,Full switch owner including tables; only entry references observed,,
-0x004543F0,52,0x00454423,FUN_004543f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004543F0,52,0x00454423,FUN_004543f0,NormalizeAnimationQuadPoint,animation-script,reviewed,0.00,,,false,src/AnimationQuadNormalize.cpp,Complete two-axis projection and clamp; four interpreter calls,,
 0x00454430,13288,0x00457817,FUN_00454430,ExecuteAnimationScript,animation-script,reviewed,0.00,,,false,,Target instruction/call/data review; docs/KNOWLEDGE_BASE.md origin and TH095 reuse review,,Source-family lead only; no source or exact credit
 0x00457820,110,0x0045788D,FUN_00457820,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00457910,768,0x00457C0F,FUN_00457910,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

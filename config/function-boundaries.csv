@@ -235,6 +235,7 @@ address,span_end,state,evidence
 0x004541F0,0x004542C2,reviewed,Complete 138 code bytes plus 2 alignment and 12-entry relocated table and 23-byte index map; 80 entry calls and no observed external interior references; 13 following INT3; no local EH
 0x004542D0,0x00454371,reviewed,Complete 95 code bytes plus 1 alignment and 11-entry relocated table and 22-byte index map; 18 entry calls and no observed external interior references; 14 following INT3; no local EH
 0x00454380,0x004543E7,reviewed,Complete 62 code bytes plus 2 alignment and 10-entry relocated table; 13 entry calls and no observed external interior references; 8 following INT3; no local EH
+0x004543F0,0x00454423,reviewed,Complete 52-byte body; both exits and two local branches reviewed; four interpreter calls and no observed interior references; 12 following INT3; no table or EH
 0x00454430,0x00457817,reviewed,Complete 12832-byte code and 114-entry local table; all 3561 instructions and 448 direct jumps plus indexed jump and all table destinations reviewed; three RET exits and eight following INT3; no local EH
 0x00430AD0,0x00432A42,reviewed,Complete 8051-byte body; all 2169 instructions and 241 direct local jumps reviewed; sole RET4 and thirteen following INT3; no indexed jump or local EH/table
 0x00433C20,0x004354E3,reviewed,"Complete 6340-byte owner; 1428 instructions, 89 internal branches, single RET8 exit, 12 following INT3; no tables, shared tails or EH; all instruction xrefs reviewed"
