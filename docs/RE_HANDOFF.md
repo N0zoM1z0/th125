@@ -10,7 +10,7 @@ The broader capture/split owner remains open.
 | --- | ---: |
 | Complete exact owners | **131** |
 | Accepted owner bytes / resolved fields | **28815 / 987** |
-| Origin and boundary reviewed | **302 / 2060 candidates (14.66%)** |
+| Origin and boundary reviewed | **303 / 2060 candidates (14.71%)** |
 | Manifest-linked producer families | **79**, receipts current |
 | Runtime proof records | **96 recorded-hash current / 25 historical** |
 | Missing recorded proof inputs | **0** |
@@ -44,6 +44,7 @@ are retained under `build/match-linked/`.
 | `CurvedLaserPointSelect.cpp`, `0x426610` | 122 /134 | 131 /2 | Same; both motion TUs linked |
 | `CurvedLaserMotionFirst.cpp`, `0x425E90` | 1065 /1105 | 1023 /12 | Same |
 | `CurvedLaserMotionNext.cpp`, `0x4262C0` | 846 /857 | 747 /9 | Same |
+| `CurvedLaserUpdate.cpp`, `0x4258E0` | 1456 /1410 | 1173 /32 | Same; two native references to 1.0 omitted |
 | `CurvedLaserCapture.cpp`, `0x427350` | 1189 /1155 | 1076 /30 | `.analysis/curved-laser-capture/` |
 | `LaserFactory.cpp`, `0x420400` | 208 /207 | 157 /7 | `.analysis/laser-construction/` |
 | `LineLaserBounce.cpp`, `0x421160` | 974 /884 | 931 /29 | Same |
@@ -64,7 +65,7 @@ Current runtime records, with their own dependency/domain limits:
 | --- | ---: | --- |
 | `laser-manager-runtime` | 24576 | 12 precision/rounding processes; 18432 cached lifecycle and mutable callback cases plus 6144 direct curved-release cases |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
-| `curved-laser-initialize-runtime` | 21504 | 4608 slot-1, 3072 bullet-ANM, 4608 selection, and 4608 direct cases for each of the two authored motion leaves |
+| `curved-laser-initialize-runtime` | 26112 | Prior 21504 initialization/ANM/motion pairs plus 4608 slot-2 updates with controlled action virtuals |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
 | `laser-draw-runtime` | 16896 | 24 math/precision/rounding processes; ribbon, head, raw FP, FP status/control and replaced point pages made NOACCESS |
 | `animation-vm-vertices-runtime` | 3200 | Strip/fan guards, cache/root/device callbacks, raw payloads and unsigned count boundaries |
@@ -151,7 +152,7 @@ The old draw view/test buffer is intentionally only the accessed prefix.
 | Virtual slot 0 | `0x426A20`, command interpreter; boundary/table review still required |
 | Virtual slot 1 | `0x425240`, initialization and action-chain copy; 1490 bytes, complete nonexact candidate |
 | Virtual slot 4 | `0x425880`, 96 exact bytes / 3 fields; releases action chain and both buffers |
-| Virtual slot 2 | `0x4258E0`, 1456 provisional bytes |
+| Virtual slot 2 | `0x4258E0`, per-frame update; 1456 bytes, complete nonexact candidate |
 | Virtual slot 6 | `0x427350`, rectangle capture/split, 1189 reviewed bytes |
 
 The constructor comparisons use the factory as support. VC9 LTCG chooses
@@ -226,6 +227,19 @@ the remaining fraction. Dropping that remainder also fails case 9. The
 slot-1 runtime now uses both authored motion leaves. Polar, remaining ANM
 leaves, normalization, sound and CRT remain native in this proof. Complete
 comparisons and xrefs are under `.analysis/curved-laser-initialize/`.
+
+Slot 2 re-reads the action mask after each virtual call, resamples points
+from current age and resets negative-age points to the spawn state. It
+retires when the countdown/flag bypass is inactive and all points are out
+of bounds. Survivors scan segments starting at accumulated distance 16,
+then tick the head and the two base timers. The stale-mask and fixed-age
+controls both fail case 1794. The 4608 update pairs suppress lethal
+contact and leave the head script inactive. They compare state and FP
+control/status except the denormal flag, which differs in 4140 pairs:
+the native polar path adds an unspecified scratch Z that the contact
+leaf does not read. This does not establish FP-environment equivalence.
+The unreferenced 89-byte copy body at `0x425820` is not promoted; slot 1
+contains the equivalent copy inlined twice.
 
 The rotated-point predicate now has its own full candidate. The x87 operation
 order and three address fields correspond, but temporary stack displacements
