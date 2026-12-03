@@ -161,6 +161,7 @@ address,span_end,state,evidence
 0x00460F90,0x00460FCF,reviewed,Complete 64-byte draw-bit set; all 20 instruction starts queried; RET immediately precedes distinct clear helper; nine entry calls and no outside interior reference
 0x00460FD0,0x0046100F,reviewed,Complete 64-byte draw-bit clear; all 20 instruction starts queried; RET immediately precedes distinct stale-handle retirement wrapper; eight entry calls and no outside interior reference
 0x00461020,0x0046104C,reviewed,Complete 45-byte handle placement; all 13 instruction starts queried; RET followed by three INT3; twelve entry calls and no outside interior reference
+0x004611F0,0x00461262,reviewed,Complete 115-byte surface clear; all 47 instruction starts queried; RET followed by thirteen INT3; nine entry calls and no observed outside interior reference
 0x0043AF50,0x0043AF6D,reviewed,Previously omitted complete 30-byte predicate; both returns plus two following INT3 bytes reviewed; no source or exact credit
 0x0040E170,0x0040E201,reviewed,AdvanceMainMenuInput complete 146-byte body including three-byte loop alignment; all branches and return plus fourteen following INT3 bytes reviewed in read-only Ghidra and pinned disassembly; no EH/tables
 0x0040D950,0x0040DDFB,reviewed,MainMenuWorkerView Tick complete 1196-byte body; every branch/call and sole return including internal alignment plus four following INT3 bytes reviewed in read-only Ghidra; cookie is an ordinary call; no EH/tables
