@@ -760,7 +760,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00451C60,authored,scene-message,include,target-and-source-observed,source-owner-origin-review
 0x00451D20,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00451D80,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00451E70,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00451E70,authored,sound-effect,include,target-and-source-observed,initialize-sound-effects
 0x00452250,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00452370,authored,sound-effect,include,target-and-source-observed,find-sound-wave-chunk
 0x004523C0,authored,bgm,include,target-and-source-observed,find-bgm-track-index
