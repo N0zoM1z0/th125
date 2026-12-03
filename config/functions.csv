@@ -324,9 +324,9 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0041FE00,3,0x0041FE02,FUN_0041fe00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041FE10,123,0x0041FE8A,FUN_0041fe10,LaserDataCaptureView::LaserDataCaptureView,laser-construction,exact,100.00,,,false,src/LaserDataConstruct.cpp,Cold complete LTCG constructor with 22 timer actions and three resolved fields,,construct-laser-data
 0x0041FEB0,64,0x0041FEEF,FUN_0041feb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0041FF80,250,0x00420079,FUN_0041ff80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00420080,231,0x00420166,FUN_00420080,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00420170,106,0x004201D9,FUN_00420170,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0041FF80,250,0x00420079,FUN_0041ff80,InitializeLaserManager,laser-manager,candidate,0.00,,,false,src/LaserManagerInitialize.cpp,Complete cold candidate 250 target / 223 source bytes; 248 differences; 11 fields bound with equal native multiplicities,,Document-load and registration call context open
+0x00420080,231,0x00420166,FUN_00420080,PlayerCameraLaserScoreView::~PlayerCameraLaserScoreView,laser-manager,candidate,0.00,,,false,src/LaserManagerLifecycle.cpp,Complete cold candidate 231 target / 231 source bytes; 4 differences; 21 fields bound with equal native multiplicities,,Both task removals use reversed LTCG argument registers
+0x00420170,106,0x004201D9,FUN_00420170,CreateLaserManager,laser-manager,exact,100.00,,,false,src/LaserManagerLifecycle.cpp,Cold complete allocation and publication owner with seven resolved fields and failure teardown,,create-laser-manager
 0x004201E0,21,0x004201F4,FUN_004201e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00420220,296,0x00420347,FUN_00420220,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00420400,208,0x004204CF,FUN_00420400,CreateLaser,laser-construction,candidate,0.00,,,false,src/LaserFactory.cpp,Complete cold candidate 208 target / 207 source bytes; 157 differences; 7 fields bound with equal native multiplicities,,46080 paired factory/reflection cases with controlled slot-1 callbacks and all authored constructors; native EDI config argument still open

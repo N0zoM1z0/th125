@@ -125,3 +125,4 @@ construct-curved-laser,0x00420560,62,src/CurvedLaserConstruct.cpp,exact
 construct-line-laser,0x004204D0,62,src/StraightLaserConstruct.cpp,exact
 construct-infinite-laser,0x00420510,73,src/StraightLaserConstruct.cpp,exact
 get-line-equation,0x00465140,105,src/LineEquation.cpp,exact
+create-laser-manager,0x00420170,106,src/LaserManagerLifecycle.cpp,exact

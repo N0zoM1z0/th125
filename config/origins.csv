@@ -324,9 +324,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041FE00,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0041FE10,authored,laser-construction,include,target-and-source-observed,construct-laser-data
 0x0041FEB0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0041FF80,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00420080,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00420170,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0041FF80,authored,laser-manager,include,target-and-source-observed,laser-manager-initialize-review
+0x00420080,authored,laser-manager,include,target-and-source-observed,laser-manager-destroy-review
+0x00420170,authored,laser-manager,include,target-and-source-observed,create-laser-manager
 0x004201E0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00420220,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00420400,authored,laser-construction,include,target-and-source-observed,create-laser-complete-review

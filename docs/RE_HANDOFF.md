@@ -8,10 +8,10 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **126** |
-| Accepted owner bytes / resolved fields | **28524 / 975** |
-| Origin and boundary reviewed | **288 / 2056 provisional candidates (14.01%)** |
-| Manifest-linked producer families | **75**, receipts current |
+| Complete exact owners | **127** |
+| Accepted owner bytes / resolved fields | **28630 / 982** |
+| Origin and boundary reviewed | **291 / 2056 provisional candidates (14.15%)** |
+| Manifest-linked producer families | **76**, receipts current |
 | Runtime proof records | **94 recorded-hash current / 25 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -35,6 +35,8 @@ are retained under `build/match-linked/`.
 
 | Source / target | Target / source bytes | Differences / bound fields | Private evidence |
 | --- | ---: | ---: | --- |
+| `LaserManagerLifecycle.cpp`, teardown `0x420080` | 231 /231 | 4 /21 | `.analysis/laser-manager/` |
+| `LaserManagerInitialize.cpp`, `0x41FF80` | 250 /223 | 248 /11 | Same |
 | `CurvedLaserCapture.cpp`, `0x427350` | 1189 /1155 | 1076 /30 | `.analysis/curved-laser-capture/` |
 | `LaserFactory.cpp`, `0x420400` | 208 /207 | 157 /7 | `.analysis/laser-construction/` |
 | `LineLaserBounce.cpp`, `0x421160` | 974 /884 | 931 /29 | Same |
@@ -87,6 +89,18 @@ Critical implemented facts to preserve:
 - Fan has no strip-style leaf alpha/activity gate. It loads texture after state
   callbacks and flushes the current global manager. Strip's final stage-cache
   store reloads the global root after the API calls.
+
+## Laser manager lifecycle
+
+`CreateLaserManager` at `0x420170` is exact (106 bytes, seven fields).
+The 0x494-byte object constructs the sentinel at +0x10, then clears the
+whole manager, seeds the ID at 0x10000 and publishes the global. The
+initializer loads `bullet.anm` in slot 6, logs the native failure via
+`AppendLog`, registers tick/draw at 0x16/0x1D and installs the sentinel tail.
+Its full candidate is not exact. The destructor removes both callback tasks,
+caches traversal next before virtual release, then unlinks using the node's
+live neighbors and deletes it. The 231-byte candidate differs only in the two
+`RemoveTask` argument-register pairs selected by LTCG.
 
 ## Curved-laser capture and layout
 
