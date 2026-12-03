@@ -2,10 +2,9 @@
 #include "AngleMath.hpp"
 #include "BulletSoundQueue.hpp"
 #include "CameraVector.hpp"
+#include "PhotoIntersection.hpp"
 
 void __stdcall WriteLaserRibbonPolar(CameraVector *position, float angle, float magnitude);
-int __stdcall IntersectPhotoSegments(float ax, float ay, float bx, float by,
-    float cx, float cy, float dx, float dy, float *x, float *y);
 int __stdcall CreateLaser(int kind, void *config);
 
 struct LineLaserReflectionConfigView

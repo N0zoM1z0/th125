@@ -10,7 +10,7 @@ The broader capture/split owner remains open.
 | --- | ---: |
 | Complete exact owners | **126** |
 | Accepted owner bytes / resolved fields | **28524 / 975** |
-| Origin and boundary reviewed | **287 / 2056 provisional candidates (13.96%)** |
+| Origin and boundary reviewed | **288 / 2056 provisional candidates (14.01%)** |
 | Manifest-linked producer families | **75**, receipts current |
 | Runtime proof records | **94 recorded-hash current / 25 historical** |
 | Missing recorded proof inputs | **0** |
@@ -38,6 +38,7 @@ are retained under `build/match-linked/`.
 | `CurvedLaserCapture.cpp`, `0x427350` | 1189 /1155 | 1076 /30 | `.analysis/curved-laser-capture/` |
 | `LaserFactory.cpp`, `0x420400` | 208 /207 | 157 /7 | `.analysis/laser-construction/` |
 | `LineLaserBounce.cpp`, `0x421160` | 974 /884 | 931 /29 | Same |
+| `PhotoIntersection.cpp`, `0x464FD0` | 353 /346 | 188 /4 | Same |
 | `PhotoPointCapture.cpp`, `0x464740` | 218 /221 | 184 /3 | Same |
 | `CurvedLaserDraw.cpp`, `0x426690` | 911 /903 | 835 /39 | `.analysis/laser-draw/` |
 | `AnimationVertexDraw.cpp`, strip `0x45B3C0` | 294 /301 | 298 /11 | `.analysis/animation-vm-vertices/` |
@@ -52,7 +53,7 @@ Current runtime records, with their own dependency/domain limits:
 
 | Proof directory under `.analysis/` | Paired cases | Distinguishing scope |
 | --- | ---: | --- |
-| `laser-construction-runtime` | 46080 | 12 precision/rounding processes; factory and line reflection with all authored constructors and controlled initializers |
+| `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
 | `laser-draw-runtime` | 16896 | 24 math/precision/rounding processes; ribbon, head, raw FP, FP status/control and replaced point pages made NOACCESS |
 | `animation-vm-vertices-runtime` | 3200 | Strip/fan guards, cache/root/device callbacks, raw payloads and unsigned count boundaries |
@@ -129,12 +130,15 @@ the parent reflection flags. Returning the pre-callback ID fails case 52;
 omitting the vertical reflection's angle negation fails case 1961. Neither
 caller is exact and native virtual initialization is outside this proof.
 
-The intersection helper `0x464FD0` is still native. Its dependency
-`GetLineEquation` at `0x465140` is now exact (105 bytes, one threshold field).
-Only the near-vertical test rounds the X delta to float. Slope and intercept
-use the wider deltas, and the intercept does not reuse the rounded slope.
-The original helper writes slope first; its near-vertical path writes zero
-slope and the first endpoint's X. Both call sites are inside `0x464FD0`.
+The intersection helper `0x464FD0` now has a full nonexact candidate. Its
+reflection context naturally selects EBX/EDI for the two outputs, but local
+slots and block placement differ. It uses the exact segment orientation body
+and the exact `GetLineEquation` (`0x465140`, 105 bytes, one threshold field).
+The near-vertical test rounds the X delta to float; slope and intercept use
+the wider deltas. The intersection calculates Y without reusing the rounded
+X, even if the two output addresses alias. The rounded-X control fails case
+4006. See the complete cold comparison and native xrefs in
+`.analysis/laser-construction/`.
 
 Slot 6 has a full candidate. Its reward-margin dependency
 `LaserCapturePosition::OutsidePlayfield` at `0x4283A0` is exact: 93 bytes and four
