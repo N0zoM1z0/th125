@@ -2309,6 +2309,22 @@ linkages = [
   { offset = 118, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x463ec0, addend = 0 },
 ]
 
+[units.pause-bgm-playback]
+artifact_kind = "linked-pe"
+source = "src/BgmPause.cpp"
+support_sources = ["probes/bgm-pause-context.cpp"]
+output_dir = "build/match-linked/BgmPause"
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "BgmPauseProbe@4"
+functions = ["PauseBgmPlayback"]
+symbol = "?PauseBgmPlayback@@YGJPAUBgmFadePlayerView@@@Z"
+target_address = 0x4663f0
+size = 117
+linkages = [
+  { offset = 69, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x4970a0 },
+  { offset = 97, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x4970a4 },
+]
+
 [units.run-bgm-worker-thread]
 artifact_kind = "linked-pe"
 source = "src/BgmWorkerThread.cpp"

@@ -8,11 +8,11 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **177** |
-| Accepted owner bytes / resolved fields | **34683 / 1293** |
-| Origin and boundary reviewed | **344 / 2061 candidates (16.69%)** |
-| Manifest-linked producer families | **106**, receipts current |
-| Runtime proof records | **43 recorded-hash current / 92 historical** |
+| Complete exact owners | **178** |
+| Accepted owner bytes / resolved fields | **34800 / 1295** |
+| Origin and boundary reviewed | **345 / 2061 candidates (16.74%)** |
+| Manifest-linked producer families | **107**, receipts current |
+| Runtime proof records | **44 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -95,6 +95,14 @@ bodies restricted to the write-overlap guard. Stopping the drain
 at WM_QUIT fails case 1; clearing a cached player fails case 9.
 It does not exercise real scheduling, PCM refill, or a player
 becoming null during the pump.
+
+`PauseBgmPlayback` at `0x4663F0` is exact (117 bytes, two fields).
+A missing buffer table leaves resume-pending untouched; an inactive
+player with a table clears it. Active pause returns the buffer Stop
+result, saves the sought stream's file position, then reloads the
+stream for conditional close. Across 2,048 pairs with fake COM/file
+calls, merging both reject paths fails case 2 and closing the stale
+stream fails case 13. The resume path is not part of this proof.
 
 `StopPlayerCameraSound` at `0x452C50` is exact (133 bytes, six
 fields). Negative indices stop all 69 voices immediately, saving

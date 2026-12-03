@@ -986,7 +986,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00466250,authored,audio,include,target-and-source-observed,looped-bgm-start-complete-review
 0x004662E0,authored,audio,include,target-and-source-observed,set-bgm-fade-volume
 0x00466360,authored,audio,include,target-and-source-observed,stop-bgm-playback
-0x004663F0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x004663F0,authored,bgm,include,target-and-source-observed,pause-bgm-playback
 0x00466470,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x004664C0,authored,audio,include,target-and-source-observed,rewind-bgm-buffers
 0x00466550,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c

@@ -176,3 +176,4 @@ select-player-camera-sprite,0x004538C0,395,src/AnimationSpriteSelect.cpp,exact
 enqueue-bgm-command,0x004536A0,151,src/BgmCommandQueue.cpp,exact
 stop-player-camera-sound,0x00452C50,133,src/SoundEffectStop.cpp,exact
 run-bgm-worker-thread,0x004535E0,177,src/BgmWorkerThread.cpp,exact
+pause-bgm-playback,0x004663F0,117,src/BgmPause.cpp,exact
