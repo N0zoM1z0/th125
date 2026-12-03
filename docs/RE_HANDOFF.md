@@ -8,10 +8,10 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **129** |
-| Accepted owner bytes / resolved fields | **28700 / 984** |
-| Origin and boundary reviewed | **295 / 2059 candidates (14.33%)** |
-| Manifest-linked producer families | **77**, receipts current |
+| Complete exact owners | **130** |
+| Accepted owner bytes / resolved fields | **28796 / 987** |
+| Origin and boundary reviewed | **296 / 2059 candidates (14.38%)** |
+| Manifest-linked producer families | **78**, receipts current |
 | Runtime proof records | **95 recorded-hash current / 25 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -57,7 +57,7 @@ Current runtime records, with their own dependency/domain limits:
 
 | Proof directory under `.analysis/` | Paired cases | Distinguishing scope |
 | --- | ---: | --- |
-| `laser-manager-runtime` | 18432 | 12 precision/rounding processes; cached creation, registration, teardown, tick/draw and mutable callback links |
+| `laser-manager-runtime` | 24576 | 12 precision/rounding processes; 18432 cached lifecycle and mutable callback cases plus 6144 direct curved-release cases |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
 | `laser-draw-runtime` | 16896 | 24 math/precision/rounding processes; ribbon, head, raw FP, FP status/control and replaced point pages made NOACCESS |
@@ -143,7 +143,8 @@ The old draw view/test buffer is intentionally only the accessed prefix.
 | Infinite constructor | `0x420510`, 73 exact bytes / 6 fields; infinite vtable at `0x49EFCC`, 8.0f at config +0x2C, leaves +0x65C..+0x65F untouched |
 | Factory | `0x420400`, 208 reviewed bytes; config in EDI, kind on stack; line/infinite/curve allocate 0xFB4/0xFD8/0xFF8 bytes |
 | Virtual slot 0 | `0x426A20`, command interpreter; boundary/table review still required |
-| Virtual slot 1 | `0x425240`, initialization and action-chain copy; 1490 provisional bytes |
+| Virtual slot 1 | `0x425240`, initialization and action-chain copy; 1490 bytes, source not yet authored |
+| Virtual slot 4 | `0x425880`, 96 exact bytes / 3 fields; releases action chain and both buffers |
 | Virtual slot 2 | `0x4258E0`, 1456 provisional bytes |
 | Virtual slot 6 | `0x427350`, rectangle capture/split, 1189 reviewed bytes |
 
@@ -188,7 +189,13 @@ published split and config, and FP status/control. It does not exercise native
 slot-1 initialization: the callback checks list publication, and can swap the
 manager or change the parent for later splits. Omitting the manager reload
 fails case 20; omitting the run offset from the new start frame fails case 7.
-Its rotated-point predicate now has its own full candidate. The x87 operation
+Slot 4 deletes the copied action nodes in order and frees the vertices
+before the points. It zeroes both buffer pointers but leaves the embedded
+action link untouched; the caller subsequently deletes the laser. The
+clear-link control fails case 1538. Slot 1's full 1490-byte disassembly and
+instruction xrefs are under `.analysis/curved-laser-initialize/`.
+
+The rotated-point predicate now has its own full candidate. The x87 operation
 order and three address fields correspond, but temporary stack displacements
 still differ. The comparisons reject unordered coordinates and include the
 rectangle's edges; the Y dot product is evaluated only after X passes.

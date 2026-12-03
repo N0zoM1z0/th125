@@ -128,3 +128,4 @@ get-line-equation,0x00465140,105,src/LineEquation.cpp,exact
 create-laser-manager,0x00420170,106,src/LaserManagerLifecycle.cpp,exact
 draw-laser-manager,0x00420350,45,src/LaserManagerUpdate.cpp,exact
 draw-laser-manager-callback,0x004203E0,25,src/LaserManagerUpdate.cpp,exact
+release-curved-laser,0x00425880,96,src/CurvedLaserRelease.cpp,exact
