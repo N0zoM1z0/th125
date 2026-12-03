@@ -979,11 +979,11 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00465CB0,30,0x00465CCD,FUN_00465cb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00465CD0,353,0x00465E30,FUN_00465cd0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00465E40,133,0x00465EC4,FUN_00465e40,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00465ED0,588,0x0046611B,FUN_00465ed0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00465ED0,588,0x0046611B,FUN_00465ed0,BgmFadePlayerView::RefillBuffer,audio,candidate,0.00,,,false,src/BgmBufferRefill.cpp,Cold complete 588 / 575 bytes; 547 differences with all eight fields bound,,Refills locked region from a file or memory stream
 0x00466120,93,0x0046617C,FUN_00466120,RestoreBgmBuffer,audio,candidate,0.00,,,false,src/BgmPlayback.cpp,Complete lost-buffer status check and restore loop,,
 0x00466180,100,0x004661E3,FUN_00466180,FindIdleBgmBuffer,audio,candidate,0.00,,,false,src/BgmPlayback.cpp,Complete ordered idle lookup and random fallback,,
 0x004661F0,19,0x00466202,FUN_004661f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00466250,133,0x004662D4,FUN_00466250,PlayBgmLooped,audio,candidate,0.00,,,false,src/BgmPlayback.cpp,Cold complete 133 / 136 bytes; 127 differences with all five fields bound,,Native refill call context not recovered
+0x00466250,133,0x004662D4,FUN_00466250,PlayBgmLooped,audio,candidate,0.00,,,false,src/BgmPlayback.cpp,Cold complete 133 / 132 bytes; 18 differences with all five fields bound,,Native refill takes player in EBX rather than on the stack
 0x004662E0,125,0x0046635C,FUN_004662e0,SetBgmFadeVolume,audio,exact,100.00,,,false,src/BgmVolume.cpp,Cold complete x87 master-volume and fade composition; four resolved fields including both percentage references,,6144 paired direct gain and mute cases with fake DirectSound; set-bgm-fade-volume
 0x00466360,129,0x004663E0,FUN_00466360,StopBgmPlayback,audio,exact,100.00,,,false,src/BgmStop.cpp,Cold complete playback stop; one resolved CloseHandle field; reload after Stop and combine both results,,6144 direct paired cases with buffer replacement and controlled file handles; stop-bgm-playback
 0x004663F0,117,0x00466464,FUN_004663f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -996,7 +996,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00466A20,226,0x00466B01,FUN_00466a20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00466B10,130,0x00466B91,FUN_00466b10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00466BE0,236,0x00466CCB,FUN_00466be0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00466CD0,192,0x00466D8F,FUN_00466cd0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00466CD0,192,0x00466D8F,FUN_00466cd0,ReadBgmStream,audio,candidate,0.00,,,false,src/BgmStreamRead.cpp,Cold complete 192 / 167 bytes; 180 differences with both fields bound,,Reads at most the remaining byte count
 0x00466DF0,1,0x00466DF0,FUN_00466df0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00466E00,1,0x00466E00,FUN_00466e00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00466E60,614,0x004670C5,FUN_00466e60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

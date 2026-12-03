@@ -10,7 +10,7 @@ The broader capture/split owner remains open.
 | --- | ---: |
 | Complete exact owners | **150** |
 | Accepted owner bytes / resolved fields | **31311 / 1124** |
-| Origin and boundary reviewed | **316 / 2061 candidates (15.33%)** |
+| Origin and boundary reviewed | **318 / 2061 candidates (15.43%)** |
 | Manifest-linked producer families | **88**, receipts current |
 | Runtime proof records | **56 recorded-hash current / 69 historical** |
 | Missing recorded proof inputs | **0** |
@@ -38,7 +38,9 @@ are retained under `build/match-linked/`.
 | `LaserManagerInitialize.cpp`, `0x41FF80` | 250 /250 | 19 /11 | `.analysis/laser-manager/` |
 | `AnimationDocumentLoad.cpp`, resource factory `0x45EDE0` | 454 /450 | 84 /20 | Same |
 | `BgmFade.cpp`, fade step `0x42B620` | 255 /245 | 191 /8 | Same |
-| `BgmPlayback.cpp`, looped start `0x466250` | 133 /136 | 127 /5 | Same |
+| `BgmPlayback.cpp`, looped start `0x466250` | 133 /132 | 18 /5 | Same; dispatcher command probe |
+| `BgmBufferRefill.cpp`, PCM refill `0x465ED0` | 588 /575 | 547 /8 | Same |
+| `BgmStreamRead.cpp`, stream read `0x466CD0` | 192 /167 | 180 /2 | Same |
 | `PlayerDestroy.cpp`, `0x435E30` | 465 /465 | 2 /40 | `.analysis/player-destroy-native-removal-*.json` |
 | `LaserManagerUpdate.cpp`, traversal `0x420220` | 296 /292 | 252 /6 | Same |
 | Same, tick callback `0x420380` | 92 /87 | 89 /6 | Same |
@@ -67,7 +69,7 @@ Current runtime records, with their own dependency/domain limits:
 | Proof directory under `.analysis/` | Paired cases | Distinguishing scope |
 | --- | ---: | --- |
 | `laser-manager-runtime` | 38400 | 12 precision/rounding processes; 36864 prior cases plus 1536 direct document-slot discards |
-| `bgm-runtime` | 36864 | 12 precision/rounding processes; 24576 gain/fade and stop/shutdown pairs plus 3072 each for restore, idle lookup, rewind and looped start |
+| `bgm-runtime` | 49152 | 12 precision/rounding processes; 36864 prior pairs with recovered-buffer playback added, plus 6144 direct stream reads and 6144 refills |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
 | `curved-laser-initialize-runtime` | 26112 | Prior 21504 initialization/ANM/motion pairs plus 4608 slot-2 updates with controlled action virtuals |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
@@ -134,8 +136,23 @@ ordering around the local status initialization. This helper reloads the
 selected slot after GetStatus and uses one random draw when it finds no
 idle slot. Seeded native/source CRT pairs verify that fallback; forcing
 slot zero fails case 2433. Looped start clears the fade before applying
-volume and sets playback flags before Play. It remains nonexact, and
-the paired cases do not execute PCM refill.
+volume and sets playback flags before Play. The two command-2 play arms
+and their shared refill path recover the EAX entry and reduce looped start
+to 18 differing bytes. The remaining difference is the refill call: the
+candidate passes the player on the stack instead of in EBX. That also
+changes the EBX save/restore around the lost-buffer check.
+
+The authored refill handles one locked region and either reads more
+copies of the clip or fills its tail with silence (`0x80` for 8-bit PCM).
+An empty first read fills the whole region with silence even when repeat
+is set. Read and lock failures return without Unlock; an Unlock failure
+does not change the return. The stream reader debits the requested byte
+count before the file callback, even for short or failed reads. Direct
+pairs cover memory and controlled file inputs and all three paths now
+run on the recovered-buffer start. Debiting actual bytes fails case 3141;
+omitting repeat fails case 3618; omitting recovery refill fails case 2945.
+Neither new owner is exact. The fixture uses synthetic PCM and file
+callbacks, not DirectSound devices or a real BGM archive.
 
 ## Laser manager lifecycle
 

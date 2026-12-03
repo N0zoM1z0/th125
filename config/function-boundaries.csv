@@ -145,6 +145,8 @@ address,span_end,state,evidence
 0x00466180,0x004661E3,reviewed,Complete 100-byte idle lookup; all 42 instruction starts queried; three RET exits followed by twelve INT3; one entry call and no observed interior references
 0x00466250,0x004662D4,reviewed,Complete 133-byte playback start; all 61 instruction starts queried; three RET exits followed by eleven INT3; two entry calls and no observed interior references
 0x004664C0,0x004664F3,reviewed,Complete 52-byte buffer rewind; all 25 instruction starts queried; two RET exits followed by twelve INT3; one entry call and no observed interior references
+0x00465ED0,0x0046611B,reviewed,Complete 588-byte PCM refill; all 196 instruction starts queried; three RET exits followed by four INT3; five entry calls and no observed outside interior references
+0x00466CD0,0x00466D8F,reviewed,Complete 192-byte PCM stream read; all 77 instruction starts queried; four RET exits; ends before distinct file-close body at 0x466D90; four entry calls and no observed outside interior references
 0x00461690,0x00461690,reviewed,TraceAnimationLoad complete one-byte RET plus fifteen following INT3 bytes reviewed; actual no-op receives no exact credit
 0x00435E10,0x00435E12,reviewed,Previously omitted complete three-byte XOR EAX/EAX and RET; thirteen following INT3 bytes reviewed; no source or exact credit
 0x00435E20,0x00435E22,reviewed,Previously omitted complete three-byte XOR EAX/EAX and RET; thirteen following INT3 bytes reviewed; no source or exact credit

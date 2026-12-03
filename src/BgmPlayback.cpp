@@ -15,8 +15,6 @@ struct BgmSoundBufferStatus : IUnknown
     virtual HRESULT __stdcall GetStatus(DWORD *) = 0;
 };
 
-HRESULT __stdcall RefillBgmBuffer(BgmFadePlayerView *player, BgmSoundBufferView *buffer, int repeat);
-
 HRESULT __stdcall RestoreBgmBuffer(BgmSoundBufferView *buffer, int *restored)
 {
     if (restored) *restored = 0;
@@ -76,7 +74,7 @@ HRESULT __stdcall PlayBgmLooped(BgmFadePlayerView *player)
     if (FAILED(result)) return result;
     if (restored)
     {
-        result = RefillBgmBuffer(player, buffer, 0);
+        result = player->RefillBuffer(buffer, 0);
         if (FAILED(result)) return result;
         RewindBgmBuffers(player);
     }
