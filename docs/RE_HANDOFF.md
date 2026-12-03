@@ -222,9 +222,25 @@ The fixture passed 7,920 direct bounds pairs, including inclusive
 edges, infinities and NaNs. With these helpers and their wrap/bounce
 callers linked, `BulletUpdateBoundsReviewed` emits 3,640 bytes with all
 159 fields bound and 3,378 positional differences; it restores the
-native ECX position argument but does not yet improve the full match. The 63-byte scatter RNG owner needs a canonical
+native ECX position argument. The 63-byte scatter RNG owner needs a canonical
 binding for its anonymous pi literal; the diagnostic separately verifies
 its eight referenced bytes but does not promote the owner.
+
+The update now snapshots the despawn script before allocating its effect
+and computes the embedded VM pointer at each use. In 48 paired cases a
+fixture callback changes the script during effect creation; native and
+source both initialize the effect with the earlier script. The negative
+control that rereads the script after allocation fails. The update
+also calls the existing ID resolver directly. The cold
+`BulletUpdateEffectReviewed` build compares 3,640 / 3,636 bytes and
+3,313 positional differences with all 159 fields bound.
+
+The new scalar tween step supplies the native EDI argument in the caller
+and passes 18,720 direct x87 pairs. It covers timed completion, incremental
+modes 7/17, cubic mode 8 and easing. Its 39-byte factor helper at
+`0x40C370` is exact with one field and eight Oracle checks. The 331-byte
+step still differs: it emits 330 bytes with four bound fields and 231
+positional differences in the timer reload and cubic scheduling.
 
 The update fixture checks **216 active reward-pool scatter pairs** with
 native reward allocation and source random/vector math. It compares

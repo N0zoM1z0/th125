@@ -1,4 +1,5 @@
 #include "BulletUpdate.hpp"
+#include "AnimationVmPlacement.hpp"
 #include "SceneLifecycle.hpp"
 #include "MainRuntime.hpp"
 #include "StageTimerAdd.hpp"
@@ -34,9 +35,9 @@ static __forceinline int CheckBulletCollision(BulletTransformView *bullet)
     return CheckBulletCircle(position, radius);
 }
 
-static __forceinline AnimationVmId CreateBulletDeathEffect(BulletTransformView *bullet)
+static __forceinline AnimationVmId CreateBulletDeathEffect(AnimationDocumentView *document,
+    const BulletVectorView *position, int script)
 {
-    AnimationDocumentView *document = g_BulletManager->document;
     if (g_MainRuntime.flags & 0x8000)
     {
         EnterCriticalSection(&g_MainRuntime.criticalSections[9]);
@@ -46,7 +47,6 @@ static __forceinline AnimationVmId CreateBulletDeathEffect(BulletTransformView *
     CreatedAnimationVmView *vm = AllocateAnimationVm();
     vm->flags2 |= 2;
     vm->layer = 23;
-    const BulletVectorView *position = &bullet->position;
     if (!position)
         vm->position.x = vm->position.y = vm->position.z = 0.0f;
     else
@@ -55,7 +55,7 @@ static __forceinline AnimationVmId CreateBulletDeathEffect(BulletTransformView *
         vm->position.y = position->y + 16.0;
         vm->position.z = position->z;
     }
-    InitializeDocumentAnimation(vm, document, bullet->despawnScript);
+    InitializeDocumentAnimation(vm, document, script);
     AnimationVmId id = AppendActiveAnimation(vm);
     if (g_MainRuntime.flags & 0x8000)
     {
@@ -65,13 +65,13 @@ static __forceinline AnimationVmId CreateBulletDeathEffect(BulletTransformView *
     return id;
 }
 
-static __forceinline void FadeBulletDeathEffect(BulletTransformView *bullet)
+static __forceinline void FadeBulletDeathEffect(BulletTransformView *bullet, int script)
 {
-    AnimationVmId id = CreateBulletDeathEffect(bullet);
+    AnimationVmId id = CreateBulletDeathEffect(g_BulletManager->document, &bullet->position, script);
     BulletVectorView displacement = BulletDisplacement(bullet);
     BulletVectorView target = {displacement.x * 10.0, displacement.y * 10.0,
         10.0 * displacement.z};
-    AnimationVmView *vm = ResolveBulletEffect(&id);
+    AnimationVmView *vm = ResolveAnimationVmId(id);
     SetBulletEffectTween(vm, &target, &g_BulletTweenZero, 30, 6);
 }
 
@@ -125,21 +125,26 @@ static __forceinline void ScatterCapturedBullet(BulletTransformView *bullet,
     }
 }
 
+static __forceinline CreatedAnimationVmView *BulletAnimation(BulletTransformView *bullet)
+{
+    return reinterpret_cast<CreatedAnimationVmView *>(bullet->vmPrefix);
+}
+
 int __stdcall UpdateBullet(BulletTransformView *bullet)
 {
     AdvanceStageTimer(&bullet->lifetime);
-    CreatedAnimationVmView *vm = reinterpret_cast<CreatedAnimationVmView *>(bullet->vmPrefix);
     if (bullet->flags & 8) goto remove;
     if (g_SceneController->flags & 2)
     {
         if (bullet->state != 5 || bullet->despawnTime.current < 3) goto animate;
         if (bullet->despawnTime.current == 3)
         {
-            if (!IsBulletOutsideMargin(&bullet->position, 32.0f, 32.0f))
+            const BulletVectorView *position = &bullet->position;
+            if (!IsBulletOutsideMargin(position, 32.0f, 32.0f))
             {
                 float width = bullet->sprite->width * bullet->scale;
                 if (width <= 16.0f)
-                    SpawnBulletReward(&bullet->position, -1);
+                    SpawnBulletReward(position, -1);
                 else if (width <= 32.0f)
                     ScatterCapturedBullet(bullet, 2, 12.0);
                 else if (width <= 64.0f)
@@ -147,9 +152,10 @@ int __stdcall UpdateBullet(BulletTransformView *bullet)
                 else
                     ScatterCapturedBullet(bullet, static_cast<int>(width) / 16, width, true);
             }
-            if (bullet->despawnScript >= 0) CreateBulletDeathEffect(bullet);
+            const int script = bullet->despawnScript;
+            if (script >= 0) CreateBulletDeathEffect(g_BulletManager->document, position, script);
             if (bullet->flags & 0x80) RestoreCapturedBullet(bullet);
-            else SignalBulletAnimation(vm, 1);
+            else SignalBulletAnimation(BulletAnimation(bullet), 1);
         }
         {
             BulletVectorView displacement = BulletDisplacement(bullet);
@@ -189,8 +195,9 @@ int __stdcall UpdateBullet(BulletTransformView *bullet)
             if (hit == 1)
             {
                 bullet->state = 3;
-                SignalBulletAnimation(vm, 1);
-                if (bullet->despawnScript >= 0) CreateBulletDeathEffect(bullet);
+                SignalBulletAnimation(BulletAnimation(bullet), 1);
+                const int script = bullet->despawnScript;
+                if (script >= 0) CreateBulletDeathEffect(g_BulletManager->document, &bullet->position, script);
                 break;
             }
             if (hit == 2 && !(bullet->flags & 4)) bullet->flags |= 4;
@@ -240,8 +247,9 @@ int __stdcall UpdateBullet(BulletTransformView *bullet)
             if (hit == 1)
             {
                 bullet->state = 3;
-                SignalBulletAnimation(vm, 1);
-                if (bullet->despawnScript >= 0) FadeBulletDeathEffect(bullet);
+                SignalBulletAnimation(BulletAnimation(bullet), 1);
+                const int script = bullet->despawnScript;
+                if (script >= 0) FadeBulletDeathEffect(bullet, script);
             }
             else if (hit == 2 && !(bullet->flags & 4)) bullet->flags |= 4;
         }
@@ -262,8 +270,9 @@ int __stdcall UpdateBullet(BulletTransformView *bullet)
         {
             if (bullet->despawnTime.current == 3)
             {
-                SignalBulletAnimation(vm, 1);
-                if (bullet->despawnScript >= 0) FadeBulletDeathEffect(bullet);
+                SignalBulletAnimation(BulletAnimation(bullet), 1);
+                const int script = bullet->despawnScript;
+                if (script >= 0) FadeBulletDeathEffect(bullet, script);
             }
             BulletVectorView displacement = BulletDisplacement(bullet);
             BulletVectorView half = {displacement.x * 0.5, displacement.y * 0.5,
@@ -285,7 +294,7 @@ int __stdcall UpdateBullet(BulletTransformView *bullet)
     if (bullet->offscreenCullDelay) --bullet->offscreenCullDelay;
     if (bullet->collisionDelay > 0) --bullet->collisionDelay;
 animate:
-    if (!ExecuteBulletAnimation(vm)) return 0;
+    if (!ExecuteBulletAnimation(BulletAnimation(bullet))) return 0;
 remove:
     RemoveBullet(bullet);
     return -1;

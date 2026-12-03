@@ -4469,3 +4469,18 @@ linkages = [
   { offset = 51, type = "DIR32", symbol = "__real@0000000000000000", target = 0x4A27B8 },
   { offset = 67, type = "DIR32", symbol = "__real@407c000000000000", target = 0x4A2810 },
 ]
+
+[units.bullet-scale-tween-factor]
+artifact_kind = "linked-pe"
+source = "src/BulletScale.cpp"
+support_sources = ["src/BulletUpdate.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "probes/bullet-update-context.cpp"]
+output_dir = "build/match-linked/BulletScale"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletUpdateProbe@4"
+functions = ["BulletScaleTweenFactor"]
+symbol = "?BulletScaleTweenFactor@@YGMPAUBulletScalarTween@@@Z"
+target_address = 0x40C370
+size = 39
+linkages = [
+  { offset = 27, type = "REL32", symbol = "?EvaluateStageEasing@@YGMHM@Z", target = 0x464440 },
+]

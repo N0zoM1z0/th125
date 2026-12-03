@@ -98,9 +98,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040BD20,authored,bullet-capture,include,target-and-compiler-observed,captured-clear-source-and-native-review
 0x0040BFD0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040C010,authored,bullet-capture,include,target-and-source-observed,bullet-cancellation-origin-and-boundary-review
-0x0040C170,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0040C170,authored,bullet-motion,include,target-and-source-observed,scalar-tween-step
 0x0040C320,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0040C370,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0040C370,authored,bullet-motion,include,target-and-source-observed,bullet-scale-tween-factor
 0x0040C410,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040C430,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040C480,authored,animation-vm,include,target-and-source-observed,interrupt-bullet-animation

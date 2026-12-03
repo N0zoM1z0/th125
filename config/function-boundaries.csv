@@ -393,3 +393,5 @@ address,span_end,state,evidence
 0x00407820,0x00407886,reviewed,Complete 103-byte delayed cull owner; 34 instructions and two RET8 exits followed by nine INT3; one direct caller; no foreign interior reference or owned table or EH
 0x00407890,0x004078F6,reviewed,Complete 103-byte wrap bounds owner; 34 instructions and two RET8 exits followed by nine INT3; three direct callers; no foreign interior reference or owned table or EH
 0x0040C6C0,0x0040C71C,reviewed,Complete 93-byte margin bounds owner; 31 instructions and two RET8 exits followed by three INT3; two direct callers; no foreign interior reference or owned table or EH
+0x0040C170,0x0040C2BA,reviewed,Complete 331-byte scalar step owner; 124 instructions and five RET exits followed by five INT3; six direct callers; no observed foreign interior references or owned table or EH
+0x0040C370,0x0040C396,reviewed,Complete 39-byte factor owner; 16 instructions and sole RET followed by nine INT3; one direct caller from scalar tween; no observed foreign interior references or owned table or EH
