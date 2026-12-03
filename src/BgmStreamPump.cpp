@@ -2,6 +2,12 @@
 #include "BgmStreamRead.hpp"
 #include <string.h>
 
+static __forceinline HRESULT RestoreSegmentBuffer(BgmSoundBufferView *buffer, int *restored)
+{
+    if (!buffer) return CO_E_NOTINITIALIZED;
+    return RestoreBgmBuffer(buffer, restored);
+}
+
 HRESULT __stdcall PumpBgmStream(BgmFadePlayerView *player)
 {
     if (!player->buffers || !player->stream) return CO_E_NOTINITIALIZED;
@@ -12,10 +18,8 @@ HRESULT __stdcall PumpBgmStream(BgmFadePlayerView *player)
     if (player->lockCursor >= writeCursor - player->segmentSize && player->lockCursor < writeCursor)
         return CO_E_NOTINITIALIZED;
 
-    buffer = *player->buffers;
-    if (!buffer) return CO_E_NOTINITIALIZED;
     int restored;
-    HRESULT result = RestoreBgmBuffer(buffer, &restored);
+    HRESULT result = RestoreSegmentBuffer(*player->buffers, &restored);
     if (FAILED(result)) return result;
     if (restored)
     {
@@ -23,9 +27,9 @@ HRESULT __stdcall PumpBgmStream(BgmFadePlayerView *player)
         return FAILED(result) ? result : S_OK;
     }
 
-    void *data, *wrapped;
+    void *data = 0, *wrapped = 0;
     DWORD size, wrappedSize;
-    DWORD read = 0;
+    DWORD read;
     buffer = *player->buffers;
     result = buffer->vtable->lock(buffer, player->lockCursor, player->segmentSize,
         &data, &size, &wrapped, &wrappedSize, 0);

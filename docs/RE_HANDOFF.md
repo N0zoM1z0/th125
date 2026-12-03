@@ -123,9 +123,13 @@ and memory PCM, count clamps, invalid arguments, buffer restore and
 lock failure, repeat, and 8-/16-bit silence. The same fixture now also checks
 4,096 pump cases, including overlap guards, wrapped-lock rejection,
 loop refill, cursor wrap and stopping after drain. The pump at
-`0x4666D0` is still a candidate: the cold `BgmPumpScopedReviewed`
+`0x4666D0` is still a candidate: the cold `BgmPumpLockReviewed`
 comparison emits 541 of 543 target bytes with six resolved fields and
-506 positional differences. Neither fixture uses real audio hardware.
+285 positional differences. The two zero stores initialize the lock
+pointer outputs, not the PCM read count. The null-checking restore
+wrapper recovers the early register saves and failure layout. The
+remaining work is scheduling the read loop and the drain/advance blocks.
+Neither fixture uses real audio hardware.
 
 Sound-effect loading at `0x4532C0` is exact at **796 bytes and 39
 resolved fields**. All seven referenced strings, including the Shift-JIS
@@ -159,9 +163,7 @@ See the earlier handoff snapshot for the rest of the candidates and test scope.
 
 | Owner | Remaining difference or lead | Evidence under `.analysis/` |
 | --- | --- | --- |
-| Stream read `0x466CD0` | 192 / 167 bytes. Native returns with 8 stack bytes, candidate 4; study the real refill and pump call sites before experimenting with types. | `vm-interrupt/SoundPlayerPrime-466cd0-*.asm` |
-| Stream prime `0x4668F0` | 228 / 225 bytes in the recorded baseline; constructor-context trials still differ in saving EBX, early-return layout and virtual-call scheduling. | `vm-interrupt/SoundPlayerPrime*-4668f0-*.asm` |
-| PCM refill `0x465ED0`, ring pump `0x4666D0` | Existing C++ and bounded fake-audio differential fixtures; not exact. The worker's accepted context uses the pump as normal COFF. | `laser-manager/`, `bgm-runtime/`, `bgm-worker-thread-runtime/` |
+| Stream prime `0x4668F0` | Scratch comparison is 228 / 228 bytes and five differing register encodings at the positive-length rewind call. Maintained source is not exact. | `vm-interrupt/dispatch-variants/prime-flow-Source/` |
 | Packed quad dispatch `0x45BE90` | 104 / 104 bytes, 11 differences due to moved register saves. Fixture uses the same native leaves on both sides. | `vm-interrupt/production-quad-mode-comparison.log`, `animation-quad-by-mode-runtime/` |
 | Player destructor `0x435E30` | 465 / 465 bytes, two register-encoding differences, 40 bound fields and 103 exact auxiliary EH bytes. | `PlayerSystemRelease-destructor-*.json` |
 | Curved laser capture `0x427350` | Authored capture/split, not exact. Preserve hit-marker and publication order and the manager reload after initialization. | `curved-laser-capture/`, `curved-laser-capture-runtime/` |
