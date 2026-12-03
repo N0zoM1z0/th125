@@ -124,11 +124,11 @@ synthetic PCM, including duplicate/create/lock failure and cancellation.
 It uses fake buffers and does not test the real device or worker scheduling.
 
 Sound initialization at `0x451E70` has a complete candidate in
-`src/SoundEffectInit.cpp`. The cold `SoundInitWaveLoop` diagnostic compares
-791 target and candidate bytes with 28 resolved fields and 33 differences.
-The indexed WAV loop now walks the native sample column and retains the
-record index for the error filename lookup. The remaining differences
-are short PCM setup and failure-epilogue scheduling sequences.
+`src/SoundEffectInit.cpp`. The cold `SoundInitFailureLayout` diagnostic compares
+791 target and candidate bytes with 28 resolved fields and six differences.
+The PCM setup and all three epilogues agree. The remaining differences
+are the register encodings of four instructions that look up and push
+the failed WAV filename at `0x45214E`.
 The primary PCM helper at `0x465590` is exact at 272 bytes and three
 resolved fields with the typed DirectSound `SetFormat` call.
 The private initializer fixture passed 192 native/source pairs with fake

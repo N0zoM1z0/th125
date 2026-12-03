@@ -64,6 +64,7 @@ int SoundEffectInitView::InitializeSoundEffects(HWND window)
         InitializeVoice(&voices[index], index);
     for (int i = 0; i < 12; ++i) pending[i] = -1;
 
+    int index;
     BgmSoundDevice *owner = new BgmSoundDevice();
     deviceOwner = owner;
     if (FAILED(OpenAudioDevice(owner, window))) goto DeviceFailure;
@@ -77,8 +78,8 @@ int SoundEffectInitView::InitializeSoundEffects(HWND window)
         format.wFormatTag = WAVE_FORMAT_PCM;
         format.nChannels = 2;
         format.nBlockAlign = 4;
-        descriptor.format = &format;
         format.wBitsPerSample = 16;
+        descriptor.format = &format;
         worker = 0;
         descriptor.size = sizeof(descriptor);
         descriptor.flags = 0x8008;
@@ -103,18 +104,14 @@ int SoundEffectInitView::InitializeSoundEffects(HWND window)
     timerWindow = window;
 
     {
-        int index = 0;
+        index = 0;
         SoundEffectPlaybackView *voice = reinterpret_cast<SoundEffectInitView &>(g_BulletSoundPlayer).voices;
         for (; index < 69; ++index, ++voice)
         {
             if (g_SoundEffectLoadState == 2) return -1;
             const char *name = g_SoundWaveFilenames[SampleNumber(&g_BulletSoundMetadata[index])];
             if (LoadSoundEffectVoice(voice, name) != 0)
-            {
-                const char *failedName = g_SoundWaveFilenames[SampleNumber(&g_BulletSoundMetadata[index])];
-                AppendLog(&g_RuntimeLog.buffer, g_SoundInitWaveFailure, failedName);
-                return -1;
-            }
+                goto WaveFailure;
         }
     }
     AppendLog(&g_RuntimeLog.buffer, g_SoundInitSuccess);
@@ -129,5 +126,10 @@ DeviceFailure:
         delete owner;
         deviceOwner = 0;
     }
+    return -1;
+
+WaveFailure:
+    const char *failedName = g_SoundWaveFilenames[SampleNumber(&g_BulletSoundMetadata[index])];
+    AppendLog(&g_RuntimeLog.buffer, g_SoundInitWaveFailure, failedName);
     return -1;
 }
