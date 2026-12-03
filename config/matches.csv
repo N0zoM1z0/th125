@@ -119,3 +119,4 @@ capture-player-camera-lasers,0x00420620,136,src/PlayerCameraLaserCapture.cpp,exa
 count-nearby-camera-laser-points,0x004207C0,56,src/PlayerCameraLaserNearby.cpp,exact
 construct-player-photo-storage,0x00430370,143,src/PlayerPhotoStorage.cpp,exact
 create-player-photo,0x004307A0,150,src/PlayerPhotoStorage.cpp,exact
+laser-outside-playfield,0x004283A0,93,src/LaserPlayfield.cpp,exact

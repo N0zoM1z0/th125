@@ -2716,3 +2716,21 @@ linkages = [
   { offset = 99, type = "REL32", symbol = "??1OwnedPlayerPhoto@@QAE@XZ", target = 0x430610, addend = 0 },
   { offset = 105, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46b5a1, addend = 0 },
 ]
+
+[units.laser-outside-playfield]
+artifact_kind = "linked-pe"
+source = "src/LaserPlayfield.cpp"
+support_sources = ["probes/laser-playfield-context.cpp"]
+output_dir = "build/match-linked/LaserPlayfield"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "LaserPlayfieldProbe@12"
+functions = ["OutsidePlayfield"]
+symbol = "?OutsidePlayfield@LaserCapturePosition@@QBEHMM@Z"
+target_address = 0x4283a0
+size = 93
+linkages = [
+  { offset = 14, type = "DIR32", symbol = "__real@c068000000000000", target = 0x4a2818 },
+  { offset = 29, type = "DIR32", symbol = "__real@4068000000000000", target = 0x4a27f0 },
+  { offset = 51, type = "DIR32", symbol = "__real@0000000000000000", target = 0x4a27b8 },
+  { offset = 67, type = "DIR32", symbol = "__real@407c000000000000", target = 0x4a2810 },
+]

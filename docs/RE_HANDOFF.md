@@ -1,17 +1,16 @@
 # TH125 handoff
 
-Read [AGENTS.md](../AGENTS.md) first. Reconstruction was stopped for this
-handoff at the operator's request. There are no active compiler, Ghidra or
-runtime jobs. No implementation of the next capture owner has been started.
+Read [AGENTS.md](../AGENTS.md) first. The playfield margin check used by curved-laser capture is now exact.
+The broader capture/split owner remains open.
 
 ## Authoritative state
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **120** |
-| Accepted owner bytes / resolved fields | **28006 / 951** |
-| Origin and boundary reviewed | **277 / 2056 provisional candidates (13.47%)** |
-| Manifest-linked producer families | **70**, receipts current |
+| Complete exact owners | **121** |
+| Accepted owner bytes / resolved fields | **28099 / 955** |
+| Origin and boundary reviewed | **278 / 2056 provisional candidates (13.52%)** |
+| Manifest-linked producer families | **71**, receipts current |
 | Runtime proof records | **92 recorded-hash current / 25 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -102,7 +101,10 @@ The old draw view/test buffer is intentionally only the accessed prefix.
 | Virtual slot 2 | `0x4258E0`, 1456 provisional bytes |
 | Virtual slot 6 | **`0x427350`, rectangle capture/split, 1189 provisional bytes** |
 
-The selected next owner is slot 6. It has **no authored source or acceptance**.
+The selected next owner is slot 6. Its reward-margin dependency
+`LaserCapturePosition::OutsidePlayfield` at `0x4283A0` is exact: 93 bytes and
+four resolved constant references. All four field edges are inclusive; the
+unordered comparisons fall through. Slot 6 itself is not exact.
 Fresh decompile/disassembly and instruction xrefs are ready in
 `.analysis/curved-laser-capture/`; RTTI/table evidence is in
 `.analysis/curved-laser-layout/`. Inspect assembly where Ghidra reports ambiguous
