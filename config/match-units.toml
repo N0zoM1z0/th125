@@ -2025,6 +2025,59 @@ linkages = [
   { offset = 100, type = "DIR32", local = true, target = 0x004543B7 },
 ]
 
+[units.next-bullet-random-float]
+artifact_kind = "linked-pe"
+source = "src/AnimationScriptRandom.cpp"
+support_sources = ["src/Random.cpp", "src/AnimationScriptFloat.cpp", "src/AnimationScriptOperands.cpp", "probes/animation-script-float-context.cpp"]
+output_dir = "build/match-linked/AnimationScriptRandom"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "AnimationScriptFloatProbe@12"
+functions = ["NextBulletRandomFloat"]
+symbol = "?NextBulletRandomFloat@@YGMPAUTextRandomStateView@@@Z"
+target_address = 0x004639F0
+size = 36
+linkages = [
+  { offset = 2, type = "REL32", symbol = "?NextRandom32@@YGIPAUTextRandomStateView@@@Z", target = 0x463880 },
+  { offset = 18, type = "DIR32", symbol = "__real@4f800000", target = 0x4a28b8 },
+  { offset = 24, type = "DIR32", symbol = "__real@3df0000000000000", target = 0x004A2958 },
+]
+
+[units.next-signed-random-float]
+artifact_kind = "linked-pe"
+source = "src/AnimationScriptRandom.cpp"
+support_sources = ["src/Random.cpp", "src/AnimationScriptFloat.cpp", "src/AnimationScriptOperands.cpp", "probes/animation-script-float-context.cpp"]
+output_dir = "build/match-linked/AnimationScriptRandom"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "AnimationScriptFloatProbe@12"
+functions = ["NextSignedRandomFloat"]
+symbol = "?NextSignedRandomFloat@@YGMPAUTextRandomStateView@@@Z"
+target_address = 0x00463A20
+size = 42
+linkages = [
+  { offset = 2, type = "REL32", symbol = "?NextRandom32@@YGIPAUTextRandomStateView@@@Z", target = 0x463880 },
+  { offset = 18, type = "DIR32", symbol = "__real@4f800000", target = 0x4a28b8 },
+  { offset = 24, type = "DIR32", symbol = "__real@3e00000000000000", target = 0x004A2950 },
+  { offset = 30, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x4a27a0 },
+]
+
+[units.next-scaled-signed-random-float]
+artifact_kind = "linked-pe"
+source = "src/AnimationScriptRandom.cpp"
+support_sources = ["src/Random.cpp", "src/AnimationScriptFloat.cpp", "src/AnimationScriptOperands.cpp", "probes/animation-script-float-context.cpp"]
+output_dir = "build/match-linked/AnimationScriptRandom"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "AnimationScriptFloatProbe@12"
+functions = ["NextScaledSignedRandomFloat"]
+symbol = "?NextScaledSignedRandomFloat@@YGMPAUTextRandomStateView@@M@Z"
+target_address = 0x0040F470
+size = 56
+linkages = [
+  { offset = 2, type = "REL32", symbol = "?NextRandom32@@YGIPAUTextRandomStateView@@@Z", target = 0x463880 },
+  { offset = 18, type = "DIR32", symbol = "__real@4f800000", target = 0x4a28b8 },
+  { offset = 24, type = "DIR32", symbol = "__real@3e00000000000000", target = 0x004A2950 },
+  { offset = 30, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x4a27a0 },
+]
+
 [units.normalize-animation-quad-point]
 artifact_kind = "linked-pe"
 source = "src/AnimationQuadNormalize.cpp"

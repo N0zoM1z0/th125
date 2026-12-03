@@ -168,3 +168,6 @@ read-animation-script-integer,0x004541F0,211,src/AnimationScriptOperands.cpp,exa
 resolve-animation-script-float,0x004542D0,162,src/AnimationScriptOperands.cpp,exact
 resolve-animation-script-integer,0x00454380,104,src/AnimationScriptOperands.cpp,exact
 normalize-animation-quad-point,0x004543F0,52,src/AnimationQuadNormalize.cpp,exact
+next-bullet-random-float,0x004639F0,36,src/AnimationScriptRandom.cpp,exact
+next-signed-random-float,0x00463A20,42,src/AnimationScriptRandom.cpp,exact
+next-scaled-signed-random-float,0x0040F470,56,src/AnimationScriptRandom.cpp,exact

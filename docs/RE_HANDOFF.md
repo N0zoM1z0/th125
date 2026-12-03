@@ -8,11 +8,11 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **169** |
-| Accepted owner bytes / resolved fields | **33125 / 1212** |
-| Origin and boundary reviewed | **335 / 2061 candidates (16.25%)** |
-| Manifest-linked producer families | **100**, receipts current |
-| Runtime proof records | **36 recorded-hash current / 92 historical** |
+| Complete exact owners | **172** |
+| Accepted owner bytes / resolved fields | **33259 / 1223** |
+| Origin and boundary reviewed | **339 / 2061 candidates (16.45%)** |
+| Manifest-linked producer families | **101**, receipts current |
+| Runtime proof records | **37 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -37,6 +37,17 @@ return the original operand address for unrecognized values. The
 integer reader's random selector `10022` uses `flags2 & 2` to choose
 between the adjacent RNG states. The probe follows the interpreter's
 masked argument paths; this does not reconstruct the interpreter.
+
+The three float RNG wrappers at `0x4639F0`, `0x463A20` and
+`0x40F470` are exact (134 bytes, 11 fields). They draw once, and the
+scaled signed result narrows the signed unit draw before multiplying
+by the range. The float operand reader at `0x453FB0` calls all three
+but remains nonexact: 568/568 bytes, 26 differences, all 48 fields
+bound. The angle case schedules the pi argument and the last x87 load
+differently. `.analysis/animation-script-float-runtime/` compared
+49,152 pairs over both CRT conversion paths and 12 x87 modes each.
+It used synthetic VM/camera values and both RNG states with locking
+disabled. Wrong RNG selection and wrong angle range both fail case 12.
 
 The quad point helper at `0x4543F0` is exact (52 bytes, two double
 constants): divide by 640/480, narrow both components, then clamp

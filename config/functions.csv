@@ -149,7 +149,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0040F130,308,0x0040F263,FUN_0040f130,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040F270,187,0x0040F32A,FUN_0040f270,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040F430,30,0x0040F44D,FUN_0040f430,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0040F470,56,0x0040F4A7,FUN_0040f470,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0040F470,56,0x0040F4A7,FUN_0040f470,NextScaledSignedRandomFloat,random,reviewed,0.00,,,false,src/AnimationScriptRandom.cpp,Full owner with no observed external interior references,,
 0x0040F510,19,0x0040F522,FUN_0040f510,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040F580,50,0x0040F5B1,FUN_0040f580,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040F640,18,0x0040F651,FUN_0040f640,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -785,7 +785,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00453B60,298,0x00453C89,FUN_00453b60,InitializePositionedDocumentAnimation,animation-vm,candidate,0.00,,,false,src/AnimationVmInitialize.cpp,Complete target owner; all native instructions and returns plus following gap reviewed,,Source candidate; no exact credit without cold primary-owner acceptance
 0x00453C90,246,0x00453D85,FUN_00453c90,InitializeBulletAnimation,animation-vm,candidate,0.00,,,false,src/AnimationBulletInitialize.cpp,Complete cold candidate 246 target / 233 source bytes; 225 differences; all four fields bound,,3072 direct pairs plus nested curve initialization; aligned frame not recovered
 0x00453D90,300,0x00453EBB,FUN_00453d90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00453FB0,462,0x0045417D,FUN_00453fb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00453FB0,568,0x004541E7,FUN_00453fb0,ReadAnimationScriptFloat,animation-script,reviewed,0.00,,,false,src/AnimationScriptFloat.cpp,Full owner with no observed external interior references,,
 0x004541F0,211,0x004542C2,FUN_004541f0,ReadAnimationScriptInteger,animation-script,reviewed,0.00,,,false,src/AnimationScriptOperands.cpp,Full switch owner including tables; only entry references observed,,
 0x004542D0,162,0x00454371,FUN_004542d0,ResolveAnimationScriptFloat,animation-script,reviewed,0.00,,,false,src/AnimationScriptOperands.cpp,Full switch owner including tables; only entry references observed,,
 0x00454380,104,0x004543E7,FUN_00454380,ResolveAnimationScriptInteger,animation-script,reviewed,0.00,,,false,src/AnimationScriptOperands.cpp,Full switch owner including tables; only entry references observed,,
@@ -938,8 +938,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00463880,153,0x00463918,FUN_00463880,NextRandom32,random,exact,100.00,,,false,src/Random.cpp,Cold complete primary PE/MAP/PDB owner; all 153 bytes and 8 fields exact; eight oracle controls pass,,197376 guarded random cases cover every 16-bit seed and real locking; shared text RNG state
 0x00463920,153,0x004639B8,FUN_00463920,Random32UnclassifiedTwin,random,unclassified,0.00,,,false,,Previously omitted complete 153-byte body; byte-identical to 0x463880; all branches/return and seven following INT3 bytes reviewed in read-only Ghidra and pinned disassembly,,Distinct caller/API role remains open; no source or exact credit
 0x004639C0,45,0x004639EC,FUN_004639c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004639F0,36,0x00463A13,FUN_004639f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00463A20,42,0x00463A49,FUN_00463a20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004639F0,36,0x00463A13,FUN_004639f0,NextBulletRandomFloat,random,reviewed,0.00,,,false,src/AnimationScriptRandom.cpp,Full owner with no observed external interior references,,
+0x00463A20,42,0x00463A49,FUN_00463a20,NextSignedRandomFloat,random,reviewed,0.00,,,false,src/AnimationScriptRandom.cpp,Full owner with no observed external interior references,,
 0x00463A80,157,0x00463B1C,FUN_00463a80,AddAngles,src/AngleMath.cpp,exact,100.00,,,false,src/AngleMath.cpp,"Complete normal COFF owner, all relocations resolved; scripts/replay-exact-units.py --unit add-angles",,Reviewed full reachable body and return extents
 0x00463B20,145,0x00463BB0,FUN_00463b20,NormalizeAngle,src/AngleMath.cpp,exact,100.00,,,false,src/AngleMath.cpp,"Complete normal COFF owner, all relocations resolved; scripts/replay-exact-units.py --unit normalize-angle",,Reviewed full reachable body and return extents
 0x00463BC0,94,0x00463C1D,FUN_00463bc0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

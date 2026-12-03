@@ -149,7 +149,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040F130,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040F270,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040F430,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0040F470,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0040F470,authored,random,include,target-and-source-observed,next-scaled-signed-random-float
 0x0040F510,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040F580,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040F640,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
@@ -785,7 +785,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00453B60,authored,animation-vm,include,target-and-source-observed,source-owner-origin-review
 0x00453C90,authored,animation-vm,include,target-and-source-observed,bullet-animation-initialize-review
 0x00453D90,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00453FB0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00453FB0,authored,animation-script,include,target-and-source-observed,read-animation-script-float
 0x004541F0,authored,animation-script,include,target-and-source-observed,read-animation-script-integer
 0x004542D0,authored,animation-script,include,target-and-source-observed,resolve-animation-script-float
 0x00454380,authored,animation-script,include,target-and-source-observed,resolve-animation-script-integer
@@ -938,8 +938,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00463880,authored,random,include,target-and-source-observed,source-owner-origin-review
 0x00463920,unknown,random,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x004639C0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x004639F0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00463A20,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x004639F0,authored,random,include,target-and-source-observed,next-bullet-random-float
+0x00463A20,authored,random,include,target-and-source-observed,next-signed-random-float
 0x00463A80,authored,src/AngleMath.cpp,include,target-and-compiler-observed,add-angles
 0x00463B20,authored,src/AngleMath.cpp,include,target-and-compiler-observed,normalize-angle
 0x00463BC0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
