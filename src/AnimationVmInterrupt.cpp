@@ -1,4 +1,4 @@
-#include "AnimationRuntime.hpp"
+#include "AnimationVmLookup.hpp"
 
 static inline void ApplyAnimationInterrupt(AnimationVmView *vm, short interrupt)
 {
@@ -8,7 +8,7 @@ static inline void ApplyAnimationInterrupt(AnimationVmView *vm, short interrupt)
 
 void __stdcall SetAnimationInterrupt(int id, short interrupt)
 {
-    AnimationVmView *vm = g_AnimationManager->FindVm(id);
+    AnimationVmView *vm = FindAnimationVm(g_AnimationManager, id);
     if (vm)
     {
         ApplyAnimationInterrupt(vm, interrupt);
@@ -20,7 +20,7 @@ void __stdcall SetAnimationInterrupt(int id, short interrupt)
 
 void __stdcall RunAnimationInterrupt(int id, short interrupt)
 {
-    AnimationVmView *vm = g_AnimationManager->FindVm(id);
+    AnimationVmView *vm = FindAnimationVm(g_AnimationManager, id);
     if (vm)
     {
         ApplyAnimationInterrupt(vm, interrupt);

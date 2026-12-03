@@ -57,7 +57,7 @@ address,span_end,state,evidence
 0x00443290,0x004437A9,reviewed,scene preview consumer; 355 instructions and 55 internal branches; four RET 4 paths and following INT3 gap reviewed
 0x0043D1A0,0x0043D1BF,reviewed,best-shot record accessor complete 32-byte body and sole return reviewed
 0x004400E0,0x00440100,reviewed,CreateSceneAnimation complete native instructions; all branches and returns reviewed
-0x00460B50,0x00460B9E,reviewed,AnimationManagerView::FindVm complete native instructions; all branches and returns reviewed
+0x00460B50,0x00460B9E,reviewed,Complete 79-byte VM lookup; all 34 instruction starts queried; four RET4 exits and one following INT3; 198 entry calls and no observed outside interior reference
 0x00460BA0,0x00460C05,reviewed,SetAnimationInterrupt complete native instructions; all branches and returns reviewed
 0x00460C10,0x00460C8F,reviewed,RunAnimationInterrupt complete native instructions; all branches and returns reviewed
 0x0045F950,0x0045FA30,reviewed,format-right-aligned-sprite-text complete native instructions; all local branches and returns reviewed

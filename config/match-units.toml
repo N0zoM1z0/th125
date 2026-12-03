@@ -1751,6 +1751,19 @@ linkages = [
   { offset = 19, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46b5a1 },
 ]
 
+[units.find-animation-vm]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmLookup.cpp"
+support_sources = ["src/AnimationVmInterrupt.cpp", "probes/animation-vm-lookup-context.cpp"]
+output_dir = "build/match-linked/AnimationVmLookup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "AnimationVmLookupProbe@8"
+functions = ["FindAnimationVm"]
+symbol = "?FindAnimationVm@@YGPAUAnimationVmView@@PAUAnimationManagerView@@UAnimationVmId@@@Z"
+target_address = 0x460b50
+size = 79
+linkages = []
+
 [units.mark-animation-document-vms]
 artifact_kind = "linked-pe"
 source = "src/AnimationDocumentMarks.cpp"

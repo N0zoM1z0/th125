@@ -8,11 +8,11 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **153** |
-| Accepted owner bytes / resolved fields | **31825 / 1144** |
+| Complete exact owners | **154** |
+| Accepted owner bytes / resolved fields | **31904 / 1144** |
 | Origin and boundary reviewed | **322 / 2061 candidates (15.62%)** |
-| Manifest-linked producer families | **91**, receipts current |
-| Runtime proof records | **56 recorded-hash current / 69 historical** |
+| Manifest-linked producer families | **92**, receipts current |
+| Runtime proof records | **34 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -71,6 +71,7 @@ Current runtime records, with their own dependency/domain limits:
 | --- | ---: | --- |
 | `laser-manager-runtime` | 42240 | 12 precision/rounding processes; 38400 prior cases plus 3072 published-player releases and 768 failed laser initializations |
 | `bgm-runtime` | 67584 | 12 precision/rounding processes; 49152 prior pairs plus 6144 each for stream priming, seeking and ring pumping |
+| `vm-lookup-runtime` | 2048 | Read-only list storage; inaccessible manager roots for zero IDs; active-list precedence and full-width IDs |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
 | `curved-laser-initialize-runtime` | 26112 | Prior 21504 initialization/ANM/motion pairs plus 4608 slot-2 updates with controlled action virtuals |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
@@ -172,6 +173,19 @@ once the playback count reaches the clip length. A stale prime buffer
 fails case 4145; skipping ring wrap fails case 5329. Both callers remain
 nonexact; adding them to the linked context did not resolve the
 looped-start refill ABI.
+
+## Animation VM lookup
+
+`FindAnimationVm` at `0x460B50` is exact (79 bytes, no address fields).
+Passing the existing `AnimationVmId` value type preserves the native
+stack argument; the scalar trial placed the ID in ECX. The native lookup
+rejects ID zero before touching either list, returns the first active
+match and only then searches the secondary list. A secondary-first
+mutant fails case 6. Interrupt callers now use the typed entry but their
+bodies are not exact or runtime-proved here. The existing raw-ID member
+shares the same traversal for older producer contexts; all eight affected
+exact units still match. Older runtime proofs that record the changed
+lookup source are historical until rerun.
 
 ## Laser manager lifecycle
 
