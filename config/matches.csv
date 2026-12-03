@@ -149,3 +149,4 @@ shutdown-bgm-worker,0x00452980,154,src/BgmStop.cpp,exact
 restore-bgm-buffer,0x00466120,93,src/BgmPlayback.cpp,exact
 rewind-bgm-buffers,0x004664C0,52,src/BgmPlayback.cpp,exact
 find-idle-bgm-buffer,0x00466180,100,src/BgmPlayback.cpp,exact
+seek-bgm-stream,0x00466BE0,236,src/BgmStreamSeek.cpp,exact

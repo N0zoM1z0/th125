@@ -991,11 +991,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004664C0,authored,audio,include,target-and-source-observed,rewind-bgm-buffers
 0x00466550,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00466580,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x004666D0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x004668F0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x004666D0,authored,audio,include,target-and-source-observed,bgm-stream-pump-complete-review
+0x004668F0,authored,audio,include,target-and-source-observed,bgm-stream-prime-complete-review
 0x00466A20,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00466B10,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00466BE0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00466BE0,authored,audio,include,target-and-source-observed,seek-bgm-stream
 0x00466CD0,authored,audio,include,target-and-source-observed,bgm-stream-read-complete-review
 0x00466DF0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00466E00,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c

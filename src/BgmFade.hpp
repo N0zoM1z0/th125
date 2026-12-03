@@ -5,7 +5,9 @@
 struct BgmSoundBufferView;
 struct BgmSoundBufferVtable
 {
-    void *unknown000[9];
+    void *unknown000[4];
+    HRESULT (__stdcall *getCurrentPosition)(BgmSoundBufferView *, DWORD *, DWORD *);
+    void *unknown014[4];
     HRESULT (__stdcall *getStatus)(BgmSoundBufferView *, DWORD *);
     void *initialize;
     HRESULT (__stdcall *lock)(BgmSoundBufferView *, DWORD, DWORD, void **, DWORD *, void **, DWORD *, DWORD);
@@ -27,7 +29,8 @@ struct BgmStreamFormatView
 {
     unsigned char unknown000[0x10];
     LONG dataOffset;
-    unsigned char unknown014[8];
+    unsigned char unknown014[4];
+    LONG loopOffset;
     LONG dataSize;
     unsigned char unknown020[0xe];
     WORD bitsPerSample;
@@ -37,7 +40,9 @@ struct BgmStreamView
 {
     unsigned char unknown000[8];
     DWORD bytesRemaining;
-    unsigned char unknown00c[0x6c];
+    unsigned char unknown00c[0x20];
+    DWORD clipBytes;
+    unsigned char unknown030[0x48];
     int storageMode;
     int memoryBacked;
     const unsigned char *data;
@@ -62,7 +67,12 @@ struct BgmFadePlayerView
     int fadeRemaining, fadeLength, fadeMode;
     int unknown020, loopPlayback, unknown028, unknown02c;
     int playing, unknown034;
+    unsigned char unknown038[0x28];
+    DWORD lastPlayCursor, playedBytes, lockCursor;
+    int draining;
+    DWORD segmentSize;
 
+    BgmSoundBufferView *FirstBuffer();
     HRESULT RefillBuffer(BgmSoundBufferView *buffer, int repeat);
 };
 
@@ -83,3 +93,4 @@ typedef char BgmStreamFormatOffset[(offsetof(BgmStreamView, format) == 0x90) ? 1
 typedef char BgmBitsPerSampleOffset[(offsetof(BgmStreamFormatView, bitsPerSample) == 0x2e) ? 1 : -1];
 typedef char BgmFadeRemainingOffset[(offsetof(BgmFadePlayerView, fadeRemaining) == 0x14) ? 1 : -1];
 typedef char BgmFadeModeOffset[(offsetof(BgmFadePlayerView, fadeMode) == 0x1c) ? 1 : -1];
+typedef char BgmPlayCursorOffset[(offsetof(BgmFadePlayerView, lastPlayCursor) == 0x60) ? 1 : -1];

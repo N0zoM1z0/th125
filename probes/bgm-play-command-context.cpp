@@ -17,10 +17,28 @@ extern "C" void __stdcall BgmPlayCommandProbe(int index, unsigned int &stage, un
     ++stage;
 }
 
-// Shared refill tail of the command-2 arms at 0x452E7B and 0x452E96.
-extern "C" void __stdcall BgmPreparePlaybackProbe(BgmSoundBufferView *buffer, int &repeat, unsigned int &stage)
+// Prime and refill arms of the native command-2 dispatcher. The buffer
+// selection in stage 3 precedes Prime, which can replace the player.
+extern "C" void __stdcall BgmPreparePlaybackProbe(int &index, unsigned int &stage, unsigned int flags)
 {
-    repeat = g_BgmFadePlayer->stream->format->dataSize != 0;
-    if (SUCCEEDED(g_BgmFadePlayer->RefillBuffer(buffer, repeat)))
+    BgmFadePlayerView *player = g_BgmFadePlayer;
+    if ((flags & 0x10) && index >= 0)
+    {
+        if (stage == 2)
+        {
+            if (!player || SUCCEEDED(PrimeBgmStream(player)))
+                ++stage;
+            return;
+        }
+        if (stage != 5) return;
+    }
+    else if (!player || stage != 3)
+        return;
+
+    BgmSoundBufferView *buffer = player->FirstBuffer();
+    if (stage == 3)
+        PrimeBgmStream(player);
+    index = g_BgmFadePlayer->stream->format->dataSize != 0;
+    if (SUCCEEDED(g_BgmFadePlayer->RefillBuffer(buffer, index)))
         ++stage;
 }

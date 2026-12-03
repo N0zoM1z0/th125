@@ -8,10 +8,10 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **150** |
-| Accepted owner bytes / resolved fields | **31311 / 1124** |
-| Origin and boundary reviewed | **318 / 2061 candidates (15.43%)** |
-| Manifest-linked producer families | **88**, receipts current |
+| Complete exact owners | **151** |
+| Accepted owner bytes / resolved fields | **31547 / 1130** |
+| Origin and boundary reviewed | **321 / 2061 candidates (15.57%)** |
+| Manifest-linked producer families | **89**, receipts current |
 | Runtime proof records | **56 recorded-hash current / 69 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -41,6 +41,8 @@ are retained under `build/match-linked/`.
 | `BgmPlayback.cpp`, looped start `0x466250` | 133 /132 | 18 /5 | Same; dispatcher command probe |
 | `BgmBufferRefill.cpp`, PCM refill `0x465ED0` | 588 /575 | 547 /8 | Same |
 | `BgmStreamRead.cpp`, stream read `0x466CD0` | 192 /167 | 180 /2 | Same |
+| `BgmStreamPrime.cpp`, reset/rewind `0x4668F0` | 228 /225 | 179 /4 | Same |
+| `BgmStreamPump.cpp`, ring refill `0x4666D0` | 543 /545 | 514 /6 | Same |
 | `PlayerDestroy.cpp`, `0x435E30` | 465 /465 | 2 /40 | `.analysis/player-destroy-native-removal-*.json` |
 | `LaserManagerUpdate.cpp`, traversal `0x420220` | 296 /292 | 252 /6 | Same |
 | Same, tick callback `0x420380` | 92 /87 | 89 /6 | Same |
@@ -69,7 +71,7 @@ Current runtime records, with their own dependency/domain limits:
 | Proof directory under `.analysis/` | Paired cases | Distinguishing scope |
 | --- | ---: | --- |
 | `laser-manager-runtime` | 38400 | 12 precision/rounding processes; 36864 prior cases plus 1536 direct document-slot discards |
-| `bgm-runtime` | 49152 | 12 precision/rounding processes; 36864 prior pairs with recovered-buffer playback added, plus 6144 direct stream reads and 6144 refills |
+| `bgm-runtime` | 67584 | 12 precision/rounding processes; 49152 prior pairs plus 6144 each for stream priming, seeking and ring pumping |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
 | `curved-laser-initialize-runtime` | 26112 | Prior 21504 initialization/ANM/motion pairs plus 4608 slot-2 updates with controlled action virtuals |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
@@ -151,8 +153,26 @@ count before the file callback, even for short or failed reads. Direct
 pairs cover memory and controlled file inputs and all three paths now
 run on the recovered-buffer start. Debiting actual bytes fails case 3141;
 omitting repeat fails case 3618; omitting recovery refill fails case 2945.
-Neither new owner is exact. The fixture uses synthetic PCM and file
-callbacks, not DirectSound devices or a real BGM archive.
+Neither read nor refill is exact. The fixture uses synthetic PCM and
+file callbacks, not DirectSound devices or a real BGM archive.
+
+`SeekBgmStream` at `0x466BE0` is exact (236 bytes, six fields) in its clip
+selection and ring-pump context. A positive loop point takes priority over
+the explicit file offset; memory-backed streams use the loop point or
+start, never the explicit offset. After SetFilePointer, the file paths
+reload the clip metadata and compute remaining bytes without checking
+the seek result. Ignoring the file loop point fails case 4705; caching
+the old metadata fails case 4961.
+
+The stream prime resets four playback fields, restores the primary
+buffer, conditionally refills it, resets the stream and rewinds the live
+buffer. The ring pump guards the write-cursor window, rejects split lock
+regions, seeks to the loop point on short reads and advances the ring
+position modulo its size. It writes silence while draining and stops
+once the playback count reaches the clip length. A stale prime buffer
+fails case 4145; skipping ring wrap fails case 5329. Both callers remain
+nonexact; adding them to the linked context did not resolve the
+looped-start refill ABI.
 
 ## Laser manager lifecycle
 

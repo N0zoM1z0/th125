@@ -991,11 +991,11 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004664C0,52,0x004664F3,FUN_004664c0,RewindBgmBuffers,audio,candidate,0.00,,,false,src/BgmPlayback.cpp,Complete buffer rewind loop with no address fields,,
 0x00466550,48,0x0046657F,FUN_00466550,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00466580,36,0x004665A3,FUN_00466580,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004666D0,543,0x004668EE,FUN_004666d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004668F0,228,0x004669D3,FUN_004668f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004666D0,543,0x004668EE,FUN_004666d0,PumpBgmStream,audio,candidate,0.00,,,false,src/BgmStreamPump.cpp,Cold complete 543 / 545 bytes; 514 differences with all six fields bound,,Pumps one locked ring-buffer segment and updates playback cursors
+0x004668F0,228,0x004669D3,FUN_004668f0,PrimeBgmStream,audio,candidate,0.00,,,false,src/BgmStreamPrime.cpp,Cold complete 228 / 225 bytes; 179 differences with all four fields bound,,Restores then rewinds the live primary buffer
 0x00466A20,226,0x00466B01,FUN_00466a20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00466B10,130,0x00466B91,FUN_00466b10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00466BE0,236,0x00466CCB,FUN_00466be0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00466BE0,236,0x00466CCB,FUN_00466be0,SeekBgmStream,audio,candidate,0.00,,,false,src/BgmStreamSeek.cpp,Complete stream seek with separate file-loop clip-start and explicit-offset paths,,
 0x00466CD0,192,0x00466D8F,FUN_00466cd0,ReadBgmStream,audio,candidate,0.00,,,false,src/BgmStreamRead.cpp,Cold complete 192 / 167 bytes; 180 differences with both fields bound,,Reads at most the remaining byte count
 0x00466DF0,1,0x00466DF0,FUN_00466df0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00466E00,1,0x00466E00,FUN_00466e00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
