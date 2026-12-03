@@ -125,9 +125,10 @@ It uses fake buffers and does not test the real device or worker scheduling.
 
 Sound initialization at `0x451E70` now has a complete candidate in
 `src/SoundEffectInit.cpp`. The 791-byte target builds to 792 bytes with
-28 bound fields; the 272-byte primary PCM helper at `0x465590` differs in
-37 byte positions. The private `SoundInitReviewed` build captures the
+28 bound fields. The private `SoundInitReviewed` build captures the
 original voice-index lookup, device failure cleanup and silent loop setup.
+The primary PCM helper at `0x465590` is exact at 272 bytes and three
+resolved fields with the typed DirectSound `SetFormat` call.
 The `.analysis/sound-effect-init-runtime/run.py` fixture passed 128 pairs
 with fake DirectSound and timer callbacks. It covers explicit failures
 and cancellation at the WAV loop, not its successful completion.

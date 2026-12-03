@@ -193,3 +193,4 @@ create-memory-bgm-player,0x00465990,665,src/BgmMemoryPlayer.cpp,exact
 play-sound-effect-voice,0x004531F0,200,src/SoundEffectPlayback.cpp,exact
 find-sound-wave-chunk,0x00452370,71,src/SoundEffectLoad.cpp,exact
 load-sound-effect-voice,0x004532C0,796,src/SoundEffectLoad.cpp,exact
+set-primary-audio-format,0x00465590,272,src/SoundPrimaryFormat.cpp,exact

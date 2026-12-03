@@ -2593,6 +2593,22 @@ linkages = [
   { offset = 144, type = "DIR32", symbol = "?g_BgmFadePlayer@@3PAUBgmFadePlayerView@@A", target = 0x4d8c38 },
 ]
 
+[units.set-primary-audio-format]
+artifact_kind = "linked-pe"
+source = "src/SoundPrimaryFormat.cpp"
+output_dir = "build/match-linked/SoundPrimaryFormat"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS", "/GL"]
+entry = "?SetPrimaryAudioFormat@@YGJPAUBgmSoundDevice@@@Z"
+functions = ["SetPrimaryAudioFormat"]
+symbol = "?SetPrimaryAudioFormat@@YGJPAUBgmSoundDevice@@@Z"
+target_address = 0x465590
+size = 272
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "___security_cookie", target = 0x4ac138 },
+  { offset = 43, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46b484 },
+  { offset = 262, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46b484 },
+]
+
 [units.find-sound-wave-chunk]
 artifact_kind = "linked-pe"
 source = "src/SoundEffectLoad.cpp"

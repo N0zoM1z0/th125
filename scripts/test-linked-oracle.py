@@ -60,11 +60,12 @@ for name in a.unit:
     bad = copy.deepcopy(u)
     bad['profile'].append('/DSTALE_CONTEXT_TEST')
     count += rejects('stale producer context', lambda: verify_receipt(bad))
-    support = next(f for f in linked_functions(d / 'source.exe', d / 'source.map', d / 'source.pdb')['functions']
-                   if str(f['map_object']).lower() != 'source.ltcg.obj')
-    count += rejects('support TU claimed as primary',
-                     lambda: oracle.owner(image, d / 'source.map', d / 'source.pdb',
-                                          support['symbol'], support['size']))
+    if u.get('support_sources'):
+        support = next(f for f in linked_functions(d / 'source.exe', d / 'source.map', d / 'source.pdb')['functions']
+                       if str(f['map_object']).lower() != 'source.ltcg.obj')
+        count += rejects('support TU claimed as primary',
+                         lambda: oracle.owner(image, d / 'source.map', d / 'source.pdb',
+                                              support['symbol'], support['size']))
     if any(f.get('local') for f in u['linkages']):
         bad = copy.deepcopy(u)
         next(f for f in bad['linkages'] if f.get('local'))['target'] += 1

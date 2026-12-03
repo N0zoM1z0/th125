@@ -3,6 +3,23 @@
 #include <mmreg.h>
 #include <string.h>
 
+// IDirectSoundBuffer prefix through SetFormat; this SDK subset lacks dsound.h.
+struct SoundPrimaryBuffer : IUnknown
+{
+    virtual HRESULT __stdcall GetCaps(struct _DSBCAPS *) = 0;
+    virtual HRESULT __stdcall GetCurrentPosition(DWORD *, DWORD *) = 0;
+    virtual HRESULT __stdcall GetFormat(WAVEFORMATEX *, DWORD, DWORD *) = 0;
+    virtual HRESULT __stdcall GetVolume(LONG *) = 0;
+    virtual HRESULT __stdcall GetPan(LONG *) = 0;
+    virtual HRESULT __stdcall GetFrequency(DWORD *) = 0;
+    virtual HRESULT __stdcall GetStatus(DWORD *) = 0;
+    virtual HRESULT __stdcall Initialize(BgmDirectSoundView *, const BgmBufferDescriptor *) = 0;
+    virtual HRESULT __stdcall Lock(DWORD, DWORD, void **, DWORD *, void **, DWORD *, DWORD) = 0;
+    virtual HRESULT __stdcall Play(DWORD, DWORD, DWORD) = 0;
+    virtual HRESULT __stdcall SetCurrentPosition(DWORD) = 0;
+    virtual HRESULT __stdcall SetFormat(const WAVEFORMATEX *) = 0;
+};
+
 HRESULT __stdcall SetPrimaryAudioFormat(BgmSoundDevice *owner)
 {
     BgmSoundBufferView *primary = 0;
@@ -25,8 +42,7 @@ HRESULT __stdcall SetPrimaryAudioFormat(BgmSoundDevice *owner)
     format.wBitsPerSample = 16;
     format.nBlockAlign = format.nChannels * (format.wBitsPerSample / 8);
     format.nAvgBytesPerSec = format.nSamplesPerSec * format.nBlockAlign;
-    typedef HRESULT (__stdcall *SetFormat)(BgmSoundBufferView *, const WAVEFORMATEX *);
-    result = reinterpret_cast<SetFormat>(primary->vtable->setFormat)(primary, &format);
+    result = reinterpret_cast<SoundPrimaryBuffer *>(primary)->SetFormat(&format);
     if (FAILED(result)) return result;
     if (primary) reinterpret_cast<IUnknown *>(primary)->Release();
     return S_OK;
