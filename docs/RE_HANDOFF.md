@@ -97,8 +97,13 @@ Making the factory a device member with a notification-count parameter
 lets LTCG specialize the count to sixteen while retaining the overflow
 check. The same context puts the output slot in ECX and PCM in EDX with
 the device slot on the stack. Distinct COM failure paths and the raw
-player allocation cleanup on constructor unwind are retained. Successful
-creation and exception paths have not yet been exercised at runtime.
+player allocation cleanup on constructor unwind are retained.
+`.analysis/bgm-memory-factory-runtime/run.py` passed **2,048 native/source
+pairs** for successful creation, no device, and Create/Query/notify
+failures. It checks notification offsets, callback order, copied descriptor
+and retained buffer size, allocator state and the initial PCM refill.
+Hardware, worker scheduling, allocation exhaustion and exception unwinding
+were not exercised.
 
 ## Other useful frontiers
 
