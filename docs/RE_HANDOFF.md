@@ -1,17 +1,17 @@
 # TH125 handoff
 
-Read [AGENTS.md](../AGENTS.md) first. The laser base constructor and the
-playfield margin check used by curved-laser capture are exact.
+Read [AGENTS.md](../AGENTS.md) first. The base and curved-laser constructors
+and the playfield margin check used by capture are exact.
 The broader capture/split owner remains open.
 
 ## Authoritative state
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **122** |
-| Accepted owner bytes / resolved fields | **28222 / 958** |
-| Origin and boundary reviewed | **281 / 2056 provisional candidates (13.67%)** |
-| Manifest-linked producer families | **72**, receipts current |
+| Complete exact owners | **123** |
+| Accepted owner bytes / resolved fields | **28284 / 963** |
+| Origin and boundary reviewed | **283 / 2056 provisional candidates (13.76%)** |
+| Manifest-linked producer families | **73**, receipts current |
 | Runtime proof records | **93 recorded-hash current / 25 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -35,7 +35,8 @@ are retained under `build/match-linked/`.
 
 | Source / target | Target / source bytes | Differences / bound fields | Private evidence |
 | --- | ---: | ---: | --- |
-| `CurvedLaserCapture.cpp`, `0x427350` | 1189 /1216 | 1100 /34 | `.analysis/curved-laser-capture/` |
+| `CurvedLaserCapture.cpp`, `0x427350` | 1189 /1155 | 1076 /30 | `.analysis/curved-laser-capture/` |
+| `LaserFactory.cpp`, `0x420400` | 208 /225 | 150 /7 | `.analysis/laser-construction/` |
 | `PhotoPointCapture.cpp`, `0x464740` | 218 /221 | 184 /3 | Same |
 | `CurvedLaserDraw.cpp`, `0x426690` | 911 /903 | 835 /39 | `.analysis/laser-draw/` |
 | `AnimationVertexDraw.cpp`, strip `0x45B3C0` | 294 /301 | 298 /11 | `.analysis/animation-vm-vertices/` |
@@ -50,7 +51,7 @@ Current runtime records, with their own dependency/domain limits:
 
 | Proof directory under `.analysis/` | Paired cases | Distinguishing scope |
 | --- | ---: | --- |
-| `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base constructor and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
+| `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
 | `laser-draw-runtime` | 16896 | 24 math/precision/rounding processes; ribbon, head, raw FP, FP status/control and replaced point pages made NOACCESS |
 | `animation-vm-vertices-runtime` | 3200 | Strip/fan guards, cache/root/device callbacks, raw payloads and unsigned count boundaries |
 | `animation-vm-mode7-runtime` | 20352 | Per-vertex fog, shared matrices and post-submit RHW |
@@ -99,25 +100,28 @@ The old draw view/test buffer is intentionally only the accessed prefix.
 | Points / vertices pointers | +0xFB4 /+0xFB8 |
 | Embedded 0x3C-byte action node | +0xFBC through +0xFF7 |
 | Base constructor | `0x41FE10`, 123 exact bytes / 3 fields; startup timer at +0x14, 18 stride-0x34 timed records from +0x84, trailing timer at +0x438 |
-| Constructor helper | `0x420560`, 62 provisional bytes; EAX input, base ctor, derived vtable, config clear, two VM ctors |
+| Curve constructor | `0x420560`, 62 exact bytes / 5 fields; EAX input, base ctor, derived vtable, config clear, two VM ctors |
+| Factory | `0x420400`, 208 reviewed bytes; config in EDI, kind on stack; line/infinite/curve allocate 0xFB4/0xFD8/0xFF8 bytes |
 | Virtual slot 0 | `0x426A20`, command interpreter; boundary/table review still required |
 | Virtual slot 1 | `0x425240`, initialization and action-chain copy; 1490 provisional bytes |
 | Virtual slot 2 | `0x4258E0`, 1456 provisional bytes |
 | Virtual slot 6 | `0x427350`, rectangle capture/split, 1189 reviewed bytes |
 
-The base constructor comparison uses the real split caller as a support TU.
-VC9 LTCG chooses the native ESI input without a fixed-register declaration.
-RTTI independently identifies the base vtable at `0x49EEAC`. The constructor
-stores it before clearing the base, so it is not the final vtable value
-observed by the derived constructor. The 22 timer-member actions and the
-startup timer's post-clear reset are part of the compared owner.
+The constructor comparisons use the factory as support. VC9 LTCG chooses
+native ESI for the base constructor and EAX for the curve constructor without
+fixed-register declarations. RTTI identifies the base vtable at `0x49EEAC`;
+the base stores it before zeroing its storage. The curve then installs its
+vtable, clears the config and constructs the two VM members. The standalone
+factory is not exact; the remaining constructor targets are `0x4204D0`
+(LaserLineInf) and `0x420510` (LaserInfiniteInf).
 
 Slot 6 has a full candidate. Its reward-margin dependency
 `LaserCapturePosition::OutsidePlayfield` at `0x4283A0` is exact: 93 bytes and four
 resolved constant references. All four field edges are inclusive; unordered
 comparisons fall through. The slot-6 probe takes the member's address to
-preserve the indirect-call ABI. Its comparison binds all 34 address fields
-without masking, but bindings to semantic counterparts do not recover the
+preserve the indirect-call ABI. The current comparison binds all 30 candidate
+address fields; one outlined curve constructor call replaces five native
+inline address fields. Bindings to semantic counterparts do not recover the
 native LTCG register calls. Slot 6 is not accepted. Its runtime fixture
 compares allocations, animation/reward state, the unshifted points, the complete
 published split and config, and FP status/control. It does not exercise native

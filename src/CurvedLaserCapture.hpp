@@ -19,6 +19,8 @@ struct CurvedLaserConfigView
     unsigned char unknown1dc[4];
     LaserActionView *actions;
     float startFrame;
+
+    explicit CurvedLaserConfigView(LaserDataCaptureView &owner);
 };
 struct CurvedLaserCaptureVtable
 {
@@ -61,13 +63,12 @@ struct CurvedLaserCaptureView
 {
     LaserDataCaptureView base;
     CurvedLaserConfigView config;
-    // These VM lifetimes begin after the base constructor and config clear.
-    unsigned long body[sizeof(CreatedAnimationVmView) / sizeof(unsigned long)];
-    unsigned long head[sizeof(CreatedAnimationVmView) / sizeof(unsigned long)];
+    CreatedAnimationVmView body, head;
     CurvedLaserCapturePointView *points;
     void *vertices;
     LaserActionView actions;
 
+    CurvedLaserCaptureView();
     int Capture(const CameraVector *center, const CameraVector *extent,
         float angle, int rewards, int checkGate);
 };

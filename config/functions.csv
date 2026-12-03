@@ -329,10 +329,10 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00420170,106,0x004201D9,FUN_00420170,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004201E0,21,0x004201F4,FUN_004201e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00420220,296,0x00420347,FUN_00420220,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00420400,208,0x004204CF,FUN_00420400,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00420400,208,0x004204CF,FUN_00420400,CreateLaser,laser-construction,candidate,0.00,,,false,src/LaserFactory.cpp,Complete cold candidate 208 target / 225 source bytes; 150 differences; 7 fields bound with equal native multiplicities,,Native EDI config argument and line/infinite constructor producers remain open
 0x004204D0,62,0x0042050D,FUN_004204d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00420510,73,0x00420558,FUN_00420510,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00420560,62,0x0042059D,FUN_00420560,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00420560,62,0x0042059D,FUN_00420560,CurvedLaserCaptureView::CurvedLaserCaptureView,laser-construction,exact,100.00,,,false,src/CurvedLaserConstruct.cpp,Cold complete LTCG owner with five resolved fields; natural EAX input through the factory,,construct-curved-laser
 0x004205A0,119,0x00420616,FUN_004205a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00420620,136,0x004206A7,FUN_00420620,CapturePlayerCameraLasers,player-camera,exact,100.00,,,false,src/PlayerCameraLaserCapture.cpp,Complete cold primary PE/MAP/PDB owner; all 136 bytes and sole address field exact; selective cold replay and eight Oracle controls pass,,"35520 family pairs: 12288 direct virtual dispatch, 3072 live and 15360 existing release, 960 state-one and 3840 laser mutations; overlap/nonfinite bit copies, nullable/aliased blocked, current/future link/state/vtable/root mutations and NOACCESS retired nodes; full storage/traces; scalar-copy/late-next negative controls; whole-link/product/FP exception limits remain"
 0x004206B0,121,0x00420728,FUN_004206b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -375,7 +375,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00427190,137,0x00427218,FUN_00427190,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00427220,231,0x00427306,FUN_00427220,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00427310,57,0x00427348,FUN_00427310,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00427350,1189,0x004277F4,FUN_00427350,CurvedLaserCaptureView::Capture,laser-capture,candidate,0.00,,,false,src/CurvedLaserCapture.cpp,Complete cold candidate 1189 target / 1216 source bytes; 1100 differences; 34 fields bound with equal native multiplicities,,39936 paired capture cases with native dependencies and controlled slot-1 callbacks; original initializer and exactness open
+0x00427350,1189,0x004277F4,FUN_00427350,CurvedLaserCaptureView::Capture,laser-capture,candidate,0.00,,,false,src/CurvedLaserCapture.cpp,Complete cold candidate 1189 target / 1155 source bytes; 1076 differences; 30 source fields bound; separate constructor call replaces target inline construction,,39936 paired capture cases with native dependencies and controlled slot-1 callbacks; original initializer and exactness open
 0x00427800,774,0x00427B05,FUN_00427800,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00427B10,68,0x00427B53,FUN_00427b10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00427B54,751,0x00427E42,FUN_00427b54,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

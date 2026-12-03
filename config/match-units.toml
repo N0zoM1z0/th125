@@ -2738,10 +2738,10 @@ linkages = [
 [units.construct-laser-data]
 artifact_kind = "linked-pe"
 source = "src/LaserDataConstruct.cpp"
-support_sources = ["src/CurvedLaserCapture.cpp", "probes/curved-laser-capture-context.cpp"]
+support_sources = ["src/CurvedLaserConstruct.cpp", "src/LaserFactory.cpp", "probes/laser-factory-context.cpp"]
 output_dir = "build/match-linked/LaserDataConstruct"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
-entry = "CurvedLaserCaptureProbe@24"
+entry = "LaserFactoryProbe@8"
 functions = ["LaserDataCaptureView::LaserDataCaptureView"]
 symbol = "??0LaserDataCaptureView@@QAE@XZ"
 target_address = 0x41fe10
@@ -2750,4 +2750,23 @@ linkages = [
   { offset = 7, type = "DIR32", symbol = "?g_LaserDataInfVtable@@3UCurvedLaserCaptureVtable@@B", target = 0x49eeac },
   { offset = 57, type = "REL32", symbol = "_memset", target = 0x475b00 },
   { offset = 96, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b5308 },
+]
+
+[units.construct-curved-laser]
+artifact_kind = "linked-pe"
+source = "src/CurvedLaserConstruct.cpp"
+support_sources = ["src/LaserDataConstruct.cpp", "src/LaserFactory.cpp", "probes/laser-factory-context.cpp"]
+output_dir = "build/match-linked/CurvedLaserConstruct"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "LaserFactoryProbe@8"
+functions = ["CurvedLaserCaptureView::CurvedLaserCaptureView"]
+symbol = "??0CurvedLaserCaptureView@@QAE@XZ"
+target_address = 0x420560
+size = 62
+linkages = [
+  { offset = 4, type = "REL32", symbol = "??0LaserDataCaptureView@@QAE@XZ", target = 0x41fe10 },
+  { offset = 24, type = "DIR32", symbol = "?g_LaserCurveInfVtable@@3UCurvedLaserCaptureVtable@@B", target = 0x49ef6c },
+  { offset = 29, type = "REL32", symbol = "_memset", target = 0x475b00 },
+  { offset = 43, type = "REL32", symbol = "??0CreatedAnimationVmView@@QAE@XZ", target = 0x403240 },
+  { offset = 54, type = "REL32", symbol = "??0CreatedAnimationVmView@@QAE@XZ", target = 0x403240 },
 ]

@@ -32,20 +32,6 @@ typedef char LaserCapturePointSize[(sizeof(CurvedLaserCapturePointView) == 0x20)
 
 struct PlayerCameraLaserScoreView;
 extern PlayerCameraLaserScoreView *g_PlayerCameraLaserScore;
-extern const CurvedLaserCaptureVtable g_LaserCurveInfVtable;
-
-static __forceinline CurvedLaserCaptureView *ConstructSplit(void *memory)
-{
-    if (!memory) return 0;
-    CurvedLaserCaptureView *split = static_cast<CurvedLaserCaptureView *>(memory);
-    new (&split->base) LaserDataCaptureView;
-    split->base.vtable = &g_LaserCurveInfVtable;
-    memset(&split->config, 0, sizeof(split->config));
-    new (split->body) CreatedAnimationVmView;
-    new (split->head) CreatedAnimationVmView;
-    return split;
-}
-
 static __forceinline void CreateCaptureEffect(const LaserCapturePosition &position, int script)
 {
     AnimationDocumentView *document = g_BulletManager->document;
@@ -171,8 +157,9 @@ int CurvedLaserCaptureView::Capture(const CameraVector *center, const CameraVect
                     {
                         if (static_cast<int>(++manager->nextId) < 0x10000)
                             manager->nextId = 0x10000;
+                        void *storage = ::operator new(sizeof(CurvedLaserCaptureView));
                         CurvedLaserCaptureView *split =
-                            ConstructSplit(::operator new(sizeof(CurvedLaserCaptureView)));
+                            storage ? new (storage) CurvedLaserCaptureView : 0;
                         split->base.id = manager->nextId;
                         split->base.previous = manager->tail;
                         manager->tail->next = &split->base;
