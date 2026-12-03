@@ -772,6 +772,39 @@ linkages = [
   { offset = 51, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 252 },
 ]
 
+[units.stop-bgm-playback]
+artifact_kind = "linked-pe"
+source = "src/BgmStop.cpp"
+support_sources = ["probes/bgm-stop-context.cpp"]
+output_dir = "build/match-linked/BgmStop"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "BgmStopProbe@12"
+functions = ["StopBgmPlayback"]
+symbol = "?StopBgmPlayback@@YGJPAUBgmFadePlayerView@@H@Z"
+target_address = 0x466360
+size = 129
+linkages = [
+  { offset = 107, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x4970a4 },
+]
+
+[units.shutdown-bgm-worker]
+artifact_kind = "linked-pe"
+source = "src/BgmStop.cpp"
+support_sources = ["probes/bgm-stop-context.cpp"]
+output_dir = "build/match-linked/BgmStop"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "BgmStopProbe@12"
+functions = ["ShutdownBgmWorker"]
+symbol = "?ShutdownBgmWorker@@YGXPAUBgmWorkerView@@@Z"
+target_address = 0x452980
+size = 154
+linkages = [
+  { offset = 17, type = "REL32", symbol = "?StopBgmPlayback@@YGJPAUBgmFadePlayerView@@H@Z", target = 0x466360 },
+  { offset = 34, type = "DIR32", symbol = "__imp__PostThreadMessageA@16", target = 0x497224 },
+  { offset = 52, type = "DIR32", symbol = "__imp__WaitForSingleObject@8", target = 0x497100 },
+  { offset = 100, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x4970a4 },
+]
+
 [units.set-bgm-fade-volume]
 artifact_kind = "linked-pe"
 source = "src/BgmVolume.cpp"

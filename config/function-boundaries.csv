@@ -139,6 +139,8 @@ address,span_end,state,evidence
 0x0045F5F0,0x0045F622,reviewed,Complete 51-byte slot discard; all 14 instruction starts queried; sole RET followed by thirteen INT3; no observed incoming references or EH
 0x0042B620,0x0042B71E,reviewed,Complete 255-byte BGM fade step; all 85 instruction starts queried; RET and terminal tail jump followed by one INT3; one entry call and no observed interior references
 0x004662E0,0x0046635C,reviewed,Complete 125-byte volume leaf; all 44 instruction starts queried; two RET exits followed by three INT3; five entry calls and one tail jump; no observed interior references
+0x00466360,0x004663E0,reviewed,Complete 129-byte buffer stop/rewind; all 48 instruction starts queried; two RET4 exits followed by fifteen INT3; two entry calls and no observed interior references
+0x00452980,0x00452A19,reviewed,Complete 154-byte worker shutdown; all 54 instruction starts queried; sole RET followed by six INT3; three entry calls and no observed interior references
 0x00461690,0x00461690,reviewed,TraceAnimationLoad complete one-byte RET plus fifteen following INT3 bytes reviewed; actual no-op receives no exact credit
 0x00435E10,0x00435E12,reviewed,Previously omitted complete three-byte XOR EAX/EAX and RET; thirteen following INT3 bytes reviewed; no source or exact credit
 0x00435E20,0x00435E22,reviewed,Previously omitted complete three-byte XOR EAX/EAX and RET; thirteen following INT3 bytes reviewed; no source or exact credit

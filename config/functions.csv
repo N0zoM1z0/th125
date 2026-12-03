@@ -768,7 +768,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004525E0,69,0x00452624,FUN_004525e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00452630,505,0x00452828,FUN_00452630,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00452830,277,0x00452944,FUN_00452830,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00452980,154,0x00452A19,FUN_00452980,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00452980,154,0x00452A19,FUN_00452980,ShutdownBgmWorker,audio,exact,100.00,,,false,src/BgmStop.cpp,Cold complete worker shutdown with four resolved fields; quit before waiting and recheck live player,,6144 paired cases with controlled waits and callbacks; shutdown-bgm-worker
 0x00452A20,187,0x00452ADA,FUN_00452a20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00452AE0,123,0x00452B5A,FUN_00452ae0,BulletSoundPlayerView::Play,audio-queue,exact,100.00,__thiscall,void BulletSoundPlayerView::Play(int index),false,src/BulletSoundQueue.cpp,Cold complete primary PE/MAP/PDB owner; all 123 bytes and one metadata field exact; queue-bullet-sound selective replay and eight Oracle controls pass,,103488 direct native queue/guard cases across both CRT conversion paths plus 39984 integrated transform cases; partial sound-owner view and whole-game closure remain open
 0x00452B60,164,0x00452C03,FUN_00452b60,PlayPositionedBulletSound,audio-queue,candidate,0.00,,,false,src/BulletSoundQueue.cpp,Complete 164-byte target / 167-byte primary candidate; all thirteen fields bound; 141 differing byte positions,,"103488 direct native queue/guard cases include positioned pan payloads, priorities and saturation; no exact credit"
@@ -985,7 +985,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004661F0,19,0x00466202,FUN_004661f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00466250,133,0x004662D4,FUN_00466250,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004662E0,125,0x0046635C,FUN_004662e0,SetBgmFadeVolume,audio,exact,100.00,,,false,src/BgmVolume.cpp,Cold complete x87 master-volume and fade composition; four resolved fields including both percentage references,,6144 paired direct gain and mute cases with fake DirectSound; set-bgm-fade-volume
-0x00466360,129,0x004663E0,FUN_00466360,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00466360,129,0x004663E0,FUN_00466360,StopBgmPlayback,audio,exact,100.00,,,false,src/BgmStop.cpp,Cold complete playback stop; one resolved CloseHandle field; reload after Stop and combine both results,,6144 direct paired cases with buffer replacement and controlled file handles; stop-bgm-playback
 0x004663F0,117,0x00466464,FUN_004663f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00466470,77,0x004664BC,FUN_00466470,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004664C0,52,0x004664F3,FUN_004664c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

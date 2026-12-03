@@ -8,10 +8,10 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **145** |
-| Accepted owner bytes / resolved fields | **30783 / 1117** |
-| Origin and boundary reviewed | **310 / 2061 candidates (15.04%)** |
-| Manifest-linked producer families | **86**, receipts current |
+| Complete exact owners | **147** |
+| Accepted owner bytes / resolved fields | **31066 / 1122** |
+| Origin and boundary reviewed | **312 / 2061 candidates (15.14%)** |
+| Manifest-linked producer families | **87**, receipts current |
 | Runtime proof records | **56 recorded-hash current / 69 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -66,7 +66,7 @@ Current runtime records, with their own dependency/domain limits:
 | Proof directory under `.analysis/` | Paired cases | Distinguishing scope |
 | --- | ---: | --- |
 | `laser-manager-runtime` | 38400 | 12 precision/rounding processes; 36864 prior cases plus 1536 direct document-slot discards |
-| `bgm-runtime` | 12288 | 12 precision/rounding processes; direct gain/mute plus four fade modes with reentrant fake DirectSound callbacks |
+| `bgm-runtime` | 24576 | 12 precision/rounding processes; 12288 gain/fade pairs plus 6144 playback stops and 6144 worker shutdowns |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
 | `curved-laser-initialize-runtime` | 26112 | Prior 21504 initialization/ANM/motion pairs plus 4608 slot-2 updates with controlled action virtuals |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
@@ -112,6 +112,14 @@ A linear-gain mutant fails case 2. The nonexact fade step visits modes
 1, 2, 4, 3 and reloads the player after a buffer callback; keeping the
 old player fails case 530. Paired tests observe callback arguments, state
 and FP status/control, not actual audio output.
+
+Playback stop at `0x466360` (129 bytes, one field) and worker shutdown at
+`0x452980` (154 bytes, four fields) are exact together. Stop reloads each
+buffer after its Stop callback before rewinding and ORs both results.
+Shutdown posts quit before waiting, retries failed waits, closes both
+worker handles and reloads the player for release. Rewinding a stale
+buffer fails case 1091; omitting the worker wait fails case 1542. The
+fixture controls handle operations and does not test thread scheduling.
 
 ## Laser manager lifecycle
 

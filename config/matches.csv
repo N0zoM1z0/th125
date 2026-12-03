@@ -144,3 +144,5 @@ load-animation-chunk-source,0x0045F030,221,src/AnimationChunk.cpp,exact
 process-animation-document-queue,0x0045F520,135,src/AnimationDocumentQueue.cpp,exact
 discard-animation-document-slot,0x0045F5F0,51,src/AnimationDocumentQueue.cpp,exact
 set-bgm-fade-volume,0x004662E0,125,src/BgmVolume.cpp,exact
+stop-bgm-playback,0x00466360,129,src/BgmStop.cpp,exact
+shutdown-bgm-worker,0x00452980,154,src/BgmStop.cpp,exact
