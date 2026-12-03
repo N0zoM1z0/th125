@@ -375,3 +375,4 @@ address,span_end,state,evidence
 0x00425E90,0x004262B8,reviewed,"Complete 1065-byte motion owner; all 320 instruction starts queried, seven local jumps and four RET12 exits followed by seven INT3; three entry calls, no observed interior reference/table/shared tail/EH"
 0x004258E0,0x00425E8F,reviewed,"Complete 1456-byte virtual slot 2; all 436 instruction starts queried, 50 local jumps and three RET exits; slot at 0x49EF74 and next owner starts immediately at 0x425E90; no observed interior reference/table/shared tail/EH"
 0x00428400,0x0042841D,reviewed,"Complete 30-byte polar leaf; all eleven instruction starts queried and sole RET8 followed by two INT3; 44 entry calls including two from slot 2; no observed interior reference/table/shared tail/EH"
+0x00465990,0x00465C28,reviewed,665 bytes and 203 decoded instructions; one RET36 and seven following INT3; direct caller at 0x45292D; separately bounded GS handler and one unwind action plus their x86 EH records
