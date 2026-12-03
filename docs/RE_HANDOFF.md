@@ -10,9 +10,9 @@ The broader capture/split owner remains open.
 | --- | ---: |
 | Complete exact owners | **176** |
 | Accepted owner bytes / resolved fields | **34506 / 1286** |
-| Origin and boundary reviewed | **342 / 2061 candidates (16.59%)** |
+| Origin and boundary reviewed | **343 / 2061 candidates (16.64%)** |
 | Manifest-linked producer families | **105**, receipts current |
-| Runtime proof records | **41 recorded-hash current / 92 historical** |
+| Runtime proof records | **42 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -92,6 +92,15 @@ Nonnegative indices mark a pending stop at the first hole or matching
 ID. The local 4,096-pair fixture uses fake DirectSound methods;
 skipping voice 68 and stopping a stale buffer both fail case 1.
 
+Its dispatcher shares the play leaf at `0x4531F0`: stop, rewind,
+set pan, apply cubic attenuation (or explicit mute), then play with
+the live metadata flags. The candidate matches the native FP and
+call sequences, but schedules the master-volume test before rather
+than after publishing pan. The fixture compared 12,288 pairs across
+both CRT conversion paths and 12 x87 modes with fake DirectSound
+callbacks. A stale buffer fails case 2 and a quadratic curve fails
+case 3. No audio device or real thread scheduling was exercised.
+
 ## Latest implemented frontier
 
 These are complete **nonexact** owners; measurements describe retained cold
@@ -102,6 +111,7 @@ are retained under `build/match-linked/`.
 | --- | ---: | ---: | --- |
 | `AnimationDocumentLoad.cpp`, resource factory `0x45EDE0` | 454 /450 | 84 /20 | `.analysis/laser-manager/` |
 | `BgmFade.cpp`, fade step `0x42B620` | 255 /245 | 191 /8 | Same |
+| `SoundEffectPlayback.cpp`, play voice `0x4531F0` | 200 /200 | 10 /4 | `.analysis/vm-interrupt/production-sound-play-comparison.log` |
 | `BgmPlayback.cpp`, looped start `0x466250` | 133 /132 | 18 /5 | Same; dispatcher command probe |
 | `BgmBufferRefill.cpp`, PCM refill `0x465ED0` | 588 /575 | 547 /8 | Same |
 | `BgmStreamRead.cpp`, stream read `0x466CD0` | 192 /167 | 180 /2 | Same |
