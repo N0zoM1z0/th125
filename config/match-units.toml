@@ -2025,6 +2025,68 @@ linkages = [
   { offset = 100, type = "DIR32", local = true, target = 0x004543B7 },
 ]
 
+[units.read-animation-script-float]
+artifact_kind = "linked-pe"
+source = "src/AnimationScriptFloat.cpp"
+support_sources = ["src/AnimationScriptRandom.cpp", "src/Random.cpp", "src/AnimationScriptOperands.cpp", "probes/animation-script-float-context.cpp"]
+output_dir = "build/match-linked/AnimationScriptFloat"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "AnimationScriptFloatProbe@12"
+functions = ["ReadAnimationScriptFloat"]
+symbol = "?ReadAnimationScriptFloat@@YGMPAUAnimationScriptVmOperands@@M@Z"
+target_address = 0x453fb0
+size = 568
+linkages = [
+{ offset = 10, type = "REL32", symbol = "__ftol2_sse", target = 0x48ca30 },
+  { offset = 31, type = "DIR32", local = true, target = 0x454180 },
+  { offset = 165, type = "DIR32", symbol = "?g_AnimationRandomState@@3UTextRandomStateView@@A", target = 0x4d0914 },
+  { offset = 172, type = "DIR32", symbol = "?g_TextRandomState@@3UTextRandomStateView@@A", target = 0x4d091c },
+  { offset = 177, type = "REL32", symbol = "?NextBulletRandomFloat@@YGMPAUTextRandomStateView@@@Z", target = 0x4639f0 },
+  { offset = 203, type = "DIR32", symbol = "?g_AnimationRandomState@@3UTextRandomStateView@@A", target = 0x4d0914 },
+  { offset = 210, type = "DIR32", symbol = "?g_TextRandomState@@3UTextRandomStateView@@A", target = 0x4d091c },
+  { offset = 215, type = "REL32", symbol = "?NextSignedRandomFloat@@YGMPAUTextRandomStateView@@@Z", target = 0x463a20 },
+  { offset = 242, type = "DIR32", symbol = "__real@40490fdb", target = 0x4a2a14 },
+  { offset = 251, type = "DIR32", symbol = "?g_AnimationRandomState@@3UTextRandomStateView@@A", target = 0x4d0914 },
+  { offset = 258, type = "DIR32", symbol = "?g_TextRandomState@@3UTextRandomStateView@@A", target = 0x4d091c },
+  { offset = 263, type = "REL32", symbol = "?NextScaledSignedRandomFloat@@YGMPAUTextRandomStateView@@M@Z", target = 0x40f470 },
+  { offset = 347, type = "DIR32", symbol = "?g_RuntimeCamera3D@@3URuntimeCameraView@@A", target = 0x4d1104 },
+  { offset = 359, type = "DIR32", symbol = "?g_RuntimeCamera3D@@3URuntimeCameraView@@A", target = 0x4d1104, addend = 4 },
+  { offset = 371, type = "DIR32", symbol = "?g_RuntimeCamera3D@@3URuntimeCameraView@@A", target = 0x4d1104, addend = 8 },
+  { offset = 383, type = "DIR32", symbol = "?g_RuntimeCamera3D@@3URuntimeCameraView@@A", target = 0x4d1104, addend = 36 },
+  { offset = 395, type = "DIR32", symbol = "?g_RuntimeCamera3D@@3URuntimeCameraView@@A", target = 0x4d1104, addend = 40 },
+  { offset = 407, type = "DIR32", symbol = "?g_RuntimeCamera3D@@3URuntimeCameraView@@A", target = 0x4d1104, addend = 44 },
+  { offset = 424, type = "DIR32", symbol = "?g_AnimationRandomState@@3UTextRandomStateView@@A", target = 0x4d0914 },
+  { offset = 431, type = "DIR32", symbol = "?g_TextRandomState@@3UTextRandomStateView@@A", target = 0x4d091c },
+  { offset = 436, type = "REL32", symbol = "?NextRandom32@@YGIPAUTextRandomStateView@@@Z", target = 0x463880 },
+  { offset = 454, type = "DIR32", symbol = "__real@4f800000", target = 0x4a28b8 },
+  { offset = 464, type = "DIR32", local = true, target = 0x453fd3 },
+  { offset = 468, type = "DIR32", local = true, target = 0x453fdf },
+  { offset = 472, type = "DIR32", local = true, target = 0x453feb },
+  { offset = 476, type = "DIR32", local = true, target = 0x453ff7 },
+  { offset = 480, type = "DIR32", local = true, target = 0x454003 },
+  { offset = 484, type = "DIR32", local = true, target = 0x45400f },
+  { offset = 488, type = "DIR32", local = true, target = 0x45401b },
+  { offset = 492, type = "DIR32", local = true, target = 0x454027 },
+  { offset = 496, type = "DIR32", local = true, target = 0x454033 },
+  { offset = 500, type = "DIR32", local = true, target = 0x45403f },
+  { offset = 504, type = "DIR32", local = true, target = 0x454097 },
+  { offset = 508, type = "DIR32", local = true, target = 0x45404b },
+  { offset = 512, type = "DIR32", local = true, target = 0x454071 },
+  { offset = 516, type = "DIR32", local = true, target = 0x4540c7 },
+  { offset = 520, type = "DIR32", local = true, target = 0x4540d3 },
+  { offset = 524, type = "DIR32", local = true, target = 0x4540df },
+  { offset = 528, type = "DIR32", local = true, target = 0x454106 },
+  { offset = 532, type = "DIR32", local = true, target = 0x454112 },
+  { offset = 536, type = "DIR32", local = true, target = 0x45411e },
+  { offset = 540, type = "DIR32", local = true, target = 0x45412a },
+  { offset = 544, type = "DIR32", local = true, target = 0x454136 },
+  { offset = 548, type = "DIR32", local = true, target = 0x454142 },
+  { offset = 552, type = "DIR32", local = true, target = 0x45414e },
+  { offset = 556, type = "DIR32", local = true, target = 0x4540eb },
+  { offset = 560, type = "DIR32", local = true, target = 0x4540f4 },
+  { offset = 564, type = "DIR32", local = true, target = 0x4540fd },
+]
+
 [units.next-bullet-random-float]
 artifact_kind = "linked-pe"
 source = "src/AnimationScriptRandom.cpp"

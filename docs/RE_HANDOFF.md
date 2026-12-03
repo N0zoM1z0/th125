@@ -8,10 +8,10 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **172** |
-| Accepted owner bytes / resolved fields | **33259 / 1223** |
+| Complete exact owners | **173** |
+| Accepted owner bytes / resolved fields | **33827 / 1271** |
 | Origin and boundary reviewed | **339 / 2061 candidates (16.45%)** |
-| Manifest-linked producer families | **101**, receipts current |
+| Manifest-linked producer families | **102**, receipts current |
 | Runtime proof records | **37 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -41,10 +41,11 @@ masked argument paths; this does not reconstruct the interpreter.
 The three float RNG wrappers at `0x4639F0`, `0x463A20` and
 `0x40F470` are exact (134 bytes, 11 fields). They draw once, and the
 scaled signed result narrows the signed unit draw before multiplying
-by the range. The float operand reader at `0x453FB0` calls all three
-but remains nonexact: 568/568 bytes, 26 differences, all 48 fields
-bound. The angle case schedules the pi argument and the last x87 load
-differently. `.analysis/animation-script-float-runtime/` compared
+by the range. Their float operand reader at `0x453FB0` is also
+exact (568 bytes, 48 fields), including the 26-entry switch table.
+Separate calls in the angle selector let VC9 merge the branch tails
+with the native pi push and x87 reload order.
+`.analysis/animation-script-float-runtime/` compared
 49,152 pairs over both CRT conversion paths and 12 x87 modes each.
 It used synthetic VM/camera values and both RNG states with locking
 disabled. Wrong RNG selection and wrong angle range both fail case 12.

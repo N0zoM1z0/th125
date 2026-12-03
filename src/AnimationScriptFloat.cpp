@@ -27,7 +27,10 @@ float __stdcall ReadAnimationScriptFloat(AnimationScriptVmOperands *vm, float va
         narrowedRandom = NextSignedRandomFloat(vm->flags2 & 2 ? &g_AnimationRandomState : &g_TextRandomState);
         return narrowedRandom;
     case 10010:
-        narrowedRandom = NextScaledSignedRandomFloat(vm->flags2 & 2 ? &g_AnimationRandomState : &g_TextRandomState, 3.1415927f);
+        if (vm->flags2 & 2)
+            narrowedRandom = NextScaledSignedRandomFloat(&g_AnimationRandomState, 3.1415927f);
+        else
+            narrowedRandom = NextScaledSignedRandomFloat(&g_TextRandomState, 3.1415927f);
         return narrowedRandom;
     case 10013: return vm->origin[0];
     case 10014: return vm->origin[1];

@@ -171,3 +171,4 @@ normalize-animation-quad-point,0x004543F0,52,src/AnimationQuadNormalize.cpp,exac
 next-bullet-random-float,0x004639F0,36,src/AnimationScriptRandom.cpp,exact
 next-signed-random-float,0x00463A20,42,src/AnimationScriptRandom.cpp,exact
 next-scaled-signed-random-float,0x0040F470,56,src/AnimationScriptRandom.cpp,exact
+read-animation-script-float,0x00453FB0,568,src/AnimationScriptFloat.cpp,exact
