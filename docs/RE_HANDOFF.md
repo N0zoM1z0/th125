@@ -8,11 +8,11 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **144** |
-| Accepted owner bytes / resolved fields | **30658 / 1113** |
-| Origin and boundary reviewed | **308 / 2061 candidates (14.94%)** |
-| Manifest-linked producer families | **85**, receipts current |
-| Runtime proof records | **55 recorded-hash current / 69 historical** |
+| Complete exact owners | **145** |
+| Accepted owner bytes / resolved fields | **30783 / 1117** |
+| Origin and boundary reviewed | **310 / 2061 candidates (15.04%)** |
+| Manifest-linked producer families | **86**, receipts current |
+| Runtime proof records | **56 recorded-hash current / 69 historical** |
 | Missing recorded proof inputs | **0** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -37,6 +37,7 @@ are retained under `build/match-linked/`.
 | --- | ---: | ---: | --- |
 | `LaserManagerInitialize.cpp`, `0x41FF80` | 250 /250 | 19 /11 | `.analysis/laser-manager/` |
 | `AnimationDocumentLoad.cpp`, resource factory `0x45EDE0` | 454 /450 | 84 /20 | Same |
+| `BgmFade.cpp`, fade step `0x42B620` | 255 /245 | 191 /8 | Same |
 | `PlayerDestroy.cpp`, `0x435E30` | 465 /465 | 2 /40 | `.analysis/player-destroy-native-removal-*.json` |
 | `LaserManagerUpdate.cpp`, traversal `0x420220` | 296 /292 | 252 /6 | Same |
 | Same, tick callback `0x420380` | 92 /87 | 89 /6 | Same |
@@ -65,6 +66,7 @@ Current runtime records, with their own dependency/domain limits:
 | Proof directory under `.analysis/` | Paired cases | Distinguishing scope |
 | --- | ---: | --- |
 | `laser-manager-runtime` | 38400 | 12 precision/rounding processes; 36864 prior cases plus 1536 direct document-slot discards |
+| `bgm-runtime` | 12288 | 12 precision/rounding processes; direct gain/mute plus four fade modes with reentrant fake DirectSound callbacks |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
 | `curved-laser-initialize-runtime` | 26112 | Prior 21504 initialization/ANM/motion pairs plus 4608 slot-2 updates with controlled action virtuals |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
@@ -100,6 +102,16 @@ Critical implemented facts to preserve:
 - Fan has no strip-style leaf alpha/activity gate. It loads texture after state
   callbacks and flushes the current global manager. Strip's final stage-cache
   store reloads the global root after the API calls.
+
+## BGM volume and fade
+
+`SetBgmFadeVolume` at `0x4662E0` is exact (125 bytes, four fields) with
+the fade caller supplying EAX/ECX under LTCG. Preserve the x87 float
+narrowings in the quadratic master gain and the fixed -10000 mute path.
+A linear-gain mutant fails case 2. The nonexact fade step visits modes
+1, 2, 4, 3 and reloads the player after a buffer callback; keeping the
+old player fails case 530. Paired tests observe callback arguments, state
+and FP status/control, not actual audio output.
 
 ## Laser manager lifecycle
 

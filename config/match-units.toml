@@ -772,6 +772,24 @@ linkages = [
   { offset = 51, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 252 },
 ]
 
+[units.set-bgm-fade-volume]
+artifact_kind = "linked-pe"
+source = "src/BgmVolume.cpp"
+support_sources = ["src/BgmFade.cpp"]
+output_dir = "build/match-linked/BgmFade"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "?AdvanceBgmFade@@YAXXZ"
+functions = ["SetBgmFadeVolume"]
+symbol = "?SetBgmFadeVolume@@YGXPAUBgmFadePlayerView@@H@Z"
+target_address = 0x4662e0
+size = 125
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_BgmVolumePercent@@3HA", target = 0x4d8c60 },
+  { offset = 15, type = "DIR32", symbol = "?g_BgmVolumePercent@@3HA", target = 0x4d8c60 },
+  { offset = 30, type = "DIR32", symbol = "__real@4059000000000000", target = 0x4a27a8 },
+  { offset = 88, type = "REL32", symbol = "__ftol2_sse", target = 0x48ca30 },
+]
+
 [units.load-animation-document-slot]
 artifact_kind = "linked-pe"
 source = "src/AnimationDocumentLoad.cpp"

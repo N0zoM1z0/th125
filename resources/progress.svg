@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="176" role="img" aria-labelledby="title description">
   <title id="title">TH125 reconstruction progress</title>
-  <desc id="description">144 exact owners, 30658 compared bytes. Full authored-code denominator unknown. Origin and boundary review 14.94% of provisional candidates.</desc>
+  <desc id="description">145 exact owners, 30783 compared bytes. Full authored-code denominator unknown. Origin and boundary review 15.04% of provisional candidates.</desc>
   <rect width="560" height="176" rx="8" fill="#1f2335"/>
   <g font-family="sans-serif">
     <text x="24" y="28" fill="#f4f4f5" font-size="16" font-weight="600">TH125 reconstruction progress</text>
     <text x="24" y="52" fill="#f4f4f5" font-size="13" font-weight="600">Authored exact bytes</text>
     <text x="536" y="52" fill="#f4f4f5" text-anchor="end" font-family="monospace" font-size="13">Denominator open</text>
     <rect x="24" y="60" width="512" height="12" rx="6" fill="#3b4058"/>
-    <text x="24" y="89" fill="#c8cad2" font-size="12">144 complete exact owners · 30,658 compared bytes · full coverage unknown</text>
+    <text x="24" y="89" fill="#c8cad2" font-size="12">145 complete exact owners · 30,783 compared bytes · full coverage unknown</text>
     <text x="24" y="116" fill="#f4f4f5" font-size="13" font-weight="600">Origin/boundary reviewed</text>
-    <text x="536" y="116" fill="#f4f4f5" text-anchor="end" font-family="monospace" font-size="13">14.94%</text>
+    <text x="536" y="116" fill="#f4f4f5" text-anchor="end" font-family="monospace" font-size="13">15.04%</text>
     <rect x="24" y="124" width="512" height="12" rx="6" fill="#3b4058"/>
-    <rect x="24" y="124" width="76.51" height="12" rx="6" fill="#9b6de3"/>
-    <text x="24" y="153" fill="#c8cad2" font-size="12">308 / 2,061 candidates · provisional inventory</text>
+    <rect x="24" y="124" width="77.01" height="12" rx="6" fill="#9b6de3"/>
+    <text x="24" y="153" fill="#c8cad2" font-size="12">310 / 2,061 candidates · provisional inventory</text>
   </g>
 </svg>
