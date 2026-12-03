@@ -10,9 +10,9 @@ The broader capture/split owner remains open.
 | --- | ---: |
 | Complete exact owners | **130** |
 | Accepted owner bytes / resolved fields | **28796 / 987** |
-| Origin and boundary reviewed | **296 / 2059 candidates (14.38%)** |
+| Origin and boundary reviewed | **297 / 2059 candidates (14.42%)** |
 | Manifest-linked producer families | **78**, receipts current |
-| Runtime proof records | **95 recorded-hash current / 25 historical** |
+| Runtime proof records | **96 recorded-hash current / 25 historical** |
 | Missing recorded proof inputs | **0** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -39,6 +39,7 @@ are retained under `build/match-linked/`.
 | `LaserManagerInitialize.cpp`, `0x41FF80` | 250 /223 | 248 /11 | Same |
 | `LaserManagerUpdate.cpp`, traversal `0x420220` | 296 /292 | 252 /6 | Same |
 | Same, tick callback `0x420380` | 92 /87 | 89 /6 | Same |
+| `CurvedLaserInitialize.cpp`, `0x425240` | 1490 /1305 | 1438 /27 | `.analysis/curved-laser-initialize/` |
 | `CurvedLaserCapture.cpp`, `0x427350` | 1189 /1155 | 1076 /30 | `.analysis/curved-laser-capture/` |
 | `LaserFactory.cpp`, `0x420400` | 208 /207 | 157 /7 | `.analysis/laser-construction/` |
 | `LineLaserBounce.cpp`, `0x421160` | 974 /884 | 931 /29 | Same |
@@ -59,6 +60,7 @@ Current runtime records, with their own dependency/domain limits:
 | --- | ---: | --- |
 | `laser-manager-runtime` | 24576 | 12 precision/rounding processes; 18432 cached lifecycle and mutable callback cases plus 6144 direct curved-release cases |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
+| `curved-laser-initialize-runtime` | 4608 | 12 precision/rounding processes; full slot 1 with native ANM, point evaluation, polar and sound leaves |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
 | `laser-draw-runtime` | 16896 | 24 math/precision/rounding processes; ribbon, head, raw FP, FP status/control and replaced point pages made NOACCESS |
 | `animation-vm-vertices-runtime` | 3200 | Strip/fan guards, cache/root/device callbacks, raw payloads and unsigned count boundaries |
@@ -143,7 +145,7 @@ The old draw view/test buffer is intentionally only the accessed prefix.
 | Infinite constructor | `0x420510`, 73 exact bytes / 6 fields; infinite vtable at `0x49EFCC`, 8.0f at config +0x2C, leaves +0x65C..+0x65F untouched |
 | Factory | `0x420400`, 208 reviewed bytes; config in EDI, kind on stack; line/infinite/curve allocate 0xFB4/0xFD8/0xFF8 bytes |
 | Virtual slot 0 | `0x426A20`, command interpreter; boundary/table review still required |
-| Virtual slot 1 | `0x425240`, initialization and action-chain copy; 1490 bytes, source not yet authored |
+| Virtual slot 1 | `0x425240`, initialization and action-chain copy; 1490 bytes, complete nonexact candidate |
 | Virtual slot 4 | `0x425880`, 96 exact bytes / 3 fields; releases action chain and both buffers |
 | Virtual slot 2 | `0x4258E0`, 1456 provisional bytes |
 | Virtual slot 6 | `0x427350`, rectangle capture/split, 1189 reviewed bytes |
@@ -192,8 +194,17 @@ fails case 20; omitting the run offset from the new start frame fails case 7.
 Slot 4 deletes the copied action nodes in order and frees the vertices
 before the points. It zeroes both buffer pointers but leaves the embedded
 action link untouched; the caller subsequently deletes the laser. The
-clear-link control fails case 1538. Slot 1's full 1490-byte disassembly and
-instruction xrefs are under `.analysis/curved-laser-initialize/`.
+clear-link control fails case 1538.
+
+Slot 1 copies the full config, initializes body and head in order, allocates
+vertices before points, applies the spawn-origin offset, and deep-copies the
+supplied action chain or seeds the embedded default. It samples each point at
+`startFrame - index`. A shared-chain mutant fails case 2 and a fixed-frame
+mutant fails case 3. The runtime fixture checks the authored versus native
+color-hook pointer and return separately before canonicalizing that pointer
+in the object snapshot. Motion evaluation, ANM playback and sound remain
+native in this proof. The complete owner is not exact; the cold comparison
+and instruction xrefs are under `.analysis/curved-laser-initialize/`.
 
 The rotated-point predicate now has its own full candidate. The x87 operation
 order and three address fields correspond, but temporary stack displacements

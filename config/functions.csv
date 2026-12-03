@@ -366,7 +366,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00424EC0,278,0x00424FD5,FUN_00424ec0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00424FE0,179,0x00425092,FUN_00424fe0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004250A0,409,0x00425238,FUN_004250a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00425240,1490,0x00425811,FUN_00425240,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00425240,1490,0x00425811,FUN_00425240,CurvedLaserInitializationView::Initialize,laser-capture,candidate,0.00,,,false,src/CurvedLaserInitialize.cpp,Complete cold candidate 1490 target / 1305 source bytes; 1438 differences; 27 fields bound with equal native multiplicities,,4608 paired initializer cases with native motion and ANM leaves; copied action chains and per-point age; nonexact
 0x00425880,96,0x004258DF,FUN_00425880,ReleaseCurvedLaser,laser-manager,exact,100.00,,,false,src/CurvedLaserRelease.cpp,Cold complete slot-4 teardown with three resolved fields,,6144 direct paired cases with nullable buffers and copied chains; release-curved-laser
 0x004258E0,1456,0x00425E8F,FUN_004258e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00425E90,1065,0x004262B8,FUN_00425e90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
