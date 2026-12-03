@@ -8,10 +8,10 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **131** |
-| Accepted owner bytes / resolved fields | **28815 / 987** |
-| Origin and boundary reviewed | **303 / 2060 candidates (14.71%)** |
-| Manifest-linked producer families | **79**, receipts current |
+| Complete exact owners | **132** |
+| Accepted owner bytes / resolved fields | **28845 / 987** |
+| Origin and boundary reviewed | **304 / 2060 candidates (14.76%)** |
+| Manifest-linked producer families | **80**, receipts current |
 | Runtime proof records | **96 recorded-hash current / 25 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -44,7 +44,7 @@ are retained under `build/match-linked/`.
 | `CurvedLaserPointSelect.cpp`, `0x426610` | 122 /134 | 131 /2 | Same; both motion TUs linked |
 | `CurvedLaserMotionFirst.cpp`, `0x425E90` | 1065 /1105 | 1023 /12 | Same |
 | `CurvedLaserMotionNext.cpp`, `0x4262C0` | 846 /857 | 747 /9 | Same |
-| `CurvedLaserUpdate.cpp`, `0x4258E0` | 1456 /1410 | 1173 /32 | Same; two native references to 1.0 omitted |
+| `CurvedLaserUpdate.cpp`, `0x4258E0` | 1456 /1409 | 1181 /32 | Same; two native references to 1.0 omitted |
 | `CurvedLaserCapture.cpp`, `0x427350` | 1189 /1155 | 1076 /30 | `.analysis/curved-laser-capture/` |
 | `LaserFactory.cpp`, `0x420400` | 208 /207 | 157 /7 | `.analysis/laser-construction/` |
 | `LineLaserBounce.cpp`, `0x421160` | 974 /884 | 931 /29 | Same |
@@ -239,7 +239,11 @@ control/status except the denormal flag, which differs in 4140 pairs:
 the native polar path adds an unspecified scratch Z that the contact
 leaf does not read. This does not establish FP-environment equivalence.
 The unreferenced 89-byte copy body at `0x425820` is not promoted; slot 1
-contains the equivalent copy inlined twice.
+contains the equivalent copy inlined twice. The polar helper at `0x428400`
+is exact (30 bytes, no address fields) in the linked slot-2 context. It uses
+one x87 `FSINCOS`, scales the wide results before narrowing and leaves Z
+untouched. The update fixture now uses that authored leaf; the other
+curve paths in this fixture still call native polar.
 
 The rotated-point predicate now has its own full candidate. The x87 operation
 order and three address fields correspond, but temporary stack displacements

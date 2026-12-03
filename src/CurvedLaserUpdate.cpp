@@ -1,9 +1,9 @@
 #include "CurvedLaserUpdate.hpp"
 #include "CurvedLaserMotion.hpp"
+#include "LaserRibbonVector.hpp"
 #include "AnimationRuntime.hpp"
 #include "PlayerLifecycle.hpp"
 
-void __stdcall WriteLaserRibbonPolar(CameraVector *position, float angle, float magnitude);
 int __stdcall ClassifyLaserPlayerContact(const CameraVector *center, float angle, float width, float length);
 
 namespace
@@ -133,14 +133,14 @@ int CurvedLaserUpdateView::Update()
         }
     }
 
-    CameraVector center;
+    LaserRibbonVectorView center;
     if (base.timer438.current <= 0 && !(state.flags & 0x400))
     {
         int i = 0;
         point = reinterpret_cast<CurvedLaserPointMotionView *>(points);
         for (; i < config.pointCount; ++i, ++point)
         {
-            WriteLaserRibbonPolar(&center, state.angle, state.velocityX);
+            center.FromAngleMagnitude(state.angle, state.velocityX);
             center.x = state.origin.x + center.x;
             center.y += state.origin.y;
             center.z = state.origin.z;
@@ -159,7 +159,7 @@ int CurvedLaserUpdateView::Update()
     float distance = 0.0f;
     for (int i = 0; i < config.pointCount - 1; ++i, ++point)
     {
-        WriteLaserRibbonPolar(&center, point->angle, static_cast<float>(point->speed * 0.5));
+        center.FromAngleMagnitude(point->angle, static_cast<float>(point->speed * 0.5));
         center.x = point->position.x + center.x;
         center.y = point->position.y + center.y;
         center.z = point->position.z;

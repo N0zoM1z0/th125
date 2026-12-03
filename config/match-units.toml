@@ -2904,3 +2904,16 @@ symbol = "?CurvedLaserColorScript@@YIHPAUCreatedAnimationVmView@@@Z"
 target_address = 0x428130
 size = 19
 linkages = []
+
+[units.laser-ribbon-polar]
+artifact_kind = "linked-pe"
+source = "src/LaserRibbonVector.cpp"
+support_sources = ["src/CurvedLaserUpdate.cpp", "src/CurvedLaserPointSelect.cpp", "src/CurvedLaserMotionFirst.cpp", "src/CurvedLaserMotionNext.cpp", "probes/curved-laser-update-context.cpp"]
+output_dir = "build/match-linked/LaserRibbonVector"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "CurvedLaserUpdateProbe@4"
+functions = ["FromAngleMagnitude"]
+symbol = "?FromAngleMagnitude@LaserRibbonVectorView@@QAEXMM@Z"
+target_address = 0x428400
+size = 30
+linkages = []
