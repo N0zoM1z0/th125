@@ -2601,11 +2601,64 @@ output_dir = "build/match-linked/SoundEffectLoad"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS", "/GL"]
 entry = "SoundEffectLoadProbe"
 functions = ["FindSoundWaveChunk"]
-symbol = "?FindSoundWaveChunk@@YGPBEPBEKPAKPBD@Z"
+symbol = "?FindSoundWaveChunk@@YGPBEPBEPAKKPBD@Z"
 target_address = 0x452370
 size = 71
 linkages = [
   { offset = 26, type = "REL32", symbol = "_strncmp", target = 0x46c0dd },
+]
+
+[units.load-sound-effect-voice]
+artifact_kind = "linked-pe"
+source = "src/SoundEffectLoad.cpp"
+support_sources = ["probes/sound-effect-load-context.cpp", "src/LogBuffer.cpp"]
+output_dir = "build/match-linked/SoundEffectLoad"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS", "/GL"]
+entry = "SoundEffectLoadProbe"
+functions = ["LoadSoundEffectVoice"]
+symbol = "?LoadSoundEffectVoice@@YGHPAUSoundEffectPlaybackView@@PBD@Z"
+target_address = 0x4532c0
+size = 796
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "___security_cookie", target = 0x4ac138 },
+  { offset = 16, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4d38d0, addend = 0x10 },
+  { offset = 42, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46b484 },
+  { offset = 87, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4d38d0, addend = 0x1990 },
+  { offset = 125, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4d38d0, addend = 0x2000 },
+  { offset = 135, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x497084 },
+  { offset = 150, type = "DIR32", symbol = "?g_SoundEffectLoadState@@3HA", target = 0x4d8c54 },
+  { offset = 169, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4d38d0, addend = 0x2000 },
+  { offset = 185, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4d38d0, addend = 0x2000 },
+  { offset = 192, type = "DIR32", symbol = "??_C@_04EPCGJKAP@RIFF?$AA@", target = 0x4a1c5c },
+  { offset = 198, type = "REL32", symbol = "_strncmp", target = 0x46c0dd },
+  { offset = 211, type = "DIR32", symbol = "?g_InvalidSoundRiff@@3QBDB", target = 0x4a1c64 },
+  { offset = 216, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x4b3300 },
+  { offset = 221, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x463660 },
+  { offset = 235, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4d38d0 },
+  { offset = 247, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4d38d0, addend = 0x1988 },
+  { offset = 270, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46b484 },
+  { offset = 292, type = "DIR32", symbol = "??_C@_04HFHJMNCD@WAVE?$AA@", target = 0x4a1c80 },
+  { offset = 298, type = "REL32", symbol = "_strncmp", target = 0x46c0dd },
+  { offset = 319, type = "DIR32", symbol = "??_C@_04CAJPEBPP@fmt?5?$AA@", target = 0x4a1ca4 },
+  { offset = 332, type = "REL32", symbol = "?FindSoundWaveChunk@@YGPBEPBEPAKKPBD@Z", target = 0x452370 },
+  { offset = 384, type = "DIR32", symbol = "??_C@_04PJOLNDGD@data?$AA@", target = 0x4a1cac },
+  { offset = 397, type = "REL32", symbol = "?FindSoundWaveChunk@@YGPBEPBEPAKKPBD@Z", target = 0x452370 },
+  { offset = 413, type = "DIR32", symbol = "?g_InvalidSoundWave@@3QBDB", target = 0x4a1c88 },
+  { offset = 418, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x4b3300 },
+  { offset = 423, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x463660 },
+  { offset = 484, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4d38d0 },
+  { offset = 578, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4d38d0, addend = 0x2000 },
+  { offset = 588, type = "REL32", symbol = "_free", target = 0x46b493 },
+  { offset = 604, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4d38d0, addend = 0x2000 },
+  { offset = 625, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46b484 },
+  { offset = 647, type = "REL32", symbol = "_memcpy", target = 0x4762d0 },
+  { offset = 676, type = "REL32", symbol = "_memcpy", target = 0x4762d0 },
+  { offset = 722, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4d38d0, addend = 0x2000 },
+  { offset = 732, type = "REL32", symbol = "_free", target = 0x46b493 },
+  { offset = 748, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4d38d0, addend = 0x2000 },
+  { offset = 762, type = "DIR32", symbol = "??_C@_0BI@HNJLDCAG@Create?5Sound?5Buffer?5?$CFs?6?$AA@", target = 0x4a1cb4 },
+  { offset = 767, type = "REL32", symbol = "?TraceAudioCommand@@YAXPBDZZ", target = 0x453840 },
+  { offset = 786, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46b484 },
 ]
 
 [units.play-sound-effect-voice]

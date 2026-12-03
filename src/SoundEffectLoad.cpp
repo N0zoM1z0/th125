@@ -49,8 +49,8 @@ __forceinline void ReleaseWave(SoundEffectAssetsView &assets, SoundEffectPlaybac
 extern const char g_InvalidSoundRiff[] = "Wav \x83\x74\x83\x40\x83\x43\x83\x8b\x82\xb6\x82\xe1\x82\xc8\x82\xa2 %s\r\n";
 extern const char g_InvalidSoundWave[] = "Wav \x83\x74\x83\x40\x83\x43\x83\x8b\x82\xb6\x82\xe1\x82\xc8\x82\xa2? %s\r\n";
 
-const unsigned char *__stdcall FindSoundWaveChunk(const unsigned char *chunk, DWORD remaining,
-    DWORD *size, const char *name)
+const unsigned char *__stdcall FindSoundWaveChunk(const unsigned char *chunk, DWORD *size,
+    DWORD remaining, const char *name)
 {
     if (remaining > 0)
     {
@@ -77,15 +77,11 @@ int __stdcall LoadSoundEffectVoice(SoundEffectPlaybackView *voice, const char *f
         voice->buffer = 0;
     }
 
-    for (int i = 0; i < static_cast<int>(voice->index); ++i)
+    int i = 0;
+    for (; i < static_cast<int>(voice->index); ++i)
     {
-        const SoundEffectPlaybackView *other =
-            reinterpret_cast<const SoundEffectPlaybackView *>(&assets.player.voices[i]);
-        if (SampleId(other) == SampleId(voice))
-        {
-            assets.Device()->DuplicateSoundBuffer(other->buffer, &voice->buffer);
-            return 0;
-        }
+        if (SampleId(reinterpret_cast<const SoundEffectPlaybackView *>(&assets.player.voices[i])) ==
+            SampleId(voice)) goto Duplicate;
     }
 
     while (!assets.waves[SampleId(voice)])
@@ -100,14 +96,18 @@ int __stdcall LoadSoundEffectVoice(SoundEffectPlaybackView *voice, const char *f
         goto Failure;
     }
     {
-        const DWORD riffSize = *reinterpret_cast<const DWORD *>(riff + 4);
-        if (strncmp(reinterpret_cast<const char *>(riff + 8), "WAVE", 4) != 0)
+        riff += 4;
+        const DWORD riffSize = *reinterpret_cast<const DWORD *>(riff);
+        riff += 4;
+        if (strncmp(reinterpret_cast<const char *>(riff), "WAVE", 4) != 0)
         {
             AppendLog(&g_RuntimeLog.buffer, g_InvalidSoundWave, filename);
             goto Failure;
         }
+        const DWORD remaining = riffSize - 12;
+        riff += 4;
         DWORD chunkSize;
-        const unsigned char *chunk = FindSoundWaveChunk(riff + 12, riffSize - 12, &chunkSize, "fmt ");
+        const unsigned char *chunk = FindSoundWaveChunk(riff, &chunkSize, remaining, "fmt ");
         if (!chunk)
         {
             AppendLog(&g_RuntimeLog.buffer, g_InvalidSoundWave, filename);
@@ -115,7 +115,7 @@ int __stdcall LoadSoundEffectVoice(SoundEffectPlaybackView *voice, const char *f
         }
         WAVEFORMATEX format;
         memcpy(&format, chunk, sizeof(format));
-        const unsigned char *samples = FindSoundWaveChunk(riff + 12, riffSize - 12, &chunkSize, "data");
+        const unsigned char *samples = FindSoundWaveChunk(riff, &chunkSize, remaining, "data");
         if (!samples)
         {
             AppendLog(&g_RuntimeLog.buffer, g_InvalidSoundWave, filename);
@@ -142,6 +142,11 @@ int __stdcall LoadSoundEffectVoice(SoundEffectPlaybackView *voice, const char *f
     }
     ReleaseWave(assets, voice);
     TraceAudioCommand("Create Sound Buffer %s\n", filename);
+    return 0;
+
+Duplicate:
+    assets.Device()->DuplicateSoundBuffer(
+        reinterpret_cast<SoundEffectPlaybackView *>(&assets.player.voices[i])->buffer, &voice->buffer);
     return 0;
 
 Failure:
