@@ -501,7 +501,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00435E20,unknown,player-lifecycle,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00435E30,authored,player-lifecycle,include,target-and-source-observed,source-owner-origin-review
 0x00436010,authored,player-lifecycle,include,target-and-source-observed,source-owner-origin-review
-0x004360D0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x004360D0,authored,player-lifecycle,include,target-and-source-observed,destroy-player-system
 0x004360F0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00436780,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00436980,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c

@@ -8,10 +8,10 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **151** |
-| Accepted owner bytes / resolved fields | **31547 / 1130** |
-| Origin and boundary reviewed | **321 / 2061 candidates (15.57%)** |
-| Manifest-linked producer families | **89**, receipts current |
+| Complete exact owners | **152** |
+| Accepted owner bytes / resolved fields | **31575 / 1133** |
+| Origin and boundary reviewed | **322 / 2061 candidates (15.62%)** |
+| Manifest-linked producer families | **90**, receipts current |
 | Runtime proof records | **56 recorded-hash current / 69 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -43,7 +43,7 @@ are retained under `build/match-linked/`.
 | `BgmStreamRead.cpp`, stream read `0x466CD0` | 192 /167 | 180 /2 | Same |
 | `BgmStreamPrime.cpp`, reset/rewind `0x4668F0` | 228 /225 | 179 /4 | Same |
 | `BgmStreamPump.cpp`, ring refill `0x4666D0` | 543 /545 | 514 /6 | Same |
-| `PlayerDestroy.cpp`, `0x435E30` | 465 /465 | 2 /40 | `.analysis/player-destroy-native-removal-*.json` |
+| `PlayerDestroy.cpp`, `0x435E30` | 465 /465 | 2 /40 | `.analysis/PlayerSystemRelease-destructor-*.json` |
 | `LaserManagerUpdate.cpp`, traversal `0x420220` | 296 /292 | 252 /6 | Same |
 | Same, tick callback `0x420380` | 92 /87 | 89 /6 | Same |
 | `CurvedLaserInitialize.cpp`, `0x425240` | 1490 /1305 | 1438 /27 | `.analysis/curved-laser-initialize/` |
@@ -70,7 +70,7 @@ Current runtime records, with their own dependency/domain limits:
 
 | Proof directory under `.analysis/` | Paired cases | Distinguishing scope |
 | --- | ---: | --- |
-| `laser-manager-runtime` | 38400 | 12 precision/rounding processes; 36864 prior cases plus 1536 direct document-slot discards |
+| `laser-manager-runtime` | 41472 | 12 precision/rounding processes; 38400 prior cases plus 3072 published-player releases |
 | `bgm-runtime` | 67584 | 12 precision/rounding processes; 49152 prior pairs plus 6144 each for stream priming, seeking and ring pumping |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
 | `curved-laser-initialize-runtime` | 26112 | Prior 21504 initialization/ANM/motion pairs plus 4608 slot-2 updates with controlled action virtuals |
@@ -242,6 +242,17 @@ bytes were compared. The 1536 normal-path pairs cover task removal,
 document unload versus marking and buffer frees; omitting document
 marking fails case 2945, and leaking player data fails case 2953.
 The body remains nonexact, and exception unwinding was not executed.
+
+The standalone published-player release at `0x4360D0` is exact (28 bytes,
+three fields). It retains the instance across destruction, which clears
+the global, then frees the original allocation. The paired fixture
+covers empty, live and repeated release and checks that publication and
+all six owned buffer fields are clear before the heap free. Freeing the
+cleared global or freeing before destruction fails case 3201. The real
+release caller and document-marking caller also give a smaller linked
+context that reproduces the destructor's two remaining differences and
+its 103 exact auxiliary EH bytes. Local-pointer, early-return and
+explicit inline effects-destructor variants did not change those bytes.
 
 All 15 previously accepted units that include the changed task header
 still match. Direct callback runtime suites and the manager fixture were

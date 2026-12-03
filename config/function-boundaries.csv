@@ -130,6 +130,7 @@ address,span_end,state,evidence
 0x00435CA0,0x00435E04,reviewed,PlayerSystemView Initialize complete 357-byte body; all branches/calls and return plus eleven following INT3 bytes reviewed in read-only Ghidra; no owner EH/tables
 0x00435E30,0x00436000,reviewed,PlayerSystemView destructor complete 465-byte body; all branches/calls and return plus fifteen following INT3 bytes reviewed; 103-byte EH code/data closure separately zero-difference compared
 0x00436010,0x004360A7,reviewed,CreatePlayerSystem complete 152-byte body; all branches/calls and both returns plus eight following INT3 bytes reviewed; all EH actions/handler/data compared with two code differences retained
+0x004360D0,0x004360EB,reviewed,Complete 28-byte published-player release; all 11 instruction starts queried; sole RET followed by four INT3; one caller and no outside interior reference
 0x00436A90,0x00436B30,reviewed,LoadPlayerData complete 161-byte body; all branches/returns and sentinel/pointer loops plus fifteen following INT3 bytes reviewed; no EH/tables
 0x0045EDE0,0x0045EFA5,reviewed,CreateAnimationDocument complete 454-byte body including both internal three-byte alignments; all branches/returns plus ten following INT3 bytes reviewed in read-only Ghidra; no EH/tables
 0x0045ED90,0x0045EDD4,reviewed,Complete 69-byte immediate loader; all 20 instruction starts queried; one entry call and one RET followed by eleven INT3; no observed interior references

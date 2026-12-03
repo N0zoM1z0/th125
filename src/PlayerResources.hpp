@@ -24,6 +24,7 @@ struct PlayerDataHeaderView
 
 int __stdcall LoadPlayerData(PlayerSystemView *player);
 void __stdcall ResetPlayerState(PlayerSystemView *player);
+void DestroyPlayerSystem();
 
 extern const char g_PlayerAnimationFile[], g_Player2AnimationFile[];
 extern const char g_PlayerDataFile[], g_PlayerDataError[];
