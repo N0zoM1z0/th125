@@ -62,8 +62,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004075F0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00407710,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00407800,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00407820,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00407890,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00407820,authored,bullet-motion,include,target-and-source-observed,is-bullet-outside
+0x00407890,authored,bullet-motion,include,target-and-source-observed,is-bullet-fully-outside
 0x00407900,authored,bullet,include,target-and-source-observed,bullet-update-state-machine
 0x00408740,authored,bullet-manager,include,target-and-source-observed,update-bullet-manager
 0x00408880,authored,bullet-manager,include,target-and-compiler-observed,bullet-manager-source-and-native-review
@@ -109,7 +109,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040C660,authored,animation-vm,include,target-and-source-observed,signal-bullet-animation
 0x0040C680,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040C6A0,authored,bullet-motion,include,target-and-source-observed,bullet-vector-from-angle
-0x0040C6C0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0040C6C0,authored,bullet-motion,include,target-and-source-observed,is-bullet-outside-margin
 0x0040C740,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040C770,authored,bullet-motion,include,target-and-source-observed,captured-bullet-scatter-random-angle
 0x0040C7B0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c

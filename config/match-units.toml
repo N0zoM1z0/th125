@@ -4413,3 +4413,59 @@ symbol = "?FromAngleMagnitude@BulletVectorView@@QAEXMM@Z"
 target_address = 0x40C6A0
 size = 30
 linkages = []
+
+[units.is-bullet-outside]
+artifact_kind = "linked-pe"
+source = "src/BulletBounds.cpp"
+support_sources = ["src/BulletUpdate.cpp", "src/BulletMotionExtra.cpp", "probes/bullet-update-context.cpp"]
+output_dir = "build/match-linked/BulletBounds"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletUpdateProbe@4"
+functions = ["IsBulletOutside"]
+symbol = "?IsBulletOutside@@YGHPBUBulletVectorView@@MM@Z"
+target_address = 0x407820
+size = 103
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4A27C0 },
+  { offset = 18, type = "DIR32", symbol = "__real@c068000000000000", target = 0x4A2818 },
+  { offset = 37, type = "DIR32", symbol = "__real@4068000000000000", target = 0x4A27F0 },
+  { offset = 59, type = "DIR32", symbol = "__real@c050000000000000", target = 0x4A2858 },
+  { offset = 75, type = "DIR32", symbol = "__real@407c000000000000", target = 0x4A2810 },
+]
+
+[units.is-bullet-fully-outside]
+artifact_kind = "linked-pe"
+source = "src/BulletBounds.cpp"
+support_sources = ["src/BulletUpdate.cpp", "src/BulletMotionExtra.cpp", "probes/bullet-update-context.cpp"]
+output_dir = "build/match-linked/BulletBounds"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletUpdateProbe@4"
+functions = ["IsBulletFullyOutside"]
+symbol = "?IsBulletFullyOutside@@YGHPBUBulletVectorView@@MM@Z"
+target_address = 0x407890
+size = 103
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4A27C0 },
+  { offset = 18, type = "DIR32", symbol = "__real@c068000000000000", target = 0x4A2818 },
+  { offset = 37, type = "DIR32", symbol = "__real@4068000000000000", target = 0x4A27F0 },
+  { offset = 59, type = "DIR32", symbol = "__real@0000000000000000", target = 0x4A27B8 },
+  { offset = 75, type = "DIR32", symbol = "__real@407c000000000000", target = 0x4A2810 },
+]
+
+[units.is-bullet-outside-margin]
+artifact_kind = "linked-pe"
+source = "src/BulletBounds.cpp"
+support_sources = ["src/BulletUpdate.cpp", "src/BulletMotionExtra.cpp", "probes/bullet-update-context.cpp"]
+output_dir = "build/match-linked/BulletBounds"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletUpdateProbe@4"
+functions = ["IsBulletOutsideMargin"]
+symbol = "?IsBulletOutsideMargin@@YGHPBUBulletVectorView@@MM@Z"
+target_address = 0x40C6C0
+size = 93
+linkages = [
+  { offset = 14, type = "DIR32", symbol = "__real@c068000000000000", target = 0x4A2818 },
+  { offset = 29, type = "DIR32", symbol = "__real@4068000000000000", target = 0x4A27F0 },
+  { offset = 51, type = "DIR32", symbol = "__real@0000000000000000", target = 0x4A27B8 },
+  { offset = 67, type = "DIR32", symbol = "__real@407c000000000000", target = 0x4A2810 },
+]

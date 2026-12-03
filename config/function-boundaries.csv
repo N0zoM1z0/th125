@@ -390,3 +390,6 @@ address,span_end,state,evidence
 0x00436C20,0x00436E43,reviewed,Complete 548-byte player hit reaction; 145 instructions and two RET exits followed by twelve INT3; four direct entry calls and no observed foreign interior references
 0x0040C6A0,0x0040C6BD,reviewed,Complete 30-byte polar vector owner; 11 instructions and sole RET8 followed by two INT3; eighteen direct entry calls and no observed foreign interior references
 0x0040C770,0x0040C7AE,reviewed,Complete 63-byte scatter RNG owner; 19 instructions and sole RET followed by one INT3; seven direct entry calls and no observed foreign interior references
+0x00407820,0x00407886,reviewed,Complete 103-byte delayed cull owner; 34 instructions and two RET8 exits followed by nine INT3; one direct caller; no foreign interior reference or owned table or EH
+0x00407890,0x004078F6,reviewed,Complete 103-byte wrap bounds owner; 34 instructions and two RET8 exits followed by nine INT3; three direct callers; no foreign interior reference or owned table or EH
+0x0040C6C0,0x0040C71C,reviewed,Complete 93-byte margin bounds owner; 31 instructions and two RET8 exits followed by three INT3; two direct callers; no foreign interior reference or owned table or EH

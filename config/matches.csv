@@ -203,3 +203,6 @@ signal-bullet-animation,0x0040C660,25,src/BulletAnimationInterrupt.cpp,exact
 check-bullet-rectangle,0x0043A270,324,src/PlayerBulletContact.cpp,exact
 check-bullet-circle,0x0043A3C0,207,src/PlayerBulletContact.cpp,exact
 bullet-vector-from-angle,0x0040C6A0,30,src/BulletScatter.cpp,exact
+is-bullet-outside,0x00407820,103,src/BulletBounds.cpp,exact
+is-bullet-fully-outside,0x00407890,103,src/BulletBounds.cpp,exact
+is-bullet-outside-margin,0x0040C6C0,93,src/BulletBounds.cpp,exact

@@ -215,7 +215,14 @@ build; the earlier anchor-only context has fewer positional differences
 but lacks these private call conventions. Passing the angle invocation
 directly to the vector member lets VC9 place the magnitude on the stack
 before invoking the RNG angle helper. The 30-byte vector owner is exact
-with four Oracle checks. The 63-byte scatter RNG owner needs a canonical
+with four Oracle checks. The three related bounds helpers are also exact
+(103, 103 and 93 bytes; 14 resolved fields total). The ordered float
+tests preserve the original NaN behavior and deferred Y checks.
+The fixture passed 7,920 direct bounds pairs, including inclusive
+edges, infinities and NaNs. With these helpers and their wrap/bounce
+callers linked, `BulletUpdateBoundsReviewed` emits 3,640 bytes with all
+159 fields bound and 3,378 positional differences; it restores the
+native ECX position argument but does not yet improve the full match. The 63-byte scatter RNG owner needs a canonical
 binding for its anonymous pi literal; the diagnostic separately verifies
 its eight referenced bytes but does not promote the owner.
 
