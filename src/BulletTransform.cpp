@@ -26,7 +26,7 @@ static inline void ResetBulletTime(StageTimerView *time)
     time->previous = -1;
 }
 
-static __forceinline float SelectBulletAngle(float value, BulletTransformView *bullet)
+static __forceinline float SelectBulletAngle(const float &value, BulletTransformView *bullet)
 {
     if (value <= -990.0) return bullet->angle;
     if (value >= 990.0) return AimBulletAtPlayer(&bullet->position);
@@ -47,8 +47,8 @@ static __forceinline void ChangeBulletSprite(BulletTransformView *bullet,
     InitializeBulletAnimation(vm, g_BulletManager->document,
         g_BulletSprites[record->argument0].script);
     bullet->flags |= 0x10;
-    const BulletSpriteMetadata *sprite = &g_BulletSprites[bullet->type];
-    switch (sprite->despawnMode)
+    const int type = bullet->type;
+    switch (g_BulletSprites[type].despawnMode)
     {
     case 0: bullet->despawnScript = bullet->color * 2 + 4; break;
     case 1: bullet->despawnScript = g_BulletDespawnScripts[bullet->color]; break;
@@ -58,7 +58,7 @@ static __forceinline void ChangeBulletSprite(BulletTransformView *bullet,
     case 5: bullet->despawnScript = 12; break;
     case 6:
         bullet->despawnScript = *reinterpret_cast<const int *>(
-            reinterpret_cast<const unsigned char *>(sprite) + 0x10 + bullet->color * 0x10);
+            reinterpret_cast<const unsigned char *>(&g_BulletSprites[type]) + 0x10 + bullet->color * 0x10);
         bullet->flags |= 0x10;
         break;
     }
@@ -73,11 +73,13 @@ nextRecord:
         (!record->allowWhileActive && (activeFlags & ~0x400u)) ||
         (activeFlags & record->kind)) return;
 
-    switch (record->kind)
+    if (record->kind == 0x80000000)
     {
-    case 0x80000000:
         ++transformIndex;
         goto nextRecord;
+    }
+    switch (record->kind)
+    {
     case 1:
         activeFlags |= 1;
         SetStageTimer(&decelerationTime, 0);

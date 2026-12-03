@@ -4335,3 +4335,17 @@ linkages = [
   { offset = 175, type = "DIR32", symbol = "?g_BgmStreamFileBase@@3JA", target = 0x4D8C44 },
   { offset = 185, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x4970A0 },
 ]
+
+[units.interrupt-bullet-animation]
+artifact_kind = "linked-pe"
+source = "src/BulletAnimationInterrupt.cpp"
+support_sources = ["probes/bullet-transform-context.cpp", "src/BulletTransform.cpp", "src/AnimationVmReset.cpp", "src/AnimationBulletInitialize.cpp"]
+normal_support_sources = ["probes/bullet-transform-context.cpp"]
+output_dir = "build/match-linked/BulletAnimationInterrupt"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletTransformProbe@4"
+functions = ["InterruptBulletAnimation"]
+symbol = "?InterruptBulletAnimation@@YGXPAUCreatedAnimationVmView@@@Z"
+target_address = 0x40C480
+size = 45
+linkages = []

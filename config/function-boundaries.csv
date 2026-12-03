@@ -383,3 +383,4 @@ address,span_end,state,evidence
 0x004532C0,0x004535DB,reviewed,796 bytes and 258 instructions with all direct branches local; four RET4 exits and four following INT3; direct caller 0x4520BA; GS cookie and no local EH or table
 0x00451E70,0x00452186,reviewed,791 bytes and 249 instructions; three RET exits and nine following INT3; direct caller 0x451E3B and no observed interior reference; GS cookie and no local EH or table
 0x00465590,0x0046569F,reviewed,272 bytes and 78 instructions; two RET4 exits and adjacent next prologue; two observed direct calls and no observed interior reference; GS cookie and no local EH or table
+0x0040C480,0x0040C4AC,reviewed,Complete 45-byte fixed interrupt helper; 12 instructions and two RET exits followed by three INT3; 19 observed calls to entry; no interior references observed or owned table or EH

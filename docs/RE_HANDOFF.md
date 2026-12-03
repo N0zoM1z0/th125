@@ -171,6 +171,24 @@ DirectSound and timer callbacks. In addition to cancellation and device
 failure it exercises completion of all 69 voices from 58 synthetic PCMs
 and a late WAV-load failure with the original filename diagnostic.
 
+## Bullet transform program
+
+`AdvanceBulletTransformProgram` (`0x409200`, 3,284 bytes) now emits
+3,288 bytes with 1,688 positional differences. All 88 bound address
+fields have native multiplicities across the body and three switch
+tables. The skip record bypasses the opcode switch. Passing the payload
+angle by reference recovers the x87 reloads, and indexed sprite fields
+recover the direct table references. The private cold recipe is
+`.analysis/bullet-transform/frontier/main-Maintained.json`.
+
+The fixed interrupt-2 callee at `0x40C480` matches all 45 bytes with no
+address fields. Its private ABI comes from the actual transform caller.
+It invokes the callback before overwriting the pending interrupt.
+The paired fixture checks 128 direct cases, including callback writes
+to the marker. The transform passes 39,984 pairs with source sound and
+interrupt code; the update fixture also rechecked 37,278 pairs. Child
+spawns, despawn, and animation scripts remain deliberately bounded.
+
 ## Other useful frontiers
 
 These measurements describe specific retained builds, not a coverage claim.
