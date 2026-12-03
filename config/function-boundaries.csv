@@ -388,3 +388,5 @@ address,span_end,state,evidence
 0x0043A270,0x0043A3B3,reviewed,Complete 324-byte rectangle contact owner; 103 instructions and three RET exits followed by twelve INT3; four direct entry calls from UpdateBullet and no observed foreign interior references; no owned table or EH
 0x0043A3C0,0x0043A48E,reviewed,Complete 207-byte circle contact owner; 72 instructions and three RET4 exits followed by one INT3; three direct entry calls and no observed foreign interior references
 0x00436C20,0x00436E43,reviewed,Complete 548-byte player hit reaction; 145 instructions and two RET exits followed by twelve INT3; four direct entry calls and no observed foreign interior references
+0x0040C6A0,0x0040C6BD,reviewed,Complete 30-byte polar vector owner; 11 instructions and sole RET8 followed by two INT3; eighteen direct entry calls and no observed foreign interior references
+0x0040C770,0x0040C7AE,reviewed,Complete 63-byte scatter RNG owner; 19 instructions and sole RET followed by one INT3; seven direct entry calls and no observed foreign interior references

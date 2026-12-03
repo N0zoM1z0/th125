@@ -207,12 +207,23 @@ direct contact and 384 hit-reaction pairs across all x87 precision and
 rounding modes. Hit tests compare the 33 VM creations, timer, and sound
 mutations with native animation helpers and null scripts.
 
-`BulletUpdateContactReviewed` uses both source collision helpers and
-compares the whole update owner at 3,632/3,636 bytes, all 159 fields
-bound and 3,384 positional differences. Its extent is closer, but the
-byte differences are worse than the anchor-only collision context.
-The caller now uses the native collision input registers; private
-call setup for RNG and reward spawning still differs.
+`BulletUpdateScatterReviewed` uses both source collision helpers and
+the actual scatter RNG and vector sources. The complete extent now
+agrees (3,636 bytes), all 159 address fields are bound, and 3,341
+positional differences remain. This improves on the collision-only
+build; the earlier anchor-only context has fewer positional differences
+but lacks these private call conventions. Passing the angle invocation
+directly to the vector member lets VC9 place the magnitude on the stack
+before invoking the RNG angle helper. The 30-byte vector owner is exact
+with four Oracle checks. The 63-byte scatter RNG owner needs a canonical
+binding for its anonymous pi literal; the diagnostic separately verifies
+its eight referenced bytes but does not promote the owner.
+
+The update fixture checks **216 active reward-pool scatter pairs** with
+native reward allocation and source random/vector math. It compares
+complete reward storage, RNG, bullet, document, and sound across all
+x87 precision and rounding modes, including partial fills near capacity.
+The full update, transform, and spawn owners are still candidates.
 The paired fixture checks 128 direct cases, including callback writes
 to the marker. The transform passes 39,984 pairs with source sound and
 interrupt code; the update fixture also rechecked 37,278 pairs. The spawn

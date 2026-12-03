@@ -116,9 +116,8 @@ static __forceinline void ScatterCapturedBullet(BulletTransformView *bullet,
         float magnitude = scaled ? static_cast<float>(
             NextBulletRandomFloat(&g_TextRandomState) * static_cast<double>(radius) * static_cast<double>(0.4f)) :
             static_cast<float>(NextBulletRandomFloat(&g_TextRandomState) * static_cast<double>(radius));
-        float angle = NextBulletRandomAngle();
         BulletVectorView position;
-        position.FromAngleMagnitude(angle, magnitude);
+        position.FromAngleMagnitude(NextBulletRandomAngle(), magnitude);
         position.x = localXFirst ? position.x + bullet->position.x : bullet->position.x + position.x;
         position.y += bullet->position.y;
         position.z = 0.0f;
