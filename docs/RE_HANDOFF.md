@@ -9,7 +9,8 @@ Latest source frontier: camera update, animation update and charging in
 `PlayerCameraLaserNearby.cpp`, `PlayerPhotoUpdate.cpp`, `PlayerPhotoLifecycle.cpp`,
 `PlayerPhotoStorage.cpp`, `PlayerPhotoTasks.cpp`, `PlayerPhotoDraw.cpp`,
 `PhotoFrameRectangle.cpp`, `AnimationVmDraw.cpp`, `AnimationVmMode8.cpp`,
-`AnimationVmMode6.cpp`, `AnimationVmMode7.cpp` and `AnimationVertexDraw.cpp`.
+`AnimationVmMode6.cpp`, `AnimationVmMode7.cpp`, `AnimationVertexDraw.cpp` and
+`CurvedLaserDraw.cpp`.
 The lifecycle create owner remains accepted and its runtime proof is current. Read [AGENTS.md](../AGENTS.md) first.
 The operator prioritizes origin/boundary review and substantial TH095-family
 owners. Register/pixel/local-order grinding is parked.
@@ -20,7 +21,7 @@ owners. Register/pixel/local-order grinding is parked.
 | --- | ---: |
 | Complete exact owners | **120** |
 | Compared owner bytes / bound fields | **28006 / 951** |
-| Origin and boundary reviewed | **276 / 2056 provisional candidates (13.42%)** |
+| Origin and boundary reviewed | **277 / 2056 provisional candidates (13.47%)** |
 | Retained manifest-linked producer families | **70**, all receipts current |
 | Runtime proof records | **87 recorded-hash current / 25 historical** |
 
@@ -919,6 +920,18 @@ UV candidates `0x45B170/0x45B280` and adjacent
 code at `0x45B390/0x45B4F0/0x45B580/0x45B6D0` have no observed entry xrefs;
 keep their origin/extents provisional, with no new source/exact credit. Read
 `unreferenced-neighbors.txt` in that private analysis directory.
+
+Curved-laser ribbon draw `0x426690` now has complete source in
+`CurvedLaserDraw.cpp`. Cold primary: **911/903 bytes, 834 differences, 39/39
+fields bound**, with equal native multiplicities. Three private angle constants
+are independently matched by full value in read-only data. Review covers all
+262 instructions, fifteen local jumps, sole return, one following INT3 and
+vtable entry at `0x49EF78`; no observed interior entry/table/shared tail/EH.
+The owner emits both strip sides with wrapped angle smoothing, then reloads
+count/point storage/global manager after strip submission before head drawing.
+It remains nonexact. Native normalize/polar dependencies are retained; no new
+exact consumer or unrelated replay. Evidence: `.analysis/laser-draw/`.
+Runtime verification remains pending.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.

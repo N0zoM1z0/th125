@@ -295,3 +295,4 @@ address,span_end,state,evidence
 0x0045A830,0x0045A987,reviewed,"Complete 344-byte owner; all 102 instruction starts queried, five local jumps, sole RET4 and eight following INT3; mode-five/seven calls, no observed external interior reference/table/shared tail/EH"
 0x0045B3C0,0x0045B4E5,reviewed,"Complete 294-byte owner; all 95 instruction starts queried, seven local branches, both RET8 and ten following INT3; two entry callers, no observed interior reference/table/shared tail/EH"
 0x0045B820,0x0045B915,reviewed,"Complete 246-byte owner; all 78 instruction starts queried, four local branches, sole RET12 and ten following INT3; two entry callers, no observed interior reference/table/shared tail/EH"
+0x00426690,0x00426A1E,reviewed,"Complete 911-byte owner; all 262 instruction starts queried, fifteen local jumps, sole RET and one following INT3; vtable entry at 0x49EF78, no observed interior entry/table/shared tail/EH"
