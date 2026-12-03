@@ -8,10 +8,10 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **134** |
-| Accepted owner bytes / resolved fields | **29201 / 1009** |
+| Complete exact owners | **137** |
+| Accepted owner bytes / resolved fields | **29909 / 1068** |
 | Origin and boundary reviewed | **304 / 2060 candidates (14.76%)** |
-| Manifest-linked producer families | **80**, receipts current |
+| Manifest-linked producer families | **82**, receipts current |
 | Runtime proof records | **56 recorded-hash current / 68 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -119,6 +119,14 @@ preserves the exact factory. This does not prove the original TU split.
 All 15 previously accepted units that include the changed task header
 still match. Direct callback runtime suites and the manager fixture were
 rerun; other proofs recording that header are historical until rerun.
+
+The same normal-COFF support matches the full tick dispatcher at
+`0x461870` (352 bytes, 26 fields), draw dispatcher at `0x4619D0`
+(280 bytes, 24 fields), and locked removal wrapper at `0x461BF0`
+(76 bytes, nine fields). Keep both jump tables in their owning dispatcher:
+the zero-result block precedes the one-result block in native order.
+The 76-byte wrapper duplicates the inline lock path and has no observed
+incoming reference. The clear loop and shutdown caller remain nonexact.
 
 The draw callback at `0x4203E0` (25 bytes) and its separately delimited
 tail-called traversal at `0x420350` (45 bytes) are exact. The callback tests

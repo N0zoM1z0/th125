@@ -133,3 +133,6 @@ curved-laser-color-script,0x00428130,19,src/CurvedLaserInitialize.cpp,exact
 laser-ribbon-polar,0x00428400,30,src/LaserRibbonVector.cpp,exact
 remove-callback-task,0x00461C40,125,src/CallbackTaskRemoval.cpp,exact
 destroy-laser-manager,0x00420080,231,src/LaserManagerLifecycle.cpp,exact
+dispatch-tick-tasks,0x00461870,352,src/CallbackTaskDispatch.cpp,exact
+dispatch-draw-tasks,0x004619D0,280,src/CallbackTaskDispatch.cpp,exact
+remove-callback-task-locked,0x00461BF0,76,src/CallbackTaskCleanup.cpp,exact

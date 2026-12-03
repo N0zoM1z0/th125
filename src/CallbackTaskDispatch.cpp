@@ -40,8 +40,8 @@ retry:
         {
         case 0: manager->RemoveTask(task); break;
         case 2: if (task->flags.value & 2) goto retry; break;
-        case 3: count = 1; goto done;
         case 4: case 8: count = 0; goto done;
+        case 3: count = 1; goto done;
         case 5: count = -1; goto done;
         case 6: goto restart;
         case 7:
@@ -78,8 +78,8 @@ retry:
         {
         case 0: manager->RemoveTask(task); break;
         case 2: if (task->flags.value & 2) goto retry; break;
-        case 3: count = 1; goto done;
         case 4: count = 0; goto done;
+        case 3: count = 1; goto done;
         case 5: count = -1; goto done;
         }
 counted:
