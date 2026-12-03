@@ -2965,6 +2965,52 @@ linkages = [
   { offset = 276, type = "DIR32", target = 0x461aa2, local = true },
 ]
 
+[units.clear-callback-tasks]
+artifact_kind = "linked-pe"
+source = "src/CallbackTaskCleanup.cpp"
+inputs = ["src/CallbackTaskRuntime.hpp", "src/CallbackTaskCreation.hpp", "src/CallbackTask.hpp", "src/RuntimeThread.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/CallbackTaskDispatch.cpp", "src/CallbackTaskRemoval.cpp", "src/CallbackTaskRegistration.cpp", "src/CallbackTaskCreation.cpp", "src/RuntimeThread.cpp", "probes/callback-task-lifetime-context.cpp"]
+normal_support_sources = ["src/CallbackTaskRemoval.cpp"]
+output_dir = "build/match-linked/CallbackTaskCleanupNormalRemoval"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "CallbackTaskLifetimeProbe@20"
+functions = ["ClearCallbackTasks"]
+symbol = "?ClearCallbackTasks@@YGXPAUCallbackTaskRuntimeView@@PAUCallbackTaskView@@@Z"
+target_address = 0x461af0
+size = 106
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49708c },
+  { offset = 17, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x497088 },
+  { offset = 34, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 0x590 },
+  { offset = 45, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 0x810 },
+  { offset = 53, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 0x930 },
+  { offset = 64, type = "REL32", symbol = "?RemoveTask@CallbackTaskRuntimeView@@QAIXPAUCallbackTaskView@@@Z", target = 0x461c40 },
+  { offset = 70, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 0x590 },
+  { offset = 81, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 0x810 },
+  { offset = 89, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 0x930 },
+]
+
+[units.shutdown-callback-task-runtime]
+artifact_kind = "linked-pe"
+source = "src/CallbackTaskCleanup.cpp"
+inputs = ["src/CallbackTaskRuntime.hpp", "src/CallbackTaskCreation.hpp", "src/CallbackTask.hpp", "src/RuntimeThread.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/CallbackTaskDispatch.cpp", "src/CallbackTaskRemoval.cpp", "src/CallbackTaskRegistration.cpp", "src/CallbackTaskCreation.cpp", "src/RuntimeThread.cpp", "probes/callback-task-lifetime-context.cpp"]
+normal_support_sources = ["src/CallbackTaskRemoval.cpp"]
+output_dir = "build/match-linked/CallbackTaskCleanupNormalRemoval"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "CallbackTaskLifetimeProbe@20"
+functions = ["Shutdown"]
+symbol = "?Shutdown@CallbackTaskRuntimeView@@QAEXXZ"
+target_address = 0x461b60
+size = 43
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 0x7f0 },
+  { offset = 7, type = "REL32", symbol = "?Stop@RuntimeThreadView@@QAEXXZ", target = 0x4640f0 },
+  { offset = 20, type = "REL32", symbol = "?DispatchTickTasks@@YGHPAUCallbackTaskRuntimeView@@@Z", target = 0x461870 },
+  { offset = 28, type = "REL32", symbol = "?ClearCallbackTasks@@YGXPAUCallbackTaskRuntimeView@@PAUCallbackTaskView@@@Z", target = 0x461af0 },
+  { offset = 37, type = "REL32", symbol = "?ClearCallbackTasks@@YGXPAUCallbackTaskRuntimeView@@PAUCallbackTaskView@@@Z", target = 0x461af0 },
+]
+
 [units.remove-callback-task-locked]
 artifact_kind = "linked-pe"
 source = "src/CallbackTaskCleanup.cpp"

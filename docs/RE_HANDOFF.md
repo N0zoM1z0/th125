@@ -8,8 +8,8 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **137** |
-| Accepted owner bytes / resolved fields | **29909 / 1068** |
+| Complete exact owners | **139** |
+| Accepted owner bytes / resolved fields | **30058 / 1082** |
 | Origin and boundary reviewed | **304 / 2060 candidates (14.76%)** |
 | Manifest-linked producer families | **82**, receipts current |
 | Runtime proof records | **56 recorded-hash current / 68 historical** |
@@ -126,7 +126,13 @@ The same normal-COFF support matches the full tick dispatcher at
 (76 bytes, nine fields). Keep both jump tables in their owning dispatcher:
 the zero-result block precedes the one-result block in native order.
 The 76-byte wrapper duplicates the inline lock path and has no observed
-incoming reference. The clear loop and shutdown caller remain nonexact.
+incoming reference. The list clear at `0x461AF0` (106 bytes, nine fields)
+caches next before deleting the current task. The standalone shutdown at
+`0x461B60` (43 bytes, five fields) is also exact: stop the worker, set paused,
+dispatch tick, then clear tick and draw. Its manager-first clear calls
+naturally recover the native root/manager argument placement. The
+standalone shutdown has no observed incoming reference; the clear helper
+also has two calls in the main runtime teardown.
 
 The draw callback at `0x4203E0` (25 bytes) and its separately delimited
 tail-called traversal at `0x420350` (45 bytes) are exact. The callback tests

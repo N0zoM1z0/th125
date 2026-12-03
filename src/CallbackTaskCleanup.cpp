@@ -4,12 +4,13 @@
 
 CallbackTaskRuntimeView::CallbackTaskRuntimeView() : paused(0) {}
 
-void __stdcall ClearCallbackTasks(CallbackTaskView *root, CallbackTaskRuntimeView *manager)
+void __stdcall ClearCallbackTasks(CallbackTaskRuntimeView *manager, CallbackTaskView *root)
 {
-    for (CallbackTaskLinkView *node = root->link.next; node; )
+    CallbackTaskLinkView *next;
+    for (CallbackTaskLinkView *node = root->link.next; node; node = next)
     {
         CallbackTaskView *task = node->task;
-        node = node->next;
+        next = node->next;
         if (task)
         {
             if (g_MainRuntime.flags & 0x8000)
@@ -49,6 +50,6 @@ void CallbackTaskRuntimeView::Shutdown()
         &g_MainRuntime) + 0x7f0)->Stop();
     paused = 1;
     DispatchTickTasks(this);
-    ClearCallbackTasks(&lists.tick, this);
-    ClearCallbackTasks(&lists.draw, this);
+    ClearCallbackTasks(this, &lists.tick);
+    ClearCallbackTasks(this, &lists.draw);
 }

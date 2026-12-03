@@ -136,3 +136,5 @@ destroy-laser-manager,0x00420080,231,src/LaserManagerLifecycle.cpp,exact
 dispatch-tick-tasks,0x00461870,352,src/CallbackTaskDispatch.cpp,exact
 dispatch-draw-tasks,0x004619D0,280,src/CallbackTaskDispatch.cpp,exact
 remove-callback-task-locked,0x00461BF0,76,src/CallbackTaskCleanup.cpp,exact
+clear-callback-tasks,0x00461AF0,106,src/CallbackTaskCleanup.cpp,exact
+shutdown-callback-task-runtime,0x00461B60,43,src/CallbackTaskCleanup.cpp,exact

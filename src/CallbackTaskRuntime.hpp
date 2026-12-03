@@ -14,7 +14,7 @@ struct CallbackTaskRuntimeView
     void Shutdown();
 };
 
-void __stdcall ClearCallbackTasks(CallbackTaskView *root, CallbackTaskRuntimeView *manager);
+void __stdcall ClearCallbackTasks(CallbackTaskRuntimeView *manager, CallbackTaskView *root);
 int __stdcall DispatchTickTasks(CallbackTaskRuntimeView *manager);
 int DispatchDrawTasks();
 

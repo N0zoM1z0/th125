@@ -98,8 +98,8 @@ address,span_end,state,evidence
 0x00461730,0x004617C2,reviewed,Complete 147-byte tick registration; nine fields; initialize and sorted link paths; thirteen following INT3 bytes
 0x004617D0,0x00461862,reviewed,Complete 147-byte draw registration; nine fields; initialize and sorted link paths; thirteen following INT3 bytes
 0x004616F0,0x00461728,reviewed,CallbackTaskRuntimeView::CallbackTaskRuntimeView complete 57-byte target body; all instructions and returns plus following INT3 gap reviewed in read-only Ghidra
-0x00461AF0,0x00461B59,reviewed,ClearCallbackTasks complete 106-byte target body; all instructions and returns plus following INT3 gap reviewed in read-only Ghidra
-0x00461B60,0x00461B8A,reviewed,CallbackTaskRuntimeView::Shutdown complete 43-byte target body; all instructions and returns plus following INT3 gap reviewed in read-only Ghidra
+0x00461AF0,0x00461B59,reviewed,Complete 106-byte clear; all 34 instruction starts queried; sole RET4 and six INT3; calls from 0x44DCA8 and 0x44DCB3 plus two direct calls from the manual shutdown body; no observed interior reference
+0x00461B60,0x00461B8A,reviewed,Complete 43-byte shutdown; all 14 instruction starts queried; sole RET and five INT3; no observed incoming reference
 0x00461B90,0x00461BE1,reviewed,CreateCallbackTask complete 82-byte target body; all instructions and returns plus following INT3 gap reviewed in read-only Ghidra
 0x00461BF0,0x00461C3B,reviewed,Complete 76-byte lock wrapper; all 16 instruction starts queried; sole RET4 and four following INT3; no observed incoming reference
 0x00461CC0,0x00461CD6,reviewed,DeletingCallbackTaskHelper complete 23-byte target body; all instructions and returns plus following INT3 gap reviewed in read-only Ghidra
