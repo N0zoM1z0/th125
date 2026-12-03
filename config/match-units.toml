@@ -3064,6 +3064,33 @@ linkages = [
   { offset = 41, type = "DIR32", symbol = "__real@3c23d70a", target = 0x4a2864 },
 ]
 
+[units.initialize-laser-manager]
+artifact_kind = "linked-pe"
+source = "src/LaserManagerInitialize.cpp"
+support_sources = ["src/LaserDataConstruct.cpp", "src/CallbackTaskRemoval.cpp", "probes/laser-manager-lifecycle-context.cpp", "src/LaserManagerLifecycle.cpp", "src/CallbackTaskRegistration.cpp", "src/LogBuffer.cpp", "src/AnimationDocumentLoad.cpp", "probes/laser-manager-initialize-context.cpp", "src/PlayerPhotoLifecycle.cpp", "src/PlayerInitialize.cpp"]
+normal_support_sources = ["src/LaserManagerLifecycle.cpp", "src/CallbackTaskRemoval.cpp"]
+support_profiles = { "src/CallbackTaskRegistration.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/LaserManagerInitialize"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "LaserManagerInitializeProbe@8"
+functions = ["InitializeLaserManager"]
+symbol = "?InitializeLaserManager@@YGHPAUPlayerCameraLaserScoreView@@@Z"
+target_address = 0x41ff80
+size = 250
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_LaserAnimationFile@@3QBDB", target = 0x49e5c0 },
+  { offset = 18, type = "REL32", symbol = "?LoadAnimationDocumentSlot@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x45efb0 },
+  { offset = 35, type = "DIR32", symbol = "?g_LaserAnimationLoadError@@3QBDB", target = 0x49e5cc },
+  { offset = 40, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x4b3300 },
+  { offset = 45, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x463660 },
+  { offset = 65, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46b53c },
+  { offset = 123, type = "DIR32", symbol = "?LaserManagerTickCallback@@YIHPAX@Z", target = 0x420380 },
+  { offset = 140, type = "REL32", symbol = "?RegisterTickTask@@YGHPAUCallbackTaskView@@H@Z", target = 0x461730 },
+  { offset = 150, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46b53c },
+  { offset = 208, type = "DIR32", symbol = "?LaserManagerDrawCallback@@YIHPAX@Z", target = 0x4203e0 },
+  { offset = 225, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 0x4617d0 },
+]
+
 [units.create-laser-manager]
 artifact_kind = "linked-pe"
 source = "src/LaserManagerLifecycle.cpp"

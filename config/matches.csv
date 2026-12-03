@@ -151,3 +151,4 @@ rewind-bgm-buffers,0x004664C0,52,src/BgmPlayback.cpp,exact
 find-idle-bgm-buffer,0x00466180,100,src/BgmPlayback.cpp,exact
 seek-bgm-stream,0x00466BE0,236,src/BgmStreamSeek.cpp,exact
 destroy-player-system,0x004360D0,28,src/PlayerSystemRelease.cpp,exact
+initialize-laser-manager,0x0041FF80,250,src/LaserManagerInitialize.cpp,exact

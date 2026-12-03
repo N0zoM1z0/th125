@@ -20,8 +20,9 @@ static __forceinline CallbackTaskView *CreateLaserTask(PlayerCameraLaserScoreVie
 
 int __stdcall InitializeLaserManager(PlayerCameraLaserScoreView *manager)
 {
-    manager->document = LoadAnimationDocumentSlot(6, g_LaserAnimationFile);
-    if (!manager->document)
+    AnimationDocumentView *&document = manager->document;
+    document = LoadAnimationDocumentSlot(6, g_LaserAnimationFile);
+    if (!document)
     {
         AppendLog(&g_RuntimeLog.buffer, g_LaserAnimationLoadError);
         return -1;

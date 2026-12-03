@@ -8,10 +8,10 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **152** |
-| Accepted owner bytes / resolved fields | **31575 / 1133** |
+| Complete exact owners | **153** |
+| Accepted owner bytes / resolved fields | **31825 / 1144** |
 | Origin and boundary reviewed | **322 / 2061 candidates (15.62%)** |
-| Manifest-linked producer families | **90**, receipts current |
+| Manifest-linked producer families | **91**, receipts current |
 | Runtime proof records | **56 recorded-hash current / 69 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -35,8 +35,7 @@ are retained under `build/match-linked/`.
 
 | Source / target | Target / source bytes | Differences / bound fields | Private evidence |
 | --- | ---: | ---: | --- |
-| `LaserManagerInitialize.cpp`, `0x41FF80` | 250 /250 | 19 /11 | `.analysis/laser-manager/` |
-| `AnimationDocumentLoad.cpp`, resource factory `0x45EDE0` | 454 /450 | 84 /20 | Same |
+| `AnimationDocumentLoad.cpp`, resource factory `0x45EDE0` | 454 /450 | 84 /20 | `.analysis/laser-manager/` |
 | `BgmFade.cpp`, fade step `0x42B620` | 255 /245 | 191 /8 | Same |
 | `BgmPlayback.cpp`, looped start `0x466250` | 133 /132 | 18 /5 | Same; dispatcher command probe |
 | `BgmBufferRefill.cpp`, PCM refill `0x465ED0` | 588 /575 | 547 /8 | Same |
@@ -70,7 +69,7 @@ Current runtime records, with their own dependency/domain limits:
 
 | Proof directory under `.analysis/` | Paired cases | Distinguishing scope |
 | --- | ---: | --- |
-| `laser-manager-runtime` | 41472 | 12 precision/rounding processes; 38400 prior cases plus 3072 published-player releases |
+| `laser-manager-runtime` | 42240 | 12 precision/rounding processes; 38400 prior cases plus 3072 published-player releases and 768 failed laser initializations |
 | `bgm-runtime` | 67584 | 12 precision/rounding processes; 49152 prior pairs plus 6144 each for stream priming, seeking and ring pumping |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
 | `curved-laser-initialize-runtime` | 26112 | Prior 21504 initialization/ANM/motion pairs plus 4608 slot-2 updates with controlled action virtuals |
@@ -178,13 +177,15 @@ looped-start refill ABI.
 
 `CreateLaserManager` at `0x420170` is exact (106 bytes, seven fields).
 The 0x494-byte object constructs the sentinel at +0x10, then clears the
-whole manager, seeds the ID at 0x10000 and publishes the global. The
-initializer loads `bullet.anm` in slot 6, logs the native failure via
-`AppendLog`, registers tick/draw at 0x16/0x1D and installs the sentinel tail.
-Its full candidate is 250 bytes with 19 differences, all before the
-post-load store: the candidate loads the manager into EBP after the call,
-whereas the target loads it before. Real player/photo loader calls recover
-ECX/EBX for the load and ESI/EBX for task registration. The destructor at
+whole manager, seeds the ID at 0x10000 and publishes the global.
+`InitializeLaserManager` at `0x41FF80` is exact (250 bytes, 11 fields).
+It loads `bullet.anm` in slot 6, registers tick/draw at 0x16/0x1D and
+installs the sentinel tail. Binding a reference to the destination
+member before loading recovers the native EBP setup. The player/photo
+callers recover ECX/EBX for the load and ESI/EBX for task registration.
+On a synthetic archive miss the loader publishes an empty slot, and
+the initializer clears its document pointer, logs and returns without
+registering tasks. Omitting the log fails case 3457. The destructor at
 `0x420080` is exact (231 bytes, 21 fields). It removes both callback tasks,
 caches traversal next before virtual release, and unlinks using each node's
 live neighbors.
@@ -288,7 +289,8 @@ The paired fixture uses the cached animation-document path and observes
 task links, whole heap/object memory, callback order and FP state. Stale
 teardown links fail case 5, not restoring the global scale fails case 517,
 and loading the draw successor after the callback fails case 1029. It uses
-controlled laser virtuals and does not exercise disk/animation-load failure.
+controlled laser virtuals. A synthetic missing archive entry exercises
+initialization failure, not physical disk or texture decode failure.
 
 ## Curved-laser capture and layout
 
