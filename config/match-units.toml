@@ -2309,6 +2309,29 @@ linkages = [
   { offset = 118, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x463ec0, addend = 0 },
 ]
 
+[units.select-bgm-track-by-name]
+artifact_kind = "linked-pe"
+source = "src/BgmTrackSelect.cpp"
+support_sources = ["probes/bgm-track-select-context.cpp", "src/BgmCommandTrace.cpp", "src/BgmClip.cpp", "src/BgmTrackLookup.cpp", "src/BgmStreamTrace.cpp", "src/BgmStreamSeek.cpp", "src/BgmStreamPump.cpp"]
+normal_support_sources = ["src/BgmStreamTrace.cpp", "src/BgmCommandTrace.cpp"]
+output_dir = "build/match-linked/BgmTrackSelect"
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS", "/GL"]
+entry = "BgmTrackSelectProbe@20"
+functions = ["SelectBgmTrackByName"]
+symbol = "?SelectBgmTrackByName@@YGHPBD@Z"
+target_address = 0x4525e0
+size = 69
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_BgmFadePlayer@@3PAUBgmFadePlayerView@@A", target = 0x4d8c38 },
+  { offset = 15, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4d38d0 },
+  { offset = 20, type = "REL32", symbol = "?FindBgmTrackIndex@@YGHPBUBgmTrackDirectoryView@@PBD@Z", target = 0x4523c0 },
+  { offset = 26, type = "DIR32", symbol = "?g_BgmFadePlayer@@3PAUBgmFadePlayerView@@A", target = 0x4d8c38 },
+  { offset = 40, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4d38d0, addend = 0x1984 },
+  { offset = 47, type = "REL32", symbol = "?LoadBgmClipAt@@YGJPAUPausableBgmStreamView@@PBUBgmStreamFormatView@@J@Z", target = 0x466b10 },
+  { offset = 53, type = "DIR32", symbol = "??_C@_0BJ@LAANLBOP@Streming?5BGM?5Reopen?5?$CFd?$AN?6?$AA@", target = 0x4a1a1c },
+  { offset = 58, type = "REL32", symbol = "?TraceAudioCommand@@YAXPBDZZ", target = 0x453840 },
+]
+
 [units.find-bgm-track-index]
 artifact_kind = "linked-pe"
 source = "src/BgmTrackLookup.cpp"

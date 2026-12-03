@@ -8,10 +8,10 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **182** |
-| Accepted owner bytes / resolved fields | **35448 / 1313** |
-| Origin and boundary reviewed | **349 / 2061 candidates (16.93%)** |
-| Manifest-linked producer families | **109**, receipts current |
+| Complete exact owners | **183** |
+| Accepted owner bytes / resolved fields | **35517 / 1321** |
+| Origin and boundary reviewed | **350 / 2061 candidates (16.98%)** |
+| Manifest-linked producer families | **110**, receipts current |
 | Runtime proof records | **46 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -109,8 +109,9 @@ The file opener `0x466A20`, clip loader `0x466B10` and resume
 keeps the real seek mode argument live. The retail trace at
 `0x466DF0` is a real no-op and gets no exact credit. Resume clears
 its pending flag before reload and attempts Play even after reload
-failure. The `bgm-clip-runtime` fixture compared 3,072 pairs with
-fake file/COM callbacks, including format and buffer replacement.
+failure. The `bgm-clip-runtime` fixture compared 4,096 pairs across
+open, clip load, resume and selection with fake file/COM callbacks,
+including format and buffer replacement.
 Caching the format fails case 129; abandoning resume on reload
 failure fails case 2066. No real archive or audio device was used.
 
@@ -119,7 +120,12 @@ the GS cookie and check). It uses the last forward slash, or the
 last backslash only if there is no forward slash. The name comparison
 is bytewise and stops at the empty-name sentinel; a miss returns
 track 0. The guarded fixture compared 4,096 pairs. Reversing separator
-precedence fails case 99; ignoring case fails case 483.
+precedence fails case 99; ignoring case fails case 483. Named track
+selection `0x4525E0` is exact (69 bytes, eight fields). It rejects
+a missing player, then loads the chosen track at offset zero and
+ignores the load result. Always selecting track 0 fails integrated
+case 3089. The actual retail trace at `0x453840` is a no-op and
+gets no exact credit.
 
 `StopPlayerCameraSound` at `0x452C50` is exact (133 bytes, six
 fields). Negative indices stop all 69 voices immediately, saving
