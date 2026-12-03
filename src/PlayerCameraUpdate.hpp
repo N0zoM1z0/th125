@@ -3,6 +3,7 @@
 #include "PlayerLifecycle.hpp"
 #include "SceneLifecycle.hpp"
 #include "AnimationRuntime.hpp"
+#include "AnimationSpriteSelect.hpp"
 #include "StageScript.hpp"
 
 // Camera subobject rooted at player +0x2484. A storage view only: creating
@@ -50,7 +51,6 @@ int __stdcall PlayerCameraHasTarget(PlayerCameraUpdateView *camera,
 unsigned int PlayerCameraInputDirection();
 void __stdcall StopPlayerCameraSound(int index);
 void __stdcall ResetPlayerCameraAnimation(CreatedAnimationVmView *vm, AnimationDocumentView *document, int script);
-void __stdcall SelectPlayerCameraSprite(CreatedAnimationVmView *vm, AnimationDocumentView *document, int sprite);
 int __stdcall HasPlayerCameraAnimation(unsigned int *id);
 void __stdcall PositionPlayerCameraAnimation(unsigned int id, const CameraVector *position);
 CameraVector *__stdcall PlayerCameraScreenPosition(CameraVector *out, const CameraVector *in);

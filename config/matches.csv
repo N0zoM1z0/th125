@@ -172,3 +172,4 @@ next-bullet-random-float,0x004639F0,36,src/AnimationScriptRandom.cpp,exact
 next-signed-random-float,0x00463A20,42,src/AnimationScriptRandom.cpp,exact
 next-scaled-signed-random-float,0x0040F470,56,src/AnimationScriptRandom.cpp,exact
 read-animation-script-float,0x00453FB0,568,src/AnimationScriptFloat.cpp,exact
+select-player-camera-sprite,0x004538C0,395,src/AnimationSpriteSelect.cpp,exact

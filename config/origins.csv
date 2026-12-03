@@ -780,7 +780,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004536A0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00453840,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00453870,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x004538C0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x004538C0,authored,animation-vm,include,target-and-source-observed,select-player-camera-sprite
 0x00453A50,authored,animation-vm,include,target-and-source-observed,source-owner-origin-review
 0x00453B60,authored,animation-vm,include,target-and-source-observed,source-owner-origin-review
 0x00453C90,authored,animation-vm,include,target-and-source-observed,bullet-animation-initialize-review

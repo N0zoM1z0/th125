@@ -3011,6 +3011,21 @@ target_address = 0x402bc0
 size = 93
 linkages = []
 
+[units.select-player-camera-sprite]
+artifact_kind = "linked-pe"
+source = "src/AnimationSpriteSelect.cpp"
+support_sources = ["probes/animation-sprite-select-context.cpp"]
+output_dir = "build/match-linked/AnimationSpriteSelection"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "SpriteSelectionProbe@12"
+functions = ["SelectPlayerCameraSprite"]
+symbol = "?SelectPlayerCameraSprite@@YGHPAUCreatedAnimationVmView@@PAUAnimationDocumentView@@H@Z"
+target_address = 0x4538c0
+size = 395
+linkages = [
+  { offset = 322, type = "DIR32", symbol = "__real@3f70000000000000", target = 0x4a2890 },
+]
+
 [units.apply-animation-quad-state]
 artifact_kind = "linked-pe"
 source = "src/AnimationQuadSubmission.cpp"

@@ -8,11 +8,11 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **173** |
-| Accepted owner bytes / resolved fields | **33827 / 1271** |
-| Origin and boundary reviewed | **339 / 2061 candidates (16.45%)** |
-| Manifest-linked producer families | **102**, receipts current |
-| Runtime proof records | **37 recorded-hash current / 92 historical** |
+| Complete exact owners | **174** |
+| Accepted owner bytes / resolved fields | **34222 / 1272** |
+| Origin and boundary reviewed | **340 / 2061 candidates (16.50%)** |
+| Manifest-linked producer families | **103**, receipts current |
+| Runtime proof records | **38 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -56,6 +56,14 @@ negative results only. The local fixture compared 12,288 pairs across
 12 x87 precision/rounding combinations, including raw special values,
 exception bits, stack depth and output canaries. The wrong-height
 control fails case 5. It does not exercise GPU projection.
+
+Indexed sprite binding at `0x4538C0` is exact (395 bytes, one double
+constant). It rejects unloaded or busy documents, writes the low
+16 bits of the index to the VM but uses the full index for lookup,
+then updates UVs, dimensions and three matrices. The guarded local
+fixture compared 9,216 pairs over 12 x87 modes; truncating the index
+fails case 11, and using texture width for the Y scale fails case 3.
+It uses synthetic sprites and does not exercise drawing.
 
 ## Latest implemented frontier
 
