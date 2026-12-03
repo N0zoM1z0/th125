@@ -8,8 +8,8 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **140** |
-| Accepted owner bytes / resolved fields | **30182 / 1090** |
+| Complete exact owners | **141** |
+| Accepted owner bytes / resolved fields | **30251 / 1095** |
 | Origin and boundary reviewed | **305 / 2060 candidates (14.81%)** |
 | Manifest-linked producer families | **83**, receipts current |
 | Runtime proof records | **55 recorded-hash current / 69 historical** |
@@ -36,7 +36,7 @@ are retained under `build/match-linked/`.
 | Source / target | Target / source bytes | Differences / bound fields | Private evidence |
 | --- | ---: | ---: | --- |
 | `LaserManagerInitialize.cpp`, `0x41FF80` | 250 /250 | 19 /11 | `.analysis/laser-manager/` |
-| `AnimationDocumentLoad.cpp`, immediate loader `0x45ED90` | 69 /74 | 71 /5 | Same |
+| `AnimationDocumentLoad.cpp`, resource factory `0x45EDE0` | 454 /450 | 94 /20 | Same |
 | `LaserManagerUpdate.cpp`, traversal `0x420220` | 296 /292 | 252 /6 | Same |
 | Same, tick callback `0x420380` | 92 /87 | 89 /6 | Same |
 | `CurvedLaserInitialize.cpp`, `0x425240` | 1490 /1305 | 1438 /27 | `.analysis/curved-laser-initialize/` |
@@ -119,11 +119,12 @@ live neighbors.
 in that combined context. A cached document returns without clearing its
 busy counter; the reset mutant fails case 2. A new document sets busy and
 checks runtime flags before each sleep. The immediate slot-23 loader at
-`0x45ED90` advances synchronously and is not exact. The new caller recovers
-the native filename-in-ECX factory input in the slot loader. Separately, the
-factory itself still differs (454 target / 448 source bytes, 195
-differences in this context, 20 fields bound). Uncached and immediate
-loading were not exercised by the paired runtime tests.
+`0x45ED90` is also exact (69 bytes, five fields). The texture/chunk probe
+recovers EDI for synchronous `AdvanceAnimationDocument` calls and preserves
+the filename-in-ECX factory call in both loaders. The factory itself still
+differs (454 target / 450 source bytes, 94 differences, 20 fields bound),
+notably at the chunk scan setup and the final source-chunk loop. Uncached
+and immediate loading were not exercised by the paired runtime tests.
 
 The task-removal callee at `0x461C40` is also exact (125 bytes, one field)
 in normal COFF. The native ABI is manager in ECX and task in EDX, which
