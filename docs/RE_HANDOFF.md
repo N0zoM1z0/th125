@@ -8,10 +8,10 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **127** |
-| Accepted owner bytes / resolved fields | **28630 / 982** |
-| Origin and boundary reviewed | **291 / 2056 provisional candidates (14.15%)** |
-| Manifest-linked producer families | **76**, receipts current |
+| Complete exact owners | **129** |
+| Accepted owner bytes / resolved fields | **28700 / 984** |
+| Origin and boundary reviewed | **295 / 2059 candidates (14.33%)** |
+| Manifest-linked producer families | **77**, receipts current |
 | Runtime proof records | **94 recorded-hash current / 25 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -37,6 +37,8 @@ are retained under `build/match-linked/`.
 | --- | ---: | ---: | --- |
 | `LaserManagerLifecycle.cpp`, teardown `0x420080` | 231 /231 | 4 /21 | `.analysis/laser-manager/` |
 | `LaserManagerInitialize.cpp`, `0x41FF80` | 250 /223 | 248 /11 | Same |
+| `LaserManagerUpdate.cpp`, traversal `0x420220` | 296 /292 | 252 /6 | Same |
+| Same, tick callback `0x420380` | 92 /87 | 89 /6 | Same |
 | `CurvedLaserCapture.cpp`, `0x427350` | 1189 /1155 | 1076 /30 | `.analysis/curved-laser-capture/` |
 | `LaserFactory.cpp`, `0x420400` | 208 /207 | 157 /7 | `.analysis/laser-construction/` |
 | `LineLaserBounce.cpp`, `0x421160` | 974 /884 | 931 /29 | Same |
@@ -101,6 +103,18 @@ Its full candidate is not exact. The destructor removes both callback tasks,
 caches traversal next before virtual release, then unlinks using the node's
 live neighbors and deletes it. The 231-byte candidate differs only in the two
 `RemoveTask` argument-register pairs selected by LTCG.
+
+The draw callback at `0x4203E0` (25 bytes) and its separately delimited
+tail-called traversal at `0x420350` (45 bytes) are exact. The callback tests
+scene flag 4; the traversal caches next before virtual drawing and skips
+state 1. The traversal and both callback entries were missing from Ghidra's
+function inventory; they were added after full span and xref review. The
+tick callback at `0x420380` and update at `0x420220` are not exact. Tick
+blocks scene bits 1, 4 and 0x400; bit 2 still updates with a temporary zero
+global scale. Update checks the remove byte with unsigned wrap, then state 1,
+then the virtual update result. Removal caches the traversal successor but
+unlinks using live neighbors after virtual release, decrements count and
+repairs the tail. Survivors advance the startup timer and set +0x7D.
 
 ## Curved-laser capture and layout
 

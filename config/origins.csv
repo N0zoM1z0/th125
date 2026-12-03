@@ -328,7 +328,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00420080,authored,laser-manager,include,target-and-source-observed,laser-manager-destroy-review
 0x00420170,authored,laser-manager,include,target-and-source-observed,create-laser-manager
 0x004201E0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00420220,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00420220,authored,laser-manager,include,target-and-source-observed,update-laser-manager-review
+0x00420350,authored,laser-manager,include,target-and-source-observed,draw-laser-manager
+0x00420380,authored,laser-manager,include,target-and-source-observed,laser-manager-tick-callback-review
+0x004203E0,authored,laser-manager,include,target-and-source-observed,draw-laser-manager-callback
 0x00420400,authored,laser-construction,include,target-and-source-observed,create-laser-complete-review
 0x004204D0,authored,laser-construction,include,target-and-source-observed,construct-line-laser
 0x00420510,authored,laser-construction,include,target-and-source-observed,construct-infinite-laser
