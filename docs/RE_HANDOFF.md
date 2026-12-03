@@ -222,9 +222,12 @@ The fixture passed 7,920 direct bounds pairs, including inclusive
 edges, infinities and NaNs. With these helpers and their wrap/bounce
 callers linked, `BulletUpdateBoundsReviewed` emits 3,640 bytes with all
 159 fields bound and 3,378 positional differences; it restores the
-native ECX position argument. The 63-byte scatter RNG owner needs a canonical
-binding for its anonymous pi literal; the diagnostic separately verifies
-its eight referenced bytes but does not promote the owner.
+native ECX position argument. The 63-byte `NextBulletRandomAngle` is
+also exact: linking just the real update and RNG consumers preserves
+a named pi constant without changing any source or comparator rules.
+All six fields resolve, all four literals agree independently, and eight
+Oracle checks pass. The fixture compares every 16-bit RNG seed under
+twelve x87 modes (786,432 pairs).
 
 The update now snapshots the despawn script before allocating its effect
 and computes the embedded VM pointer at each use. In 48 paired cases a

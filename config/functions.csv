@@ -111,7 +111,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0040C6A0,30,0x0040C6BD,FUN_0040c6a0,BulletVectorView::FromAngleMagnitude,bullet-motion,exact,100.00,,,false,src/BulletScatter.cpp,Complete cold x87 polar helper with no address fields; four Oracle checks,,216 active reward scatter cases plus transform and spawn paths in the paired fixture
 0x0040C6C0,93,0x0040C71C,FUN_0040c6c0,IsBulletOutsideMargin,bullet-motion,exact,100.00,,,false,src/BulletBounds.cpp,Complete cold linked owner; 4 resolved constants; eight Oracle checks,,2640 direct x87 boundary pairs
 0x0040C740,34,0x0040C761,FUN_0040c740,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0040C770,63,0x0040C7AE,FUN_0040c770,NextBulletRandomAngle,bullet-motion,candidate,0.00,,,false,src/BulletScatter.cpp,Cold 63-byte owner; five symbol-bound fields and one verified anonymous pi literal; diagnostic only,,216 active reward scatter cases
+0x0040C770,63,0x0040C7AE,FUN_0040c770,NextBulletRandomAngle,bullet-motion,exact,100.00,,,false,src/BulletScatter.cpp,Cold complete PE/MAP/PDB owner; six resolved fields and eight Oracle checks; four literals verified independently,,786432 native pairs across every seed and twelve x87 modes; plus 216 active reward scatter cases
 0x0040C7B0,79,0x0040C7FE,FUN_0040c7b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040C800,53,0x0040C834,FUN_0040c800,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040C8D0,229,0x0040C9B4,FUN_0040c8d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

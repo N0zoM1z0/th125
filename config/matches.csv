@@ -207,3 +207,4 @@ is-bullet-outside,0x00407820,103,src/BulletBounds.cpp,exact
 is-bullet-fully-outside,0x00407890,103,src/BulletBounds.cpp,exact
 is-bullet-outside-margin,0x0040C6C0,93,src/BulletBounds.cpp,exact
 bullet-scale-tween-factor,0x0040C370,39,src/BulletScale.cpp,exact
+next-bullet-random-angle,0x0040C770,63,src/BulletScatter.cpp,exact

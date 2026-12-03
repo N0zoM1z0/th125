@@ -4484,3 +4484,23 @@ size = 39
 linkages = [
   { offset = 27, type = "REL32", symbol = "?EvaluateStageEasing@@YGMHM@Z", target = 0x464440 },
 ]
+
+[units.next-bullet-random-angle]
+artifact_kind = "linked-pe"
+source = "src/BulletScatter.cpp"
+support_sources = ["src/BulletUpdate.cpp","src/Random.cpp","src/AnimationScriptRandom.cpp","src/AnimationScriptFloat.cpp","src/AnimationScriptOperands.cpp","probes/animation-script-float-context.cpp","probes/bullet-update-context.cpp"]
+output_dir = "build/match-linked/BulletScatterAngleMinimal"
+profile = ["/TP","/O2","/Ob1","/Gy","/MT","/Isrc","/EHsc","/GL"]
+entry = "BulletUpdateProbe@4"
+functions = ["NextBulletRandomAngle"]
+symbol = "?NextBulletRandomAngle@@YAMXZ"
+target_address = 0x40C770
+size = 63
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_TextRandomState@@3UTextRandomStateView@@A", target = 0x4D091C },
+  { offset = 8, type = "REL32", symbol = "?NextRandom32@@YGIPAUTextRandomStateView@@@Z", target = 0x463880 },
+  { offset = 26, type = "DIR32", symbol = "__real@4f800000", target = 0x4A28B8 },
+  { offset = 32, type = "DIR32", symbol = "__real@3e00000000000000", target = 0x4A2950 },
+  { offset = 39, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x4A27A0 },
+  { offset = 51, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x4A2798 },
+]
