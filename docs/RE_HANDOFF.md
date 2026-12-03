@@ -12,7 +12,7 @@ The broader capture/split owner remains open.
 | Accepted owner bytes / resolved fields | **28419 / 974** |
 | Origin and boundary reviewed | **286 / 2056 provisional candidates (13.91%)** |
 | Manifest-linked producer families | **74**, receipts current |
-| Runtime proof records | **93 recorded-hash current / 25 historical** |
+| Runtime proof records | **94 recorded-hash current / 25 historical** |
 | Missing recorded proof inputs | **0** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -52,6 +52,7 @@ Current runtime records, with their own dependency/domain limits:
 
 | Proof directory under `.analysis/` | Paired cases | Distinguishing scope |
 | --- | ---: | --- |
+| `laser-construction-runtime` | 46080 | 12 precision/rounding processes; factory and line reflection with all authored constructors and controlled initializers |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
 | `laser-draw-runtime` | 16896 | 24 math/precision/rounding processes; ribbon, head, raw FP, FP status/control and replaced point pages made NOACCESS |
 | `animation-vm-vertices-runtime` | 3200 | Strip/fan guards, cache/root/device callbacks, raw payloads and unsigned count boundaries |
@@ -121,7 +122,12 @@ The first is line-laser virtual slot 17. Its candidate tests the predicted tip,
 checks all four strict edge conditions, and can publish two new lines at a
 corner. Flag 0x10 suppresses spawning without suppressing the reflection
 result or sound. Adding the authored reflection caller to the straight factory
-probe did not change the factory's 207-byte producer or recover EDI.
+probe did not change the factory's 207-byte producer or recover EDI. In the
+paired runtime fixture the initializers are callbacks: they inspect publication
+and can swap the global manager, raise the original manager's ID, or change
+the parent reflection flags. Returning the pre-callback ID fails case 52;
+omitting the vertical reflection's angle negation fails case 1961. Neither
+caller is exact and native virtual initialization is outside this proof.
 
 Slot 6 has a full candidate. Its reward-margin dependency
 `LaserCapturePosition::OutsidePlayfield` at `0x4283A0` is exact: 93 bytes and four
