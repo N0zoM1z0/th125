@@ -111,6 +111,17 @@ and retained buffer size, allocator state and the initial PCM refill.
 Hardware, worker scheduling, allocation exhaustion and exception unwinding
 were not exercised.
 
+Two owners shared by dispatch, stream start and the worker are now exact:
+`RefillBuffer` at `0x465ED0` (588 bytes, eight fields) and
+`ReadBgmStream` at `0x466CD0` (192 bytes, two fields). A stream member
+with a separate clamped memory count and snapshots of the PCM base and
+length recovers the private register assignments in the real callers.
+The refill then matches without changing its COM calls or loop. Both
+owners passed selective cold replay and eight Oracle checks each.
+The private stream fixture passed 2,048 native/source pairs using file
+and memory PCM, count clamps, invalid arguments, buffer restore and
+lock failure, repeat, and 8-/16-bit silence. It does not use real audio hardware.
+
 Sound-effect loading at `0x4532C0` is exact at **796 bytes and 39
 resolved fields**. All seven referenced strings, including the Shift-JIS
 diagnostics, were compared independently. The owner reuses prior buffers

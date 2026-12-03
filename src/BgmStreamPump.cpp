@@ -36,14 +36,15 @@ HRESULT __stdcall PumpBgmStream(BgmFadePlayerView *player)
         memset(data, player->stream->format->bitsPerSample == 8 ? 0x80 : 0, size);
     else
     {
-        result = ReadBgmStream(player->stream, size, data, &read);
+        result = player->stream->ReadBgmStream(data, size, &read);
         if (FAILED(result)) return result;
         filled = read;
         while (filled < size)
         {
             result = SeekBgmStream(player->stream, 0, true);
             if (FAILED(result)) return result;
-            result = ReadBgmStream(player->stream, size - filled, static_cast<unsigned char *>(data) + filled, &read);
+            result = player->stream->ReadBgmStream(
+                static_cast<unsigned char *>(data) + filled, size - filled, &read);
             if (FAILED(result)) return result;
             filled += read;
         }

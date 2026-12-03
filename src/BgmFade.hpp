@@ -50,6 +50,8 @@ struct BgmStreamView
     DWORD dataSize;
     HANDLE file;
     const BgmStreamFormatView *format;
+
+    HRESULT ReadBgmStream(void *destination, DWORD size, DWORD *read);
 };
 
 struct BgmFadePlayerView;

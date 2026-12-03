@@ -43,7 +43,7 @@ HRESULT BgmFadePlayerView::RefillBuffer(BgmSoundBufferView *buffer, int repeat)
     result = buffer->vtable->lock(buffer, 0, player->bufferSize, &destination, &lockedSize, 0, 0, 0);
     if (FAILED(result)) return result;
     ResetBgmReadHead(player->stream);
-    result = ReadBgmStream(player->stream, lockedSize, destination, &read);
+    result = player->stream->ReadBgmStream(destination, lockedSize, &read);
     if (FAILED(result)) return result;
 
     DWORD filled = read;
@@ -56,8 +56,8 @@ HRESULT BgmFadePlayerView::RefillBuffer(BgmSoundBufferView *buffer, int repeat)
             do
             {
                 if (!ResetBgmReadHead(player->stream)) return CO_E_NOTINITIALIZED;
-                result = ReadBgmStream(player->stream, lockedSize - filled,
-                    static_cast<unsigned char *>(destination) + filled, &read);
+                result = player->stream->ReadBgmStream(
+                    static_cast<unsigned char *>(destination) + filled, lockedSize - filled, &read);
                 if (FAILED(result)) return result;
                 filled += read;
             } while (filled < lockedSize);

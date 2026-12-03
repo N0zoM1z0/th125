@@ -979,7 +979,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00465CB0,30,0x00465CCD,FUN_00465cb0,CSound scalar deleting destructor,bgm,candidate,0.00,,,false,src/SoundPlayerOwner.cpp,Complete owner and original RTTI class observed; native deleting wrappers bind to their vtables,,
 0x00465CD0,353,0x00465E30,FUN_00465cd0,RebuildBgmBuffers,bgm,candidate,0.00,,,false,src/BgmBufferRebuild.cpp,Complete old buffer release and notification-backed recreation; failure and callback paths retained,,
 0x00465E40,133,0x00465EC4,FUN_00465e40,CSound::~CSound,bgm,candidate,0.00,,,false,src/SoundPlayerOwner.cpp,Complete owner and original RTTI class observed; native deleting wrappers bind to their vtables,,
-0x00465ED0,588,0x0046611B,FUN_00465ed0,BgmFadePlayerView::RefillBuffer,audio,candidate,0.00,,,false,src/BgmBufferRefill.cpp,Cold complete 588 / 575 bytes; 547 differences with all eight fields bound,,Refills locked region from a file or memory stream
+0x00465ED0,588,0x0046611B,FUN_00465ed0,BgmFadePlayerView::RefillBuffer,audio,exact,100.00,,,false,src/BgmBufferRefill.cpp,Complete cold PE/MAP/PDB owner; eight resolved fields; eight Oracle controls pass,,Paired PCM refill tests cover file and memory backing plus restore and failure paths
 0x00466120,93,0x0046617C,FUN_00466120,RestoreBgmBuffer,audio,candidate,0.00,,,false,src/BgmPlayback.cpp,Complete lost-buffer status check and restore loop,,
 0x00466180,100,0x004661E3,FUN_00466180,FindIdleBgmBuffer,audio,candidate,0.00,,,false,src/BgmPlayback.cpp,Complete ordered idle lookup and random fallback,,
 0x004661F0,19,0x00466202,FUN_004661f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -996,7 +996,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00466A20,226,0x00466B01,FUN_00466a20,OpenBgmStreamFile,bgm,candidate,0.00,,,false,src/BgmClip.cpp,Complete archive open and resume chain; all code and address fields compared,,
 0x00466B10,130,0x00466B91,FUN_00466b10,LoadBgmClipAt,bgm,candidate,0.00,,,false,src/BgmClip.cpp,Complete archive open and resume chain; all code and address fields compared,,
 0x00466BE0,236,0x00466CCB,FUN_00466be0,SeekBgmStream,audio,candidate,0.00,,,false,src/BgmStreamSeek.cpp,Complete stream seek with separate file-loop clip-start and explicit-offset paths,,
-0x00466CD0,192,0x00466D8F,FUN_00466cd0,ReadBgmStream,audio,candidate,0.00,,,false,src/BgmStreamRead.cpp,Cold complete 192 / 167 bytes; 180 differences with both fields bound,,Reads at most the remaining byte count
+0x00466CD0,192,0x00466D8F,FUN_00466cd0,BgmStreamView::ReadBgmStream,audio,exact,100.00,,,false,src/BgmStreamRead.cpp,Complete cold PE/MAP/PDB owner; two resolved fields; eight Oracle controls pass,,Paired PCM reads cover file and memory backing plus count clamp and invalid arguments
 0x00466DF0,1,0x00466DF0,FUN_00466df0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00466E00,1,0x00466E00,FUN_00466e00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00466E60,614,0x004670C5,FUN_00466e60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
