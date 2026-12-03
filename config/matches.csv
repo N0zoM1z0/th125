@@ -161,3 +161,6 @@ set-animation-vm-position-from-handle,0x00461020,45,src/AnimationVmPlacement.cpp
 show-animation-vm,0x00460F90,64,src/AnimationVmVisibility.cpp,exact
 hide-animation-vm,0x00460FD0,64,src/AnimationVmVisibility.cpp,exact
 clear-animation-texture,0x004611F0,115,src/AnimationTextureClear.cpp,exact
+find-animation-vm-child-by-script,0x004613D0,53,src/AnimationVmChild.cpp,exact
+find-animation-vm-id-by-script,0x00461410,75,src/AnimationVmChild.cpp,exact
+resolve-animation-vm-child-by-script,0x00461460,38,src/AnimationVmChild.cpp,exact

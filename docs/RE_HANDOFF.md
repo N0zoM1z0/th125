@@ -8,10 +8,10 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **162** |
-| Accepted owner bytes / resolved fields | **32430 / 1159** |
-| Origin and boundary reviewed | **328 / 2061 candidates (15.91%)** |
-| Manifest-linked producer families | **97**, receipts current |
+| Complete exact owners | **165** |
+| Accepted owner bytes / resolved fields | **32596 / 1164** |
+| Origin and boundary reviewed | **331 / 2061 candidates (16.06%)** |
+| Manifest-linked producer families | **98**, receipts current |
 | Runtime proof records | **35 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -72,7 +72,7 @@ Current runtime records, with their own dependency/domain limits:
 | --- | ---: | --- |
 | `laser-manager-runtime` | 42240 | 12 precision/rounding processes; 38400 prior cases plus 3072 published-player releases and 768 failed laser initializations |
 | `bgm-runtime` | 67584 | 12 precision/rounding processes; 49152 prior pairs plus 6144 each for stream priming, seeking and ring pumping |
-| `vm-lookup-runtime` | 10240 | 8192 lookup/action/placement pairs plus 1024 each for show and hide |
+| `vm-lookup-runtime` | 16384 | 10240 prior pairs plus 2048 each for the three script-child queries on guarded live roots |
 | `animation-texture-clear-runtime` | 4096 | Guarded pitched clears and reentrant COM surface replacement |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
 | `curved-laser-initialize-runtime` | 26112 | Prior 21504 initialization/ANM/motion pairs plus 4608 slot-2 updates with controlled action virtuals |
@@ -217,6 +217,15 @@ The fixture detects ignoring that mode (case 8202) and clearing the
 whole flags word (case 9218). The adjacent 15-byte handle-retirement
 wrapper at `0x461010` has no observed incoming reference and is not
 credited.
+
+The three script-child queries at `0x4613D0`, `0x461410` and `0x461460`
+are exact (53/75/38 bytes, 0/2/3 fields). The pointer query skips the
+root for wildcard `-1` unless its script matches exactly; the ID query
+accepts the first entry for `-1`, including the root. Script indices
+are sign-extended, not compared as truncated requests. Returning the
+root in both cases fails case 10245; skipping it in the ID query fails
+case 12293. Tests use valid roots: the native handle queries clear a
+missing root ID but still enter the traversal and can fault.
 
 ## Animation texture clear
 
