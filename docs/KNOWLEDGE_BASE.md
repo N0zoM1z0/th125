@@ -1754,3 +1754,55 @@ automatic inventory. Their origin/extents/control-flow questions remain
 provisional, with no new source/exact count or denominator change. Retain
 `.analysis/animation-vm-vertices/unreferenced-neighbors.txt`, fresh decompile and
 full gap disassemblies for that review; do not infer deadness from absent xrefs.
+
+
+## Curved-laser ribbon and late head origin
+
+`CurvedLaserDraw.cpp` owns complete `0x426690`: 911 target/903 source bytes,
+**835 differences**, **39/39 fields bound** with equal native multiplicities.
+Three anonymous private angle constants are independently value-checked against
+target read-only data. All 262 instructions, fifteen local jumps, sole return,
+following INT3 and vtable cell `0x49EF78` were reviewed; no observed interior
+entry/table/shared tail/EH. This remains nonexact. The native entry takes ECX;
+current ordinary source interface does not establish the original virtual-class/
+TU/link ABI. The 0xFBC view is the seeded accessed extent, not a proven complete
+class allocation. No accepted selector includes these new files.
+
+Points are 32 bytes, position at zero and angle at 0x18. Each generates two
+28-byte white vertices with RHW one, shared U and body-VM V endpoints +0x88/
++0x98. Normals use point angle +/- float-rounded half-pi, preserving the explicit
+short-turn pre-wrap, normalize-difference, normalize-half and normalize-sum
+stages for later points. The native normalizer is bounded, so repeated calls
+must not be algebraically removed. Polar width narrows after multiplying by
+0.5; point translation narrows before separate double 128/192 X offsets and
+16 Y offset. Z becomes zero. U updates with wide 1/(count-1)+current U, narrowed
+only after addition; narrowing the reciprocal first changes PC53 results.
+
+Strip submission uses embedded body at 0x63C, then current count/threshold,
+points root and global manager are reloaded before optional head at 0xAF8.
+The head write is **origin +0x42C** (object +0xF24), preserving independent
+position +0x438. An initial field mix-up was caught by the first runtime case
+and retained as a negative control. Leaf returns are ignored; this owner returns
+zero. Empty/negative counts have no invented guard before the native head-tail
+read; the fixture provides valid padded point storage for those cases.
+
+Current `.analysis/laser-draw-runtime/runtime-proof.json` passes **16896** pairs
+in 24 math/precision/rounding processes: 12288 geometry, 3072 callback and 1536
+raw-FP cases. Native normalize/polar and other real draw dependencies run
+read-only with source strip/head dispatcher and 6/7/8 leaves. Full seeded view,
+point banks/vertices/managers/VMs/native globals/CRT and D3D payloads compare
+without masks, including FP status/control after setup flags are cleared.
+Counts -4 through 128, zero/negative widths, large/wrap angles, U/V endpoints,
+head/body gates and raw NaN/inf/subnormal point/angle/width values run. Masked
+single-point division-by-zero is covered; full unmasked exception behavior is open.
+
+Submission callbacks change count/threshold/storage roots, mutate the last point
+and swap global manager/device. Replaced point pages become NOACCESS; originals
+pass and pages are restored only for snapshot. Controls fail at **1** (wrong
+head field), **155** (omitted pre-wrap), **257** (early U narrowing, PC53; B7/B8)
+and **514** (cached old points; source access violation). The U mutant passes
+PC24 calibration, which is retained without an extra coverage record. All five
+new recorded hash sets are current: 70 linked families, 92 current /25 historical
+runtime records. Arbitrary programs/callbacks, full class/vtable layout, unmasked
+FP exceptions, GPU/Windows and product/link closure remain open. Private evidence
+and ABI limits are in `.analysis/laser-draw/` and its runtime sibling.

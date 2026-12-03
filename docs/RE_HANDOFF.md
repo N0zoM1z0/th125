@@ -23,7 +23,7 @@ owners. Register/pixel/local-order grinding is parked.
 | Compared owner bytes / bound fields | **28006 / 951** |
 | Origin and boundary reviewed | **277 / 2056 provisional candidates (13.47%)** |
 | Retained manifest-linked producer families | **70**, all receipts current |
-| Runtime proof records | **87 recorded-hash current / 25 historical** |
+| Runtime proof records | **92 recorded-hash current / 25 historical** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
 reviewed extents/origins are in their separate CSVs. Source-function counts,
@@ -78,8 +78,8 @@ Windows/Wine parity are not established. Proof scope is narrower than the goal.
 
 Do not use old recorded successes as current-source passes. The current
 read-only audit is `.analysis/handoff-evidence-status.json`; the old Web audit
-is renamed `handoff-evidence-status-web.json`. One hundred twelve retained proof records
-have **87 matching explicit hash sets, 25 changed-input histories, zero missing
+is renamed `handoff-evidence-status-web.json`. One hundred seventeen retained proof records
+have **92 matching explicit hash sets, 25 changed-input histories, zero missing
 recorded files**. Hash lists do not cover unlisted transitive inputs. The stale
 standalone bullet proofs are superseded in scope by the latest cumulative
 fixture; old menu/player/scene/photo proofs still retain their original limits.
@@ -931,9 +931,29 @@ The owner emits both strip sides with wrapped angle smoothing, then reloads
 count/point storage/global manager after strip submission before head drawing.
 It remains nonexact. Native normalize/polar dependencies are retained; no new
 exact consumer or unrelated replay. Evidence: `.analysis/laser-draw/`.
-The head write is VM origin (+0x42C), not position (+0x438); the initial
-position-field version failed the first runtime pair. Corrected initial 704-case
-diagnostic passes. Full math/precision/rounding verification remains pending.
+Current `.analysis/laser-draw-runtime/runtime-proof.json` passes **16896** pairs:
+**12288 geometry**, **3072 callback** and **1536 raw-FP** cases, in 24 fresh
+math/precision/rounding processes. The entire seeded **0xFBC view**, both point
+banks/vertex buffers, managers/VMs/native globals/CRT and every D3D payload byte
+compare without masks. FP status/control compare after clearing setup flags.
+Native normalize/polar run read-only; strip/head dispatch and the 6/7/8 leaves
+use source. Signed counts -4 through 128 use padded storage, including zero/
+negative head-tail reads; single-point divide-by-zero is masked. Angle wrap,
+large angles, widths, U/V, gate/threshold paths and raw NaN/inf/subnormal point/
+angle/width values run.
+
+Callbacks replace count/threshold/point/vertex roots, mutate last points and
+swap manager/device during submission. Old point pages become NOACCESS and are
+restored only for comparison; original head traversal safely reloads the new
+storage. Controls fail at **1** (head position instead of origin), **155**
+(omitted angle pre-wrap), **257** (early U-step narrowing, PC53; B7/B8), and
+**514** (cached points, source access violation on a retired page). The head
+write is origin +0x42C, preserving independent position +0x438. The U-step
+control is insensitive at PC24; that calibration adds no coverage record.
+All five new recorded hash sets are current; old proof families remain intact.
+The seeded view does not prove complete class allocation/vtable layout; read
+`abi-notes.txt`. Arbitrary callbacks/programs, unmasked FP exceptions, actual
+GPU/Windows and product/link closure remain open.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.
