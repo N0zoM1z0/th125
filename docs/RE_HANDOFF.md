@@ -123,15 +123,18 @@ branch's saved voice index recover the private compiler context in
 synthetic PCM, including duplicate/create/lock failure and cancellation.
 It uses fake buffers and does not test the real device or worker scheduling.
 
-Sound initialization at `0x451E70` now has a complete candidate in
-`src/SoundEffectInit.cpp`. The 791-byte target builds to 792 bytes with
-28 bound fields. The private `SoundInitReviewed` build captures the
-original voice-index lookup, device failure cleanup and silent loop setup.
+Sound initialization at `0x451E70` has a complete candidate in
+`src/SoundEffectInit.cpp`. The cold `SoundInitWaveLoop` diagnostic compares
+791 target and candidate bytes with 28 resolved fields and 33 differences.
+The indexed WAV loop now walks the native sample column and retains the
+record index for the error filename lookup. The remaining differences
+are short PCM setup and failure-epilogue scheduling sequences.
 The primary PCM helper at `0x465590` is exact at 272 bytes and three
 resolved fields with the typed DirectSound `SetFormat` call.
-The `.analysis/sound-effect-init-runtime/run.py` fixture passed 128 pairs
-with fake DirectSound and timer callbacks. It covers explicit failures
-and cancellation at the WAV loop, not its successful completion.
+The private initializer fixture passed 192 native/source pairs with fake
+DirectSound and timer callbacks. In addition to cancellation and device
+failure it exercises completion of all 69 voices from 58 synthetic PCMs
+and a late WAV-load failure with the original filename diagnostic.
 
 ## Other useful frontiers
 

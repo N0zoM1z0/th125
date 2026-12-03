@@ -69,16 +69,16 @@ int SoundEffectInitView::InitializeSoundEffects(HWND window)
     if (FAILED(OpenAudioDevice(owner, window))) goto DeviceFailure;
     device = static_cast<SoundInitDevice *>(deviceOwner->directSound);
     {
-        WAVEFORMATEX format;
-        memset(&format, 0, sizeof(format));
         BgmBufferDescriptor descriptor;
         memset(&descriptor, 0, sizeof(descriptor));
+        WAVEFORMATEX format;
+        memset(&format, 0, sizeof(format));
+        format.cbSize = 0;
         format.wFormatTag = WAVE_FORMAT_PCM;
         format.nChannels = 2;
-        format.cbSize = 0;
-        format.wBitsPerSample = 16;
-        descriptor.format = &format;
         format.nBlockAlign = 4;
+        descriptor.format = &format;
+        format.wBitsPerSample = 16;
         worker = 0;
         descriptor.size = sizeof(descriptor);
         descriptor.flags = 0x8008;
@@ -103,16 +103,16 @@ int SoundEffectInitView::InitializeSoundEffects(HWND window)
     timerWindow = window;
 
     {
-        SoundEffectPlaybackView *voice = reinterpret_cast<SoundEffectInitView &>(g_BulletSoundPlayer).voices;
-        const BulletSoundMetadata *metadata = g_BulletSoundMetadata;
         int index = 0;
-        for (; metadata < g_BulletSoundMetadata + 69; ++metadata, ++voice, ++index)
+        SoundEffectPlaybackView *voice = reinterpret_cast<SoundEffectInitView &>(g_BulletSoundPlayer).voices;
+        for (; index < 69; ++index, ++voice)
         {
             if (g_SoundEffectLoadState == 2) return -1;
-            if (LoadSoundEffectVoice(voice, g_SoundWaveFilenames[SampleNumber(metadata)]) != 0)
+            const char *name = g_SoundWaveFilenames[SampleNumber(&g_BulletSoundMetadata[index])];
+            if (LoadSoundEffectVoice(voice, name) != 0)
             {
-                AppendLog(&g_RuntimeLog.buffer, g_SoundInitWaveFailure,
-                    g_SoundWaveFilenames[SampleNumber(&g_BulletSoundMetadata[index])]);
+                const char *failedName = g_SoundWaveFilenames[SampleNumber(&g_BulletSoundMetadata[index])];
+                AppendLog(&g_RuntimeLog.buffer, g_SoundInitWaveFailure, failedName);
                 return -1;
             }
         }
