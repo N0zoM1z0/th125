@@ -8,11 +8,11 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **184** |
-| Accepted owner bytes / resolved fields | **35870 / 1327** |
-| Origin and boundary reviewed | **351 / 2061 candidates (17.03%)** |
+| Complete exact owners | **187** |
+| Accepted owner bytes / resolved fields | **36069 / 1336** |
+| Origin and boundary reviewed | **354 / 2061 candidates (17.18%)** |
 | Manifest-linked producer families | **111**, receipts current |
-| Runtime proof records | **47 recorded-hash current / 92 historical** |
+| Runtime proof records | **48 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -135,6 +135,16 @@ The fixture compared 2,048 pairs under fake DirectSound callbacks,
 including table and count replacement and Create/Query/Notify errors.
 Using segment boundaries fails case 17; clearing a stale slot fails
 case 1169. No allocation exhaustion or physical device was tested.
+
+Native RTTI names identify `CSound` and `CStreamingSound`. The base
+destructor at `0x465E40` and their two vtable-backed deleting owners
+at `0x465CB0` and `0x466580` are exact (199 bytes, nine relocations)
+with normal VC9 COFF and `/Ob2`. They release through the live buffer
+table, close only an owned file stream, and free the player only when
+delete bit 0 is set. Both vtable paths passed 2,048 paired cases.
+Skipping invalidation fails case 257; clearing a stale table fails
+case 129. The unreferenced 11-byte derived destructor body is not
+credited. This does not establish the original RTTI or link layout.
 
 `StopPlayerCameraSound` at `0x452C50` is exact (133 bytes, six
 fields). Negative indices stop all 69 voices immediately, saving

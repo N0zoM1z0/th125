@@ -835,6 +835,51 @@ linkages = [
   { offset = 206, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x4970a0 },
 ]
 
+[units.destroy-bgm-sound]
+artifact_kind = "coff"
+source = "src/SoundPlayerOwner.cpp"
+inputs = ["src/SoundPlayerOwner.hpp", "src/BgmBufferRebuild.hpp", "src/BgmFade.hpp"]
+object = "build/match/SoundPlayerOwner.obj"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-"]
+symbol = "??1CSound@@UAE@XZ"
+target_address = 0x465e40
+size = 133
+relocations = [
+  { offset = 8, type = "DIR32", symbol = "??_7CSound@@6B@", target = 0x004a2644 },
+  { offset = 64, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046b5a1 },
+  { offset = 100, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x004970a4 },
+  { offset = 116, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046b5a1 },
+]
+
+[units.delete-bgm-sound]
+artifact_kind = "coff"
+source = "src/SoundPlayerOwner.cpp"
+inputs = ["src/SoundPlayerOwner.hpp", "src/BgmBufferRebuild.hpp", "src/BgmFade.hpp"]
+object = "build/match/SoundPlayerOwner.obj"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-"]
+symbol = "??_GCSound@@UAEPAXI@Z"
+target_address = 0x465cb0
+size = 30
+relocations = [
+  { offset = 4, type = "REL32", symbol = "??1CSound@@UAE@XZ", target = 0x00465e40 },
+  { offset = 17, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046b5a1 },
+]
+
+[units.delete-bgm-streaming-sound]
+artifact_kind = "coff"
+source = "src/SoundPlayerOwner.cpp"
+inputs = ["src/SoundPlayerOwner.hpp", "src/BgmBufferRebuild.hpp", "src/BgmFade.hpp"]
+object = "build/match/SoundPlayerOwner.obj"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-"]
+symbol = "??_GCStreamingSound@@UAEPAXI@Z"
+target_address = 0x466580
+size = 36
+relocations = [
+  { offset = 5, type = "DIR32", symbol = "??_7CStreamingSound@@6B@", target = 0x004a264c },
+  { offset = 10, type = "REL32", symbol = "??1CSound@@UAE@XZ", target = 0x00465e40 },
+  { offset = 23, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046b5a1 },
+]
+
 [units.rebuild-bgm-buffers]
 artifact_kind = "linked-pe"
 source = "src/BgmBufferRebuild.cpp"
