@@ -762,7 +762,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00451D80,173,0x00451E2C,FUN_00451d80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00451E70,791,0x00452186,FUN_00451e70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00452250,275,0x00452362,FUN_00452250,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00452370,71,0x004523B6,FUN_00452370,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00452370,71,0x004523B6,FUN_00452370,FindSoundWaveChunk,sound-effect,exact,100.00,,,false,src/SoundEffectLoad.cpp,Complete cold primary PE/MAP/PDB owner with one bound call and eight Oracle controls; shared format and data lookups,,Exercised through the voice load fixture
 0x004523C0,215,0x00452496,FUN_004523c0,FindBgmTrackIndex,bgm,candidate,0.00,,,false,src/BgmTrackLookup.cpp,Complete basename search and sentinel fallback including stack cookie,,
 0x00452500,221,0x004525DC,FUN_00452500,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004525E0,69,0x00452624,FUN_004525e0,SelectBgmTrackByName,bgm,candidate,0.00,,,false,src/BgmTrackSelect.cpp,Complete named file-backed track reload and missing-player return,,
@@ -775,7 +775,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00452C50,133,0x00452CD4,FUN_00452c50,StopPlayerCameraSound,sound-effect,candidate,0.00,,,false,src/SoundEffectStop.cpp,Complete immediate stop-all and indexed pending-stop paths,,
 0x00452CE0,1292,0x004531EB,FUN_00452ce0,DispatchAudioCommands,audio,candidate,0.00,,,false,src/BgmCommandDispatch.cpp,1260 code bytes plus eight local switch targets; complete 1288-byte diagnostic is 133 positions different with 90 candidate fields bound,,23392 dispatcher pairs including packed queues; not exact
 0x004531F0,200,0x004532B7,FUN_004531f0,PlaySoundEffectVoice,sound-effect,exact,100.00,,,false,src/SoundEffectPlayback.cpp,Complete cold primary PE/MAP/PDB owner; all four fields bound and eight Oracle controls pass; compiler preserves pan publication before master-volume test,,12288 native/source pairs with fake DirectSound callbacks
-0x004532C0,796,0x004535DB,FUN_004532c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004532C0,796,0x004535DB,FUN_004532c0,LoadSoundEffectVoice,sound-effect,candidate,0.00,,,false,src/SoundEffectLoad.cpp,796-byte owner; 786 emitted bytes and all 38 candidate address fields bound; not exact,,520 paired cases covering valid PCM and fake DirectSound device callbacks including error and cancellation paths
 0x004535E0,177,0x00453690,FUN_004535e0,RunBgmWorkerThread,bgm,candidate,0.00,,,false,src/BgmWorkerThread.cpp,Complete event wait and message drain worker; passed as entry by two thread creators,,
 0x004536A0,151,0x00453736,FUN_004536a0,EnqueueBgmCommand,bgm,candidate,0.00,,,false,src/BgmCommandQueue.cpp,Complete bounded queue search and command publication with live lock flags,,
 0x00453840,1,0x00453840,FUN_00453840,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

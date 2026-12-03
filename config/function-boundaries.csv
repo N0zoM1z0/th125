@@ -379,3 +379,5 @@ address,span_end,state,evidence
 0x00452630,0x00452828,reviewed,505 bytes and 160 decoded instructions; four RET4 exits and seven following INT3; two direct dispatch calls and no observed interior entry
 0x00452830,0x00452944,reviewed,277 bytes and 81 decoded instructions; two RET exits and tail jump to named selector; eleven following INT3; sole observed call from dispatcher
 0x00452CE0,0x004531EB,reviewed,1260 bytes and 343 decoded instructions plus eight DIR32 switch targets all at local instruction starts; four following INT3; two observed direct entry calls and no observed outside interior entry; no local EH
+0x00452370,0x004523B6,reviewed,71 bytes and 34 instructions with all direct branches local; two RET4 exits and nine following INT3; two direct calls from voice load; no local EH or table
+0x004532C0,0x004535DB,reviewed,796 bytes and 258 instructions with all direct branches local; four RET4 exits and four following INT3; direct caller 0x4520BA; GS cookie and no local EH or table

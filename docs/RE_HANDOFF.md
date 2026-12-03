@@ -111,6 +111,16 @@ and retained buffer size, allocator state and the initial PCM refill.
 Hardware, worker scheduling, allocation exhaustion and exception unwinding
 were not exercised.
 
+Sound-effect loading at `0x4532C0` has a complete source candidate in
+`src/SoundEffectLoad.cpp`: 796 target bytes versus 786 emitted, with all
+38 candidate address fields bound. It reuses prior buffers with the same
+sample ID, or waits for a cached WAV and copies its PCM across the lock
+regions. The `FindSoundWaveChunk` helper at `0x452370` is exact
+(71 bytes and one resolved call). The private
+`.analysis/sound-effect-load-runtime/run.py` fixture passed 520 pairs on
+synthetic PCM, including duplicate/create/lock failure and cancellation.
+It uses fake buffers and does not test the real device or worker scheduling.
+
 ## Other useful frontiers
 
 These measurements describe specific retained builds, not a coverage claim.
