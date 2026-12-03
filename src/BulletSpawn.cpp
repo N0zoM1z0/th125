@@ -114,9 +114,10 @@ int __stdcall SpawnSingleBullet(BulletManagerTransformView *manager,
     bullet->position.z = 0.1f;
     if (manager->spawnExclusionDistanceSquared > 0.0f)
     {
-        float y = bullet->position.y - g_PlayerSystem->position.y;
-        float x = bullet->position.x - g_PlayerSystem->position.x;
-        float distance = x * x + y * y;
+        // Round the squared distance, not the individual coordinate differences.
+        const double y = static_cast<double>(bullet->position.y) - g_PlayerSystem->position.y;
+        const double x = static_cast<double>(bullet->position.x) - g_PlayerSystem->position.x;
+        const float distance = static_cast<float>(x * x + y * y);
         if (distance < manager->spawnExclusionDistanceSquared) return -1;
     }
     bullet->flags |= 1;
