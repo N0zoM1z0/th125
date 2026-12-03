@@ -10,7 +10,7 @@ The broader capture/split owner remains open.
 | --- | ---: |
 | Complete exact owners | **125** |
 | Accepted owner bytes / resolved fields | **28419 / 974** |
-| Origin and boundary reviewed | **285 / 2056 provisional candidates (13.86%)** |
+| Origin and boundary reviewed | **286 / 2056 provisional candidates (13.91%)** |
 | Manifest-linked producer families | **74**, receipts current |
 | Runtime proof records | **93 recorded-hash current / 25 historical** |
 | Missing recorded proof inputs | **0** |
@@ -37,6 +37,7 @@ are retained under `build/match-linked/`.
 | --- | ---: | ---: | --- |
 | `CurvedLaserCapture.cpp`, `0x427350` | 1189 /1155 | 1076 /30 | `.analysis/curved-laser-capture/` |
 | `LaserFactory.cpp`, `0x420400` | 208 /207 | 157 /7 | `.analysis/laser-construction/` |
+| `LineLaserBounce.cpp`, `0x421160` | 974 /884 | 931 /29 | Same |
 | `PhotoPointCapture.cpp`, `0x464740` | 218 /221 | 184 /3 | Same |
 | `CurvedLaserDraw.cpp`, `0x426690` | 911 /903 | 835 /39 | `.analysis/laser-draw/` |
 | `AnimationVertexDraw.cpp`, strip `0x45B3C0` | 294 /301 | 298 /11 | `.analysis/animation-vm-vertices/` |
@@ -116,6 +117,11 @@ vtable at `0x49EEAC`; the base stores it before zeroing its storage. Each
 derived constructor then installs its own vtable, initializes the config and
 constructs its two VM members. The standalone factory itself is not exact.
 Its seven observed calls are from `0x421160` (four) and `0x413110` (three).
+The first is line-laser virtual slot 17. Its candidate tests the predicted tip,
+checks all four strict edge conditions, and can publish two new lines at a
+corner. Flag 0x10 suppresses spawning without suppressing the reflection
+result or sound. Adding the authored reflection caller to the straight factory
+probe did not change the factory's 207-byte producer or recover EDI.
 
 Slot 6 has a full candidate. Its reward-margin dependency
 `LaserCapturePosition::OutsidePlayfield` at `0x4283A0` is exact: 93 bytes and four
