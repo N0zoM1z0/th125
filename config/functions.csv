@@ -763,7 +763,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00451E70,791,0x00452186,FUN_00451e70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00452250,275,0x00452362,FUN_00452250,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00452370,71,0x004523B6,FUN_00452370,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004523C0,215,0x00452496,FUN_004523c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004523C0,215,0x00452496,FUN_004523c0,FindBgmTrackIndex,bgm,candidate,0.00,,,false,src/BgmTrackLookup.cpp,Complete basename search and sentinel fallback including stack cookie,,
 0x00452500,221,0x004525DC,FUN_00452500,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004525E0,69,0x00452624,FUN_004525e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00452630,505,0x00452828,FUN_00452630,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

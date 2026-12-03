@@ -2309,6 +2309,24 @@ linkages = [
   { offset = 118, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x463ec0, addend = 0 },
 ]
 
+[units.find-bgm-track-index]
+artifact_kind = "linked-pe"
+source = "src/BgmTrackLookup.cpp"
+support_sources = ["probes/bgm-track-lookup-context.cpp"]
+output_dir = "build/match-linked/BgmTrackLookup"
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS", "/GL"]
+entry = "BgmTrackLookupProbe@8"
+functions = ["FindBgmTrackIndex"]
+symbol = "?FindBgmTrackIndex@@YGHPBUBgmTrackDirectoryView@@PBD@Z"
+target_address = 0x4523c0
+size = 215
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x4ac138 },
+  { offset = 30, type = "REL32", symbol = "_strrchr", target = 0x46c0b0 },
+  { offset = 45, type = "REL32", symbol = "_strrchr", target = 0x46c0b0 },
+  { offset = 202, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46b484 },
+]
+
 [units.open-bgm-stream-file]
 artifact_kind = "linked-pe"
 source = "src/BgmClip.cpp"

@@ -78,6 +78,7 @@ address,span_end,state,evidence
 0x004605D0,0x00460645,reviewed,PrependSecondaryAnimation complete 118-byte body; all branches and following INT3 gap reviewed
 0x00452C50,0x00452CD4,reviewed,Complete 133-byte body; all seven local branches and three exits reviewed; only entry calls observed from outside; eleven following INT3; no table or EH
 0x004531F0,0x004532B7,reviewed,Complete 200-byte body; all 77 instructions and three local branches; one entry call from dispatcher and no observed external interior references; eight following INT3; no table or EH
+0x004523C0,0x00452496,reviewed,Complete 215-byte body; all fifteen local branches and sole return; three observed entry calls and no interior references; nine following INT3; GS cookie included and no table or EH
 0x00466A20,0x00466B01,reviewed,Complete 226-byte body; five local branches and four returns; two observed entry calls and no interior references; fourteen following INT3; no table or EH
 0x00466B10,0x00466B91,reviewed,Complete 130-byte body; three local branches and three returns; three observed entry calls and no interior references; fourteen following INT3; no table or EH
 0x00466470,0x004664BC,reviewed,Complete 77-byte body; two local branches and two returns; one observed entry call and no interior references; three following INT3; no table or EH

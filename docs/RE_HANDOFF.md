@@ -8,11 +8,11 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **181** |
-| Accepted owner bytes / resolved fields | **35233 / 1309** |
-| Origin and boundary reviewed | **348 / 2061 candidates (16.88%)** |
-| Manifest-linked producer families | **108**, receipts current |
-| Runtime proof records | **45 recorded-hash current / 92 historical** |
+| Complete exact owners | **182** |
+| Accepted owner bytes / resolved fields | **35448 / 1313** |
+| Origin and boundary reviewed | **349 / 2061 candidates (16.93%)** |
+| Manifest-linked producer families | **109**, receipts current |
+| Runtime proof records | **46 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -113,6 +113,13 @@ failure. The `bgm-clip-runtime` fixture compared 3,072 pairs with
 fake file/COM callbacks, including format and buffer replacement.
 Caching the format fails case 129; abandoning resume on reload
 failure fails case 2066. No real archive or audio device was used.
+
+Track lookup `0x4523C0` is exact (215 bytes, four fields including
+the GS cookie and check). It uses the last forward slash, or the
+last backslash only if there is no forward slash. The name comparison
+is bytewise and stops at the empty-name sentinel; a miss returns
+track 0. The guarded fixture compared 4,096 pairs. Reversing separator
+precedence fails case 99; ignoring case fails case 483.
 
 `StopPlayerCameraSound` at `0x452C50` is exact (133 bytes, six
 fields). Negative indices stop all 69 voices immediately, saving
