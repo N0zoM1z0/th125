@@ -120,7 +120,12 @@ The refill then matches without changing its COM calls or loop. Both
 owners passed selective cold replay and eight Oracle checks each.
 The private stream fixture passed 2,048 native/source pairs using file
 and memory PCM, count clamps, invalid arguments, buffer restore and
-lock failure, repeat, and 8-/16-bit silence. It does not use real audio hardware.
+lock failure, repeat, and 8-/16-bit silence. The same fixture now also checks
+4,096 pump cases, including overlap guards, wrapped-lock rejection,
+loop refill, cursor wrap and stopping after drain. The pump at
+`0x4666D0` is still a candidate: the cold `BgmPumpScopedReviewed`
+comparison emits 541 of 543 target bytes with six resolved fields and
+506 positional differences. Neither fixture uses real audio hardware.
 
 Sound-effect loading at `0x4532C0` is exact at **796 bytes and 39
 resolved fields**. All seven referenced strings, including the Shift-JIS

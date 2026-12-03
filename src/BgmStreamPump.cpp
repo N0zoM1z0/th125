@@ -6,9 +6,9 @@ HRESULT __stdcall PumpBgmStream(BgmFadePlayerView *player)
 {
     if (!player->buffers || !player->stream) return CO_E_NOTINITIALIZED;
 
-    DWORD playCursor, writeCursor;
+    DWORD firstPlayCursor, writeCursor;
     BgmSoundBufferView *buffer = *player->buffers;
-    buffer->vtable->getCurrentPosition(buffer, &playCursor, &writeCursor);
+    buffer->vtable->getCurrentPosition(buffer, &firstPlayCursor, &writeCursor);
     if (player->lockCursor >= writeCursor - player->segmentSize && player->lockCursor < writeCursor)
         return CO_E_NOTINITIALIZED;
 
@@ -26,32 +26,35 @@ HRESULT __stdcall PumpBgmStream(BgmFadePlayerView *player)
     void *data, *wrapped;
     DWORD size, wrappedSize;
     DWORD read = 0;
-    DWORD filled = 0;
     buffer = *player->buffers;
     result = buffer->vtable->lock(buffer, player->lockCursor, player->segmentSize,
         &data, &size, &wrapped, &wrappedSize, 0);
     if (FAILED(result)) return result;
     if (wrapped) return E_UNEXPECTED;
-    if (player->draining)
-        memset(data, player->stream->format->bitsPerSample == 8 ? 0x80 : 0, size);
-    else
+    if (!player->draining)
     {
         result = player->stream->ReadBgmStream(data, size, &read);
         if (FAILED(result)) return result;
-        filled = read;
-        while (filled < size)
+        if (read < size)
         {
-            result = SeekBgmStream(player->stream, 0, true);
-            if (FAILED(result)) return result;
-            result = player->stream->ReadBgmStream(
-                static_cast<unsigned char *>(data) + filled, size - filled, &read);
-            if (FAILED(result)) return result;
-            filled += read;
+            DWORD filled = read;
+            do
+            {
+                result = SeekBgmStream(player->stream, 0, true);
+                if (FAILED(result)) return result;
+                result = player->stream->ReadBgmStream(
+                    static_cast<unsigned char *>(data) + filled, size - filled, &read);
+                if (FAILED(result)) return result;
+                filled += read;
+            } while (filled < size);
         }
     }
+    else
+        memset(data, player->stream->format->bitsPerSample == 8 ? 0x80 : 0, size);
     buffer = *player->buffers;
     buffer->vtable->unlock(buffer, data, size, 0, 0);
     buffer = *player->buffers;
+    DWORD playCursor;
     result = buffer->vtable->getCurrentPosition(buffer, &playCursor, 0);
     if (FAILED(result)) return result;
 
