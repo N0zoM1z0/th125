@@ -8,10 +8,10 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **159** |
-| Accepted owner bytes / resolved fields | **32187 / 1154** |
-| Origin and boundary reviewed | **325 / 2061 candidates (15.77%)** |
-| Manifest-linked producer families | **95**, receipts current |
+| Complete exact owners | **161** |
+| Accepted owner bytes / resolved fields | **32315 / 1158** |
+| Origin and boundary reviewed | **327 / 2061 candidates (15.87%)** |
+| Manifest-linked producer families | **96**, receipts current |
 | Runtime proof records | **34 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -72,7 +72,7 @@ Current runtime records, with their own dependency/domain limits:
 | --- | ---: | --- |
 | `laser-manager-runtime` | 42240 | 12 precision/rounding processes; 38400 prior cases plus 3072 published-player releases and 768 failed laser initializations |
 | `bgm-runtime` | 67584 | 12 precision/rounding processes; 49152 prior pairs plus 6144 each for stream priming, seeking and ring pumping |
-| `vm-lookup-runtime` | 8192 | 5120 lookup/interrupt/retirement pairs plus 1024 each for stale-ID resolution and the value/reference placement wrappers |
+| `vm-lookup-runtime` | 10240 | 8192 lookup/action/placement pairs plus 1024 each for show and hide |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
 | `curved-laser-initialize-runtime` | 26112 | Prior 21504 initialization/ANM/motion pairs plus 4608 slot-2 updates with controlled action virtuals |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
@@ -207,6 +207,15 @@ and a local typed ID snapshot recover the reference setter's registers.
 Paired tests cover inaccessible coordinates on misses, duplicate IDs,
 signed zero, infinities, NaNs and subnormals. Clearing live IDs and
 omitting Z fail cases 5122 and 7170 respectively.
+
+`ShowAnimationVm` at `0x460F90` and `HideAnimationVm` at `0x460FD0`
+are exact (64 bytes and two fields each). They set or clear bit 1
+of the flags word without touching other bits, propagate only to
+direct children, and skip propagation when child mode is nonzero.
+The fixture detects ignoring that mode (case 8202) and clearing the
+whole flags word (case 9218). The adjacent 15-byte handle-retirement
+wrapper at `0x461010` has no observed incoming reference and is not
+credited.
 
 ## Laser manager lifecycle
 

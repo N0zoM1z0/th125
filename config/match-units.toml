@@ -1844,6 +1844,38 @@ linkages = [
   { offset = 10, type = "REL32", symbol = "?FindAnimationVm@@YGPAUAnimationVmView@@PAUAnimationManagerView@@UAnimationVmId@@@Z", target = 0x460b50 },
 ]
 
+[units.show-animation-vm]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmVisibility.cpp"
+support_sources = ["src/AnimationVmLookup.cpp", "probes/animation-vm-lookup-context.cpp", "probes/animation-vm-visibility-context.cpp"]
+output_dir = "build/match-linked/AnimationVmVisibility"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "ShowNotificationVmsProbe@4"
+functions = ["ShowAnimationVm"]
+symbol = "?ShowAnimationVm@@YGXABUAnimationVmId@@@Z"
+target_address = 0x460f90
+size = 64
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_AnimationManager@@3PAUAnimationManagerView@@A", target = 0x4d0cb4 },
+  { offset = 10, type = "REL32", symbol = "?FindAnimationVm@@YGPAUAnimationVmView@@PAUAnimationManagerView@@UAnimationVmId@@@Z", target = 0x460b50 },
+]
+
+[units.hide-animation-vm]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmVisibility.cpp"
+support_sources = ["src/AnimationVmLookup.cpp", "probes/animation-vm-lookup-context.cpp", "probes/animation-vm-visibility-context.cpp"]
+output_dir = "build/match-linked/AnimationVmVisibility"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "ShowNotificationVmsProbe@4"
+functions = ["HideAnimationVm"]
+symbol = "?HideAnimationVm@@YGXABUAnimationVmId@@@Z"
+target_address = 0x460fd0
+size = 64
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_AnimationManager@@3PAUAnimationManagerView@@A", target = 0x4d0cb4 },
+  { offset = 10, type = "REL32", symbol = "?FindAnimationVm@@YGPAUAnimationVmView@@PAUAnimationManagerView@@UAnimationVmId@@@Z", target = 0x460b50 },
+]
+
 [units.mark-animation-document-vms]
 artifact_kind = "linked-pe"
 source = "src/AnimationDocumentMarks.cpp"

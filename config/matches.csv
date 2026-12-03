@@ -158,3 +158,5 @@ retire-animation-vm,0x00460C90,66,src/AnimationVmRetire.cpp,exact
 resolve-animation-vm-id,0x00460EA0,21,src/AnimationVmPlacement.cpp,exact
 set-animation-vm-position,0x00460CE0,49,src/AnimationVmPlacement.cpp,exact
 set-animation-vm-position-from-handle,0x00461020,45,src/AnimationVmPlacement.cpp,exact
+show-animation-vm,0x00460F90,64,src/AnimationVmVisibility.cpp,exact
+hide-animation-vm,0x00460FD0,64,src/AnimationVmVisibility.cpp,exact
