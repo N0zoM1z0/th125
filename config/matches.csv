@@ -201,3 +201,4 @@ prime-bgm-stream,0x004668F0,228,src/BgmStreamPrime.cpp,exact
 interrupt-bullet-animation,0x0040C480,45,src/BulletAnimationInterrupt.cpp,exact
 signal-bullet-animation,0x0040C660,25,src/BulletAnimationInterrupt.cpp,exact
 check-bullet-rectangle,0x0043A270,324,src/PlayerBulletContact.cpp,exact
+check-bullet-circle,0x0043A3C0,207,src/PlayerBulletContact.cpp,exact

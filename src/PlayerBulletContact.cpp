@@ -66,15 +66,16 @@ int __stdcall CheckBulletCircle(const BulletVectorView *position, float radius)
     const double dy = static_cast<double>(player->position.y) - position->y;
     const double dx = static_cast<double>(player->position.x) - position->x;
     const float distanceSquared = static_cast<float>(dx * dx + dy * dy);
+    const double playerRadius =
+        reinterpret_cast<const PlayerDataHeaderView *>(player->playerData)->extent0;
     const double radiusSquared = static_cast<double>(radius) * radius;
-    if (distanceSquared >=
-        static_cast<double>(reinterpret_cast<const PlayerDataHeaderView *>(player->playerData)->extent0) *
-        reinterpret_cast<const PlayerDataHeaderView *>(player->playerData)->extent0 + radiusSquared)
+    if (distanceSquared >= playerRadius * playerRadius + radiusSquared)
     {
         radius = static_cast<float>(radius / 2.5);
         if (radius < 40.0f) radius = 40.0f;
-        const double grazeRadius = radius +
-            static_cast<double>(reinterpret_cast<const PlayerDataHeaderView *>(player->playerData)->extent0);
+        // Reload the current player settings for the graze check.
+        const double grazeRadius = radius + static_cast<double>(
+            reinterpret_cast<const PlayerDataHeaderView *>(g_PlayerSystem->playerData)->extent0);
         if (grazeRadius * grazeRadius + radiusSquared <= distanceSquared) return 0;
         return 2;
     }

@@ -199,8 +199,10 @@ The cold recipe is `.analysis/bullet-update/frontier/reviewed.json`.
 The related `CheckBulletRectangle` at `0x43A270` is exact at 324 bytes
 with five resolved fields and eight Oracle checks. The real update and hit
 reaction sources recover the ECX position, EAX size and ESI player
-registers. The circle helper is 207/207 with 18 x87 scheduling differences;
-the 548-byte hit reaction still differs. The fixture passes 10,800
+registers. `CheckBulletCircle` at `0x43A3C0` is also exact (207 bytes,
+five resolved fields and eight Oracle checks). Reloading the current
+player's collision data in the graze branch recovers the native x87
+load order. The 548-byte hit reaction still differs. The fixture passes 10,800
 direct contact and 384 hit-reaction pairs across all x87 precision and
 rounding modes. Hit tests compare the 33 VM creations, timer, and sound
 mutations with native animation helpers and null scripts.
