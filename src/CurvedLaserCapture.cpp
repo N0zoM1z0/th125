@@ -1,6 +1,7 @@
 #include "CurvedLaserCapture.hpp"
 #include "BulletReward.hpp"
 #include "MainRuntime.hpp"
+#include "PhotoPointCapture.hpp"
 #include <new>
 #include <stdlib.h>
 #include <string.h>
@@ -32,8 +33,6 @@ typedef char LaserCapturePointSize[(sizeof(CurvedLaserCapturePointView) == 0x20)
 struct PlayerCameraLaserScoreView;
 extern PlayerCameraLaserScoreView *g_PlayerCameraLaserScore;
 extern const CurvedLaserCaptureVtable g_LaserCurveInfVtable;
-int __stdcall CheckRotatedCapturePoint(float x, float y, float width, float height,
-    float angle, float pointX, float pointY);
 
 static __forceinline CurvedLaserCaptureView *ConstructSplit(void *memory)
 {

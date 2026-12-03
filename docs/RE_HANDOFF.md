@@ -9,7 +9,7 @@ The broader capture/split owner remains open.
 | --- | ---: |
 | Complete exact owners | **121** |
 | Accepted owner bytes / resolved fields | **28099 / 955** |
-| Origin and boundary reviewed | **279 / 2056 provisional candidates (13.57%)** |
+| Origin and boundary reviewed | **280 / 2056 provisional candidates (13.62%)** |
 | Manifest-linked producer families | **71**, receipts current |
 | Runtime proof records | **92 recorded-hash current / 25 historical** |
 | Missing recorded proof inputs | **0** |
@@ -36,6 +36,7 @@ are retained under `build/match-linked/`.
 | Source / target | Target / source bytes | Differences / bound fields | Private evidence |
 | --- | ---: | ---: | --- |
 | `CurvedLaserCapture.cpp`, `0x427350` | 1189 /1216 | 1100 /34 | `.analysis/curved-laser-capture/` |
+| `PhotoPointCapture.cpp`, `0x464740` | 218 /221 | 184 /3 | Same |
 | `CurvedLaserDraw.cpp`, `0x426690` | 911 /903 | 835 /39 | `.analysis/laser-draw/` |
 | `AnimationVertexDraw.cpp`, strip `0x45B3C0` | 294 /301 | 298 /11 | `.analysis/animation-vm-vertices/` |
 | Same, fan `0x45B820` | 246 /234 | 239 /10 | Same |
@@ -109,6 +110,10 @@ comparisons fall through. The slot-6 probe takes the member's address to
 preserve the indirect-call ABI. Its comparison binds all 34 address fields
 without masking, but bindings to semantic counterparts do not recover the
 native LTCG register calls. Slot 6 has not been accepted or runtime-validated.
+Its rotated-point predicate now has its own full candidate. The x87 operation
+order and three address fields correspond, but temporary stack displacements
+still differ. The comparisons reject unordered coordinates and include the
+rectangle's edges; the Y dot product is evaluated only after X passes.
 Both the comparison and native instruction xrefs are in
 `.analysis/curved-laser-capture/`; RTTI evidence is in
 `.analysis/curved-laser-layout/`. Slot zero is not established as a destructor.
