@@ -114,10 +114,9 @@ normal-reset support and forced-inline delete trials did not close it.
 
 ## Source and evidence index
 
-Paths below are under `.analysis/`; each directory retains its sources,
-comparators, logs and measurements. Runtime freshness comes from
-`handoff-evidence-status.json`, not historical prose. A current runtime hash set
-and a current cold producer are separate facts.
+Paths below refer to local `.analysis/` evidence, which is not in Git.
+Consult `handoff-evidence-status.json` after refreshing the local audit.
+Matching recorded runtime hashes and a current cold producer are separate facts.
 
 | Area / maintained source | Evidence directory or history section |
 | --- | --- |
@@ -131,7 +130,8 @@ and a current cold producer are separate facts.
 | Main VM draw and mode 6/7/8 | `animation-vm-draw*`, `animation-vm-mode6*`, `animation-vm-mode7*`, `animation-vm-mode8*` |
 | Strip/fan submission | `animation-vm-vertices*` |
 | Curved-laser ribbon/head | `laser-draw*` |
-| New RTTI/allocation/next capture analysis | `curved-laser-layout/`, `curved-laser-capture/`; no capture source yet |
+| Laser RTTI and capture/split / `CurvedLaserCapture.cpp` (nonexact) | `curved-laser-layout/`, `curved-laser-capture/`, `curved-laser-capture-runtime/` |
+| BGM creation, lifecycle and playback | `vm-interrupt/`, `laser-manager/`, `bgm-runtime/` and `bgm-*-runtime/`; see handoff for exact versus diagnostic owners |
 | VMs/documents/tasks/threads | history: “Animation documents, VMs and EH ownership”, “Tasks, threads, menus and player” |
 | Scene/message/score work | history: “Scene timing and messages”, “Message rendering”, “Score data, lifetime and progress” |
 | Parser/compiler tracing | `score-parser-c2/`, `c2-vc9-trace/`; [VC9_TRACE.md](VC9_TRACE.md) |
@@ -195,7 +195,8 @@ parked. Use the manifest/ledgers for exact counts, not source-function totals.
 
 ## Rendering contracts
 
-The complete owner sizes/measurements and latest case totals are in the handoff.
+The historical rendering comparisons and fixture scopes are preserved in
+`git show db908e1:docs/RE_HANDOFF.md`.
 Do not shorten owners to decoded instructions: the main VM renderer includes
 both 21/7-entry tables, mode six includes its four-entry table, and easing has
 its 16-entry table. The executable has no relocation directory; review absolute
@@ -234,22 +235,23 @@ class. Masked FP status/control and raw nonfinite fields are covered where each
 proof says so. GPU output, arbitrary callbacks/programs, unmasked exceptions,
 Windows parity and whole-product/link closure remain separate open questions.
 
-## LaserCurveInf type and next owner
+## LaserCurveInf layout and capture
 
-New target evidence supersedes the old “allocation size unknown” lead:
-RTTI names `LaserCurveInf` and base `LaserDataInf`, with zero base displacement.
+Target RTTI names `LaserCurveInf` and base `LaserDataInf`, with zero base
+displacement.
 The observed table starts at 0x49EF6C, with draw in slot 3 and capture in slot 6.
 Allocation requests **0xFF8** in the native split path. Configuration is +0x454
 (size 0x1E8), body/head VMs +0x63C/+0xAF8, buffers +0xFB4/+0xFB8, and the embedded
 0x3C-byte action node starts +0xFBC. The drawing source deliberately uses only
 its 0xFBC prefix. Original method signatures/class ABI/TU partition remain open.
 
-Next capture `0x427350` is not reconstructed. It marks point hits in a byte mask,
-spawns every-third-point effects, trims the leading markers/time and creates
-new curves for long remaining runs. Point storage is not moved during that trim.
-The split path publishes list links and count before virtual initialization,
-then reloads the manager. See the handoff for exact observed offsets, fresh
-assembly/decompile paths and cautions about Ghidra register/stack prototypes.
+Capture/split `0x427350` is authored in `src/CurvedLaserCapture.cpp` but is not
+byte-exact. It marks point hits in a byte mask, spawns effects for hit points
+whose original index is divisible by three, trims the leading markers/time
+and creates new curves for long remaining runs. Point storage is not moved
+during that trim. The split path publishes links and count before virtual
+initialization, then reloads the manager. See the archived handoff for
+observed offsets and cautions about analyzer prototypes.
 
 The base timer starts at +0x3C; +0x40 is its current age, used as the
 head-render gate and named `headThreshold` in the drawing-only view.
@@ -262,16 +264,10 @@ These accesses are observed; do not infer a complete manager class from them.
 
 `handoff-evidence-status.json` audits canonical receipts and explicitly recorded
 runtime input hashes. It does not infer unlisted dependencies. Historical proofs
-remain useful records but are not current-source passes. No source changes were
-made in the handoff cleanup. All current canonical and frontier producers remain;
-control outputs are regenerated from retained runners and baseline objects.
-
-Stale nonmanifest camera producers are byte-verified in
-`archives/stale-camera-linked-60ad237.tar.gz`. Extract to an isolated scratch directory for inspection; a new comparison
-instead requires a fresh build from the relevant recipe.
-Compiler-Ghidra scratch is separately archived as `compiler-ghidra-c2.tar.gz`.
-The primary target Ghidra project, original resources, tools and prefix remain.
-The exact cleanup manifest is `handoff-cleanup-current.json`.
+remain useful records but are not current-source passes. See the
+[handoff storage notes](RE_HANDOFF.md#private-storage-and-history) for archive
+locations, the inventory and restore instructions. A new comparison requires
+a fresh build from the relevant recipe, not merely an extracted artifact.
 
 Keep register/pixel-order experiments parked unless new genuine caller/type
 or compiler evidence justifies reopening them. Do not introduce fictional ABIs,

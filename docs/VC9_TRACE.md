@@ -70,9 +70,9 @@ Independent candidate builds with a local signature snapshot, separate
 index variable, bank pointer, pointer subscript rearrangement, or commuted
 addition all retain the same 17 parser residual bytes. SDK allocation
 annotations, /Oi, /EHsc, and /Ob2 controls likewise leave the residual.
-None is adopted. The operator currently prioritizes boundary review and
-larger TH095-family owners. If this parser frontier is reopened, investigate
-real decompression argument lifetimes/request order rather than local matrices.
+None of those variants was adopted. If this parser frontier is reopened,
+investigate real decompression argument lifetimes and request order rather
+than local matrices.
 
 The 197-byte scene-attempt summation is a second verified trace: omitting
 PDB generation moves four real global references by one page, while all

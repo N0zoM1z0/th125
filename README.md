@@ -23,17 +23,20 @@ The full game has not been rebuilt, and 100% exactness is not established.
 
 ```bash
 git status --short
-scripts/repo-python scripts/verify-target.py
-scripts/repo-python scripts/compare-linked-function.py --unit draw-bullet-reward-callback
+python3 scripts/verify-target.py
+python3 scripts/progress.py --check
+scripts/repo-python scripts/compare-linked-function.py --unit play-bgm-looped
 ```
 
 `scripts/repo-python` selects an interpreter with the hash-pinned Capstone
 decoder; a system Python may otherwise import the wrong version. The last
-command checks the retained cold receipt without recompiling. After
-source changes, derive affected units from the recursive input closures in
-`scripts/linked_receipt.py`; run `scripts/replay-exact-units.py` with explicit
-`--unit` selectors. Do not default to a complete replay. Compiler work uses
-TH125's own Wine prefix/lock and CPU 5.
+command compares a retained cold producer without recompiling. If its
+artifacts are missing, cold-build that unit first. After source changes,
+derive affected linked units from the recursive input closures in
+`scripts/linked_receipt.py` and check the normal COFF manifest inputs separately.
+Run `scripts/replay-exact-units.py` with explicit `--unit` selectors rather than
+replaying everything. Compiler work uses TH125's own Wine prefix/lock and
+bounded single-CPU jobs.
 
 ## Fresh setup
 
@@ -71,10 +74,9 @@ The opt-in [VC9 compiler tracer](docs/VC9_TRACE.md) compares debugger output
 to an ordinary linked owner; it is separate from target exactness acceptance.
 
 Private inputs, tools, `.analysis/`, `build/` and `ghidra-project/` are ignored.
-All 66 manifest-linked artifact families and runtime evidence remain locally.
-Superseded nonmanifest builds were cleaned; compiler-Ghidra scratch is archived.
-The handoff lists the current code map, next owner, evidence freshness and
-cleanup/restore details. Full chronological findings remain at Git `f095757`.
+A fresh clone does not include comparison artifacts or local runtime proofs.
+The [handoff](docs/RE_HANDOFF.md) records what was verified in the operator's
+workspace, where to resume and how to inspect archived diagnostics.
 [TH12_REUSE.md](docs/TH12_REUSE.md) contains historical cross-game leads,
 which do not establish TH125 layouts or exactness.
 

@@ -30,10 +30,10 @@ Whole-product closure, runtime fidelity and portability remain separate facts.
 Run `python3 scripts/verify-target.py` before target analysis.
 Run `python3 scripts/verify-toolchain.py` on bootstrap or changed tool inputs.
 For source changes, use explicit affected `--unit` selectors with
-`scripts/replay-exact-units.py`; `--all` is suitable only for this initial small
-baseline or a demonstrated broad impact. Compiler jobs are serialized with
-TH125's own lock, Wine prefix, one CPU and bounded execution. Do not touch
-other games' prefixes, projects, worktrees or Wine servers.
+`scripts/replay-exact-units.py`; use `--all` only for a demonstrated broad impact.
+Serialize compiler jobs with TH125's own lock, Wine prefix, one CPU and bounded
+execution. Do not touch other games' prefixes, projects, worktrees or Wine
+servers.
 
 Keep tracked code, manifests and useful English documentation small. No new
 frameworks or repetitive audit/report gates. Documentation changes need only
