@@ -41,5 +41,5 @@ typedef char BgmTrackTableOffset[(offsetof(BgmTrackDeviceView, tracks) == 0x1984
 typedef char BgmTrackNamesOffset[(offsetof(BgmTrackDeviceView, names) == 0x4268) ? 1 : -1];
 typedef char BgmTrackArchivePathOffset[(offsetof(BgmTrackDeviceView, archivePath) == 0x5268) ? 1 : -1];
 
-int __stdcall PreloadBgmTrack(const char *name, int slot);
+int __stdcall PreloadBgmTrack(int slot, const char *name);
 int __stdcall LaunchBgmTrack(int slot);

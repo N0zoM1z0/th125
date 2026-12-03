@@ -62,31 +62,31 @@ comparison binaries; runtime fixtures link their own executables.
 instruction/alignment bytes plus eight absolute switch destinations. The
 inventory previously stopped after the last RET. The command loop advances
 a live cursor while shifting entries; it does not restart at the head after
-a preload. Its other half drains up to twelve pending voice slots, including
-status capture before a stop and signed pan averaging before play.
+a preload. It resets the continuation flag on each pass at that cursor.
+Its other half drains up to twelve pending voice slots, including status
+capture before a stop and signed pan averaging before play.
 
 | Candidate | Target / candidate bytes | Bound candidate fields |
 | --- | ---: | ---: |
 | Dispatcher `0x452CE0` | 1292 / 1288 | 90 |
 | Preload `0x452630` | 505 / 489 | 45 |
-| Launch `0x452830` | 277 / 282 | 27 |
+| Launch `0x452830` | 277 / 289 | 29 |
 
-These diagnostics predate the factory signature refinement and do not count
-as exact matches. `BgmCommandDispatchScratch` under `build/match-linked/` retains the
-PE/MAP/PDB, receipt and annotated extents. The local recipes
-`.analysis/vm-interrupt/dispatch-{build,compare}.py` build and compare just
-this audio context. The dispatcher emits much of the same control flow,
-but the launch and voice argument registers differ, moving spills and
-branch targets. Review the single native calls to both helpers before
-changing the source calling context. Keep all eight table entries in
-future comparisons.
+`BgmDispatchReviewed` under `build/match-linked/` retains a cold
+PE/MAP/PDB, receipt and full diagnostic comparison. The private recipe is
+`.analysis/vm-interrupt/dispatch-reviewed-context.json`, built and compared
+with `dispatch-{build,compare}.py` in the same directory. The dispatcher
+differs in 133 byte positions, including its complete switch table.
+Capturing the track slot before phase testing recovers the EDI argument
+naturally; the launcher's remaining differences are around its shared
+error return and register restores. Neither owner is exact.
 
-`.analysis/bgm-command-dispatch-runtime/run.py` passed **23,136 native/source
+`.analysis/bgm-command-dispatch-runtime/run.py` passed **23,392 native/source
 pairs** against the pinned image. The fixture separately links the maintained
 code and compares the queue/voice backing, player and stream state,
 critical-section depths, and fake buffer callback traces. It covers
-guarded phases, cached and missing-file preload, and effects. It does not
-start the worker, successfully preload an archive, run active teardown
+guarded phases, cached and missing-file preload, 31-entry queue shifts,
+and effects. It does not start the worker, successfully preload an archive, run active teardown
 or rebuild a device buffer. No comparison binary is executed.
 
 The dispatcher's voice playback leaf at `0x4531F0` is exact (200 bytes and

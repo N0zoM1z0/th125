@@ -17,7 +17,7 @@ inline DWORD PreloadedBytes(const BgmStreamFormatView *format)
 }
 }
 
-int __stdcall PreloadBgmTrack(const char *name, int slot)
+int __stdcall PreloadBgmTrack(int slot, const char *name)
 {
     BgmTrackDeviceView &audio = reinterpret_cast<BgmTrackDeviceView &>(g_BulletSoundPlayer);
     const BgmTrackSettingsView &settings = reinterpret_cast<const BgmTrackSettingsView &>(g_MainRuntime);
@@ -94,12 +94,13 @@ int __stdcall LaunchBgmTrack(int slot)
     const DWORD blockAlign = *reinterpret_cast<const WORD *>(format + 0x2c);
     const DWORD sampleRate = *reinterpret_cast<const DWORD *>(format + 0x24);
     DWORD segmentSize = (sampleRate * blockAlign * 4) / 16;
-    g_BgmWorkerWakeEvent = CreateEventA(0, FALSE, FALSE, 0);
+    HANDLE volatile &wake = g_BgmWorkerWakeEvent;
+    wake = CreateEventA(0, FALSE, FALSE, 0);
     audio.thread = CreateThread(0, 0, RunBgmWorkerThread, settings.threadContext, 0, &audio.threadId);
     segmentSize -= segmentSize % blockAlign;
     if (FAILED(audio.device->CreateMemoryBgmPlayer(reinterpret_cast<CStreamingSound **>(&g_BgmFadePlayer),
         audio.pcm[slot], audio.pcmBytes[slot], audio.formats[slot], GUID_NULL, 16,
-        segmentSize, g_BgmWorkerWakeEvent)))
+        segmentSize, wake)))
         return -1;
     audio.activeTrack = slot;
     return 0;

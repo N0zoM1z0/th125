@@ -32,14 +32,14 @@ int DispatchAudioCommands()
     }
 
     BgmCommandEntry *entry = reinterpret_cast<BgmCommandQueueView &>(g_BulletSoundPlayer).entries;
-    int continueDispatch = 0;
     union
     {
         float fadeSeconds;
         DWORD voiceStatus;
     } scratch;
-    do
+    for (;;)
     {
+        int continueDispatch = 0;
         switch (entry->type)
         {
         case 8:
@@ -53,20 +53,26 @@ int DispatchAudioCommands()
             {
                 if (entry->phase != 0) goto AdvancePhase;
                 ShutdownBgmWorker(reinterpret_cast<BgmWorkerView *>(&g_BulletSoundPlayer));
-                PreloadBgmTrack(entry->name, entry->argument);
+                const char *name = entry->name;
+                PreloadBgmTrack(entry->argument, name);
                 continueDispatch = 1;
                 goto Consume;
             }
-            PreloadBgmTrack(entry->name, entry->argument);
-            continueDispatch = 1;
-            goto Consume;
+            {
+                const char *name = entry->name;
+                PreloadBgmTrack(entry->argument, name);
+                continueDispatch = 1;
+                goto Consume;
+            }
 
         case 2:
-            if ((settings.bgmFlags & 0x10) && entry->argument >= 0)
+        {
+            int slot;
+            if ((settings.bgmFlags & 0x10) && (slot = entry->argument) >= 0)
             {
                 if (entry->phase == 0)
                 {
-                    if (LaunchBgmTrack(entry->argument) != 0) goto Consume;
+                    if (LaunchBgmTrack(slot) != 0) goto Consume;
                 }
                 else if (entry->phase == 2)
                 {
@@ -118,6 +124,7 @@ int DispatchAudioCommands()
                     goto Consume;
             }
             goto AdvancePhase;
+        }
 
         case 4:
         {
@@ -203,10 +210,11 @@ int DispatchAudioCommands()
         Consume:
             for (int i = 0; i < 31 && entry->type != 0; ++i, ++entry)
                 *entry = entry[1];
-            continue;
+            if (continueDispatch) continue;
+            break;
         }
         break;
-    } while (continueDispatch);
+    }
 
     if (settings.effectsEnabled)
     {
