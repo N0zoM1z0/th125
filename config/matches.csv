@@ -182,3 +182,4 @@ load-bgm-clip-at,0x00466B10,130,src/BgmClip.cpp,exact
 resume-bgm-playback,0x00466470,77,src/BgmClip.cpp,exact
 find-bgm-track-index,0x004523C0,215,src/BgmTrackLookup.cpp,exact
 select-bgm-track-by-name,0x004525E0,69,src/BgmTrackSelect.cpp,exact
+rebuild-bgm-buffers,0x00465CD0,353,src/BgmBufferRebuild.cpp,exact

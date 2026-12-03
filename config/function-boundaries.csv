@@ -83,6 +83,7 @@ address,span_end,state,evidence
 0x00466A20,0x00466B01,reviewed,Complete 226-byte body; five local branches and four returns; two observed entry calls and no interior references; fourteen following INT3; no table or EH
 0x00466B10,0x00466B91,reviewed,Complete 130-byte body; three local branches and three returns; three observed entry calls and no interior references; fourteen following INT3; no table or EH
 0x00466470,0x004664BC,reviewed,Complete 77-byte body; two local branches and two returns; one observed entry call and no interior references; three following INT3; no table or EH
+0x00465CD0,0x00465E30,reviewed,Complete 353-byte body; all thirteen local branches and three returns; only entry call observed from dispatcher; fifteen following INT3; no table or EH
 0x004663F0,0x00466464,reviewed,Complete 117-byte body; three local branches and two exits; one observed entry call and no observed external interior references; eleven following INT3; no table or EH
 0x004535E0,0x00453690,reviewed,Complete 177-byte worker; all 63 instructions and ten local branches; two CreateThread entry references and no observed external interior entry; fifteen following INT3; no table or EH
 0x004536A0,0x00453736,reviewed,Complete 151-byte body; all 38 instructions and six local branches plus sole RET8 reviewed; only entry calls observed from outside; nine following INT3; no table or EH

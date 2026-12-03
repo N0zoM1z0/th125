@@ -8,11 +8,11 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **183** |
-| Accepted owner bytes / resolved fields | **35517 / 1321** |
-| Origin and boundary reviewed | **350 / 2061 candidates (16.98%)** |
-| Manifest-linked producer families | **110**, receipts current |
-| Runtime proof records | **46 recorded-hash current / 92 historical** |
+| Complete exact owners | **184** |
+| Accepted owner bytes / resolved fields | **35870 / 1327** |
+| Origin and boundary reviewed | **351 / 2061 candidates (17.03%)** |
+| Manifest-linked producer families | **111**, receipts current |
+| Runtime proof records | **47 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -126,6 +126,15 @@ a missing player, then loads the chosen track at offset zero and
 ignores the load result. Always selecting track 0 fails integrated
 case 3089. The actual retail trace at `0x453840` is a no-op and
 gets no exact credit.
+
+Buffer rebuild `0x465CD0` is exact (353 bytes, six fields), and the
+16 referenced bytes of `IID_IDirectSoundNotify` also match. It
+releases old buffers through the live table and creates replacements
+with 16 notifications each at the last byte of their segment.
+The fixture compared 2,048 pairs under fake DirectSound callbacks,
+including table and count replacement and Create/Query/Notify errors.
+Using segment boundaries fails case 17; clearing a stale slot fails
+case 1169. No allocation exhaustion or physical device was tested.
 
 `StopPlayerCameraSound` at `0x452C50` is exact (133 bytes, six
 fields). Negative indices stop all 69 voices immediately, saving
