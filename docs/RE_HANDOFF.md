@@ -922,7 +922,7 @@ keep their origin/extents provisional, with no new source/exact credit. Read
 `unreferenced-neighbors.txt` in that private analysis directory.
 
 Curved-laser ribbon draw `0x426690` now has complete source in
-`CurvedLaserDraw.cpp`. Cold primary: **911/903 bytes, 834 differences, 39/39
+`CurvedLaserDraw.cpp`. Cold primary: **911/903 bytes, 835 differences, 39/39
 fields bound**, with equal native multiplicities. Three private angle constants
 are independently matched by full value in read-only data. Review covers all
 262 instructions, fifteen local jumps, sole return, one following INT3 and
@@ -931,7 +931,9 @@ The owner emits both strip sides with wrapped angle smoothing, then reloads
 count/point storage/global manager after strip submission before head drawing.
 It remains nonexact. Native normalize/polar dependencies are retained; no new
 exact consumer or unrelated replay. Evidence: `.analysis/laser-draw/`.
-Runtime verification remains pending.
+The head write is VM origin (+0x42C), not position (+0x438); the initial
+position-field version failed the first runtime pair. Corrected initial 704-case
+diagnostic passes. Full math/precision/rounding verification remains pending.
 
 TH095 `PhotoItemManager.cpp` supplies vocabulary only. Use existing TH125
 `CallbackTask*`, `AnimationVm*`, reward and player views for real dependencies.

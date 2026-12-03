@@ -98,9 +98,9 @@ int __stdcall DrawCurvedLaserRibbon(CurvedLaserDrawView *laser)
     {
         CurvedLaserPointView *last=laser->points+laser->pointCount-1;
         AnimationManagerView *manager=g_AnimationManager;
-        laser->head.position.x=static_cast<float>(last->position.x+128.0+192.0);
-        laser->head.position.y=static_cast<float>(last->position.y+16.0);
-        laser->head.position.z=last->position.z;
+        laser->head.origin.x=static_cast<float>(last->position.x+128.0+192.0);
+        laser->head.origin.y=static_cast<float>(last->position.y+16.0);
+        laser->head.origin.z=last->position.z;
         RenderAnimationVm(&laser->head,manager);
     }
     return 0;
