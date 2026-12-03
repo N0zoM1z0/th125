@@ -772,6 +772,34 @@ linkages = [
   { offset = 51, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 252 },
 ]
 
+[units.restore-bgm-buffer]
+artifact_kind = "linked-pe"
+source = "src/BgmPlayback.cpp"
+support_sources = ["src/BgmVolume.cpp", "src/BgmFade.cpp"]
+output_dir = "build/match-linked/BgmPlayback"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "?PlayBgmLooped@@YGJPAUBgmFadePlayerView@@@Z"
+functions = ["RestoreBgmBuffer"]
+symbol = "?RestoreBgmBuffer@@YGJPAUBgmSoundBufferView@@PAH@Z"
+target_address = 0x466120
+size = 93
+linkages = [
+  { offset = 36, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x497084 },
+]
+
+[units.rewind-bgm-buffers]
+artifact_kind = "linked-pe"
+source = "src/BgmPlayback.cpp"
+support_sources = ["src/BgmVolume.cpp", "src/BgmFade.cpp"]
+output_dir = "build/match-linked/BgmPlayback"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "?PlayBgmLooped@@YGJPAUBgmFadePlayerView@@@Z"
+functions = ["RewindBgmBuffers"]
+symbol = "?RewindBgmBuffers@@YGJPAUBgmFadePlayerView@@@Z"
+target_address = 0x4664c0
+size = 52
+linkages = []
+
 [units.stop-bgm-playback]
 artifact_kind = "linked-pe"
 source = "src/BgmStop.cpp"

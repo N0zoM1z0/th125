@@ -5,12 +5,17 @@
 struct BgmSoundBufferView;
 struct BgmSoundBufferVtable
 {
-    void *unknown000[13];
+    void *unknown000[9];
+    HRESULT (__stdcall *getStatus)(BgmSoundBufferView *, DWORD *);
+    void *initialize, *lock;
+    HRESULT (__stdcall *play)(BgmSoundBufferView *, DWORD, DWORD, DWORD);
     HRESULT (__stdcall *setCurrentPosition)(BgmSoundBufferView *, DWORD);
     void *setFormat;
     HRESULT (__stdcall *setVolume)(BgmSoundBufferView *, LONG);
     void *setPan, *setFrequency;
     HRESULT (__stdcall *stop)(BgmSoundBufferView *);
+    void *unlock;
+    HRESULT (__stdcall *restore)(BgmSoundBufferView *);
 };
 struct BgmSoundBufferView
 {
@@ -38,7 +43,7 @@ struct BgmFadePlayerView
     BgmStreamView *stream;
     unsigned int bufferCount;
     int fadeRemaining, fadeLength, fadeMode;
-    unsigned char unknown020[0x10];
+    int unknown020, loopPlayback, unknown028, unknown02c;
     int playing, unknown034;
 };
 
@@ -48,6 +53,8 @@ extern int g_BgmVolumePercent;
 void __stdcall SetBgmFadeVolume(BgmFadePlayerView *player, int volume);
 void AdvanceBgmFade();
 
+typedef char BgmBufferStatusOffset[(offsetof(BgmSoundBufferVtable, getStatus) == 0x24) ? 1 : -1];
+typedef char BgmBufferRestoreOffset[(offsetof(BgmSoundBufferVtable, restore) == 0x50) ? 1 : -1];
 typedef char BgmBufferPositionOffset[(offsetof(BgmSoundBufferVtable, setCurrentPosition) == 0x34) ? 1 : -1];
 
 typedef char BgmBufferSetVolumeOffset[(offsetof(BgmSoundBufferVtable, setVolume) == 0x3c) ? 1 : -1];

@@ -8,10 +8,10 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **147** |
-| Accepted owner bytes / resolved fields | **31066 / 1122** |
-| Origin and boundary reviewed | **312 / 2061 candidates (15.14%)** |
-| Manifest-linked producer families | **87**, receipts current |
+| Complete exact owners | **149** |
+| Accepted owner bytes / resolved fields | **31211 / 1123** |
+| Origin and boundary reviewed | **316 / 2061 candidates (15.33%)** |
+| Manifest-linked producer families | **88**, receipts current |
 | Runtime proof records | **56 recorded-hash current / 69 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -38,6 +38,8 @@ are retained under `build/match-linked/`.
 | `LaserManagerInitialize.cpp`, `0x41FF80` | 250 /250 | 19 /11 | `.analysis/laser-manager/` |
 | `AnimationDocumentLoad.cpp`, resource factory `0x45EDE0` | 454 /450 | 84 /20 | Same |
 | `BgmFade.cpp`, fade step `0x42B620` | 255 /245 | 191 /8 | Same |
+| `BgmPlayback.cpp`, idle buffer `0x466180` | 100 /100 | 26 /1 | Same |
+| Same, looped start `0x466250` | 133 /136 | 127 /5 | Same |
 | `PlayerDestroy.cpp`, `0x435E30` | 465 /465 | 2 /40 | `.analysis/player-destroy-native-removal-*.json` |
 | `LaserManagerUpdate.cpp`, traversal `0x420220` | 296 /292 | 252 /6 | Same |
 | Same, tick callback `0x420380` | 92 /87 | 89 /6 | Same |
@@ -66,7 +68,7 @@ Current runtime records, with their own dependency/domain limits:
 | Proof directory under `.analysis/` | Paired cases | Distinguishing scope |
 | --- | ---: | --- |
 | `laser-manager-runtime` | 38400 | 12 precision/rounding processes; 36864 prior cases plus 1536 direct document-slot discards |
-| `bgm-runtime` | 24576 | 12 precision/rounding processes; 12288 gain/fade pairs plus 6144 playback stops and 6144 worker shutdowns |
+| `bgm-runtime` | 36864 | 12 precision/rounding processes; 24576 gain/fade and stop/shutdown pairs plus 3072 each for restore, idle lookup, rewind and looped start |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
 | `curved-laser-initialize-runtime` | 26112 | Prior 21504 initialization/ANM/motion pairs plus 4608 slot-2 updates with controlled action virtuals |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
@@ -120,6 +122,17 @@ Shutdown posts quit before waiting, retries failed waits, closes both
 worker handles and reloads the player for release. Rewinding a stale
 buffer fails case 1091; omitting the worker wait fails case 1542. The
 fixture controls handle operations and does not test thread scheduling.
+
+The lost-buffer restore helper at `0x466120` (93 bytes, one Sleep import)
+and buffer rewind at `0x4664C0` (52 bytes, no address fields) are exact in
+the looped-start caller context. Restore checks status, then calls Restore
+twice per retry: only a lost result from the first call sleeps, and only
+the second result ends the loop. Rewind visits all buffers and ORs their
+results. A single-Restore mutant fails case 2051; discarding earlier
+rewind results fails case 2593. Idle lookup reloads the selected slot
+after GetStatus. Looped start clears the fade before applying volume and
+sets playback flags before Play. Both callers are still nonexact. The
+paired cases do not execute random fallback or PCM refill.
 
 ## Laser manager lifecycle
 
