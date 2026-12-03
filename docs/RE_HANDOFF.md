@@ -11,7 +11,7 @@ The broader capture/split owner remains open.
 | Accepted owner bytes / resolved fields | **28099 / 955** |
 | Origin and boundary reviewed | **280 / 2056 provisional candidates (13.62%)** |
 | Manifest-linked producer families | **71**, receipts current |
-| Runtime proof records | **92 recorded-hash current / 25 historical** |
+| Runtime proof records | **93 recorded-hash current / 25 historical** |
 | Missing recorded proof inputs | **0** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -28,9 +28,8 @@ never push without an explicit request.
 
 ## Latest implemented frontier
 
-Implementation checkpoint: `60ad237`, including the head-origin fix `545bbb5`.
 These are complete **nonexact** owners; measurements describe retained cold
-contexts, not original whole-link recovery. Their current diagnostic producers
+contexts, not original whole-link recovery. Their diagnostic producers
 are retained under `build/match-linked/`.
 
 | Source / target | Target / source bytes | Differences / bound fields | Private evidence |
@@ -50,6 +49,7 @@ Current runtime records, with their own dependency/domain limits:
 
 | Proof directory under `.analysis/` | Paired cases | Distinguishing scope |
 | --- | ---: | --- |
+| `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, both authored point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
 | `laser-draw-runtime` | 16896 | 24 math/precision/rounding processes; ribbon, head, raw FP, FP status/control and replaced point pages made NOACCESS |
 | `animation-vm-vertices-runtime` | 3200 | Strip/fan guards, cache/root/device callbacks, raw payloads and unsigned count boundaries |
 | `animation-vm-mode7-runtime` | 20352 | Per-vertex fog, shared matrices and post-submit RHW |
@@ -109,7 +109,12 @@ resolved constant references. All four field edges are inclusive; unordered
 comparisons fall through. The slot-6 probe takes the member's address to
 preserve the indirect-call ABI. Its comparison binds all 34 address fields
 without masking, but bindings to semantic counterparts do not recover the
-native LTCG register calls. Slot 6 has not been accepted or runtime-validated.
+native LTCG register calls. Slot 6 is not accepted. Its runtime fixture
+compares allocations, animation/reward state, the unshifted points, the complete
+published split and config, and FP status/control. It does not exercise native
+slot-1 initialization: the callback checks list publication, and can swap the
+manager or change the parent for later splits. Omitting the manager reload
+fails case 20; omitting the run offset from the new start frame fails case 7.
 Its rotated-point predicate now has its own full candidate. The x87 operation
 order and three address fields correspond, but temporary stack displacements
 still differ. The comparisons reject unordered coordinates and include the
