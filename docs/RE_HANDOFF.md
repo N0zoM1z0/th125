@@ -8,10 +8,10 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **142** |
-| Accepted owner bytes / resolved fields | **30472 / 1107** |
-| Origin and boundary reviewed | **306 / 2060 candidates (14.85%)** |
-| Manifest-linked producer families | **84**, receipts current |
+| Complete exact owners | **143** |
+| Accepted owner bytes / resolved fields | **30607 / 1111** |
+| Origin and boundary reviewed | **307 / 2060 candidates (14.90%)** |
+| Manifest-linked producer families | **85**, receipts current |
 | Runtime proof records | **55 recorded-hash current / 69 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -63,7 +63,7 @@ Current runtime records, with their own dependency/domain limits:
 
 | Proof directory under `.analysis/` | Paired cases | Distinguishing scope |
 | --- | ---: | --- |
-| `laser-manager-runtime` | 33792 | 12 precision/rounding processes; 30720 cached/lifecycle/motion cases, 1536 uncached factory and preload cases, and 1536 direct source-chunk cases |
+| `laser-manager-runtime` | 35328 | 12 precision/rounding processes; 33792 prior cases plus 1536 document-queue pairs |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
 | `curved-laser-initialize-runtime` | 26112 | Prior 21504 initialization/ANM/motion pairs plus 4608 slot-2 updates with controlled action virtuals |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
@@ -140,6 +140,14 @@ fixture texture records: version failure, embedded and reserved names,
 and a real read or miss against a synthetic file. Writing the size into
 texture zero fails case 2695; opening a reserved name fails case 2690.
 Synchronous decode and GPU work remain outside this proof.
+
+The document queue pump at `0x45F520` is exact (135 bytes, four fields).
+It processes at most one busy document, lowest slot first, and returns
+-1 on a failed advance. The fixture pairs empty, idle, successful advance
+without decoding, and version failure; skipping slot zero and ignoring
+decode failure fail cases 2817 and 2881. The pending-destroy path is not
+exercised: the native code reloads the just-cleared slot before the flag
+store and can fault.
 
 The task-removal callee at `0x461C40` is also exact (125 bytes, one field)
 in normal COFF. The native ABI is manager in ECX and task in EDX, which
