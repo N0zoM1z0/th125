@@ -886,9 +886,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00460930,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00460A60,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00460B50,authored,animation-runtime,include,target-and-source-observed,find-animation-vm
-0x00460BA0,authored,animation-runtime,include,target-and-source-observed,source-owner-origin-review
+0x00460BA0,authored,animation-runtime,include,target-and-source-observed,set-animation-interrupt
 0x00460C10,authored,animation-runtime,include,target-and-source-observed,source-owner-origin-review
-0x00460C90,authored,animation-runtime,include,target-and-source-observed,source-owner-origin-review
+0x00460C90,authored,animation-runtime,include,target-and-source-observed,retire-animation-vm
 0x00460CE0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00460E30,authored,animation-document,include,target-and-source-observed,source-owner-origin-review
 0x00460EA0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c

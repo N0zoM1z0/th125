@@ -153,3 +153,5 @@ seek-bgm-stream,0x00466BE0,236,src/BgmStreamSeek.cpp,exact
 destroy-player-system,0x004360D0,28,src/PlayerSystemRelease.cpp,exact
 initialize-laser-manager,0x0041FF80,250,src/LaserManagerInitialize.cpp,exact
 find-animation-vm,0x00460B50,79,src/AnimationVmLookup.cpp,exact
+set-animation-interrupt,0x00460BA0,102,src/AnimationVmInterrupt.cpp,exact
+retire-animation-vm,0x00460C90,66,src/AnimationVmRetire.cpp,exact

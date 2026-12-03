@@ -1764,6 +1764,38 @@ target_address = 0x460b50
 size = 79
 linkages = []
 
+[units.set-animation-interrupt]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmInterrupt.cpp"
+support_sources = ["src/AnimationVmLookup.cpp", "probes/animation-vm-lookup-context.cpp"]
+output_dir = "build/match-linked/AnimationVmInterrupt"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "AnimationVmLookupProbe@8"
+functions = ["SetAnimationInterruptById"]
+symbol = "?SetAnimationInterruptById@@YGXUAnimationVmId@@F@Z"
+target_address = 0x460ba0
+size = 102
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_AnimationManager@@3PAUAnimationManagerView@@A", target = 0x4d0cb4 },
+  { offset = 13, type = "REL32", symbol = "?FindAnimationVm@@YGPAUAnimationVmView@@PAUAnimationManagerView@@UAnimationVmId@@@Z", target = 0x460b50 },
+]
+
+[units.retire-animation-vm]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmRetire.cpp"
+support_sources = ["src/AnimationVmLookup.cpp", "src/AnimationVmInterrupt.cpp", "probes/animation-vm-lookup-context.cpp"]
+output_dir = "build/match-linked/AnimationVmRetire"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "AnimationVmLookupProbe@8"
+functions = ["RetireAnimationVmById"]
+symbol = "?RetireAnimationVmById@@YGXUAnimationVmId@@@Z"
+target_address = 0x460c90
+size = 66
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_AnimationManager@@3PAUAnimationManagerView@@A", target = 0x4d0cb4 },
+  { offset = 12, type = "REL32", symbol = "?FindAnimationVm@@YGPAUAnimationVmView@@PAUAnimationManagerView@@UAnimationVmId@@@Z", target = 0x460b50 },
+]
+
 [units.mark-animation-document-vms]
 artifact_kind = "linked-pe"
 source = "src/AnimationDocumentMarks.cpp"

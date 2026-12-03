@@ -58,8 +58,8 @@ address,span_end,state,evidence
 0x0043D1A0,0x0043D1BF,reviewed,best-shot record accessor complete 32-byte body and sole return reviewed
 0x004400E0,0x00440100,reviewed,CreateSceneAnimation complete native instructions; all branches and returns reviewed
 0x00460B50,0x00460B9E,reviewed,Complete 79-byte VM lookup; all 34 instruction starts queried; four RET4 exits and one following INT3; 198 entry calls and no observed outside interior reference
-0x00460BA0,0x00460C05,reviewed,SetAnimationInterrupt complete native instructions; all branches and returns reviewed
-0x00460C10,0x00460C8F,reviewed,RunAnimationInterrupt complete native instructions; all branches and returns reviewed
+0x00460BA0,0x00460C05,reviewed,Complete 102-byte interrupt delivery; all 36 instruction starts queried; RET4 followed by ten INT3; 179 entry calls and no observed outside interior reference
+0x00460C10,0x00460C8F,reviewed,Complete 128-byte immediate delivery; all 45 instruction starts queried; RET4 immediately precedes distinct retirement owner; 28 entry calls and no observed outside interior reference
 0x0045F950,0x0045FA30,reviewed,format-right-aligned-sprite-text complete native instructions; all local branches and returns reviewed
 0x0045F800,0x0045F8AC,reviewed,render-sprite-text complete native instructions; all local branches and returns reviewed
 0x0044D040,0x0044D2B6,reviewed,render-outlined-text-surface complete native instructions; all local branches and returns reviewed
@@ -155,7 +155,7 @@ address,span_end,state,evidence
 0x00435E10,0x00435E12,reviewed,Previously omitted complete three-byte XOR EAX/EAX and RET; thirteen following INT3 bytes reviewed; no source or exact credit
 0x00435E20,0x00435E22,reviewed,Previously omitted complete three-byte XOR EAX/EAX and RET; thirteen following INT3 bytes reviewed; no source or exact credit
 0x0043ABA0,0x0043AF4B,reviewed,ResetPlayerState complete 940-byte body; all branches/calls/return and internal alignment plus four following INT3 bytes reviewed in read-only Ghidra; no EH/tables
-0x00460C90,0x00460CD1,reviewed,RetireAnimationVm complete 66-byte body; both branches and child loop/return plus fourteen following INT3 bytes reviewed; no EH/tables
+0x00460C90,0x00460CD1,reviewed,Complete 66-byte retirement; all 20 instruction starts queried; RET4 followed by fourteen INT3; 43 entry calls and no observed outside interior reference
 0x0043AF50,0x0043AF6D,reviewed,Previously omitted complete 30-byte predicate; both returns plus two following INT3 bytes reviewed; no source or exact credit
 0x0040E170,0x0040E201,reviewed,AdvanceMainMenuInput complete 146-byte body including three-byte loop alignment; all branches and return plus fourteen following INT3 bytes reviewed in read-only Ghidra and pinned disassembly; no EH/tables
 0x0040D950,0x0040DDFB,reviewed,MainMenuWorkerView Tick complete 1196-byte body; every branch/call and sole return including internal alignment plus four following INT3 bytes reviewed in read-only Ghidra; cookie is an ordinary call; no EH/tables

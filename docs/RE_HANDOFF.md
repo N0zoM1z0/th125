@@ -8,10 +8,10 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **154** |
-| Accepted owner bytes / resolved fields | **31904 / 1144** |
+| Complete exact owners | **156** |
+| Accepted owner bytes / resolved fields | **32072 / 1148** |
 | Origin and boundary reviewed | **322 / 2061 candidates (15.62%)** |
-| Manifest-linked producer families | **92**, receipts current |
+| Manifest-linked producer families | **94**, receipts current |
 | Runtime proof records | **34 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -43,6 +43,7 @@ are retained under `build/match-linked/`.
 | `BgmStreamPrime.cpp`, reset/rewind `0x4668F0` | 228 /225 | 179 /4 | Same |
 | `BgmStreamPump.cpp`, ring refill `0x4666D0` | 543 /545 | 514 /6 | Same |
 | `PlayerDestroy.cpp`, `0x435E30` | 465 /465 | 2 /40 | `.analysis/PlayerSystemRelease-destructor-*.json` |
+| `AnimationVmInterrupt.cpp`, immediate delivery `0x460C10` | 128 /113 | 127 /4 | `.analysis/VmInterruptRetire-460c10-*.asm` |
 | `LaserManagerUpdate.cpp`, traversal `0x420220` | 296 /292 | 252 /6 | Same |
 | Same, tick callback `0x420380` | 92 /87 | 89 /6 | Same |
 | `CurvedLaserInitialize.cpp`, `0x425240` | 1490 /1305 | 1438 /27 | `.analysis/curved-laser-initialize/` |
@@ -71,7 +72,7 @@ Current runtime records, with their own dependency/domain limits:
 | --- | ---: | --- |
 | `laser-manager-runtime` | 42240 | 12 precision/rounding processes; 38400 prior cases plus 3072 published-player releases and 768 failed laser initializations |
 | `bgm-runtime` | 67584 | 12 precision/rounding processes; 49152 prior pairs plus 6144 each for stream priming, seeking and ring pumping |
-| `vm-lookup-runtime` | 2048 | Read-only list storage; inaccessible manager roots for zero IDs; active-list precedence and full-width IDs |
+| `vm-lookup-runtime` | 5120 | 2048 guarded lookup pairs plus 1024 each for interrupt delivery, immediate delivery with inactive scripts, and retirement |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
 | `curved-laser-initialize-runtime` | 26112 | Prior 21504 initialization/ANM/motion pairs plus 4608 slot-2 updates with controlled action virtuals |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
@@ -181,11 +182,21 @@ Passing the existing `AnimationVmId` value type preserves the native
 stack argument; the scalar trial placed the ID in ECX. The native lookup
 rejects ID zero before touching either list, returns the first active
 match and only then searches the secondary list. A secondary-first
-mutant fails case 6. Interrupt callers now use the typed entry but their
-bodies are not exact or runtime-proved here. The existing raw-ID member
-shares the same traversal for older producer contexts; all eight affected
-exact units still match. Older runtime proofs that record the changed
-lookup source are historical until rerun.
+mutant fails case 6. The raw-ID member shares the same traversal for
+older producer contexts. Older proofs recording the former lookup
+source remain historical until rerun.
+
+`SetAnimationInterruptById` at `0x460BA0` (102 bytes, two fields) and
+`RetireAnimationVmById` at `0x460C90` (66 bytes, two fields) are exact.
+The typed ID also preserves the stack argument in both wrappers.
+Interrupt delivery sign-extends the callback argument and latches the
+pending interrupt afterward, then uses the current child mode and links.
+Retirement sets bit 29 without callbacks. Zero-extending the interrupt,
+caching the parent child mode, and retiring only the parent fail cases
+2050, 2066 and 4097 respectively. The immediate wrapper reloads the
+child VM before calling the interpreter. That wrapper remains nonexact:
+the candidate lacks the native aligned frame. The paired fixture uses
+the native interpreter's inactive-script path only.
 
 ## Laser manager lifecycle
 
