@@ -299,3 +299,4 @@ address,span_end,state,evidence
 0x004283A0,0x004283FC,reviewed,"Complete 93-byte owner; all 31 instruction starts queried, four local jumps and three RET8 exits followed by three INT3; six entry callers, no observed external interior reference/table/shared tail/EH"
 0x00427350,0x004277F4,reviewed,"Complete 1189-byte owner; all 320 instruction starts queried, 44 local jumps and three RET20 exits followed by eleven INT3; slot at 0x49EF84, no observed external interior reference/table/shared tail/EH"
 0x00464740,0x00464819,reviewed,"Complete 218-byte owner; all 76 instruction starts queried, two local jumps and both RET28 exits followed by six INT3; two entry callers, no observed external interior reference/table/shared tail/EH"
+0x0041FE10,0x0041FE8A,reviewed,"Complete 123-byte owner; all 33 instruction starts queried, two local jumps and sole RET followed by five INT3; five entry callers, no observed external interior reference/table/shared tail/EH"

@@ -2734,3 +2734,20 @@ linkages = [
   { offset = 51, type = "DIR32", symbol = "__real@0000000000000000", target = 0x4a27b8 },
   { offset = 67, type = "DIR32", symbol = "__real@407c000000000000", target = 0x4a2810 },
 ]
+
+[units.construct-laser-data]
+artifact_kind = "linked-pe"
+source = "src/LaserDataConstruct.cpp"
+support_sources = ["src/CurvedLaserCapture.cpp", "probes/curved-laser-capture-context.cpp"]
+output_dir = "build/match-linked/LaserDataConstruct"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "CurvedLaserCaptureProbe@24"
+functions = ["LaserDataCaptureView::LaserDataCaptureView"]
+symbol = "??0LaserDataCaptureView@@QAE@XZ"
+target_address = 0x41fe10
+size = 123
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "?g_LaserDataInfVtable@@3UCurvedLaserCaptureVtable@@B", target = 0x49eeac },
+  { offset = 57, type = "REL32", symbol = "_memset", target = 0x475b00 },
+  { offset = 96, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b5308 },
+]

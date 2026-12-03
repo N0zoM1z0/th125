@@ -25,17 +25,28 @@ struct CurvedLaserCaptureVtable
     void *slot0;
     void (__thiscall *initialize)(CurvedLaserCaptureView *, CurvedLaserConfigView *);
 };
+struct LaserMemberTimerView : StageTimerView
+{
+    LaserMemberTimerView() { flags &= ~1u; }
+};
+struct LaserTimedRecordView
+{
+    LaserMemberTimerView timer;
+    unsigned char unknown014[0x20];
+};
 struct LaserDataCaptureView
 {
     const CurvedLaserCaptureVtable *vtable;
     LaserDataCaptureView *previous, *next;
-    unsigned char unknown00c[0x3c - 0xc];
-    StageTimerView age;
+    unsigned char unknown00c[8];
+    LaserMemberTimerView startup, timer028, age;
     unsigned char unknown050[0x7c - 0x50];
     unsigned char remove;
     unsigned char unknown07d[3];
     unsigned int id;
-    unsigned char unknown084[0x44c - 0x84];
+    LaserTimedRecordView timedRecords[18];
+    unsigned char unknown42c[0xc];
+    LaserMemberTimerView timer438;
     int captureGate;
     unsigned char unknown450[4];
 

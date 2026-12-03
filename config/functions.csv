@@ -322,7 +322,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0041FDE0,3,0x0041FDE2,FUN_0041fde0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041FDF0,3,0x0041FDF2,FUN_0041fdf0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041FE00,3,0x0041FE02,FUN_0041fe00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0041FE10,123,0x0041FE8A,FUN_0041fe10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0041FE10,123,0x0041FE8A,FUN_0041fe10,LaserDataCaptureView::LaserDataCaptureView,laser-construction,exact,100.00,,,false,src/LaserDataConstruct.cpp,Cold complete LTCG constructor with 22 timer actions and three resolved fields,,construct-laser-data
 0x0041FEB0,64,0x0041FEEF,FUN_0041feb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041FF80,250,0x00420079,FUN_0041ff80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00420080,231,0x00420166,FUN_00420080,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

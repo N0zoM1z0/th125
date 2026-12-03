@@ -1,16 +1,17 @@
 # TH125 handoff
 
-Read [AGENTS.md](../AGENTS.md) first. The playfield margin check used by curved-laser capture is now exact.
+Read [AGENTS.md](../AGENTS.md) first. The laser base constructor and the
+playfield margin check used by curved-laser capture are exact.
 The broader capture/split owner remains open.
 
 ## Authoritative state
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **121** |
-| Accepted owner bytes / resolved fields | **28099 / 955** |
-| Origin and boundary reviewed | **280 / 2056 provisional candidates (13.62%)** |
-| Manifest-linked producer families | **71**, receipts current |
+| Complete exact owners | **122** |
+| Accepted owner bytes / resolved fields | **28222 / 958** |
+| Origin and boundary reviewed | **281 / 2056 provisional candidates (13.67%)** |
+| Manifest-linked producer families | **72**, receipts current |
 | Runtime proof records | **93 recorded-hash current / 25 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -49,7 +50,7 @@ Current runtime records, with their own dependency/domain limits:
 
 | Proof directory under `.analysis/` | Paired cases | Distinguishing scope |
 | --- | ---: | --- |
-| `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, both authored point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
+| `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base constructor and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
 | `laser-draw-runtime` | 16896 | 24 math/precision/rounding processes; ribbon, head, raw FP, FP status/control and replaced point pages made NOACCESS |
 | `animation-vm-vertices-runtime` | 3200 | Strip/fan guards, cache/root/device callbacks, raw payloads and unsigned count boundaries |
 | `animation-vm-mode7-runtime` | 20352 | Per-vertex fog, shared matrices and post-submit RHW |
@@ -97,11 +98,19 @@ The old draw view/test buffer is intentionally only the accessed prefix.
 | Body / head VM | +0x63C /+0xAF8, each 0x4BC |
 | Points / vertices pointers | +0xFB4 /+0xFB8 |
 | Embedded 0x3C-byte action node | +0xFBC through +0xFF7 |
-| Constructor helper | `0x420560`, 62 provisional bytes; EAX input, base ctor `0x41FE10`, derived vtable, config clear, two VM ctors |
+| Base constructor | `0x41FE10`, 123 exact bytes / 3 fields; startup timer at +0x14, 18 stride-0x34 timed records from +0x84, trailing timer at +0x438 |
+| Constructor helper | `0x420560`, 62 provisional bytes; EAX input, base ctor, derived vtable, config clear, two VM ctors |
 | Virtual slot 0 | `0x426A20`, command interpreter; boundary/table review still required |
 | Virtual slot 1 | `0x425240`, initialization and action-chain copy; 1490 provisional bytes |
 | Virtual slot 2 | `0x4258E0`, 1456 provisional bytes |
 | Virtual slot 6 | `0x427350`, rectangle capture/split, 1189 reviewed bytes |
+
+The base constructor comparison uses the real split caller as a support TU.
+VC9 LTCG chooses the native ESI input without a fixed-register declaration.
+RTTI independently identifies the base vtable at `0x49EEAC`. The constructor
+stores it before clearing the base, so it is not the final vtable value
+observed by the derived constructor. The 22 timer-member actions and the
+startup timer's post-clear reset are part of the compared owner.
 
 Slot 6 has a full candidate. Its reward-margin dependency
 `LaserCapturePosition::OutsidePlayfield` at `0x4283A0` is exact: 93 bytes and four
