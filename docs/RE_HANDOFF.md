@@ -70,7 +70,6 @@ capture before a stop and signed pan averaging before play.
 | --- | ---: | ---: |
 | Dispatcher `0x452CE0` | 1292 / 1292 | 90 |
 | Preload `0x452630` | 505 / 503 | 45 |
-| Launch `0x452830` | 277 / 289 | 29 |
 
 `BgmDispatchPanReviewed` retains the cold PE/MAP/PDB and full diagnostic
 under `build/match-linked/`. Its private recipe is
@@ -80,8 +79,17 @@ the entire switch table agrees and 58 positional differences remain.
 The real scene-preview caller keeps the lock index dynamic, restoring
 the preload's private registers through its file and error paths. Its
 29 positional differences are confined to cache publication.
-Capturing the track slot before phase testing recovers the launcher's
-EDI argument; its shared error return and register restores still differ.
+
+`LaunchBgmTrack` at `0x452830` is now exact at **277 bytes and 29
+resolved fields**. The separate device guard and inline settings check
+recover the shared early failure epilogue. The dispatcher supplies the
+track slot in the native register without a prescribed ABI. The cold
+launch unit passed all eight Oracle checks; its diagnostic string was
+compared independently. The private launch fixture passed 2,304
+native/source pairs, exercising readiness guards, wake and thread
+handle publication (including creation failure), the real memory
+factory and constructor, and the resulting PCM and player state.
+Thread handles are inert and DirectSound is simulated.
 
 The private dispatcher fixture passed **23,520 native/source pairs**
 against the pinned image. It compares the queue/voice backing, player

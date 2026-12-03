@@ -15,6 +15,11 @@ inline DWORD PreloadedBytes(const BgmStreamFormatView *format)
     // The archive stores the preload length separately from loop and play size.
     return *reinterpret_cast<const DWORD *>(format->unknown014);
 }
+
+__forceinline bool IsBgmLaunchEnabled(const BgmTrackSettingsView &settings, const BgmTrackDeviceView &audio)
+{
+    return settings.bgmEnabled && audio.ready;
+}
 }
 
 int __stdcall PreloadBgmTrack(int slot, const char *name)
@@ -82,8 +87,8 @@ int __stdcall LaunchBgmTrack(int slot)
 {
     BgmTrackDeviceView &audio = reinterpret_cast<BgmTrackDeviceView &>(g_BulletSoundPlayer);
     const BgmTrackSettingsView &settings = reinterpret_cast<const BgmTrackSettingsView &>(g_MainRuntime);
-    if (!audio.device || !settings.bgmEnabled || !audio.ready)
-        return -1;
+    if (!audio.device) return -1;
+    if (!IsBgmLaunchEnabled(settings, audio)) return -1;
     if (!(settings.bgmFlags & 0x10))
         return SelectBgmTrackByName(audio.names[slot]);
     if (!audio.trackAllocations[slot])
