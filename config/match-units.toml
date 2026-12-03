@@ -2809,3 +2809,18 @@ linkages = [
   { offset = 53, type = "REL32", symbol = "??0CreatedAnimationVmView@@QAE@XZ", target = 0x403240 },
   { offset = 64, type = "REL32", symbol = "??0CreatedAnimationVmView@@QAE@XZ", target = 0x403240 },
 ]
+
+[units.get-line-equation]
+artifact_kind = "linked-pe"
+source = "src/LineEquation.cpp"
+support_sources = ["probes/line-equation-context.cpp"]
+output_dir = "build/match-linked/LineEquation"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "LineEquationProbe@24"
+functions = ["GetLineEquation"]
+symbol = "?GetLineEquation@@YIHPAM0MMMM@Z"
+target_address = 0x465140
+size = 105
+linkages = [
+  { offset = 41, type = "DIR32", symbol = "__real@3c23d70a", target = 0x4a2864 },
+]

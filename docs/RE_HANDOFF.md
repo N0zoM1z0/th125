@@ -8,10 +8,10 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **125** |
-| Accepted owner bytes / resolved fields | **28419 / 974** |
-| Origin and boundary reviewed | **286 / 2056 provisional candidates (13.91%)** |
-| Manifest-linked producer families | **74**, receipts current |
+| Complete exact owners | **126** |
+| Accepted owner bytes / resolved fields | **28524 / 975** |
+| Origin and boundary reviewed | **287 / 2056 provisional candidates (13.96%)** |
+| Manifest-linked producer families | **75**, receipts current |
 | Runtime proof records | **94 recorded-hash current / 25 historical** |
 | Missing recorded proof inputs | **0** |
 
@@ -128,6 +128,13 @@ and can swap the global manager, raise the original manager's ID, or change
 the parent reflection flags. Returning the pre-callback ID fails case 52;
 omitting the vertical reflection's angle negation fails case 1961. Neither
 caller is exact and native virtual initialization is outside this proof.
+
+The intersection helper `0x464FD0` is still native. Its dependency
+`GetLineEquation` at `0x465140` is now exact (105 bytes, one threshold field).
+Only the near-vertical test rounds the X delta to float. Slope and intercept
+use the wider deltas, and the intercept does not reuse the rounded slope.
+The original helper writes slope first; its near-vertical path writes zero
+slope and the first endpoint's X. Both call sites are inside `0x464FD0`.
 
 Slot 6 has a full candidate. Its reward-margin dependency
 `LaserCapturePosition::OutsidePlayfield` at `0x4283A0` is exact: 93 bytes and four
