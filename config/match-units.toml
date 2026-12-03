@@ -2309,6 +2309,28 @@ linkages = [
   { offset = 118, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x463ec0, addend = 0 },
 ]
 
+[units.enqueue-bgm-command]
+artifact_kind = "linked-pe"
+source = "src/BgmCommandQueue.cpp"
+support_sources = ["probes/bgm-command-queue-context.cpp"]
+output_dir = "build/match-linked/BgmCommandQueue"
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "BgmQueueProbe@12"
+functions = ["EnqueueBgmCommand"]
+symbol = "?EnqueueBgmCommand@@YGXPAUBgmCommandQueueView@@HPBDH@Z"
+target_address = 0x4536a0
+size = 151
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 0x590 },
+  { offset = 16, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 0x918 },
+  { offset = 22, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x497088 },
+  { offset = 28, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 0x93b },
+  { offset = 120, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 0x590 },
+  { offset = 132, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 0x918 },
+  { offset = 138, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49708c },
+  { offset = 144, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4d0cd0, addend = 0x93b },
+]
+
 [units.next-random-32]
 artifact_kind = "linked-pe"
 source = "src/Random.cpp"

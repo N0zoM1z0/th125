@@ -777,7 +777,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004531F0,200,0x004532B7,FUN_004531f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004532C0,796,0x004535DB,FUN_004532c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004535E0,177,0x00453690,FUN_004535e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004536A0,151,0x00453736,FUN_004536a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004536A0,151,0x00453736,FUN_004536a0,EnqueueBgmCommand,bgm,candidate,0.00,,,false,src/BgmCommandQueue.cpp,Complete bounded queue search and command publication with live lock flags,,
 0x00453840,1,0x00453840,FUN_00453840,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00453870,80,0x004538BF,FUN_00453870,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004538C0,395,0x00453A4A,FUN_004538c0,SelectPlayerCameraSprite,animation-vm,reviewed,0.00,,,false,src/AnimationSpriteSelect.cpp,Complete indexed sprite binding and matrix setup; 48 calls and no external interior references,,

@@ -8,11 +8,11 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **174** |
-| Accepted owner bytes / resolved fields | **34222 / 1272** |
-| Origin and boundary reviewed | **340 / 2061 candidates (16.50%)** |
-| Manifest-linked producer families | **103**, receipts current |
-| Runtime proof records | **39 recorded-hash current / 92 historical** |
+| Complete exact owners | **175** |
+| Accepted owner bytes / resolved fields | **34373 / 1280** |
+| Origin and boundary reviewed | **341 / 2061 candidates (16.55%)** |
+| Manifest-linked producer families | **104**, receipts current |
+| Runtime proof records | **40 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -73,6 +73,17 @@ paths match. VC9 moves the three register saves after the range guard
 instead of before it. All 12,288 native-leaf dispatch pairs passed
 (all 32 mode values); rotating mode 3 fails case 97. This compares
 the dispatch, not the three nonexact leaf implementations.
+
+## Background audio command queue
+
+`EnqueueBgmCommand` at `0x4536A0` is exact (151 bytes, eight fields).
+It inserts into the first of 31 writable slots and never fills slot 31,
+which the consumer can shift down. It copies the command name through
+the first NUL and resets the phase. Enter and leave each test the live
+locking flag. The guarded fixture compared 4,096 pairs with fake lock
+callbacks, including a callback that fills the original free slot.
+Writing to slot 31 fails case 32; caching the lock flag fails case 161.
+Playback and the consumer at `0x452CE0` are outside this proof.
 
 ## Latest implemented frontier
 
