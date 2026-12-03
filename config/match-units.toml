@@ -2309,6 +2309,65 @@ linkages = [
   { offset = 118, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x463ec0, addend = 0 },
 ]
 
+[units.open-bgm-stream-file]
+artifact_kind = "linked-pe"
+source = "src/BgmClip.cpp"
+support_sources = ["probes/bgm-clip-context.cpp", "src/BgmStreamTrace.cpp", "src/BgmStreamSeek.cpp", "src/BgmStreamPump.cpp"]
+normal_support_sources = ["src/BgmStreamTrace.cpp"]
+output_dir = "build/match-linked/BgmClip"
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "BgmClipProbe@16"
+functions = ["OpenBgmStreamFile"]
+symbol = "?OpenBgmStreamFile@@YGJPAUPausableBgmStreamView@@PBDPBUBgmStreamFormatView@@@Z"
+target_address = 0x466a20
+size = 226
+linkages = [
+  { offset = 14, type = "DIR32", symbol = "??_C@_0BJ@LHNKHHCN@Streaming?5File?5Open?5?$CFs?$AN?6?$AA@", target = 0x4a2600 },
+  { offset = 19, type = "REL32", symbol = "?TraceBgmStream@@YAXPBDZZ", target = 0x466df0 },
+  { offset = 47, type = "DIR32", symbol = "__imp__CreateFileA@28", target = 0x49709c },
+  { offset = 78, type = "DIR32", symbol = "__imp__GetLastError@0", target = 0x4971c8 },
+  { offset = 92, type = "DIR32", symbol = "__imp__FormatMessageA@28", target = 0x497108 },
+  { offset = 101, type = "REL32", symbol = "?TraceBgmStream@@YAXPBDZZ", target = 0x466df0 },
+  { offset = 115, type = "DIR32", symbol = "__imp__LocalFree@4", target = 0x49710c },
+  { offset = 188, type = "DIR32", symbol = "?g_BgmStreamFileBase@@3JA", target = 0x4d8c44 },
+  { offset = 200, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x4970a0 },
+]
+
+[units.load-bgm-clip-at]
+artifact_kind = "linked-pe"
+source = "src/BgmClip.cpp"
+support_sources = ["probes/bgm-clip-context.cpp", "src/BgmStreamTrace.cpp", "src/BgmStreamSeek.cpp", "src/BgmStreamPump.cpp"]
+normal_support_sources = ["src/BgmStreamTrace.cpp"]
+output_dir = "build/match-linked/BgmClip"
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "BgmClipProbe@16"
+functions = ["LoadBgmClipAt"]
+symbol = "?LoadBgmClipAt@@YGJPAUPausableBgmStreamView@@PBUBgmStreamFormatView@@J@Z"
+target_address = 0x466b10
+size = 130
+linkages = [
+  { offset = 53, type = "REL32", symbol = "?OpenBgmStreamFile@@YGJPAUPausableBgmStreamView@@PBDPBUBgmStreamFormatView@@@Z", target = 0x466a20 },
+  { offset = 93, type = "DIR32", symbol = "??_C@_09GIKFGCFC@?$CFs?5?$CFd?5?$CFd?6?$AA@", target = 0x4a261c },
+  { offset = 98, type = "REL32", symbol = "?TraceBgmStream@@YAXPBDZZ", target = 0x466df0 },
+  { offset = 112, type = "REL32", symbol = "?SeekBgmStream@@YGJPAUBgmStreamView@@J_N@Z", target = 0x466be0 },
+]
+
+[units.resume-bgm-playback]
+artifact_kind = "linked-pe"
+source = "src/BgmClip.cpp"
+support_sources = ["probes/bgm-clip-context.cpp", "src/BgmStreamTrace.cpp", "src/BgmStreamSeek.cpp", "src/BgmStreamPump.cpp"]
+normal_support_sources = ["src/BgmStreamTrace.cpp"]
+output_dir = "build/match-linked/BgmClip"
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "BgmClipProbe@16"
+functions = ["ResumeBgmPlayback"]
+symbol = "?ResumeBgmPlayback@@YGJPAUBgmFadePlayerView@@@Z"
+target_address = 0x466470
+size = 77
+linkages = [
+  { offset = 42, type = "REL32", symbol = "?LoadBgmClipAt@@YGJPAUPausableBgmStreamView@@PBUBgmStreamFormatView@@J@Z", target = 0x466b10 },
+]
+
 [units.pause-bgm-playback]
 artifact_kind = "linked-pe"
 source = "src/BgmPause.cpp"

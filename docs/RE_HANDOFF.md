@@ -8,11 +8,11 @@ The broader capture/split owner remains open.
 
 | Item | State |
 | --- | ---: |
-| Complete exact owners | **178** |
-| Accepted owner bytes / resolved fields | **34800 / 1295** |
-| Origin and boundary reviewed | **345 / 2061 candidates (16.74%)** |
-| Manifest-linked producer families | **107**, receipts current |
-| Runtime proof records | **44 recorded-hash current / 92 historical** |
+| Complete exact owners | **181** |
+| Accepted owner bytes / resolved fields | **35233 / 1309** |
+| Origin and boundary reviewed | **348 / 2061 candidates (16.88%)** |
+| Manifest-linked producer families | **108**, receipts current |
+| Runtime proof records | **45 recorded-hash current / 92 historical** |
 | Missing recorded proof inputs | **0** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -102,7 +102,17 @@ player with a table clears it. Active pause returns the buffer Stop
 result, saves the sought stream's file position, then reloads the
 stream for conditional close. Across 2,048 pairs with fake COM/file
 calls, merging both reject paths fails case 2 and closing the stale
-stream fails case 13. The resume path is not part of this proof.
+stream fails case 13.
+
+The file opener `0x466A20`, clip loader `0x466B10` and resume
+`0x466470` are exact (433 bytes, 14 fields). The looped pump context
+keeps the real seek mode argument live. The retail trace at
+`0x466DF0` is a real no-op and gets no exact credit. Resume clears
+its pending flag before reload and attempts Play even after reload
+failure. The `bgm-clip-runtime` fixture compared 3,072 pairs with
+fake file/COM callbacks, including format and buffer replacement.
+Caching the format fails case 129; abandoning resume on reload
+failure fails case 2066. No real archive or audio device was used.
 
 `StopPlayerCameraSound` at `0x452C50` is exact (133 bytes, six
 fields). Negative indices stop all 69 voices immediately, saving

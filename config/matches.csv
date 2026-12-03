@@ -177,3 +177,6 @@ enqueue-bgm-command,0x004536A0,151,src/BgmCommandQueue.cpp,exact
 stop-player-camera-sound,0x00452C50,133,src/SoundEffectStop.cpp,exact
 run-bgm-worker-thread,0x004535E0,177,src/BgmWorkerThread.cpp,exact
 pause-bgm-playback,0x004663F0,117,src/BgmPause.cpp,exact
+open-bgm-stream-file,0x00466A20,226,src/BgmClip.cpp,exact
+load-bgm-clip-at,0x00466B10,130,src/BgmClip.cpp,exact
+resume-bgm-playback,0x00466470,77,src/BgmClip.cpp,exact
