@@ -183,7 +183,15 @@ recover the direct table references. The private cold recipe is
 
 The fixed interrupt-2 callee at `0x40C480` matches all 45 bytes with no
 address fields. Its private ABI comes from the actual transform caller.
-It invokes the callback before overwriting the pending interrupt.
+It invokes the callback before overwriting the pending interrupt. The
+separate **25-byte** variable interrupt at `0x40C660` is also exact.
+The real camera caller prevents LTCG from specializing the interrupt to
+1 from `UpdateBullet` alone, recovering the ESI VM and DI interrupt
+inputs. Both interrupt units replayed exact; the variable unit passed
+four Oracle checks. The 37,278 update pairs now use the reconstructed
+variable helper. The full update owner remains 3,636 target / 3,484
+candidate bytes, with 3,408 positional differences and all 154
+candidate fields bound.
 The paired fixture checks 128 direct cases, including callback writes
 to the marker. The transform passes 39,984 pairs with source sound and
 interrupt code; the update fixture also rechecked 37,278 pairs. The spawn

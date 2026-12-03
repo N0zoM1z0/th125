@@ -199,3 +199,4 @@ refill-bgm-buffer,0x00465ED0,588,src/BgmBufferRefill.cpp,exact
 launch-bgm-track,0x00452830,277,src/BgmTrackPrepare.cpp,exact
 prime-bgm-stream,0x004668F0,228,src/BgmStreamPrime.cpp,exact
 interrupt-bullet-animation,0x0040C480,45,src/BulletAnimationInterrupt.cpp,exact
+signal-bullet-animation,0x0040C660,25,src/BulletAnimationInterrupt.cpp,exact

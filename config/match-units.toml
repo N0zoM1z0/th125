@@ -4349,3 +4349,16 @@ symbol = "?InterruptBulletAnimation@@YGXPAUCreatedAnimationVmView@@@Z"
 target_address = 0x40C480
 size = 45
 linkages = []
+
+[units.signal-bullet-animation]
+artifact_kind = "linked-pe"
+source = "src/BulletAnimationInterrupt.cpp"
+support_sources = ["src/BulletUpdate.cpp","src/PlayerCameraUpdate.cpp","probes/bullet-update-context.cpp"]
+output_dir = "build/match-linked/BulletSignalPrimary"
+profile = ["/TP","/O2","/Ob1","/Gy","/MT","/Isrc","/EHsc","/GL"]
+entry = "BulletUpdateProbe@4"
+functions = ["SignalBulletAnimation"]
+symbol = "?SignalBulletAnimation@@YGXPAUCreatedAnimationVmView@@F@Z"
+target_address = 0x40C660
+size = 25
+linkages = []
