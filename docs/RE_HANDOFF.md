@@ -9,7 +9,7 @@ The broader capture/split owner remains open.
 | --- | ---: |
 | Complete exact owners | **121** |
 | Accepted owner bytes / resolved fields | **28099 / 955** |
-| Origin and boundary reviewed | **278 / 2056 provisional candidates (13.52%)** |
+| Origin and boundary reviewed | **279 / 2056 provisional candidates (13.57%)** |
 | Manifest-linked producer families | **71**, receipts current |
 | Runtime proof records | **92 recorded-hash current / 25 historical** |
 | Missing recorded proof inputs | **0** |
@@ -35,6 +35,7 @@ are retained under `build/match-linked/`.
 
 | Source / target | Target / source bytes | Differences / bound fields | Private evidence |
 | --- | ---: | ---: | --- |
+| `CurvedLaserCapture.cpp`, `0x427350` | 1189 /1216 | 1100 /34 | `.analysis/curved-laser-capture/` |
 | `CurvedLaserDraw.cpp`, `0x426690` | 911 /903 | 835 /39 | `.analysis/laser-draw/` |
 | `AnimationVertexDraw.cpp`, strip `0x45B3C0` | 294 /301 | 298 /11 | `.analysis/animation-vm-vertices/` |
 | Same, fan `0x45B820` | 246 /234 | 239 /10 | Same |
@@ -81,7 +82,7 @@ Critical implemented facts to preserve:
   callbacks and flushes the current global manager. Strip's final stage-cache
   store reloads the global root after the API calls.
 
-## Next unimplemented owner and newly verified type facts
+## Curved-laser capture and layout
 
 RTTI proves **`LaserCurveInf` derives from `LaserDataInf` at offset zero**.
 The vtable starts at `0x49EF6C`; 22 contiguous function entries are observed.
@@ -99,23 +100,26 @@ The old draw view/test buffer is intentionally only the accessed prefix.
 | Virtual slot 0 | `0x426A20`, command interpreter; boundary/table review still required |
 | Virtual slot 1 | `0x425240`, initialization and action-chain copy; 1490 provisional bytes |
 | Virtual slot 2 | `0x4258E0`, 1456 provisional bytes |
-| Virtual slot 6 | **`0x427350`, rectangle capture/split, 1189 provisional bytes** |
+| Virtual slot 6 | `0x427350`, rectangle capture/split, 1189 reviewed bytes |
 
-The selected next owner is slot 6. Its reward-margin dependency
-`LaserCapturePosition::OutsidePlayfield` at `0x4283A0` is exact: 93 bytes and
-four resolved constant references. All four field edges are inclusive; the
-unordered comparisons fall through. Slot 6 itself is not exact.
-Fresh decompile/disassembly and instruction xrefs are ready in
-`.analysis/curved-laser-capture/`; RTTI/table evidence is in
-`.analysis/curved-laser-layout/`. Inspect assembly where Ghidra reports ambiguous
-registers, stack or signatures. Do not assume slot zero is a destructor.
+Slot 6 has a full candidate. Its reward-margin dependency
+`LaserCapturePosition::OutsidePlayfield` at `0x4283A0` is exact: 93 bytes and four
+resolved constant references. All four field edges are inclusive; unordered
+comparisons fall through. The slot-6 probe takes the member's address to
+preserve the indirect-call ABI. Its comparison binds all 34 address fields
+without masking, but bindings to semantic counterparts do not recover the
+native LTCG register calls. Slot 6 has not been accepted or runtime-validated.
+Both the comparison and native instruction xrefs are in
+`.analysis/curved-laser-capture/`; RTTI evidence is in
+`.analysis/curved-laser-layout/`. Slot zero is not established as a destructor.
 
 Observed capture behavior to guide, not replace, that review:
 
 - The optional gate returns when its flag argument and +0x44C are both nonzero.
-  Allocate a byte mask, test points, and process effects
-  every third captured point. Effect script is `2*signed_short(+0x46E)+0x135`,
-  layer 0x17, through the bullet document. Reward margin is 32.
+  Allocate a byte mask and create effects for hit points whose original index
+  is divisible by three, not every third hit. Effect script is
+  `2*signed_short(+0x46E)+0x135`, layer 0x17, through the bullet document.
+  Reward margin is 32.
 - Leading captured markers are shifted; the source point array is not moved.
   Advance the timer with its native near-one scale test. Short retained spans
   mark the object; sufficiently long unhit runs become new curves.
