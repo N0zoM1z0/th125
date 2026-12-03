@@ -189,9 +189,14 @@ The real camera caller prevents LTCG from specializing the interrupt to
 1 from `UpdateBullet` alone, recovering the ESI VM and DI interrupt
 inputs. Both interrupt units replayed exact; the variable unit passed
 four Oracle checks. The 37,278 update pairs now use the reconstructed
-variable helper. The full update owner remains 3,636 target / 3,484
-candidate bytes, with 3,408 positional differences and all 154
-candidate fields bound.
+variable helper. The full `UpdateBullet` owner compares 3,636 target /
+3,592 candidate bytes with all 159 address fields bound (14 local) and
+matching field multiplicities, but 3,307 positional differences remain.
+Indexing the sprite records directly and separating scaled and unscaled
+rectangle checks restores the missing references. Using a float scatter
+radius with double arithmetic removes the over-aligned stack frame.
+The cold recipe is `.analysis/bullet-update/frontier/reviewed.json`.
+Private call setup for RNG, reward spawning, and collision still differs.
 The paired fixture checks 128 direct cases, including callback writes
 to the marker. The transform passes 39,984 pairs with source sound and
 interrupt code; the update fixture also rechecked 37,278 pairs. The spawn

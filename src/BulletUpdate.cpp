@@ -15,20 +15,23 @@ static __forceinline BulletVectorView BulletDisplacement(BulletTransformView *bu
 
 static __forceinline int CheckBulletCollision(BulletTransformView *bullet)
 {
-    if (bullet->flags & 0x10)
+    const BulletVectorView *position = &bullet->position;
+    float radius;
+    if (!(bullet->flags & 0x40))
     {
-        float radius = bullet->radius;
-        if (bullet->flags & 0x40) radius = bullet->scale * radius;
-        return CheckBulletCircle(&bullet->position, radius);
+        if (!(bullet->flags & 0x10))
+            return CheckBulletRectangle(position,
+                reinterpret_cast<const BulletCollisionSize *>(&bullet->radius));
+        radius = bullet->radius;
     }
-    if (bullet->flags & 0x40)
+    else if (!(bullet->flags & 0x10))
     {
-        BulletCollisionSize size = {bullet->scale * bullet->radius,
-            bullet->scale * bullet->radiusCopy};
-        return CheckBulletRectangle(&bullet->position, &size);
+        const float scale = bullet->scale;
+        BulletCollisionSize scaled = {scale * bullet->radius, scale * bullet->radiusCopy};
+        return CheckBulletRectangle(position, &scaled);
     }
-    return CheckBulletRectangle(&bullet->position,
-        reinterpret_cast<const BulletCollisionSize *>(&bullet->radius));
+    else radius = bullet->scale * bullet->radius;
+    return CheckBulletCircle(position, radius);
 }
 
 static __forceinline AnimationVmId CreateBulletDeathEffect(BulletTransformView *bullet)
@@ -84,8 +87,7 @@ static __forceinline void RestoreCapturedBullet(BulletTransformView *bullet)
     bullet->vmCallbackOwner = bullet;
     InitializeBulletAnimation(vm, g_BulletManager->document, g_BulletSprites[21].script);
     bullet->flags |= 0x10;
-    const BulletSpriteMetadata *sprite = &g_BulletSprites[bullet->type];
-    switch (sprite->despawnMode)
+    switch (g_BulletSprites[bullet->type].despawnMode)
     {
     case 0: bullet->despawnScript = bullet->color * 2 + 4; break;
     case 1: bullet->despawnScript = g_BulletDespawnScripts[bullet->color]; break;
@@ -94,23 +96,26 @@ static __forceinline void RestoreCapturedBullet(BulletTransformView *bullet)
     case 4: bullet->despawnScript = 6; break;
     case 5: bullet->despawnScript = 12; break;
     case 6:
-        bullet->despawnScript = *reinterpret_cast<const int *>(
-            reinterpret_cast<const unsigned char *>(sprite) + 0x10 + bullet->color * 16);
+    {
+        const int script = *reinterpret_cast<const int *>(reinterpret_cast<const unsigned char *>(
+            &g_BulletSprites[bullet->type]) + 0x10 + bullet->color * 0x10);
         bullet->flags |= 0x10;
+        bullet->despawnScript = script;
         break;
+    }
     }
     bullet->flags &= ~0x80u;
     bullet->state = 1;
 }
 
 static __forceinline void ScatterCapturedBullet(BulletTransformView *bullet,
-    int count, double radius, bool scaled = false, bool localXFirst = false)
+    int count, float radius, bool scaled = false, bool localXFirst = false)
 {
     for (int i = 0; i < count; ++i)
     {
         float magnitude = scaled ? static_cast<float>(
-            NextBulletRandomFloat(&g_TextRandomState) * radius * static_cast<double>(0.4f)) :
-            static_cast<float>(NextBulletRandomFloat(&g_TextRandomState) * radius);
+            NextBulletRandomFloat(&g_TextRandomState) * static_cast<double>(radius) * static_cast<double>(0.4f)) :
+            static_cast<float>(NextBulletRandomFloat(&g_TextRandomState) * static_cast<double>(radius));
         float angle = NextBulletRandomAngle();
         BulletVectorView position;
         position.FromAngleMagnitude(angle, magnitude);
@@ -141,8 +146,7 @@ int __stdcall UpdateBullet(BulletTransformView *bullet)
                 else if (width <= 64.0f)
                     ScatterCapturedBullet(bullet, 4, 26.0, false, true);
                 else
-                    ScatterCapturedBullet(bullet, static_cast<int>(width) / 16,
-                        static_cast<double>(width), true);
+                    ScatterCapturedBullet(bullet, static_cast<int>(width) / 16, width, true);
             }
             if (bullet->despawnScript >= 0) CreateBulletDeathEffect(bullet);
             if (bullet->flags & 0x80) RestoreCapturedBullet(bullet);
