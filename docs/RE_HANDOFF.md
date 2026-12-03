@@ -12,7 +12,7 @@ The broader capture/split owner remains open.
 | Accepted owner bytes / resolved fields | **28700 / 984** |
 | Origin and boundary reviewed | **295 / 2059 candidates (14.33%)** |
 | Manifest-linked producer families | **77**, receipts current |
-| Runtime proof records | **94 recorded-hash current / 25 historical** |
+| Runtime proof records | **95 recorded-hash current / 25 historical** |
 | Missing recorded proof inputs | **0** |
 
 Acceptance is defined by `config/matches.csv` and `config/match-units.toml`;
@@ -57,6 +57,7 @@ Current runtime records, with their own dependency/domain limits:
 
 | Proof directory under `.analysis/` | Paired cases | Distinguishing scope |
 | --- | ---: | --- |
+| `laser-manager-runtime` | 18432 | 12 precision/rounding processes; cached creation, registration, teardown, tick/draw and mutable callback links |
 | `laser-construction-runtime` | 64512 | 12 precision/rounding processes; 46080 factory/reflection cases with authored constructors and controlled initializers, plus 18432 direct intersection cases |
 | `curved-laser-capture-runtime` | 39936 | 12 precision/rounding processes; slot 6, authored base/curved constructors and point checks, native animation/reward/CRT, controlled slot-1 split callbacks |
 | `laser-draw-runtime` | 16896 | 24 math/precision/rounding processes; ribbon, head, raw FP, FP status/control and replaced point pages made NOACCESS |
@@ -115,6 +116,12 @@ global scale. Update checks the remove byte with unsigned wrap, then state 1,
 then the virtual update result. Removal caches the traversal successor but
 unlinks using live neighbors after virtual release, decrements count and
 repairs the tail. Survivors advance the startup timer and set +0x7D.
+
+The paired fixture uses the cached animation-document path and observes
+task links, whole heap/object memory, callback order and FP state. Stale
+teardown links fail case 5, not restoring the global scale fails case 517,
+and loading the draw successor after the callback fails case 1029. It uses
+controlled laser virtuals and does not exercise disk/animation-load failure.
 
 ## Curved-laser capture and layout
 
