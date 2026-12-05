@@ -241,3 +241,4 @@ read-pbg-resource-by-name,0x0044AC10,218,src/PbgResourceApis.cpp,exact
 get-pbg-resource-size-by-name,0x0044ACF0,202,src/PbgResourceApis.cpp,exact
 open-pbg-resfile-session,0x0044A080,101,src/PbgResourceSessionOps.cpp,exact
 initialize-scene-renderer-world-buffer,0x0045DD80,487,src/SceneRendererWorldBuffer.cpp,exact
+write-whole-file,0x004632C0,297,src/WholeFile.cpp,exact

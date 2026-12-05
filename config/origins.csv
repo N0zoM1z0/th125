@@ -926,7 +926,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00462F30,authored,archive,include,target-and-compiler-observed,gather-xor-blocks
 0x00463050,authored,resource-file,include,target-and-compiler-observed,load-resource-file
 0x00463230,authored,src/FileSystem.cpp,include,target-and-compiler-observed,file-exists
-0x004632C0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x004632C0,authored,file,include,target-and-source-observed,write-whole-file
 0x004633F0,authored,file-io,include,target-and-compiler-observed,open-shared-file-for-write
 0x004634B0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00463570,authored,file-io,include,target-and-compiler-observed,write-shared-file
