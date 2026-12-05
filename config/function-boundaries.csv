@@ -428,3 +428,10 @@ address,span_end,state,evidence
 0x004632C0,0x004633E8,reviewed,"Complete 297-byte whole-file writer; 89 instructions and three RET4 exits then INT3; callers 0x429D17, 0x44DD79 and 0x44E825; no tables or EH"
 0x00462160,0x0046226A,reviewed,Complete 267-byte joystick button poll with security cookie; 84 instructions and sole RET then INT3; sole caller 0x4471BD; no tables or EH
 0x0044B870,0x0044B946,reviewed,Complete 215-byte child-process launcher; 66 instructions and three RET12 exits then INT3; no direct call or absolute reference anywhere in the image; following uninventoried constructor at 0x44B950 is separate; no tables or EH
+0x0044B680,0x0044B6C4,reviewed,"Complete 69-byte deleting destructor; 25 instructions, sole RET4, CC padding; referenced only from memory-file vtable 0x4A0E34 slot 7; no tables or EH"
+0x0044B6D0,0x0044B700,reviewed,"Complete 49-byte destructor; 19 instructions, sole RET, CC padding; no direct, tail or absolute reference in the image; no tables or EH"
+0x0044B710,0x0044B73B,reviewed,"Complete 44-byte virtual Open; 17 instructions, sole RET8, CC padding; slot 8 of vtables 0x4A0E34 and 0x4A0E7C; no tables or EH"
+0x0044B740,0x0044B764,reviewed,"Complete 37-byte virtual reset; 17 instructions, sole RET, CC padding; slot 0/1 of the memory and resource-file vtables; no tables or EH"
+0x0044B770,0x0044B7C7,reviewed,"Complete 88-byte virtual Read; 42 instructions and three RET8 exits, CC padding; shared slot of vtables 0x4A0E34 and 0x4A0E7C; no tables or EH"
+0x0044B970,0x0044B9B4,reviewed,"Complete 69-byte deleting destructor; 25 instructions, sole RET4, CC padding; referenced only from resource-file vtable 0x4A0E7C slot 7; no tables or EH"
+0x0044B9C0,0x0044B9F0,reviewed,"Complete 49-byte destructor; 19 instructions, sole RET, CC padding; no direct, tail or absolute reference in the image; no tables or EH"

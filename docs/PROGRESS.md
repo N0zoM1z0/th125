@@ -1,8 +1,8 @@
 # TH125 reconstruction progress
 
 - Function inventory rows: 2,061 (includes provisional and runtime/library entries).
-- Reviewed exact source owners: 246.
-- Complete compared owner bytes: 48,827.
+- Reviewed exact source owners: 253.
+- Complete compared owner bytes: 49,232.
 - Authored-code denominator and whole-product closure: not established.
 
 | Unit | Target | Bytes |
@@ -253,3 +253,10 @@
 | poll-joystick-buttons | `0x00462160` | 267 |
 | read-scene-clock | `0x0044F5F0` | 260 |
 | launch-child-process-optional-wait | `0x0044B870` | 215 |
+| pbg-memfile-deleting-destructor | `0x0044B680` | 69 |
+| pbg-memfile-destructor | `0x0044B6D0` | 49 |
+| pbg-memfile-open | `0x0044B710` | 44 |
+| pbg-memfile-reset | `0x0044B740` | 37 |
+| pbg-memfile-read | `0x0044B770` | 88 |
+| pbg-winres-memfile-deleting-destructor | `0x0044B970` | 69 |
+| pbg-winres-memfile-destructor | `0x0044B9C0` | 49 |

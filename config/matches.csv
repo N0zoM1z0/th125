@@ -245,3 +245,10 @@ write-whole-file,0x004632C0,297,src/WholeFile.cpp,exact
 poll-joystick-buttons,0x00462160,267,src/JoystickButtons.cpp,exact
 read-scene-clock,0x0044F5F0,260,src/SceneClock.cpp,exact
 launch-child-process-optional-wait,0x0044B870,215,src/PbgProcessLauncher.cpp,exact
+pbg-memfile-deleting-destructor,0x0044B680,69,src/PbgMemoryFile.cpp,exact
+pbg-memfile-destructor,0x0044B6D0,49,src/PbgMemoryFile.cpp,exact
+pbg-memfile-open,0x0044B710,44,src/PbgMemoryFile.cpp,exact
+pbg-memfile-reset,0x0044B740,37,src/PbgMemoryFile.cpp,exact
+pbg-memfile-read,0x0044B770,88,src/PbgMemoryFile.cpp,exact
+pbg-winres-memfile-deleting-destructor,0x0044B970,69,src/PbgWinResourceMemoryFile.cpp,exact
+pbg-winres-memfile-destructor,0x0044B9C0,49,src/PbgWinResourceMemoryFile.cpp,exact
