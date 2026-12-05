@@ -1,8 +1,8 @@
 # TH125 reconstruction progress
 
 - Function inventory rows: 2,061 (includes provisional and runtime/library entries).
-- Reviewed exact source owners: 241.
-- Complete compared owner bytes: 47,301.
+- Reviewed exact source owners: 242.
+- Complete compared owner bytes: 47,788.
 - Authored-code denominator and whole-product closure: not established.
 
 | Unit | Target | Bytes |
@@ -248,3 +248,4 @@
 | read-pbg-resource-by-name | `0x0044AC10` | 218 |
 | get-pbg-resource-size-by-name | `0x0044ACF0` | 202 |
 | open-pbg-resfile-session | `0x0044A080` | 101 |
+| initialize-scene-renderer-world-buffer | `0x0045DD80` | 487 |
