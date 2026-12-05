@@ -102,7 +102,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0040C320,52,0x0040C353,FUN_0040c320,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040C370,39,0x0040C396,FUN_0040c370,BulletScaleTweenFactor,bullet-motion,exact,100.00,,,false,src/BulletScale.cpp,Complete cold owner with one resolved easing call; eight Oracle checks,,Scalar tween fixture covers easing and out-of-range mode fallthrough
 0x0040C410,30,0x0040C42D,FUN_0040c410,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0040C430,28,0x0040C44B,FUN_0040c430,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0040C430,28,0x0040C44B,FUN_0040c430,PlayerCameraAbsolute,player-camera,exact,100.00,,,false,src/PlayerCameraMath.cpp,"Cold complete primary PE/MAP/PDB owner; register-only double fabs, own 8-byte frame",,
 0x0040C480,45,0x0040C4AC,FUN_0040c480,InterruptBulletAnimation,animation-vm,exact,100.00,,,false,src/BulletAnimationInterrupt.cpp,Complete cold PE/MAP/PDB owner with no address fields; four Oracle controls pass,,128 paired direct cases with optional callback and marker order
 0x0040C4F0,50,0x0040C521,FUN_0040c4f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040C540,228,0x0040C623,FUN_0040c540,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -533,8 +533,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0043B0F0,20,0x0043B103,FUN_0043b0f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043B130,30,0x0043B14D,FUN_0043b130,CameraVector::SetPolar,player-camera,exact,100.00,,,false,src/PlayerCameraGeometry.cpp,Cold complete primary PE/MAP/PDB owner; inline-asm FSINCOS polar pair as TH12's exact SetPolar,,
 0x0043B170,38,0x0043B195,FUN_0043b170,PlayerCameraVectorLength,player-camera,exact,100.00,,,false,src/PlayerCameraGeometry.cpp,Cold complete primary PE/MAP/PDB owner; one bound import; normalise into ESI from EAX then scale,,
-0x0043B1A0,52,0x0043B1D3,FUN_0043b1a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0043B240,31,0x0043B25E,FUN_0043b240,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0043B1A0,52,0x0043B1D3,FUN_0043b1a0,PlayerCameraDistance,player-camera,exact,100.00,,,false,src/PlayerCameraMath.cpp,"Cold complete primary PE/MAP/PDB owner; one bound field; TH12 SecondaryActorDistanceXY twin, vectors in ECX/EAX",,
+0x0043B240,31,0x0043B25E,FUN_0043b240,PlayerCameraVectorAngle,player-camera,exact,100.00,,,false,src/PlayerCameraMath.cpp,"Cold complete primary PE/MAP/PDB owner; one bound field; double atan2 local, vector in EAX",,
 0x0043B2F0,1336,0x0043B827,FUN_0043b2f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043B830,442,0x0043B9E9,FUN_0043b830,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043B9F0,202,0x0043BAB9,FUN_0043b9f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

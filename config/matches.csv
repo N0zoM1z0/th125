@@ -266,3 +266,6 @@ has-player-camera-animation,0x0041A960,30,src/PlayerCameraGeometry.cpp,exact
 player-camera-target-outside-field,0x0043AF70,93,src/PlayerCameraFrame.cpp,exact
 count-nearby-bullet-points,0x0040C010,287,src/BulletCancel.cpp,exact
 select-captured-bullets,0x0040B3C0,334,src/BulletCancel.cpp,exact
+player-camera-absolute,0x0040C430,28,src/PlayerCameraMath.cpp,exact
+player-camera-vector-angle,0x0043B240,31,src/PlayerCameraMath.cpp,exact
+player-camera-distance,0x0043B1A0,52,src/PlayerCameraMath.cpp,exact

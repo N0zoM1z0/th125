@@ -1151,3 +1151,6 @@ address,span_end,state,evidence
 0x0043B170,0x0043B195,reviewed,PlayerCameraVectorLength complete 38-byte body ending RET 4; following INT3 gap reviewed
 0x0041A960,0x0041A97D,reviewed,"HasPlayerCameraAnimation complete 30-byte body ending RET; the following gap holds separate small accessors, none part of this owner"
 0x0043AF70,0x0043AFCC,reviewed,"PlayerCameraTargetOutsideField complete 93-byte body with both RET 8 exits; the following gap holds separate small helpers, none part of this owner"
+0x0040C430,0x0040C44B,reviewed,PlayerCameraAbsolute complete 28-byte self-realigned body ending RET 4; the following gap holds separate small helpers
+0x0043B240,0x0043B25E,reviewed,PlayerCameraVectorAngle complete 31-byte self-realigned body ending RET; the following gap holds separate small helpers
+0x0043B1A0,0x0043B1D3,reviewed,PlayerCameraDistance complete 52-byte self-realigned body ending RET; following INT3 gap reviewed

@@ -5924,3 +5924,50 @@ linkages = [
   { offset = 244, type = "DIR32", symbol = "__real@43600000", target = 0x4A29F4 },
   { offset = 256, type = "REL32", symbol = "?CheckRotatedCaptureCircle@@YGHMMMMMMMM@Z", target = 0x464920 },
 ]
+
+[units.player-camera-distance]
+artifact_kind = "linked-pe"
+source = "src/PlayerCameraMath.cpp"
+inputs = ["src/PlayerCameraUpdate.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/player-camera-math-context.cpp"]
+output_dir = "build/match-linked/PlayerCameraMath-distance"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "PlayerCameraDistanceProbe@8"
+functions = ["PlayerCameraDistance"]
+symbol = "?PlayerCameraDistance@@YGMPBUCameraVector@@0@Z"
+target_address = 0x43B1A0
+size = 52
+linkages = [
+  { offset = 36, type = "REL32", symbol = "__CIsqrt", target = 0x48CFF0 },
+]
+
+[units.player-camera-vector-angle]
+artifact_kind = "linked-pe"
+source = "src/PlayerCameraMath.cpp"
+inputs = ["src/PlayerCameraUpdate.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/player-camera-math-context.cpp"]
+output_dir = "build/match-linked/PlayerCameraMath-vector-angle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "PlayerCameraVectorAngleProbe@4"
+functions = ["PlayerCameraVectorAngle"]
+symbol = "?PlayerCameraVectorAngle@@YGMPBUCameraVector@@@Z"
+target_address = 0x43B240
+size = 31
+linkages = [
+  { offset = 15, type = "REL32", symbol = "__CIatan2", target = 0x48D0BA },
+]
+
+[units.player-camera-absolute]
+artifact_kind = "linked-pe"
+source = "src/PlayerCameraMath.cpp"
+inputs = ["src/PlayerCameraUpdate.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/player-camera-math-context.cpp"]
+output_dir = "build/match-linked/PlayerCameraMath-absolute"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "PlayerCameraAbsoluteProbe@4"
+functions = ["PlayerCameraAbsolute"]
+symbol = "?PlayerCameraAbsolute@@YGMM@Z"
+target_address = 0x40C430
+size = 28
+linkages = [
+]

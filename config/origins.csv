@@ -102,7 +102,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040C320,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040C370,authored,bullet-motion,include,target-and-source-observed,bullet-scale-tween-factor
 0x0040C410,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0040C430,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0040C430,authored,player-camera,include,target-and-source-observed,player-camera-absolute
 0x0040C480,authored,animation-vm,include,target-and-source-observed,interrupt-bullet-animation
 0x0040C4F0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040C540,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
@@ -533,8 +533,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043B0F0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0043B130,authored,player-camera,include,target-and-source-observed,camera-vector-set-polar
 0x0043B170,authored,player-camera,include,target-and-source-observed,player-camera-vector-length
-0x0043B1A0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0043B240,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0043B1A0,authored,player-camera,include,target-and-source-observed,player-camera-distance
+0x0043B240,authored,player-camera,include,target-and-source-observed,player-camera-vector-angle
 0x0043B2F0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0043B830,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0043B9F0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
