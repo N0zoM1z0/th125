@@ -5390,3 +5390,31 @@ linkages = [
   { offset = 279, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49708C },
   { offset = 285, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2354 },
 ]
+
+[units.poll-joystick-buttons]
+artifact_kind = "linked-pe"
+source = "src/JoystickButtons.cpp"
+inputs = ["src/JoystickButtons.hpp", "src/InputBackend.hpp", "src/InputState.hpp"]
+support_sources = []
+output_dir = "build/match-linked/JoystickButtons"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "?PollJoystickButtons@@YAPAEXZ"
+functions = ["PollJoystickButtons"]
+symbol = "?PollJoystickButtons@@YAPAEXZ"
+target_address = 0x462160
+size = 267
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "___security_cookie", target = 0x4AC138 },
+  { offset = 36, type = "DIR32", symbol = "?g_JoystickButtonState@@3PAEA", target = 0x4D94C8 },
+  { offset = 41, type = "REL32", symbol = "_memset", target = 0x475B00 },
+  { offset = 50, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x4D1260 },
+  { offset = 70, type = "REL32", symbol = "_memset", target = 0x475B00 },
+  { offset = 102, type = "DIR32", symbol = "__imp__joyGetPosEx@8", target = 0x4972A0 },
+  { offset = 125, type = "DIR32", symbol = "?g_JoystickButtonState@@3PAEA", target = 0x4D94C8 },
+  { offset = 141, type = "DIR32", symbol = "?g_JoystickDevice@@3PAUDirectInputDeviceView@@A", target = 0x4D0CF4 },
+  { offset = 156, type = "DIR32", symbol = "?g_JoystickDevice@@3PAUDirectInputDeviceView@@A", target = 0x4D0CF4 },
+  { offset = 180, type = "DIR32", symbol = "?g_JoystickDevice@@3PAUDirectInputDeviceView@@A", target = 0x4D0CF4 },
+  { offset = 236, type = "DIR32", symbol = "?g_JoystickButtonState@@3PAEA", target = 0x4D94C8 },
+  { offset = 254, type = "DIR32", symbol = "?g_JoystickButtonState@@3PAEA", target = 0x4D94C8 },
+  { offset = 259, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46B484 },
+]
