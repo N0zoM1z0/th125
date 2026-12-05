@@ -22,15 +22,23 @@ struct CameraMoveAngleView
     float angle;
 };
 
-static __forceinline CameraVector CameraCorner(float x, float y, float angle,
-    float centerX, float centerY)
+// TH095's Float3 arithmetic: the rotated corner plus the frame's screen centre.
+struct CameraMoveVector : CameraVector
 {
-    float cosine = static_cast<float>(cos(angle));
-    float sine = static_cast<float>(sin(angle));
-    float rotatedX = x * cosine - y * sine;
-    float rotatedY = cosine * y + x * sine;
-    CameraVector result = {rotatedX + centerX, centerY + rotatedY, 0.0f};
-    return result;
+    CameraMoveVector(float xValue, float yValue, float zValue) { x = xValue; y = yValue; z = zValue; }
+    CameraMoveVector operator+(const CameraMoveVector &other) const
+    {
+        return CameraMoveVector(x + other.x, y + other.y, z + other.z);
+    }
+};
+
+static __forceinline CameraMoveVector CameraCorner(float x, float y, float angle,
+    const CameraMoveVector &center)
+{
+    float cosine = cosf(angle);
+    float sine = sinf(angle);
+    CameraMoveVector rotated(x * cosine - y * sine, cosine * y + x * sine, 0.0f);
+    return rotated + center;
 }
 
 static __forceinline void StoreCameraCorner(PlayerCameraUpdateView *camera,
@@ -59,15 +67,21 @@ void __stdcall MovePlayerCamera(PlayerCameraUpdateView *camera)
     else if (input & 0x10) direction = 2;
     else if (input & 8) direction = 1;
     else if (input & 0x20) direction = 3;
-    else direction = (input >> 4) & 4;
-    float speed;
+    else direction = (static_cast<unsigned char>(input) >> 4) & 4;
+    float stepX = static_cast<float>(g_PlayerCameraDirections[direction].x);
+    float stepY = static_cast<float>(g_PlayerCameraDirections[direction].y);
     if (g_GameState.playerCharacter == 0)
-        speed = direction < 5 ? 3.3f : 2.3334749f;
-    else speed = direction < 5 ? 1.0f : 0.70711356f;
-    float stepX = static_cast<float>(g_PlayerCameraDirections[direction].x) * speed;
-    float stepY = static_cast<float>(g_PlayerCameraDirections[direction].y) * speed;
-    camera->center.x = camera->center.x + stepX;
-    camera->center.y = camera->center.y + stepY;
+    {
+        stepX = (direction >= 5 ? 2.3334749f : 3.3f) * stepX;
+        stepY = (direction >= 5 ? 2.3334749f : 3.3f) * stepY;
+    }
+    else
+    {
+        stepX = (direction >= 5 ? 0.70711356f : 1.0f) * stepX;
+        stepY = (direction >= 5 ? 0.70711356f : 1.0f) * stepY;
+    }
+    camera->center.x += stepX;
+    camera->center.y += stepY;
     if (camera->center.x < -184.0f) camera->center.x = -184.0f;
     else if (camera->center.x > 184.0f) camera->center.x = 184.0f;
     if (camera->center.y < 32.0f) camera->center.y = 32.0f;
@@ -77,20 +91,20 @@ void __stdcall MovePlayerCamera(PlayerCameraUpdateView *camera)
     camera->extent.x = (limits->width0 - limits->width1) * camera->charge + limits->width1;
     camera->extent.y = (limits->height0 - limits->height1) * camera->charge + limits->height1;
     camera->extent.z = 0.0f;
-    float centerX = static_cast<float>(camera->center.x + 128.0 + 192.0);
-    float centerY = static_cast<float>(camera->center.y + 16.0);
-    CameraVector corner = CameraCorner(static_cast<float>(camera->extent.x * 0.5),
-        static_cast<float>(-camera->extent.y * 0.5), camera->angle, centerX, centerY);
+    CameraMoveVector center(static_cast<float>(camera->center.x + 128.0 + 192.0),
+        static_cast<float>(camera->center.y + 16.0), 0.0f);
+    CameraMoveVector corner = CameraCorner(static_cast<float>(camera->extent.x * 0.5),
+        static_cast<float>(-camera->extent.y * 0.5), camera->angle, center);
     AnimationManagerView *manager = g_AnimationManager;
     StoreCameraCorner(camera, manager, 2, corner);
     corner = CameraCorner(static_cast<float>(-camera->extent.x * 0.5),
-        static_cast<float>(-camera->extent.y * 0.5), camera->angle, centerX, centerY);
+        static_cast<float>(-camera->extent.y * 0.5), camera->angle, center);
     StoreCameraCorner(camera, manager, 3, corner);
     corner = CameraCorner(static_cast<float>(camera->extent.x * 0.5),
-        static_cast<float>(camera->extent.y * 0.5), camera->angle, centerX, centerY);
+        static_cast<float>(camera->extent.y * 0.5), camera->angle, center);
     StoreCameraCorner(camera, manager, 4, corner);
     corner = CameraCorner(static_cast<float>(-camera->extent.x * 0.5),
-        static_cast<float>(camera->extent.y * 0.5), camera->angle, centerX, centerY);
+        static_cast<float>(camera->extent.y * 0.5), camera->angle, center);
     StoreCameraCorner(camera, manager, 5, corner);
     AnimationVmView *vm = FindAnimationVm(manager, camera->animationIds[6]);
     if (vm)
