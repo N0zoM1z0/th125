@@ -270,13 +270,17 @@ aiming:
                     camera->flags&=~4u;
                 }
             }
-            if(camera->charge>=0.35f)g_AnimationTimeScale=0.25f;
+            if(camera->charge>=0.35f)
+            {
+                g_AnimationTimeScale=0.25f;
+                *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(g_StageScript)+0x27b4)=-1;
+            }
             else
             {
                 float fraction=static_cast<float>((static_cast<double>(0.35f)-camera->charge)/static_cast<double>(0.35f));
                 g_AnimationTimeScale=static_cast<float>(fraction*0.75+0.25);
+                *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(g_StageScript)+0x27b4)=-1;
             }
-            *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(g_StageScript)+0x27b4)=-1;
         }
         break;
     case 4:
