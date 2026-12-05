@@ -12,7 +12,7 @@ struct PlayerCameraUpdateView
 {
     int state;
     CameraVector position, offset;
-    unsigned int animationIds[11];
+    AnimationVmId animationIds[11];
     unsigned char animations[4][0x4bc];
     float radius, heading;
     CameraVector previousPlayerPosition;
@@ -50,7 +50,7 @@ int __stdcall PlayerCameraHasTarget(PlayerCameraUpdateView *camera,
 unsigned int PlayerCameraInputDirection();
 void __stdcall StopPlayerCameraSound(int index);
 void __stdcall ResetPlayerCameraAnimation(CreatedAnimationVmView *vm, AnimationDocumentView *document, int script);
-int __stdcall HasPlayerCameraAnimation(unsigned int *id);
+int __stdcall HasPlayerCameraAnimation(AnimationVmId *id);
 void __stdcall PositionPlayerCameraAnimation(unsigned int id, const CameraVector *position);
 CameraVector *__stdcall PlayerCameraScreenPosition(CameraVector *out, const CameraVector *in);
 

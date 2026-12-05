@@ -20,11 +20,11 @@ inline void ResetShotTimer(StageTimerView *timer)
 {
     if (!(timer->flags & 1))
     {
-        timer->flags |= 1;
         timer->fraction = 0.0f;
         timer->current = 0;
         timer->previous = -999999;
         timer->scale = &g_AnimationTimeScale;
+        timer->flags |= 1;
     }
     timer->fraction = 0.0f;
     timer->current = 0;

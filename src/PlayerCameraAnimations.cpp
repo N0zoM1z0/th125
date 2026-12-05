@@ -16,7 +16,7 @@ struct CameraAnimationHudView
 };
 
 static __forceinline void PositionCameraAnimation(AnimationManagerView *manager,
-    unsigned int id, const CameraVector &position)
+    AnimationVmId id, const CameraVector &position)
 {
     AnimationVmView *found = FindAnimationVm(manager, id);
     if (found)

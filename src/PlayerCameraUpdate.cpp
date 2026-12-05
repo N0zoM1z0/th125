@@ -32,11 +32,11 @@ static __forceinline void InterruptCameraVms(PlayerCameraUpdateView *camera,shor
     SignalBulletAnimation(reinterpret_cast<CreatedAnimationVmView *>(camera->animations[2]),interrupt);
     SignalBulletAnimation(reinterpret_cast<CreatedAnimationVmView *>(camera->animations[3]),interrupt);
 }
-static __forceinline CreatedAnimationVmView *ResolveCameraVm(unsigned int *id)
+static __forceinline CreatedAnimationVmView *ResolveCameraVm(AnimationVmId *id)
 {
-    return reinterpret_cast<CreatedAnimationVmView *>(ResolveAnimationVmId(*reinterpret_cast<AnimationVmId *>(id)));
+    return reinterpret_cast<CreatedAnimationVmView *>(ResolveAnimationVmId(*id));
 }
-static __forceinline void TintCameraVm(unsigned int *id,unsigned char color)
+static __forceinline void TintCameraVm(AnimationVmId *id,unsigned char color)
 {
     CreatedAnimationVmView *vm=ResolveCameraVm(id);
     unsigned char *rgb=reinterpret_cast<unsigned char *>(&vm->default3c4);
@@ -131,7 +131,10 @@ void __stdcall UpdatePlayerCamera(PlayerCameraUpdateView *camera)
             FollowCameraPosition(camera);
             if(*reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(g_PlayerSystem)+0x247c)!=0)
             {
-                CameraVector relative=Difference(camera->center,g_PlayerSystem->position);
+                CameraVector relative;
+                relative.x=camera->center.x-g_PlayerSystem->position.x;
+                relative.y=camera->center.y-g_PlayerSystem->position.y;
+                relative.z=camera->center.z-g_PlayerSystem->position.z;
                 camera->heading=PlayerCameraVectorAngle(&relative);
             }
         }
@@ -186,7 +189,7 @@ charge:
                     camera->flags=(camera->flags&~0x10u)|8;
                     if(!(g_SceneController->flags&0x200))g_BulletSoundPlayer.Play(0x20);
                     if(HasPlayerCameraAnimation(&camera->animationIds[10])){RetireAnimationVmById(camera->animationIds[10]);camera->animationIds[10]=0;}
-                    if(!camera->animationIds[9])camera->animationIds[9]=CreateDocumentAnimation(g_PlayerCameraHud->document,0x20,0,0,0).value;
+                    if(!camera->animationIds[9])camera->animationIds[9]=CreateDocumentAnimation(g_PlayerCameraHud->document,0x20,0,0,0);
                     SetAnimationInterruptById(camera->animationIds[0],(camera->flags&0x80)?7:2);
                     SetAnimationInterruptById(camera->animationIds[1],2);
                     InterruptCameraVms(camera,2);
@@ -197,7 +200,7 @@ charge:
             else if(camera->flags&0x18)
             {
                 if(HasPlayerCameraAnimation(&camera->animationIds[9])){RetireAnimationVmById(camera->animationIds[9]);camera->animationIds[9]=0;}
-                if(!camera->animationIds[10])camera->animationIds[10]=CreateDocumentAnimation(g_PlayerCameraHud->document,0x21,0,0,0).value;
+                if(!camera->animationIds[10])camera->animationIds[10]=CreateDocumentAnimation(g_PlayerCameraHud->document,0x21,0,0,0);
                 SetAnimationInterruptById(camera->animationIds[0],(camera->flags&0x80)?8:3);
                 SetAnimationInterruptById(camera->animationIds[1],3);
                 camera->flags&=~0x18u;
