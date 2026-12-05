@@ -256,3 +256,4 @@ append-error-log,0x00463740,207,src/ErrorLog.cpp,exact
 next-random-16,0x00463810,105,src/Random16.cpp,exact
 release-animation-render-targets,0x0044DDE0,135,src/AnimationRenderTargets.cpp,exact
 recreate-animation-render-targets,0x0044DE70,162,src/AnimationRenderTargets.cpp,exact
+save-best-shot-data,0x0043D550,1440,src/BestShotSave.cpp,exact

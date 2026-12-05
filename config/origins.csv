@@ -556,7 +556,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043D330,authored,photo-storage,include,target-and-compiler-observed,create-score-data
 0x0043D390,authored,photo-storage,include,target-and-compiler-observed,destroy-score-data
 0x0043D3E0,authored,photo-storage,include,target-and-source-observed,source-owner-origin-review
-0x0043D550,authored,photo-storage,include,target-and-source-observed,source-owner-origin-review
+0x0043D550,authored,photo-storage,include,target-and-source-observed,save-best-shot-data
 0x0043DAF0,authored,photo-storage,include,target-and-source-observed,source-owner-origin-review
 0x0043DDC0,authored,photo-storage,include,target-and-source-observed,source-owner-origin-review
 0x0043DE90,authored,photo-storage,include,target-and-compiler-observed,is-scene-group-unlocked

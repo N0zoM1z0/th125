@@ -40,15 +40,22 @@ int SaveBestShotData()
             g_ScoreData->scores[g_GameState.playerCharacter * 140 + g_GameState.currentSceneIndex].capturedAt =
                 CapturedPhotoAt(g_PhotoCamera, data->bestShots[slot].photoIndex)->header.capturedAt;
             if (data->bestShots[slot].photoIndex < 0 || !CapturedPhotoAt(g_PhotoCamera, data->bestShots[slot].photoIndex)->hasPixels)
-                FixBestShotEdges(data->bestShots[slot].pixels, &data->bestShots[slot].header, data->bestShots[slot].header.width);
-            data->bestShots[slot].header.halfWidth = data->bestShots[slot].header.width >> 1;
-            data->bestShots[slot].header.halfHeight = data->bestShots[slot].header.height >> 1;
-            data->scores[slot].header.version = 0;
-            data->scores[slot].header.size = sizeof(SceneScoreRecordView);
-            data->scores[slot].header.magic = 0x4353;
+            {
+                BestShotRecordView *record = &data->bestShots[slot];
+                FixBestShotEdges(record->pixels, &record->header, record->header.width);
+            }
+            PhotoFileHeaderView *header = &data->bestShots[slot].header;
+            header->halfWidth = header->width >> 1;
+            header->halfHeight = header->height >> 1;
+            // The score header is stamped magic-first through a local entry pointer,
+            // exactly as TH095's best-shot writer does.
+            SceneScoreRecordView *score = &data->scores[slot];
+            score->header.magic = 0x4353;
+            score->header.version = 0;
+            score->header.size = sizeof(SceneScoreRecordView);
             data->bestShots[slot].header.checksum = 0;
             data->scores[slot].bestShotChecksum = data->bestShots[slot].header.checksum =
-                SumAlignedWords(&data->bestShots[slot], offsetof(BestShotRecordView, comment)) +
+                SumAlignedWords(header, offsetof(BestShotRecordView, comment)) +
                 SumAlignedWords(data->bestShots[slot].comment, sizeof(data->bestShots[slot].comment)) +
                 SumAlignedWords(data->bestShots[slot].pixels, data->bestShots[slot].header.bytesPerPixel * data->bestShots[slot].header.height *
                     data->bestShots[slot].header.width);
@@ -72,7 +79,7 @@ int SaveBestShotData()
                     sprintf(path, "bestshot/bs2_%.2d_%d.dat", g_SelectedScene->group + 1, g_SelectedScene->scene + 1);
             }
             OpenSharedFileForWrite(path);
-            WriteSharedFile(&data->bestShots[slot], offsetof(BestShotRecordView, comment));
+            WriteSharedFile(header, offsetof(BestShotRecordView, comment));
             WriteSharedFile(data->bestShots[slot].comment, sizeof(data->bestShots[slot].comment));
             int packedSize;
             unsigned char *packed = CompressReplayData(data->bestShots[slot].pixels,
