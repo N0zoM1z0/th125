@@ -1,6 +1,8 @@
 #include "PlayerCameraUpdate.hpp"
 #include "AnimationVmRetire.hpp"
 #include "BulletSoundQueue.hpp"
+#include "AnimationVmLookup.hpp"
+#include "AnimationVmActions.hpp"
 
 void SignalPlayerCameraHud();
 
@@ -28,9 +30,9 @@ void __stdcall BeginPlayerCameraShot(PlayerCameraUpdateView *camera)
     camera->animationIds[6] = CreateDocumentAnimation(g_PlayerCameraHud->document, 0x1d, 0, 0, 0).value;
 
     AnimationManagerView *manager = g_AnimationManager;
-    if (manager->FindVm(camera->animationIds[9])) RetireAnimationVm(camera->animationIds[9]);
+    if (FindAnimationVm(manager, camera->animationIds[9])) RetireAnimationVmById(camera->animationIds[9]);
     camera->animationIds[9] = 0;
-    if (manager->FindVm(camera->animationIds[10])) RetireAnimationVm(camera->animationIds[10]);
+    if (FindAnimationVm(manager, camera->animationIds[10])) RetireAnimationVmById(camera->animationIds[10]);
     camera->animationIds[10] = 0;
     if (!(g_SceneController->flags & 0x200)) g_BulletSoundPlayer.Play(0x3d);
     SignalPlayerCameraHud();

@@ -1,6 +1,7 @@
 #include "PlayerCameraUpdate.hpp"
 #include "GameState.hpp"
 #include <math.h>
+#include "AnimationVmLookup.hpp"
 
 struct PlayerCameraDirection { int x, y; };
 extern const PlayerCameraDirection g_PlayerCameraDirections[9] = {
@@ -35,9 +36,9 @@ static __forceinline CameraVector CameraCorner(float x, float y, float angle,
 static __forceinline void StoreCameraCorner(PlayerCameraUpdateView *camera,
     AnimationManagerView *manager, int index, const CameraVector &position)
 {
-    AnimationVmView *vm = manager->FindVm(camera->animationIds[index]);
+    AnimationVmView *vm = FindAnimationVm(manager, camera->animationIds[index]);
     if (vm) reinterpret_cast<CreatedAnimationVmView *>(vm)->position = position;
-    vm = manager->FindVm(camera->animationIds[index]);
+    vm = FindAnimationVm(manager, camera->animationIds[index]);
     if (vm)
     {
         float angle = camera->angle;
@@ -91,7 +92,7 @@ void __stdcall MovePlayerCamera(PlayerCameraUpdateView *camera)
     corner = CameraCorner(static_cast<float>(-camera->extent.x * 0.5),
         static_cast<float>(camera->extent.y * 0.5), camera->angle, centerX, centerY);
     StoreCameraCorner(camera, manager, 5, corner);
-    AnimationVmView *vm = manager->FindVm(camera->animationIds[6]);
+    AnimationVmView *vm = FindAnimationVm(manager, camera->animationIds[6]);
     if (vm)
     {
         float scale = camera->charge + camera->charge;
@@ -104,6 +105,6 @@ void __stdcall MovePlayerCamera(PlayerCameraUpdateView *camera)
         static_cast<float>(camera->center.x + 128.0 + 192.0),
         static_cast<float>(camera->center.y + 16.0), camera->center.z
     };
-    vm = manager->FindVm(camera->animationIds[6]);
+    vm = FindAnimationVm(manager, camera->animationIds[6]);
     if (vm) reinterpret_cast<CreatedAnimationVmView *>(vm)->position = position;
 }

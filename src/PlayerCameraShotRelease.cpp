@@ -5,6 +5,7 @@
 #include "GameState.hpp"
 #include <math.h>
 #include <string.h>
+#include "AnimationVmActions.hpp"
 
 namespace
 {
@@ -32,11 +33,11 @@ inline void ResetShotTimer(StageTimerView *timer)
 
 inline void RetireCameraFrame(PlayerCameraUpdateView *camera)
 {
-    RetireAnimationVm(camera->animationIds[2]);
-    RetireAnimationVm(camera->animationIds[3]);
-    RetireAnimationVm(camera->animationIds[4]);
-    RetireAnimationVm(camera->animationIds[5]);
-    RetireAnimationVm(camera->animationIds[6]);
+    RetireAnimationVmById(camera->animationIds[2]);
+    RetireAnimationVmById(camera->animationIds[3]);
+    RetireAnimationVmById(camera->animationIds[4]);
+    RetireAnimationVmById(camera->animationIds[5]);
+    RetireAnimationVmById(camera->animationIds[6]);
 }
 }
 

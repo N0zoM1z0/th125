@@ -1,5 +1,6 @@
 #include "PlayerCameraUpdate.hpp"
 #include <math.h>
+#include "AnimationVmLookup.hpp"
 
 int __stdcall PlayerCameraTargetOutsideField(const CameraVector *position,
     float horizontalMargin, float verticalMargin);
@@ -33,7 +34,7 @@ typedef char CameraTargetFlagsOffset[(offsetof(CameraTargetEnemyView,flags)==0x3
 
 static __forceinline AnimationVmView *FindTargetAnimation(unsigned int *id)
 {
-    AnimationVmView *vm = g_AnimationManager->FindVm(*id);
+    AnimationVmView *vm = FindAnimationVm(g_AnimationManager, *id);
     if (!vm) *id = 0;
     return vm;
 }

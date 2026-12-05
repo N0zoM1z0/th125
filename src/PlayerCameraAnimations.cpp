@@ -1,4 +1,6 @@
 #include "PlayerCameraUpdate.hpp"
+#include "AnimationVmLookup.hpp"
+#include "AnimationVmActions.hpp"
 
 namespace
 {
@@ -16,7 +18,7 @@ struct CameraAnimationHudView
 static __forceinline void PositionCameraAnimation(AnimationManagerView *manager,
     unsigned int id, const CameraVector &position)
 {
-    AnimationVmView *found = manager->FindVm(id);
+    AnimationVmView *found = FindAnimationVm(manager, id);
     if (found)
         reinterpret_cast<CreatedAnimationVmView *>(found)->position = position;
 }
@@ -25,7 +27,7 @@ static __forceinline void PositionCameraAnimation(AnimationManagerView *manager,
 void __stdcall UpdatePlayerCameraAnimations(PlayerCameraUpdateView *camera)
 {
     AnimationManagerView *manager = g_AnimationManager;
-    AnimationVmView *vm = manager->FindVm(camera->animationIds[0]);
+    AnimationVmView *vm = FindAnimationVm(manager, camera->animationIds[0]);
     if (vm)
     {
         vm->flags |= 4;
@@ -41,10 +43,10 @@ void __stdcall UpdatePlayerCameraAnimations(PlayerCameraUpdateView *camera)
     PositionCameraAnimation(g_AnimationManager, camera->animationIds[10], position);
     if (reinterpret_cast<CameraAnimationHudView *>(g_PlayerCameraHud)->flags & 4)
     {
-        SetAnimationInterrupt(camera->animationIds[0], 5);
-        SetAnimationInterrupt(camera->animationIds[1], 5);
-        SetAnimationInterrupt(camera->animationIds[9], 5);
-        SetAnimationInterrupt(camera->animationIds[10], 5);
+        SetAnimationInterruptById(camera->animationIds[0], 5);
+        SetAnimationInterruptById(camera->animationIds[1], 5);
+        SetAnimationInterruptById(camera->animationIds[9], 5);
+        SetAnimationInterruptById(camera->animationIds[10], 5);
     }
 
     CreatedAnimationVmView *digit0 = reinterpret_cast<CreatedAnimationVmView *>(camera->animations[0]);

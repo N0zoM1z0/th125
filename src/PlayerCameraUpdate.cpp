@@ -5,6 +5,9 @@
 #include "AngleMath.hpp"
 #include "StageTween.hpp"
 #include "GameState.hpp"
+#include "AnimationVmActions.hpp"
+#include "AnimationVmPlacement.hpp"
+#include "AnimationVmLookup.hpp"
 
 static __forceinline CameraVector Difference(const CameraVector &a,const CameraVector &b)
 {
@@ -31,7 +34,7 @@ static __forceinline void InterruptCameraVms(PlayerCameraUpdateView *camera,shor
 }
 static __forceinline CreatedAnimationVmView *ResolveCameraVm(unsigned int *id)
 {
-    return reinterpret_cast<CreatedAnimationVmView *>(ResolveBulletEffect(reinterpret_cast<AnimationVmId *>(id)));
+    return reinterpret_cast<CreatedAnimationVmView *>(ResolveAnimationVmId(*reinterpret_cast<AnimationVmId *>(id)));
 }
 static __forceinline void TintCameraVm(unsigned int *id,unsigned char color)
 {
@@ -67,8 +70,9 @@ void __stdcall UpdatePlayerCamera(PlayerCameraUpdateView *camera)
         {
             camera->position=g_PlayerSystem->position;
             FollowCameraPosition(camera);
-            if(g_PlayerCameraEnemies->target)
-                camera->heading=PlayerCameraAngleToPlayer(&g_PlayerCameraEnemies->target->position);
+            PlayerCameraEnemyView *target=g_PlayerCameraEnemies->target;
+            if(target)
+                camera->heading=PlayerCameraAngleToPlayer(&target->position);
         }
         else
         {
@@ -103,13 +107,13 @@ void __stdcall UpdatePlayerCamera(PlayerCameraUpdateView *camera)
                     else heading=PlayerCameraVectorAngle(&movement);
                     float delta=NormalizeAngle(heading-camera->heading);
                     float absolute=PlayerCameraAbsolute(delta);
-                    double weight;
-                    if(absolute>=static_cast<double>(0.98174775f))weight=static_cast<double>(0.06f);
-                    else if(absolute>=static_cast<double>(0.7853982f))weight=static_cast<double>(0.08f);
-                    else if(absolute>0.5890486f)weight=static_cast<double>(0.12f);
-                    else if(absolute>=static_cast<double>(0.3926991f))weight=static_cast<double>(0.15f);
-                    else weight=static_cast<double>(0.23f);
-                    camera->heading=static_cast<float>(delta*weight+camera->heading);
+                    // TH095 eased the angle by a fixed 0.04; TH125 picks the
+                    // easing rate from the size of the turn.
+                    if(absolute>=static_cast<double>(0.98174775f))camera->heading+=delta*static_cast<double>(0.06f);
+                    else if(absolute>=static_cast<double>(0.7853982f))camera->heading+=delta*static_cast<double>(0.08f);
+                    else if(absolute>0.5890486f)camera->heading+=delta*static_cast<double>(0.12f);
+                    else if(absolute>=static_cast<double>(0.3926991f))camera->heading+=delta*static_cast<double>(0.15f);
+                    else camera->heading+=delta*static_cast<double>(0.23f);
                     PlayerCameraVectorPolar(&camera->offset,camera->heading,camera->radius);
                 }
                 else
@@ -150,13 +154,19 @@ void __stdcall UpdatePlayerCamera(PlayerCameraUpdateView *camera)
                 ResetPlayerCameraAnimation(&player->vm,player->document,0);
                 player=g_PlayerSystem;
             }
-            int script;
-            if(camera->flags&1){if(!(g_SceneController->flags&0x200))PlayPositionedBulletSound(0x0f,camera->center.x);script=0x22;}
-            else {if(!(g_SceneController->flags&0x200))PlayPositionedBulletSound(0x11,camera->center.x);script=0x23;}
-            AnimationVmId id=CreateDocumentAnimation(g_PlayerCameraHud->document,script,0,0,0);
             CameraVector position;
-            PlayerCameraScreenPosition(&position,&player->position);
-            PositionPlayerCameraAnimation(id.value,&position);
+            if(camera->flags&1)
+            {
+                if(!(g_SceneController->flags&0x200))PlayPositionedBulletSound(0x0f,camera->center.x);
+                AnimationVmId id=CreateDocumentAnimation(g_PlayerCameraHud->document,0x22,0,0,0);
+                SetAnimationVmPositionById(id,*PlayerCameraScreenPosition(&position,&player->position));
+            }
+            else
+            {
+                if(!(g_SceneController->flags&0x200))PlayPositionedBulletSound(0x11,camera->center.x);
+                AnimationVmId id=CreateDocumentAnimation(g_PlayerCameraHud->document,0x23,0,0,0);
+                SetAnimationVmPositionById(id,*PlayerCameraScreenPosition(&position,&player->position));
+            }
         }
         if(camera->stateTime.current>=60){camera->state=3;SetStageTimer(&camera->stateTime,0);}
         break;
@@ -172,10 +182,10 @@ charge:
                 {
                     camera->flags=(camera->flags&~0x10u)|8;
                     if(!(g_SceneController->flags&0x200))g_BulletSoundPlayer.Play(0x20);
-                    if(HasPlayerCameraAnimation(&camera->animationIds[10])){RetireAnimationVm(camera->animationIds[10]);camera->animationIds[10]=0;}
+                    if(HasPlayerCameraAnimation(&camera->animationIds[10])){RetireAnimationVmById(camera->animationIds[10]);camera->animationIds[10]=0;}
                     if(!camera->animationIds[9])camera->animationIds[9]=CreateDocumentAnimation(g_PlayerCameraHud->document,0x20,0,0,0).value;
-                    SetAnimationInterrupt(camera->animationIds[0],(camera->flags&0x80)?7:2);
-                    SetAnimationInterrupt(camera->animationIds[1],2);
+                    SetAnimationInterruptById(camera->animationIds[0],(camera->flags&0x80)?7:2);
+                    SetAnimationInterruptById(camera->animationIds[1],2);
                     InterruptCameraVms(camera,2);
                 }
                 camera->extent.x=192.0f;camera->extent.y=256.0f;camera->extent.z=0.0f;
@@ -183,10 +193,10 @@ charge:
             }
             else if(camera->flags&0x18)
             {
-                if(HasPlayerCameraAnimation(&camera->animationIds[9])){RetireAnimationVm(camera->animationIds[9]);camera->animationIds[9]=0;}
+                if(HasPlayerCameraAnimation(&camera->animationIds[9])){RetireAnimationVmById(camera->animationIds[9]);camera->animationIds[9]=0;}
                 if(!camera->animationIds[10])camera->animationIds[10]=CreateDocumentAnimation(g_PlayerCameraHud->document,0x21,0,0,0).value;
-                SetAnimationInterrupt(camera->animationIds[0],(camera->flags&0x80)?8:3);
-                SetAnimationInterrupt(camera->animationIds[1],3);
+                SetAnimationInterruptById(camera->animationIds[0],(camera->flags&0x80)?8:3);
+                SetAnimationInterruptById(camera->animationIds[1],3);
                 camera->flags&=~0x18u;
                 InterruptCameraVms(camera,3);
                 TintCameraVm(&camera->animationIds[0],0xff);
@@ -222,11 +232,11 @@ aiming:
                 if(!(camera->flags&4))
                 {
                     TintCameraVm(&camera->animationIds[0],0x20);
-                    SetAnimationInterrupt(camera->animationIds[2],2);
-                    SetAnimationInterrupt(camera->animationIds[3],2);
-                    SetAnimationInterrupt(camera->animationIds[4],2);
-                    SetAnimationInterrupt(camera->animationIds[5],2);
-                    SetAnimationInterrupt(camera->animationIds[6],2);
+                    SetAnimationInterruptById(camera->animationIds[2],2);
+                    SetAnimationInterruptById(camera->animationIds[3],2);
+                    SetAnimationInterruptById(camera->animationIds[4],2);
+                    SetAnimationInterruptById(camera->animationIds[5],2);
+                    SetAnimationInterruptById(camera->animationIds[6],2);
                     camera->flags|=4;
                 }
             }
@@ -236,11 +246,11 @@ aiming:
                 if(camera->flags&4)
                 {
                     TintCameraVm(&camera->animationIds[0],0xff);
-                    SetAnimationInterrupt(camera->animationIds[2],3);
-                    SetAnimationInterrupt(camera->animationIds[3],3);
-                    SetAnimationInterrupt(camera->animationIds[4],3);
-                    SetAnimationInterrupt(camera->animationIds[5],3);
-                    SetAnimationInterrupt(camera->animationIds[6],3);
+                    SetAnimationInterruptById(camera->animationIds[2],3);
+                    SetAnimationInterruptById(camera->animationIds[3],3);
+                    SetAnimationInterruptById(camera->animationIds[4],3);
+                    SetAnimationInterruptById(camera->animationIds[5],3);
+                    SetAnimationInterruptById(camera->animationIds[6],3);
                     camera->flags&=~4u;
                 }
             }
@@ -255,10 +265,10 @@ aiming:
         break;
     case 4:
         camera->charge=0.0f;
-        if(g_AnimationManager->FindVm(camera->animationIds[0]))
+        if(FindAnimationVm(g_AnimationManager,camera->animationIds[0]))
         {
-            SetAnimationInterrupt(camera->animationIds[0],1);
-            SetAnimationInterrupt(camera->animationIds[1],1);
+            SetAnimationInterruptById(camera->animationIds[0],1);
+            SetAnimationInterruptById(camera->animationIds[1],1);
             camera->animationIds[1]=0;
         }
         camera->animationIds[0]=0;

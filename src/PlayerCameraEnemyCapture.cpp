@@ -1,5 +1,6 @@
 #include "PlayerCameraShotResult.hpp"
 #include "BulletCancel.hpp"
+#include "AnimationVmLookup.hpp"
 
 int __stdcall PlayerCameraEnemyBoundsOverlap(float x, float y, float width, float height,
     float otherX, float otherY, float otherWidth, float otherHeight);
@@ -41,7 +42,7 @@ typedef char CameraCaptureHeadOffset[(offsetof(CameraCaptureManagerView,head)==0
 static __forceinline AnimationVmView *FindCaptureAnimation(AnimationManagerView *manager,
     unsigned int *id)
 {
-    AnimationVmView *vm = manager->FindVm(*id);
+    AnimationVmView *vm = FindAnimationVm(manager, *id);
     if (!vm) *id = 0;
     return vm;
 }
