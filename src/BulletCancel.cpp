@@ -10,7 +10,7 @@ static __forceinline void SignalBulletCancel(BulletTransformView *bullet)
     vm->pendingInterrupt = 1;
 }
 
-static __forceinline AnimationVmId CreateCancelEffect(BulletTransformView *bullet)
+static __forceinline AnimationVmId CreateCancelEffect(BulletTransformView *bullet, int script)
 {
     AnimationDocumentView *document = g_BulletManager->document;
     if (g_MainRuntime.flags & 0x8000)
@@ -24,15 +24,19 @@ static __forceinline AnimationVmId CreateCancelEffect(BulletTransformView *bulle
     vm->layer = 23;
     const BulletVectorView *position = &bullet->position;
     if (!position)
-        vm->position.x = vm->position.y = vm->position.z = 0.0f;
+    {
+        CameraVector origin = {0.0f, 0.0f, 0.0f};
+        vm->position = origin;
+    }
     else
     {
         vm->position.x = position->x + 128.0 + 192.0;
         vm->position.y = position->y + 16.0;
         vm->position.z = position->z;
     }
-    InitializeDocumentAnimation(vm, document, bullet->despawnScript);
-    AnimationVmId id = AppendActiveAnimation(vm);
+    InitializeDocumentAnimation(vm, document, script);
+    AnimationVmId id;
+    id = AppendActiveAnimation(vm);
     if (g_MainRuntime.flags & 0x8000)
     {
         LeaveCriticalSection(&g_MainRuntime.criticalSections[9]);
@@ -46,9 +50,10 @@ int __stdcall BeginBulletDespawn(BulletTransformView *bullet)
     if (bullet->state != 2 && bullet->state != 1) return 0;
     bullet->state = 3;
     SignalBulletCancel(bullet);
-    if (bullet->despawnScript >= 0)
+    int script = bullet->despawnScript;
+    if (script >= 0)
     {
-        AnimationVmId id = CreateCancelEffect(bullet);
+        AnimationVmId id = CreateCancelEffect(bullet, script);
         BulletVectorView displacement = {g_AnimationTimeScale * bullet->velocity.x,
             bullet->velocity.y * g_AnimationTimeScale, g_AnimationTimeScale * bullet->velocity.z};
         BulletVectorView target = {static_cast<float>(displacement.x * 10.0),
@@ -71,7 +76,8 @@ int __stdcall BeginBulletCaptureRestore(BulletTransformView *bullet)
 static __forceinline void CancelBulletAtHalfStep(BulletTransformView *bullet, bool rectangleOrder)
 {
     SignalBulletCancel(bullet);
-    if (bullet->despawnScript >= 0) CreateCancelEffect(bullet);
+    int script = bullet->despawnScript;
+    if (script >= 0) CreateCancelEffect(bullet, script);
     BulletVectorView displacement = {g_AnimationTimeScale * bullet->velocity.x,
         bullet->velocity.y * g_AnimationTimeScale, g_AnimationTimeScale * bullet->velocity.z};
     BulletVectorView half = {static_cast<float>(displacement.x * 0.5),
