@@ -14,9 +14,12 @@ Only explicitly described address fields are wildcarded. This produces leads
 for source/ABI recovery, not exact TH125 credit. The target must still be
 compiled and compared with all fields bound independently.
 
-Run `python3 scripts/scan-th12.py`. This read-only analysis helper additionally
-requires the already installed `pefile` package. Full results stay in the
-ignored `.analysis/th12-structural-leads.json`.
+Run `scripts/repo-python scripts/scan-twins.py` (optionally `--reference th12`,
+`th11` or `th128`). It aligns every exact reference owner with TH125 inventory
+starts of the same size, masks address-valued fields, and classifies leads as
+A (identical masked bytes) or B (identical instruction shape). For each lead it
+reads the reference's linkage offsets from TH125 to draft target values. The
+results stay in the ignored `.analysis/twin-leads.json`. `pefile` is required.
 
 The preserved bootstrap snapshot examined 285 reference owners and found 199
 structural leads at 153 distinct target entry addresses. It is historical;
