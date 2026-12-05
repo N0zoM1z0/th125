@@ -7,14 +7,15 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-At source commit `4f5075b`, the ledgers contain **209 exact owners, 40,690
-fully compared bytes and 1,478 resolved address fields**. Of the 2,061
-inventory rows, 376 have both a reviewed boundary and a classified origin.
+The ledgers now contain **257 exact owners, 49,841 fully compared bytes and
+1,969 resolved address fields**. Of the 2,061 inventory rows, 1,127 have both
+a reviewed boundary and a classified origin; 707 of them are runtime-library
+rows classified by reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
 authored-code denominator or a whole-EXE match percentage.
 
-The local post-cleanup audit found all **128 canonical linked producer
-receipts current**. Of 147 runtime proof records, 45 have current recorded
+At `4f5075b` (209 owners), the local post-cleanup audit found all **128
+canonical linked producer receipts current**. Of 147 runtime proof records, 45 have current recorded
 input hashes and 102 are historical; none have missing recorded inputs.
 This was a receipt/hash audit, not a rebuild or rerun. Some fixture inputs
 are native, and a proof covers only its stated paths and recorded inputs.
@@ -55,6 +56,47 @@ shared-tail review and relevant EH; do not mask fields, shrink owners,
 patch code or prescribe fictional ABIs. Regenerate progress only when the
 match ledger changes. Diagnostic links are **not** runtime executables.
 
+## Twin-port lane (current fastest route)
+
+TH125 is TH12's engine under the same VC9 RTM build, so many owners are
+byte-identical to exact TH12 or TH11 owners once address fields are masked.
+`scripts/repo-python scripts/scan-twins.py` lists them; TH095 has no such
+game-code twins (only CRT), and only informs photo-gameplay semantics. Port
+the reference source and its context, adjust TH125 offsets and globals, cold
+build, compare, then accept through `replay-exact-units.py`. Private helpers
+and their usage are in `.analysis/twin-port/tools/README.md`.
+
+This lane added 48 owners (scalar step, BGM preload, device state, both camera
+presets, flat camera, window procedure, scene clock, world-quad buffer, whole
+file writer, joystick poll, error log, 16-bit RNG, render targets and the
+whole PBG archive/file/memory-file module). About 250 twin starts (23 KB) are
+still open, mostly under 130 bytes; small constant stubs are deliberately not
+ledgered. Lessons that cost time:
+
+- An LTCG callee's register ABI depends on its callers. `PreloadBgmTrack`
+  needed a dynamic caller of `LeaveRuntimeCriticalSection` (real callers pass
+  sections 2, 4 and 5) or the index was constant-folded away.
+- TH12 is not always exact where TH11 is: the PBG directory loader/parser and
+  resource APIs came from TH11's shapes.
+- Owners with C++ EH need `ehcheck.py`: building COFF-native helpers (the PBG
+  file class, lookup) as `normal_support_sources` keeps unwind funclets
+  passing `this` in ECX to the out-of-line destructor, as in the target.
+- `RuntimeCameraView::Apply` (`0x42A6E0`) still differs in four bytes: the
+  target loads `a.x` before `b.z` in the cross product's Y term. TH11's
+  `volatile` reload (Z term there) and several other source variants did
+  not move it.
+- The camera global at `0x4D1104` is named `g_RuntimeCamera3D` in the
+  `read-animation-script-float` unit but is the square camera in the camera
+  owners; the bytes are right, the older name is not.
+- `0x463920` is a byte-identical second copy of `NextRandom32` whose role is
+  open; it cannot be claimed under the same symbol.
+
+Library classification: 707 rows from `0x46B484` onward whose complete extent
+equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
+decode completely and are padded to the next start are now `library` with a
+reviewed boundary. 119 further library twins with unexplained trailing bytes
+remain `unknown`.
+
 ## Recommended next owner: `UpdateBullet`
 
 [`src/BulletUpdate.cpp`](../src/BulletUpdate.cpp) at `0x407900` owns **3,636
@@ -85,9 +127,9 @@ The maintained update snapshots the despawn script before effect allocation
 and uses the existing VM-ID resolver. A controlled mutation during allocation
 confirmed the snapshot; a late-read negative control failed. Exact related
 owners include variable/fixed interrupts, rectangle/circle contact, three
-bounds checks, vector/angle conversion and the scalar factor. **The scalar
-step** (`0x40C170`, 331 target / 330 emitted bytes, 231 differences) and
-**player hit reaction** (`0x436C20`, 548 / 510, 522 differences) are not exact.
+bounds checks, vector/angle conversion, the scalar factor and now the scalar
+step `0x40C170` (TH12 twin form). **Player hit reaction** (`0x436C20`, 548 /
+510, 522 differences) is not exact.
 For `SetBulletEffectTween` (`0x40C540`), the bullet-only graph specializes
 away the initial vector. Two real callers in credits state `0x448680`
 pass the VM's origin dynamically; preserve this evidence rather than
@@ -113,9 +155,8 @@ use as a relink donor. The relink helper is for diagnostics only.
 | --- | --- | --- |
 | `AdvanceBulletTransformProgram` `0x409200` | 3,284 target / 3,288 emitted; 1,688 differences, 88 bound fields. **Historical receipt**. | `.analysis/bullet-transform/frontier/main-Maintained.json` and `next.md`; compare whole body, all three tables and the 64-byte index map. Focus on two-record child spawn (`0x80000`), packed loads/cursor publication and the tail. |
 | `SpawnSingleBullet` `0x4089B0` | 2,124 / 2,056; 1,796 differences, 55 candidate fields bound. **Historical receipt**. | `.analysis/bullet-spawn/frontier/exclusion-reviewed.json`. Keep the float-rounded squared distance, not separately rounded coordinate deltas. |
-| `DispatchAudioCommands` `0x452CE0` | 1,292 / 1,292; 58 differences and 90 fields, including all eight switch entries. **Current receipt**. | `.analysis/vm-interrupt/preload-frontier/dispatch-pan-reviewed.json` and `next.md`; effect-slot allocation, fade reload, signed pan guards and phase-3 buffer temps. |
-| `PreloadBgmTrack` `0x452630` | 505 / 503; 29 differences, 45 fields. Included in the **current** dispatcher context. | The real scene-preview caller keeps the lock index dynamic. Work on cache publication after `0x4527F2`, not the already-matching prefix. |
-| `PumpBgmStream` `0x4666D0` | 543 / 541; 285 differences, six fields. **Historical receipt**. | `.analysis/vm-interrupt/stream-read-context/pump-lock-reviewed.json`; remaining read-loop, unlock, drain and cursor-delta layout. Two initial zero stores are lock pointers. |
+| `DispatchAudioCommands` `0x452CE0` | 1,292 / 1,292; 58 differences and 90 fields, including all eight switch entries. **Stale**: its context includes the since-matched `BgmTrackPrepare.cpp`. TH12 `ProcessSoundQueue` is a same-size near twin (not exact in TH12). | `.analysis/vm-interrupt/preload-frontier/dispatch-pan-reviewed.json` and `next.md`; effect-slot allocation, fade reload, signed pan guards and phase-3 buffer temps. |
+| `PumpBgmStream` `0x4666D0` | 543 / 541; 285 differences, six fields. **Historical receipt**. Identical masked bytes to TH12/TH11 `UpdateMusicStream`, exact in neither. | `.analysis/vm-interrupt/stream-read-context/pump-lock-reviewed.json`; remaining read-loop, unlock, drain and cursor-delta layout. Two initial zero stores are lock pointers. |
 | `InitializeSoundEffects` `0x451E70` | 791 / 791; six differing register-encoding bytes, 28 fields. **Current receipt**. | `.analysis/vm-interrupt/sound-init-failure-layout-context.json`; remaining failed-filename loads near `0x45214E`. The three diagnostics were checked separately. |
 | `CurvedLaserCapture` `0x427350` | 1,189 / 1,155; 1,076 differences, 30 candidate fields bound. | `.analysis/curved-laser-capture/` and `curved-laser-capture-runtime/`; preserve split publication, native inline construction and manager reload. |
 
