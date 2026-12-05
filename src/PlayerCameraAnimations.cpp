@@ -15,6 +15,12 @@ struct CameraAnimationHudView
     unsigned int flags;
 };
 
+// The four percent-gauge VMs live inside the camera; address each at use.
+static __forceinline CreatedAnimationVmView *CameraDigit(PlayerCameraUpdateView *camera, int index)
+{
+    return reinterpret_cast<CreatedAnimationVmView *>(camera->animations[index]);
+}
+
 static __forceinline void PositionCameraAnimation(AnimationManagerView *manager,
     AnimationVmId id, const CameraVector &position)
 {
@@ -49,34 +55,30 @@ void __stdcall UpdatePlayerCameraAnimations(PlayerCameraUpdateView *camera)
         SetAnimationInterruptById(camera->animationIds[10], 5);
     }
 
-    CreatedAnimationVmView *digit0 = reinterpret_cast<CreatedAnimationVmView *>(camera->animations[0]);
-    CreatedAnimationVmView *digit1 = reinterpret_cast<CreatedAnimationVmView *>(camera->animations[1]);
-    CreatedAnimationVmView *digit2 = reinterpret_cast<CreatedAnimationVmView *>(camera->animations[2]);
-    CreatedAnimationVmView *suffix = reinterpret_cast<CreatedAnimationVmView *>(camera->animations[3]);
-    digit0->origin = position;
-    digit1->origin = position;
-    digit2->origin = position;
-    suffix->origin = position;
+    CameraDigit(camera, 0)->origin = position;
+    CameraDigit(camera, 1)->origin = position;
+    CameraDigit(camera, 2)->origin = position;
+    CameraDigit(camera, 3)->origin = position;
     int percent = static_cast<int>(camera->charge * 100.0);
     int hundreds = percent / 100;
     if (hundreds)
     {
-        SelectPlayerCameraSprite(digit0, g_PlayerCameraHud->document, hundreds + 0x13);
-        digit0->flags |= 2;
+        SelectPlayerCameraSprite(CameraDigit(camera, 0), g_PlayerCameraHud->document, hundreds + 0x13);
+        CameraDigit(camera, 0)->flags |= 2;
     }
-    else digit0->flags &= ~2u;
+    else CameraDigit(camera, 0)->flags &= ~2u;
     int tens = percent / 10;
     if (tens)
     {
-        SelectPlayerCameraSprite(digit1, g_PlayerCameraHud->document, tens % 10 + 0x13);
-        digit1->flags |= 2;
+        SelectPlayerCameraSprite(CameraDigit(camera, 1), g_PlayerCameraHud->document, tens % 10 + 0x13);
+        CameraDigit(camera, 1)->flags |= 2;
     }
-    else digit1->flags &= ~2u;
-    SelectPlayerCameraSprite(digit2, g_PlayerCameraHud->document, percent % 10 + 0x13);
-    digit2->flags |= 2;
-    suffix->flags |= 2;
-    reinterpret_cast<AnimationVmView *>(digit0)->Advance();
-    reinterpret_cast<AnimationVmView *>(digit1)->Advance();
-    reinterpret_cast<AnimationVmView *>(digit2)->Advance();
-    reinterpret_cast<AnimationVmView *>(suffix)->Advance();
+    else CameraDigit(camera, 1)->flags &= ~2u;
+    SelectPlayerCameraSprite(CameraDigit(camera, 2), g_PlayerCameraHud->document, percent % 10 + 0x13);
+    CameraDigit(camera, 2)->flags |= 2;
+    CameraDigit(camera, 3)->flags |= 2;
+    reinterpret_cast<AnimationVmView *>(CameraDigit(camera, 0))->Advance();
+    reinterpret_cast<AnimationVmView *>(CameraDigit(camera, 1))->Advance();
+    reinterpret_cast<AnimationVmView *>(CameraDigit(camera, 2))->Advance();
+    reinterpret_cast<AnimationVmView *>(CameraDigit(camera, 3))->Advance();
 }
