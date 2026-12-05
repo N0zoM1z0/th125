@@ -719,7 +719,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0044DE70,162,0x0044DF11,FUN_0044de70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0044DF20,48,0x0044DF4F,FUN_0044df20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0044DFD0,2365,0x0044E90C,FUN_0044dfd0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0044E960,418,0x0044EB01,FUN_0044e960,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0044E960,418,0x0044EB01,FUN_0044e960,MainWindowProc,window,exact,100.00,,,false,src/MainWindow.cpp,Cold complete PE/MAP/PDB owner; 21 resolved fields; TH12 twin MainWindowProc with TH125 resize flags at runtime +0x2B40,,
 0x0044EB10,410,0x0044ECA9,FUN_0044eb10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0044ED10,359,0x0044EE76,FUN_0044ed10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0044EE80,579,0x0044F0C2,FUN_0044ee80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
