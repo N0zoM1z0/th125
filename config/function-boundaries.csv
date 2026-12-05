@@ -1154,3 +1154,4 @@ address,span_end,state,evidence
 0x0040C430,0x0040C44B,reviewed,PlayerCameraAbsolute complete 28-byte self-realigned body ending RET 4; the following gap holds separate small helpers
 0x0043B240,0x0043B25E,reviewed,PlayerCameraVectorAngle complete 31-byte self-realigned body ending RET; the following gap holds separate small helpers
 0x0043B1A0,0x0043B1D3,reviewed,PlayerCameraDistance complete 52-byte self-realigned body ending RET; following INT3 gap reviewed
+0x00435B20,0x00435B47,reviewed,GetPlayerCameraTargetHealth complete 40-byte body with both RET exits; following gap reviewed

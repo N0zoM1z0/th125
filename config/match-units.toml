@@ -5971,3 +5971,19 @@ target_address = 0x40C430
 size = 28
 linkages = [
 ]
+
+[units.get-player-camera-target-health]
+artifact_kind = "linked-pe"
+source = "src/PlayerCameraTarget.cpp"
+inputs = ["src/CameraVector.hpp", "src/PlayerCameraUpdate.hpp"]
+support_sources = ["src/PlayerCameraFrame.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmInterrupt.cpp", "probes/animation-vm-lookup-context.cpp", "probes/animation-manager-teardown-context.cpp", "probes/player-camera-target-context.cpp"]
+support_profiles = { "src/AnimationVmLookup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"], "src/AnimationVmInterrupt.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"] }
+output_dir = "build/match-linked/PlayerCameraHasTarget"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PlayerCameraTargetProbe@20"
+functions = ["GetPlayerCameraTargetHealth"]
+symbol = "?GetPlayerCameraTargetHealth@@YGMPAUPlayerCameraEnemyView@@@Z"
+target_address = 0x435B20
+size = 40
+linkages = [
+]

@@ -40,6 +40,14 @@ static __forceinline AnimationVmView *FindTargetAnimation(AnimationVmId *id)
 }
 }
 
+// Remaining health of a boss target as a fraction, or zero without a gauge.
+float __stdcall GetPlayerCameraTargetHealth(PlayerCameraEnemyView *target)
+{
+    CameraTargetEnemyView *enemy = reinterpret_cast<CameraTargetEnemyView *>(target);
+    float ratio = enemy->hasHealth ? enemy->health / enemy->maximumHealth : 0.0f;
+    return ratio;
+}
+
 int __stdcall PlayerCameraHasTarget(PlayerCameraUpdateView *camera,
     float *distance, float *health, CameraVector *position, CameraVector *size)
 {
@@ -66,13 +74,13 @@ int __stdcall PlayerCameraHasTarget(PlayerCameraUpdateView *camera,
         double dy = static_cast<double>(enemy->position.y) - camera->center.y;
         double dx = static_cast<double>(enemy->position.x) - camera->center.x;
         float squared = static_cast<float>(dx * dx + dy * dy);
-        float separation = static_cast<float>(sqrt(static_cast<double>(squared)));
+        float separation = sqrtf(squared);
         if (separation < nearest) nearest = separation;
         float ratio = enemy->hasHealth ? enemy->health / enemy->maximumHealth : 0.0f;
         if (ratio > 0.0f)
         {
-            ratio = GetPlayerCameraTargetHealth(reinterpret_cast<PlayerCameraEnemyView *>(enemy));
-            if (highestHealth < ratio) highestHealth = ratio;
+            float targetHealth = GetPlayerCameraTargetHealth(reinterpret_cast<PlayerCameraEnemyView *>(enemy));
+            if (highestHealth < targetHealth) highestHealth = targetHealth;
         }
         ++count;
     }
