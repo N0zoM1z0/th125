@@ -17,13 +17,14 @@ static __forceinline CameraVector Sum(const CameraVector &a,const CameraVector &
 {
     CameraVector v={a.x+b.x,a.y+b.y,a.z+b.z};return v;
 }
+static __forceinline CameraVector Scale(const CameraVector &a,float scalar)
+{
+    CameraVector v={a.x*scalar,a.y*scalar,a.z*scalar};return v;
+}
+// TH095: viewfinder = (offset - viewfinder) * 0.4f + viewfinder.
 static __forceinline void FollowCameraPosition(PlayerCameraUpdateView *camera)
 {
-    CameraVector delta=Difference(camera->position,camera->center);
-    CameraVector step={static_cast<float>(delta.x*static_cast<double>(0.4f)),
-        static_cast<float>(delta.y*static_cast<double>(0.4f)),
-        static_cast<float>(delta.z*static_cast<double>(0.4f))};
-    camera->center=Sum(step,camera->center);
+    camera->center=Sum(Scale(Difference(camera->position,camera->center),0.4f),camera->center);
 }
 static __forceinline void InterruptCameraVms(PlayerCameraUpdateView *camera,short interrupt)
 {
