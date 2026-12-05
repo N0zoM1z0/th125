@@ -12,22 +12,22 @@ void __stdcall BeginPlayerCameraShot(PlayerCameraUpdateView *camera)
     camera->state = 1;
     if (!(camera->stateTime.flags & 1))
     {
-        camera->stateTime.flags |= 1;
         camera->stateTime.fraction = 0.0f;
         camera->stateTime.current = 0;
         camera->stateTime.previous = -999999;
         camera->stateTime.scale = &g_AnimationTimeScale;
+        camera->stateTime.flags |= 1;
     }
     camera->stateTime.fraction = 0.0f;
     camera->stateTime.current = 0;
     camera->stateTime.previous = -1;
     camera->flags &= ~0x40u;
 
-    camera->animationIds[2] = CreateDocumentAnimation(g_PlayerCameraHud->document, 0x19, 0, 0, 0);
-    camera->animationIds[3] = CreateDocumentAnimation(g_PlayerCameraHud->document, 0x1a, 0, 0, 0);
-    camera->animationIds[4] = CreateDocumentAnimation(g_PlayerCameraHud->document, 0x1b, 0, 0, 0);
-    camera->animationIds[5] = CreateDocumentAnimation(g_PlayerCameraHud->document, 0x1c, 0, 0, 0);
-    camera->animationIds[6] = CreateDocumentAnimation(g_PlayerCameraHud->document, 0x1d, 0, 0, 0);
+    camera->animationIds[2] = SpawnDocumentAnimation(g_PlayerCameraHud->document, 0x19, 0, 0, 0);
+    camera->animationIds[3] = SpawnDocumentAnimation(g_PlayerCameraHud->document, 0x1a, 0, 0, 0);
+    camera->animationIds[4] = SpawnDocumentAnimation(g_PlayerCameraHud->document, 0x1b, 0, 0, 0);
+    camera->animationIds[5] = SpawnDocumentAnimation(g_PlayerCameraHud->document, 0x1c, 0, 0, 0);
+    camera->animationIds[6] = SpawnDocumentAnimation(g_PlayerCameraHud->document, 0x1d, 0, 0, 0);
 
     AnimationManagerView *manager = g_AnimationManager;
     if (FindAnimationVm(manager, camera->animationIds[9])) RetireAnimationVmById(camera->animationIds[9]);

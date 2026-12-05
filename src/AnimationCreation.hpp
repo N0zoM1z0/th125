@@ -158,5 +158,14 @@ AnimationVmId __stdcall PrependSecondaryAnimation(CreatedAnimationVmView *vm);
 
 AnimationVmId __stdcall CreateDocumentAnimation(AnimationDocumentView *document,
     int script, int layer, unsigned int flags, const CameraVector *position);
+
+// Game code reaches the creator through this inline layer; inlining its
+// by-value result is why callers copy the new id back from their stack
+// temporary rather than through the returned pointer.
+inline AnimationVmId SpawnDocumentAnimation(AnimationDocumentView *document,
+    int script, int layer, unsigned int flags, const CameraVector *position)
+{
+    return CreateDocumentAnimation(document, script, layer, flags, position);
+}
 AnimationVmId __stdcall CreateChildDocumentAnimation(AnimationDocumentView *document,
     int script, CreatedAnimationVmView *parent, unsigned int flags);
