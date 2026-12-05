@@ -1,0 +1,53 @@
+#include "PbgResFileRuntime.hpp"
+#include "PbgLowLevelFile.hpp"
+#include "Archive.hpp"
+#include <string.h>
+
+extern const char g_PbgFileReadMode[];
+unsigned int __stdcall GetPbgArchivedResourceSize(ArchiveStateView *archive,
+    const char *name);
+
+namespace
+{
+__forceinline const char *ArchiveResourceBasename(const char *filename)
+{
+    const char *slash = strchr(filename, '/');
+    return slash ? slash + 1 : filename;
+}
+}
+
+// Complete 218-byte resource-data API (TH11 exact twin shape).
+// Mounts are checked first; the standalone disk branch creates a real local
+// Pbg::File stream and relies on its full C++ destructor on all exit paths.
+void *__fastcall ReadPbgResourceByName(const char *filename)
+{
+    PbgResResourceRecordView *mounted = FindPbgResourceRecord(filename);
+    if (mounted)
+    {
+        return ReadArchivedFile(reinterpret_cast<ArchiveStateView *>(mounted),
+                                ArchiveResourceBasename(filename), 0);
+    }
+
+    PbgLowLevelFileView file;
+    file.Open(filename, g_PbgFileReadMode);
+    unsigned int size = PbgFileSizeFromHandle(file.handle);
+    return file.ReadWhole(size);
+}
+
+// Complete 202-byte companion size lookup (TH11 exact twin shape).
+// The indexed archive branch reports the unpacked entry size, whereas the
+// disk path opens/closes its own short-lived local Pbg::File stream.
+unsigned int __fastcall GetPbgResourceSizeByName(const char *filename)
+{
+    PbgResResourceRecordView *mounted = FindPbgResourceRecord(filename);
+    if (mounted)
+    {
+        return GetPbgArchivedResourceSize(
+            reinterpret_cast<ArchiveStateView *>(mounted),
+            ArchiveResourceBasename(filename));
+    }
+
+    PbgLowLevelFileView file;
+    file.Open(filename, g_PbgFileReadMode);
+    return PbgFileSizeFromHandle(file.handle);
+}
