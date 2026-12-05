@@ -244,3 +244,4 @@ initialize-scene-renderer-world-buffer,0x0045DD80,487,src/SceneRendererWorldBuff
 write-whole-file,0x004632C0,297,src/WholeFile.cpp,exact
 poll-joystick-buttons,0x00462160,267,src/JoystickButtons.cpp,exact
 read-scene-clock,0x0044F5F0,260,src/SceneClock.cpp,exact
+launch-child-process-optional-wait,0x0044B870,215,src/PbgProcessLauncher.cpp,exact

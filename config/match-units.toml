@@ -5458,3 +5458,18 @@ linkages = [
   { offset = 243, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49708C },
   { offset = 249, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2357 },
 ]
+
+[units.launch-child-process-optional-wait]
+artifact_kind = "coff"
+source = "src/PbgProcessLauncher.cpp"
+inputs = ["src/PbgProcessLauncher.hpp"]
+object = "build/match/PbgProcessLauncher.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["LaunchPbgChildProcess"]
+symbol = "?LaunchPbgChildProcess@@YGHPBDPADH@Z"
+target_address = 0x44B870
+size = 215
+relocations = [
+  { offset = 133, type = "DIR32", symbol = "__imp__CreateProcessA@40", target = 0x4970B8 },
+  { offset = 159, type = "DIR32", symbol = "__imp__GetExitCodeProcess@8", target = 0x4970BC },
+]
