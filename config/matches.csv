@@ -239,3 +239,4 @@ load-pbg-session-directory,0x0044A340,336,src/PbgDirectoryLoader.cpp,exact
 parse-pbg-directory-entries,0x0044A490,363,src/PbgDirectoryEntries.cpp,exact
 read-pbg-resource-by-name,0x0044AC10,218,src/PbgResourceApis.cpp,exact
 get-pbg-resource-size-by-name,0x0044ACF0,202,src/PbgResourceApis.cpp,exact
+open-pbg-resfile-session,0x0044A080,101,src/PbgResourceSessionOps.cpp,exact
