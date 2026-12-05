@@ -129,17 +129,26 @@ int __stdcall SummarizePlayerCameraShot(PlayerCameraUpdateView *camera,
     const double quarterPi = static_cast<double>(0.7853981852531433f);
     if (hit)
     {
-        float reference = targetAngle;
         if (!g_GameState.playerCharacter)
-            reference = NormalizeAngle(static_cast<float>(targetAngle - halfPi));
-        float difference = fabsf(NormalizeAngle(PlayerCameraShotAngleDifference(camera->angle, reference)));
-        if (difference >= halfPi) difference = static_cast<float>(pi - difference);
-        double slope = g_GameState.playerCharacter ? static_cast<double>(0.72f) : static_cast<double>(0.32f);
-        float angleMultiplier = static_cast<float>((difference * slope) / halfPi + static_cast<double>(0.98f));
-        float maximum = g_GameState.playerCharacter ? 1.7f : 1.3f;
-        if (angleMultiplier >= maximum) angleMultiplier = maximum;
-        else if (angleMultiplier <= 1.0f) angleMultiplier = 1.0f;
-        summary->angleMultiplier = RoundShotMultiplier(angleMultiplier);
+        {
+            float reference = NormalizeAngle(static_cast<float>(targetAngle - halfPi));
+            float difference = fabsf(NormalizeAngle(PlayerCameraShotAngleDifference(camera->angle, reference)));
+            if (difference >= halfPi) difference = static_cast<float>(pi - difference);
+            summary->angleMultiplier = static_cast<float>(
+                (difference * static_cast<double>(0.32f)) / halfPi + static_cast<double>(0.98f));
+            if (summary->angleMultiplier >= 1.3f) summary->angleMultiplier = 1.3f;
+            else if (summary->angleMultiplier <= 1.0f) summary->angleMultiplier = 1.0f;
+        }
+        else
+        {
+            float difference = fabsf(NormalizeAngle(PlayerCameraShotAngleDifference(camera->angle, targetAngle)));
+            if (difference >= halfPi) difference = static_cast<float>(pi - difference);
+            summary->angleMultiplier = static_cast<float>(
+                (difference * static_cast<double>(0.72f)) / halfPi + static_cast<double>(0.98f));
+            if (summary->angleMultiplier >= static_cast<double>(1.7f)) summary->angleMultiplier = 1.7f;
+            else if (summary->angleMultiplier <= 1.0f) summary->angleMultiplier = 1.0f;
+        }
+        summary->angleMultiplier = RoundShotMultiplier(summary->angleMultiplier);
         summary->flags |= 0x800000;
 
         double dx = static_cast<double>(targetPosition.x) - g_PlayerSystem->position.x;
@@ -154,23 +163,29 @@ int __stdcall SummarizePlayerCameraShot(PlayerCameraUpdateView *camera,
             if (summary->closeBonus >= 1000) summary->closeBonus = 1000;
             points += summary->closeBonus;
         }
+    }
+    if (hit)
+    {
+        summary->directionBonus = 0;
         if (fabsf(targetAngle) < quarterPi ||
             fabsf(NormalizeAngle(static_cast<float>(targetAngle + pi))) < quarterPi)
         {
             summary->flags |= 0x4000000;
             summary->directionBonus = 200;
+            points += summary->directionBonus;
         }
         else if (fabsf(NormalizeAngle(PlayerCameraAngleDifference(targetAngle, static_cast<float>(halfPi)))) < halfPi)
         {
             summary->flags |= 0x1000000;
             summary->directionBonus = 100;
+            points += summary->directionBonus;
         }
         else
         {
             summary->flags |= 0x2000000;
             summary->directionBonus = 300;
+            points += summary->directionBonus;
         }
-        points += summary->directionBonus;
     }
     if (nearby >= 2)
     {
