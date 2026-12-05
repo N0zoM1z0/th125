@@ -1,6 +1,8 @@
+// Non-runnable compiler context for independent observations of the clock.
 #include "SceneClock.hpp"
 
-extern "C" double SceneClockProbe()
+extern "C" double __stdcall SceneClockProbe()
 {
-    return ReadSceneClock();
+    double first = ReadSceneClock();
+    return first + ReadSceneClock();
 }

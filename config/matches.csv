@@ -243,3 +243,4 @@ open-pbg-resfile-session,0x0044A080,101,src/PbgResourceSessionOps.cpp,exact
 initialize-scene-renderer-world-buffer,0x0045DD80,487,src/SceneRendererWorldBuffer.cpp,exact
 write-whole-file,0x004632C0,297,src/WholeFile.cpp,exact
 poll-joystick-buttons,0x00462160,267,src/JoystickButtons.cpp,exact
+read-scene-clock,0x0044F5F0,260,src/SceneClock.cpp,exact
