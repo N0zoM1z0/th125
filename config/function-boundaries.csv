@@ -1150,3 +1150,4 @@ address,span_end,state,evidence
 0x0043B130,0x0043B14D,reviewed,"CameraVector::SetPolar complete 30-byte body ending RET 8; the following gap holds an uncalled 22-byte 2D length-squared helper at 0x43B150, not part of this owner"
 0x0043B170,0x0043B195,reviewed,PlayerCameraVectorLength complete 38-byte body ending RET 4; following INT3 gap reviewed
 0x0041A960,0x0041A97D,reviewed,"HasPlayerCameraAnimation complete 30-byte body ending RET; the following gap holds separate small accessors, none part of this owner"
+0x0043AF70,0x0043AFCC,reviewed,"PlayerCameraTargetOutsideField complete 93-byte body with both RET 8 exits; the following gap holds separate small helpers, none part of this owner"
