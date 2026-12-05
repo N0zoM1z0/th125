@@ -14,7 +14,7 @@ struct CameraCaptureEnemyView
     unsigned char unknown1200[0x1290 - 0x1200];
     float radius;
     unsigned char unknown1294[12];
-    unsigned int animationId;
+    AnimationVmId animationId;
     unsigned char unknown12a4[0x39c4 - 0x12a4];
     unsigned int flags;
     unsigned char unknown39c8[0x3a78 - 0x39c8];
@@ -40,10 +40,10 @@ typedef char CameraCapturePointsOffset[(offsetof(CameraCaptureEnemyView,photoPoi
 typedef char CameraCaptureHeadOffset[(offsetof(CameraCaptureManagerView,head)==0xa0)?1:-1];
 
 static __forceinline AnimationVmView *FindCaptureAnimation(AnimationManagerView *manager,
-    unsigned int *id)
+    AnimationVmId *id)
 {
     AnimationVmView *vm = FindAnimationVm(manager, *id);
-    if (!vm) *id = 0;
+    if (!vm) id->value = 0;
     return vm;
 }
 }
@@ -85,7 +85,7 @@ int __stdcall CapturePlayerCameraEnemies(const CameraVector *center,
             angle, enemy->position.x, enemy->position.y, enemy->radius))
         {
             flags = enemy->flags;
-            if (!(flags & 0x1000000) && (!(flags & 0xc014a0) ||
+            if (!(flags & 0x1000000) && ((!(flags & 0xa0) && !(flags & 0xc01400)) ||
                 ((flags & 0x100) && !(flags & 0x1000)))) ++count;
             manager->photoPoints += enemy->photoPoints;
         }

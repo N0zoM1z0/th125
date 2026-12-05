@@ -53,12 +53,13 @@ unsigned int __stdcall ReleasePlayerCamera(PlayerCameraUpdateView *camera)
     const float halfPi = 1.5707963705062866f;
     const double tolerance = static_cast<double>(0.03f);
     float snap;
-    if (fabsf(NormalizeAngle(PlayerCameraAngleDifference(camera->angle, pi))) < tolerance ||
-        fabsf(NormalizeAngle(static_cast<float>(camera->angle + static_cast<double>(pi)))) < tolerance)
+    if (fabsf(NormalizeAngle(PlayerCameraAngleDifference(camera->angle, pi))) < tolerance)
+        snap = pi;
+    else if (fabsf(NormalizeAngle(static_cast<float>(camera->angle + static_cast<double>(pi)))) < tolerance)
         snap = pi;
     else if (fabsf(NormalizeAngle(PlayerCameraAngleDifference(camera->angle, halfPi))) < tolerance)
         snap = halfPi;
-    else if (fabsf(NormalizeAngle(static_cast<float>(camera->angle + static_cast<double>(halfPi)))) < tolerance)
+    else if (tolerance > fabsf(NormalizeAngle(static_cast<float>(camera->angle + static_cast<double>(halfPi)))))
         snap = -halfPi;
     else if (fabsf(camera->angle) < tolerance)
         snap = 0.0f;

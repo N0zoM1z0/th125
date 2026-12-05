@@ -15,7 +15,7 @@ struct CameraTargetEnemyView
     unsigned char unknown000[0x11f4];
     CameraVector position;
     unsigned char unknown1200[0x12a0 - 0x1200];
-    unsigned int animationId;
+    AnimationVmId animationId;
     unsigned char unknown12a4[0x39b0 - 0x12a4];
     int hasHealth;
     float health;
@@ -32,10 +32,10 @@ typedef char CameraTargetIdOffset[(offsetof(CameraTargetEnemyView,animationId)==
 typedef char CameraTargetHealthOffset[(offsetof(CameraTargetEnemyView,health)==0x39b4)?1:-1];
 typedef char CameraTargetFlagsOffset[(offsetof(CameraTargetEnemyView,flags)==0x39c4)?1:-1];
 
-static __forceinline AnimationVmView *FindTargetAnimation(unsigned int *id)
+static __forceinline AnimationVmView *FindTargetAnimation(AnimationVmId *id)
 {
     AnimationVmView *vm = FindAnimationVm(g_AnimationManager, *id);
-    if (!vm) *id = 0;
+    if (!vm) id->value = 0;
     return vm;
 }
 }
