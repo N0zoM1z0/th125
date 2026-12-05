@@ -213,3 +213,4 @@ preload-bgm-track,0x00452630,505,src/BgmTrackPrepare.cpp,exact
 initialize-runtime-device-state,0x0044FF40,801,src/RuntimeDeviceState.cpp,exact
 initialize-runtime-cameras,0x0042A850,807,src/RuntimeCameraInitialize.cpp,exact
 set-runtime-camera-defaults,0x0042AB80,705,src/RuntimeCameraDefaults.cpp,exact
+apply-flat-camera,0x0042A580,344,src/RuntimeCameraFlat.cpp,exact

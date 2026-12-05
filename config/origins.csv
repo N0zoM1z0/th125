@@ -420,7 +420,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0042A1A0,authored,runtime-thread,include,target-and-compiler-observed,start-runtime-worker
 0x0042A340,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0042A4B0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0042A580,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0042A580,authored,rendering,include,target-and-source-observed,apply-flat-camera
 0x0042A6E0,authored,rendering,include,target-and-source-observed,source-owner-origin-review
 0x0042A850,authored,rendering,include,target-and-source-observed,initialize-runtime-cameras
 0x0042AB80,authored,rendering,include,target-and-source-observed,set-runtime-camera-defaults
