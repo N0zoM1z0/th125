@@ -234,7 +234,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0041A760,34,0x0041A781,FUN_0041a760,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041A810,152,0x0041A8A7,FUN_0041a810,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041A8B0,30,0x0041A8CD,FUN_0041a8b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0041A960,30,0x0041A97D,FUN_0041a960,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0041A960,30,0x0041A97D,FUN_0041a960,HasPlayerCameraAnimation,player-camera,exact,100.00,,,false,src/PlayerCameraGeometry.cpp,"Cold complete primary PE/MAP/PDB owner; id pointer in ESI, clears an expired id in place",,
 0x0041AA40,32,0x0041AA5F,FUN_0041aa40,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041AB90,31,0x0041ABAE,FUN_0041ab90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041ABB0,32,0x0041ABCF,FUN_0041abb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
