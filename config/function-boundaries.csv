@@ -1143,3 +1143,4 @@ address,span_end,state,evidence
 0x00494D70,0x0049507E,reviewed,783-byte extent equals reviewed TH12 library owner 0x004901BB (__control87) under address-masked byte identity; complete decode ends in RET and padding reaches the next start
 0x0049507F,0x00495390,reviewed,786-byte extent equals reviewed TH12 library owner 0x004904CA (__controlfp) under address-masked byte identity; complete decode ends in RET and padding reaches the next start
 0x00463740,0x0046380E,reviewed,Complete 207-byte formatted log append with security cookie; 53 instructions and sole RET then INT3; 14 direct callers; no tables or EH
+0x00463810,0x00463878,reviewed,Complete 105-byte 16-bit generator step under lock 10; 26 instructions and two RET exits then INT3; six direct callers; no tables or EH
