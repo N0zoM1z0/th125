@@ -411,3 +411,5 @@ address,span_end,state,evidence
 0x0044AAC0,0x0044AADE,reviewed,"Complete 31-byte interface deleting destructor; 11 instructions, sole RET4 then INT3; slot 7 of interface vtable 0x4A0DB8; following uninventoried constructor at 0x44AAE2 is separate"
 0x0044A630,0x0044A649,reviewed,"Complete 26-byte entry destructor; 11 instructions, sole RET then INT3; following uninventoried helpers from 0x44A650 are separate"
 0x0044AB10,0x0044ABDA,reviewed,"Complete 203-byte record lookup with security cookie; 76 instructions, sole RET then INT3; direct callers 0x44AC37 and 0x44AD19; following uninventoried counter helper at 0x44ABE0 is separate"
+0x0044A780,0x0044A86D,reviewed,"Complete 238-byte virtual Open with security cookie; 79 instructions, sole RET8, CC padding; vtable 0x4A0D90 slot 0 plus direct callers 0x44AC9B and 0x44AD78; no tables or EH"
+0x0044AA30,0x0044AAA8,reviewed,Complete 121-byte path resolver; 55 instructions and two RET exits followed by INT3; sole caller 0x44A815 in Open; following uninventoried interface constructor at 0x44AAB0 is separate
