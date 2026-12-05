@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-// Full TH12 0044BAB0..0044BC1A directory parser. Natural new[] must construct
+// Complete 363-byte directory parser, in the shape of TH11's exact twin. Natural new[] must construct
 // count+1 physical records with a four-byte vector cookie, using the real
 // 9-byte entry constructor and 26-byte entry destructor for EH cleanup.
 // The original retains an allocated but null name when malloc fails, and
@@ -14,30 +14,28 @@ PbgResourceEntryView *__stdcall ParsePbgDirectoryEntries(
     PbgResourceEntryView *entries = new PbgResourceEntryView[count + 1];
     if (!entries) return 0;
 
-    int remaining = static_cast<int>(count);
+    const unsigned char *cursor = data;
     PbgResourceEntryView *entry = entries;
-    if (remaining > 0)
+    for (int index = 0; index < static_cast<int>(count); ++index)
     {
-        do
+        unsigned int nameBytes = strlen(reinterpret_cast<const char *>(cursor)) + 1;
+        char *copy = static_cast<char *>(malloc(nameBytes));
+        if (copy)
         {
-            unsigned int nameBytes = strlen(reinterpret_cast<const char *>(data)) + 1;
-            char *copy = static_cast<char *>(malloc(nameBytes));
-            if (copy)
-                strcpy(copy, reinterpret_cast<const char *>(data));
-            entry->name = copy;
-            int alignedNameBytes = static_cast<int>(strlen(
-                reinterpret_cast<const char *>(data))) + 1;
-            int remainder = alignedNameBytes % 4;
-            if (remainder != 0) alignedNameBytes += 4 - remainder;
-            data += alignedNameBytes;
-            entry->unknown004 = *reinterpret_cast<const unsigned int *>(data);
-            data += 4;
-            entry->unknown008 = *reinterpret_cast<const unsigned int *>(data);
-            data += 4;
-            entry->unknown00c = *reinterpret_cast<const unsigned int *>(data);
-            data += 4;
-            ++entry;
-        } while (--remaining);
+            strcpy(copy, reinterpret_cast<const char *>(cursor));
+        }
+        entry->name = copy;
+        int alignedNameBytes = static_cast<int>(strlen(reinterpret_cast<const char *>(cursor)) + 1);
+        int remainder = alignedNameBytes % 4;
+        if (remainder != 0) alignedNameBytes += 4 - remainder;
+        cursor += alignedNameBytes;
+        entry->unknown004 = *reinterpret_cast<const unsigned int *>(cursor);
+        cursor += 4;
+        entry->unknown008 = *reinterpret_cast<const unsigned int *>(cursor);
+        cursor += 4;
+        entry->unknown00c = *reinterpret_cast<const unsigned int *>(cursor);
+        cursor += 4;
+        ++entry;
     }
     entries[count].unknown004 = tailOffset;
     entries[count].unknown008 = 0;

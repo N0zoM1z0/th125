@@ -419,3 +419,5 @@ address,span_end,state,evidence
 0x00449FE0,0x00449FE9,reviewed,Complete 10-byte destructor; five instructions and sole RET; referenced only by the static vector-constructor call at 0x496070
 0x00449FF0,0x0044A075,reviewed,Complete 134-byte archive session opener; 48 instructions and two RET exits followed by INT3; direct callers 0x42908F and 0x44ABEF; no tables or EH
 0x0044A600,0x0044A62E,reviewed,Complete 47-byte path duplicate; 24 instructions and sole RET followed by INT3; callers 0x44A03E and 0x44A0CA in the two session openers
+0x0044A340,0x0044A48F,reviewed,Complete 336-byte THA1 directory loader; 126 instructions and three RET exits running directly into the parser; callers 0x44A035 and 0x44A0C1 in the two session openers; no tables or EH
+0x0044A490,0x0044A5FA,reviewed,"Complete 363-byte directory parser with C++ EH; 130 instructions and two RET12 exits then INT3; sole caller 0x44A433; handler 0x49574B, FuncInfo with one state whose unwind action deletes the new[] block, no try blocks, matching the candidate"

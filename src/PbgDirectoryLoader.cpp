@@ -50,8 +50,9 @@ __forceinline void DisposeFailedStream(PbgResourceSessionView *session)
 }
 }
 
-// Complete TH12 0044B960..0044BAAF directory loader. The native header is
-// uninitialized before the virtual Read; only the decoded-buffer cell is zeroed.
+// Complete 336-byte directory loader, in the shape of TH11's exact twin. The
+// native header is uninitialized before the virtual Read; only the
+// decoded-buffer cell is zeroed, before the stream is even checked.
 // The stream at +0xC is opened through its virtual method. After unpacking
 // the THA1 header, the directory is read from the end of the physical file,
 // decoded and parsed into the session's own heap 16-byte directory entries.
@@ -61,11 +62,12 @@ unsigned char __fastcall LoadPbgSessionDirectory(PbgResourceSessionView *session
     const char *filename)
 {
     PbgDirectoryHeaderView header;
+    unsigned char *decoded = 0;
     PbgLowLevelFileView *stream =
         reinterpret_cast<PbgLowLevelFileView *>(session->stream);
     if (!stream) return 0;
 
-    if (!CallStreamOpen(stream,filename,g_PbgFileReadMode))
+    if (!CallStreamOpen(reinterpret_cast<PbgLowLevelFileView *>(session->stream),filename,g_PbgFileReadMode))
         goto failure;
     if (!CallStreamRead(reinterpret_cast<PbgLowLevelFileView *>(session->stream),&header,sizeof(header)))
         goto failure;
@@ -83,16 +85,16 @@ unsigned char __fastcall LoadPbgSessionDirectory(PbgResourceSessionView *session
         const unsigned int endOffset = CallStreamSize(reinterpret_cast<PbgLowLevelFileView *>(session->stream));
         const unsigned int directoryStart = endOffset - header.compressedLength;
         CallStreamSeek(reinterpret_cast<PbgLowLevelFileView *>(session->stream), directoryStart, 0);
-        unsigned char *packed = static_cast<unsigned char *>(malloc(header.compressedLength));
+        const unsigned int packedBytes = header.compressedLength;
+        unsigned char *packed = static_cast<unsigned char *>(malloc(packedBytes));
         if (!packed) goto failure;
 
-        unsigned char *decoded = 0;
-        if (CallStreamRead(reinterpret_cast<PbgLowLevelFileView *>(session->stream),packed,header.compressedLength))
+        if (CallStreamRead(reinterpret_cast<PbgLowLevelFileView *>(session->stream),packed,packedBytes))
         {
-            ScatterXorBlocks(packed,header.compressedLength,0x3E,
-                             0x9B,0x80,header.compressedLength);
+            ScatterXorBlocks(packed,packedBytes,0x3E,
+                             0x9B,0x80,packedBytes);
             decoded = DecompressArchiveData(header.unpackedLength, packed,
-                                             header.compressedLength,0);
+                                             packedBytes,0);
             if (decoded)
             {
                 PbgResourceEntryView *entries = ParsePbgDirectoryEntries(

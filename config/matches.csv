@@ -235,3 +235,5 @@ pbg-session-constructor,0x00449FD0,16,src/PbgResourceSessionOps.cpp,exact
 pbg-session-destructor,0x00449FE0,10,src/PbgResourceSessionOps.cpp,exact
 pbg-file-session-open,0x00449FF0,134,src/PbgResourceSessionOps.cpp,exact
 pbg-resource-path-duplicate,0x0044A600,47,src/PbgResourcePath.cpp,exact
+load-pbg-session-directory,0x0044A340,336,src/PbgDirectoryLoader.cpp,exact
+parse-pbg-directory-entries,0x0044A490,363,src/PbgDirectoryEntries.cpp,exact
