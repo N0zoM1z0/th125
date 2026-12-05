@@ -58,20 +58,24 @@ int __stdcall SubmitPlayerCameraPhoto(const CameraVector *center, int slot,
     hud->width = width;
     hud->height = height;
 
-    float left = static_cast<float>(-width * 0.5), right = static_cast<float>(width * 0.5);
-    float top = static_cast<float>(-height * 0.5), bottom = static_cast<float>(height * 0.5);
-    CameraVector inner[4] = {{left,top,0}, {right,top,0}, {right,bottom,0}, {left,bottom,0}};
-    left = static_cast<float>((-6 - width) * 0.5);
-    right = static_cast<float>((width + 6) * 0.5);
-    top = static_cast<float>((-6 - height) * 0.5);
-    bottom = static_cast<float>((height + 6) * 0.5);
-    CameraVector outer[4] = {{left,top,0}, {right,top,0}, {right,bottom,0}, {left,bottom,0}};
-    CameraPhotoPoint points[4];
+    CameraVector inner[4] = {
+        {static_cast<float>(-width * 0.5), static_cast<float>(-height * 0.5), 0.0f},
+        {static_cast<float>(width * 0.5), static_cast<float>(-height * 0.5), 0.0f},
+        {static_cast<float>(width * 0.5), static_cast<float>(height * 0.5), 0.0f},
+        {static_cast<float>(-width * 0.5), static_cast<float>(height * 0.5), 0.0f}};
+    CameraVector outer[4] = {
+        {static_cast<float>((-6 - width) * 0.5), static_cast<float>((-6 - height) * 0.5), 0.0f},
+        {static_cast<float>((width + 6) * 0.5), static_cast<float>((-6 - height) * 0.5), 0.0f},
+        {static_cast<float>((width + 6) * 0.5), static_cast<float>((height + 6) * 0.5), 0.0f},
+        {static_cast<float>((-6 - width) * 0.5), static_cast<float>((height + 6) * 0.5), 0.0f}};
+    CameraPhotoPoint innerPoints[4], points[4];
     float sine = static_cast<float>(sin(angle));
     float cosine = static_cast<float>(cos(angle));
     for (int i = 0; i < 4; ++i)
     {
         RotatePhotoCorner(&inner[i], sine, cosine);
+        innerPoints[i].x = static_cast<int>(inner[i].x);
+        innerPoints[i].y = static_cast<int>(inner[i].y);
         RotatePhotoCorner(&outer[i], sine, cosine);
         points[i].x = static_cast<int>(outer[i].x);
         points[i].y = static_cast<int>(outer[i].y);
