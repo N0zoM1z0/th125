@@ -26,45 +26,35 @@ static __forceinline void FinishTweenTime(StageTimerView &time, int frame)
 
 float __stdcall StepBulletScale(BulletScalarTween *tween)
 {
-    int duration = tween->duration;
-    if (duration > 0)
+    if (tween->duration > 0)
     {
         AdvanceStageTimer(&tween->time);
-        duration = tween->duration;
-        if (tween->time.current >= duration)
+        if (tween->time.current >= tween->duration)
         {
-            const int end = tween->duration;
-            FinishTweenTime(tween->time, end);
+            FinishTweenTime(tween->time, tween->duration);
             tween->duration = 0;
             if (tween->mode != 7) return tween->target;
             return tween->initial;
         }
     }
     if (tween->mode == 7)
-    {
-        const float next = tween->target + tween->initial;
-        tween->initial = next;
-        return next;
-    }
+        return tween->initial = static_cast<float>(tween->initial + tween->target);
     if (tween->mode == 17)
     {
-        tween->initial = tween->control2 + tween->initial;
-        tween->control2 = tween->target + tween->control2;
+        tween->initial += tween->control2;
+        tween->control2 += tween->target;
         return tween->initial;
     }
     if (tween->mode == 8)
     {
-        float progress = tween->time.fraction / duration;
-        // Keep the four basis weights at float precision, not the products.
-        const double twice = progress + progress;
-        const double complement = 1.0 - progress;
-        const double shifted = progress - 1.0;
-        const float b = static_cast<float>((progress * progress) * (3.0 - twice));
-        const float a = static_cast<float>((shifted * shifted) * (1.0 + twice));
-        const float c = static_cast<float>((complement * complement) * progress);
-        const float d = static_cast<float>(progress * (shifted * progress));
-        return (b * tween->target + a * tween->initial) + c * tween->control1 + d * tween->control2;
+        // Hermite basis weights are rounded to float before scaling the values.
+        float t = tween->time.fraction / tween->duration;
+        return static_cast<float>(
+            static_cast<float>((t - 1.0) * (t - 1.0) * (2.0 * t + 1.0)) * tween->initial +
+            static_cast<float>(t * t * (3.0 - 2.0 * t)) * tween->target +
+            static_cast<float>((1.0 - t) * (1.0 - t) * t) * tween->control1 +
+            static_cast<float>((t - 1.0) * t * t) * tween->control2);
     }
-    const float progress = BulletScaleTweenFactor(tween);
-    return progress * (tween->target - tween->initial) + tween->initial;
+    float factor = BulletScaleTweenFactor(tween);
+    return static_cast<float>((tween->target - tween->initial) * factor + tween->initial);
 }
