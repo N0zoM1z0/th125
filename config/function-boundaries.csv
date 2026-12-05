@@ -395,3 +395,4 @@ address,span_end,state,evidence
 0x0040C6C0,0x0040C71C,reviewed,Complete 93-byte margin bounds owner; 31 instructions and two RET8 exits followed by three INT3; two direct callers; no foreign interior reference or owned table or EH
 0x0040C170,0x0040C2BA,reviewed,Complete 331-byte scalar step owner; 124 instructions and five RET exits followed by five INT3; six direct callers; no observed foreign interior references or owned table or EH
 0x0040C370,0x0040C396,reviewed,Complete 39-byte factor owner; 16 instructions and sole RET followed by nine INT3; one direct caller from scalar tween; no observed foreign interior references or owned table or EH
+0x0044FF40,0x00450260,reviewed,"Complete 801-byte device-state owner; 273 instructions and sole RET followed by 15 INT3; five direct callers; no external interior branch, table, SEH or EH; six in-range dwords elsewhere are UTF-16 text or immediates, not references"

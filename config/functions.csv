@@ -731,7 +731,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0044F5F0,260,0x0044F6F3,FUN_0044f5f0,ReadSceneClock,scene-runtime,candidate,0.00,,,false,src/SceneClock.cpp,Complete 260-byte target versus 272-byte primary candidate; all 26 fields resolved; 260 differences,,35280 guarded finite native cases with deterministic clock APIs and actual Win32 locks; scene support is 266 bytes with 206 differences; no exact credit
 0x0044F7B0,577,0x0044F9F0,FUN_0044f7b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0044FA00,1338,0x0044FF39,FUN_0044fa00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0044FF40,801,0x00450260,FUN_0044ff40,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0044FF40,801,0x00450260,FUN_0044ff40,InitializeRuntimeDeviceState,runtime,exact,100.00,,,false,src/RuntimeDeviceState.cpp,Cold complete PE/MAP/PDB owner; 37 resolved fields; TH12 twin InitializeRuntimeDeviceState (identical masked bytes) with TH125 render-cache offsets,,
 0x004502A0,344,0x004503F7,FUN_004502a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00450410,257,0x00450510,FUN_00450410,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00450520,274,0x00450631,FUN_00450520,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
