@@ -39,8 +39,9 @@ static __forceinline CreatedAnimationVmView *ResolveCameraVm(AnimationVmId *id)
 static __forceinline void TintCameraVm(AnimationVmId *id,unsigned char color)
 {
     CreatedAnimationVmView *vm=ResolveCameraVm(id);
-    unsigned char *rgb=reinterpret_cast<unsigned char *>(&vm->default3c4);
-    rgb[2]=255;rgb[1]=color;rgb[0]=color;
+    reinterpret_cast<unsigned char *>(vm)[0x3c6]=255;
+    reinterpret_cast<unsigned char *>(vm)[0x3c5]=color;
+    reinterpret_cast<unsigned char *>(vm)[0x3c4]=color;
 }
 
 void __stdcall UpdatePlayerCamera(PlayerCameraUpdateView *camera)
@@ -268,7 +269,7 @@ aiming:
                     camera->flags&=~4u;
                 }
             }
-            if(camera->charge>0.35f)g_AnimationTimeScale=0.25f;
+            if(camera->charge>=0.35f)g_AnimationTimeScale=0.25f;
             else
             {
                 float fraction=static_cast<float>((static_cast<double>(0.35f)-camera->charge)/static_cast<double>(0.35f));
