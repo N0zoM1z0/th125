@@ -21,3 +21,12 @@ extern "C" float __stdcall PlayerCameraAbsoluteProbe(float value)
 {
     return PlayerCameraAbsolute(value);
 }
+
+int __stdcall PlayerCameraFrameContainsCircle(float x, float y, float width, float height,
+    float angle, float pointX, float pointY, float radius);
+
+extern "C" int __stdcall PlayerCameraFrameProbe(float x, float y, float width, float height,
+    float angle, float pointX, float pointY, float radius)
+{
+    return PlayerCameraFrameContainsCircle(x, y, width, height, angle, pointX, pointY, radius);
+}
