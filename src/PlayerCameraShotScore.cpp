@@ -40,8 +40,9 @@ int __stdcall SummarizePlayerCameraShot(PlayerCameraUpdateView *camera,
     int nearby = summary->nearbyPoints;
     memset(summary, 0, sizeof(*summary));
     summary->flags |= 0x300000;
-    summary->nearbyPoints = nearby;
     int points = 0;
+    summary->capturedCount = 0;
+    summary->nearbyPoints = nearby;
     float distance, health;
     CameraVector targetPosition, targetSize;
     int targets = PlayerCameraHasTarget(camera, &distance, &health, &targetPosition, &targetSize);
