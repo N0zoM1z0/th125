@@ -5883,3 +5883,24 @@ linkages = [
   { offset = 51, type = "DIR32", symbol = "__real@0000000000000000", target = 0x4A27B8 },
   { offset = 67, type = "DIR32", symbol = "__real@407c000000000000", target = 0x4A2810 },
 ]
+
+[units.count-nearby-bullet-points]
+artifact_kind = "linked-pe"
+source = "src/BulletCancel.cpp"
+support_sources = ["src/AnimationVmLookup.cpp", "src/BulletMotionExtra.cpp", "src/BulletSpawn.cpp", "src/Random.cpp", "src/BulletUpdate.cpp", "src/BulletMotion.cpp", "src/BulletTransform.cpp", "src/BulletSoundQueue.cpp", "src/BulletTweenTime.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerAdd.cpp", "src/AngleMath.cpp", "src/AnimationVmReset.cpp", "src/AnimationVmInitialize.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmRegistration.cpp", "probes/bullet-update-context.cpp", "probes/bullet-spawn-context.cpp", "probes/bullet-motion-extra-context.cpp", "probes/bullet-cancel-context.cpp"]
+output_dir = "build/match-linked/BulletNearbyCount"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletCancelProbe@20"
+functions = ["CountNearbyBulletPoints"]
+symbol = "?CountNearbyBulletPoints@@YGHPBUBulletVectorView@@M@Z"
+target_address = 0x40C010
+size = 287
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_BulletManager@@3PAUBulletManagerTransformView@@A", target = 0x4B677C },
+  { offset = 12, type = "DIR32", symbol = "__real@4000000000000000", target = 0x4A27C8 },
+  { offset = 19, type = "DIR32", symbol = "__real@4010000000000000", target = 0x4A2928 },
+  { offset = 26, type = "DIR32", symbol = "__real@4020000000000000", target = 0x4A2920 },
+  { offset = 122, type = "DIR32", symbol = "__real@41000000", target = 0x4A2904 },
+  { offset = 145, type = "DIR32", symbol = "__real@41800000", target = 0x4A2918 },
+  { offset = 168, type = "DIR32", symbol = "__real@42000000", target = 0x4A2830 },
+]

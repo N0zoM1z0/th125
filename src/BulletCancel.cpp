@@ -160,10 +160,9 @@ int __stdcall CountNearbyBulletPoints(const BulletVectorView *position, float ra
             (bullet->position.y - position->y) * (bullet->position.y - position->y);
         if (distance < (bullet->radius + radius) * (bullet->radius + radius))
         {
-            float width = bullet->sprite->width;
-            if (width <= 8.0f) points = 1;
-            else if (width <= 16.0f) points = 1;
-            else if (width <= 32.0f) points = 2;
+            if (bullet->sprite->width <= 8.0f) points = 1;
+            else if (bullet->sprite->width <= 16.0f) points = 1;
+            else if (bullet->sprite->width <= 32.0f) points = 2;
             else points = 4;
             if (distance < (bullet->radius + 2.0) * (bullet->radius + 2.0)) points *= 4;
             else if (distance < (bullet->radius + 4.0) * (bullet->radius + 4.0)) points *= 3;
