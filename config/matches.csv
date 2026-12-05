@@ -229,3 +229,7 @@ pbg-resource-entry-destructor,0x0044A630,26,src/PbgResourceEntry.cpp,exact
 pbg-resource-record-lookup,0x0044AB10,203,src/PbgResourceLookup.cpp,exact
 pbg-file-open,0x0044A780,238,src/PbgFileOpen.cpp,exact
 pbg-resolve-disk-path,0x0044AA30,121,src/PbgDiskPath.cpp,exact
+pbg-archive-resource-size,0x0044A2C0,51,src/PbgArchivedResourceSize.cpp,exact
+pbg-resource-session-release,0x0044A0F0,109,src/PbgResourceSessionOps.cpp,exact
+pbg-session-constructor,0x00449FD0,16,src/PbgResourceSessionOps.cpp,exact
+pbg-session-destructor,0x00449FE0,10,src/PbgResourceSessionOps.cpp,exact

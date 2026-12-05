@@ -413,3 +413,7 @@ address,span_end,state,evidence
 0x0044AB10,0x0044ABDA,reviewed,"Complete 203-byte record lookup with security cookie; 76 instructions, sole RET then INT3; direct callers 0x44AC37 and 0x44AD19; following uninventoried counter helper at 0x44ABE0 is separate"
 0x0044A780,0x0044A86D,reviewed,"Complete 238-byte virtual Open with security cookie; 79 instructions, sole RET8, CC padding; vtable 0x4A0D90 slot 0 plus direct callers 0x44AC9B and 0x44AD78; no tables or EH"
 0x0044AA30,0x0044AAA8,reviewed,Complete 121-byte path resolver; 55 instructions and two RET exits followed by INT3; sole caller 0x44A815 in Open; following uninventoried interface constructor at 0x44AAB0 is separate
+0x0044A2C0,0x0044A2F2,reviewed,Complete 51-byte archive size lookup; 28 instructions and two RET exits followed by INT3; sole caller 0x44AD3C; no tables or EH
+0x0044A0F0,0x0044A15C,reviewed,Complete 109-byte session release; 44 instructions and sole RET followed by INT3; seven direct callers including the session destructor and the atexit thunk at 0x4962D6; following uninventoried helper at 0x44A160 is separate
+0x00449FD0,0x00449FDF,reviewed,Complete 16-byte constructor; seven instructions and sole RET; referenced only by the static vector-constructor call at 0x496075 for the 20 sessions at 0x4D1698
+0x00449FE0,0x00449FE9,reviewed,Complete 10-byte destructor; five instructions and sole RET; referenced only by the static vector-constructor call at 0x496070
