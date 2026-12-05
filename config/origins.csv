@@ -91,7 +91,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040AD00,authored,bullet-motion,include,target-and-compiler-observed,bullet-motion-extra-source-and-boundary-review
 0x0040B130,authored,bullet-capture,include,target-and-source-observed,bullet-cancellation-origin-and-boundary-review
 0x0040B340,authored,bullet-capture,include,target-and-source-observed,begin-bullet-capture-restore
-0x0040B3C0,authored,bullet-capture,include,target-and-source-observed,bullet-cancellation-origin-and-boundary-review
+0x0040B3C0,authored,bullet-capture,include,target-and-source-observed,select-captured-bullets
 0x0040B510,authored,bullet-capture,include,target-and-source-observed,bullet-cancellation-origin-and-boundary-review
 0x0040B790,authored,bullet-capture,include,target-and-source-observed,bullet-cancellation-origin-and-boundary-review
 0x0040BA20,authored,bullet-capture,include,target-and-source-observed,bullet-cancellation-origin-and-boundary-review

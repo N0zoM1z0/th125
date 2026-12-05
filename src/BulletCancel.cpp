@@ -130,10 +130,10 @@ int __stdcall CancelBulletsInRectangle(const BulletVectorView *position,
 BulletTransformView *__stdcall SelectCapturedBullets(const BulletVectorView *position,
     const BulletVectorView *size, float angle)
 {
+    BulletTransformView *bullet = g_BulletManager->bullets;
+    BulletTransformView *first = 0, *previous = 0;
     g_BulletManager->capturePosition = *position;
     g_BulletManager->captureSize = *size;
-    BulletTransformView *first = 0, *previous = 0;
-    BulletTransformView *bullet = g_BulletManager->bullets;
     for (int i = 0; i < 2000; ++i, ++bullet)
     {
         if (bullet->state != 2 && bullet->state != 1) continue;
