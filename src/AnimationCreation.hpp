@@ -7,6 +7,7 @@
 struct AnimationVmId
 {
     unsigned int value;
+    AnimationVmId() {}
     AnimationVmId(unsigned int initial) : value(initial) {}
 
     AnimationVmId &operator++()
@@ -157,3 +158,5 @@ AnimationVmId __stdcall PrependSecondaryAnimation(CreatedAnimationVmView *vm);
 
 AnimationVmId __stdcall CreateDocumentAnimation(AnimationDocumentView *document,
     int script, int layer, unsigned int flags, const CameraVector *position);
+AnimationVmId __stdcall CreateChildDocumentAnimation(AnimationDocumentView *document,
+    int script, CreatedAnimationVmView *parent, unsigned int flags);

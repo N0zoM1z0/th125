@@ -29,7 +29,7 @@ AnimationVmId __stdcall CreateDocumentAnimation(AnimationDocumentView *document,
     if (!(flags & 8)) InitializeDocumentAnimation(vm, document, script);
     else InitializePositionedDocumentAnimation(vm, document, script, position);
 
-    AnimationVmId id(0);
+    AnimationVmId id;
     if ((flags & 4) && (flags & 2))
     {
         id = PrependSecondaryAnimation(vm);
@@ -43,6 +43,40 @@ AnimationVmId __stdcall CreateDocumentAnimation(AnimationDocumentView *document,
     else if (flags & 2)
         id = PrependActiveAnimation(vm);
     else id = AppendActiveAnimation(vm);
+
+    if (g_MainRuntime.flags & 0x8000)
+    {
+        LeaveCriticalSection(&g_MainRuntime.criticalSections[9]);
+        --g_MainRuntime.criticalDepth[9];
+    }
+    return id;
+}
+
+// The script interpreter's child variant: inherits the parent's layer, starts at
+// the origin and links itself after the parent's existing children.
+AnimationVmId __stdcall CreateChildDocumentAnimation(AnimationDocumentView *document,
+    int script, CreatedAnimationVmView *parent, unsigned int flags)
+{
+    if (g_MainRuntime.flags & 0x8000)
+    {
+        EnterCriticalSection(&g_MainRuntime.criticalSections[9]);
+        ++g_MainRuntime.criticalDepth[9];
+    }
+    ++reinterpret_cast<AnimationCreationDocumentView *>(document)->creationCount;
+    CreatedAnimationVmView *vm = AllocateAnimationVm();
+    vm->layer = parent->layer;
+    vm->flags2 |= 2;
+    CameraVector origin = {0.0f, 0.0f, 0.0f};
+    vm->position = origin;
+    InitializeDocumentAnimation(vm, document, script);
+    vm->parent = parent;
+
+    AnimationVmId id;
+    if ((flags & 4) && (flags & 2)) id = PrependSecondaryAnimation(vm);
+    else if (flags & 4) id = AppendSecondaryAnimation(vm);
+    else if (flags & 2) id = PrependActiveAnimation(vm);
+    else id = AppendActiveAnimation(vm);
+    parent->childLink.InsertAfter(&vm->childLink);
 
     if (g_MainRuntime.flags & 0x8000)
     {

@@ -257,3 +257,6 @@ next-random-16,0x00463810,105,src/Random16.cpp,exact
 release-animation-render-targets,0x0044DDE0,135,src/AnimationRenderTargets.cpp,exact
 recreate-animation-render-targets,0x0044DE70,162,src/AnimationRenderTargets.cpp,exact
 save-best-shot-data,0x0043D550,1440,src/BestShotSave.cpp,exact
+prepend-active-animation,0x004604D0,118,src/AnimationVmRegistration.cpp,exact
+prepend-secondary-animation,0x004605D0,118,src/AnimationVmRegistration.cpp,exact
+create-child-document-animation,0x00460930,289,src/AnimationCreation.cpp,exact

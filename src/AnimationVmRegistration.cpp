@@ -60,7 +60,7 @@ AnimationVmId __stdcall PrependActiveAnimation(CreatedAnimationVmView *vm)
     node->vm = vm;
     node->next = 0;
     node->previous = 0;
-    manager->active.Prepend(node);
+    manager->active.Prepend(&vm->link);
     return IdentifyAnimation(manager, vm);
 }
 
@@ -84,6 +84,6 @@ AnimationVmId __stdcall PrependSecondaryAnimation(CreatedAnimationVmView *vm)
     node->vm = vm;
     node->next = 0;
     node->previous = 0;
-    manager->secondary.Prepend(node);
+    manager->secondary.Prepend(&vm->link);
     return IdentifyAnimation(manager, vm);
 }
