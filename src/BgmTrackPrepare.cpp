@@ -10,6 +10,11 @@
 
 namespace
 {
+__forceinline const BgmStreamFormatView *TrackFormat(const BgmTrackDeviceView &audio, int index)
+{
+    return reinterpret_cast<const BgmStreamFormatView *>(&audio.tracks[index]);
+}
+
 inline DWORD PreloadedBytes(const BgmStreamFormatView *format)
 {
     // The archive stores the preload length separately from loop and play size.
@@ -20,8 +25,29 @@ __forceinline bool IsBgmLaunchEnabled(const BgmTrackSettingsView &settings, cons
 {
     return settings.bgmEnabled && audio.ready;
 }
+
+__forceinline void EnterPreloadSection()
+{
+    if (g_MainRuntime.flags & 0x8000)
+    {
+        EnterCriticalSection(&g_MainRuntime.criticalSections[2]);
+        ++g_MainRuntime.criticalDepth[2];
+    }
 }
 
+__forceinline void LeavePreloadSection()
+{
+    if (g_MainRuntime.flags & 0x8000)
+    {
+        LeaveCriticalSection(&g_MainRuntime.criticalSections[2]);
+        --g_MainRuntime.criticalDepth[2];
+    }
+}
+}
+
+// Same shape as TH12's exact prepared-music loader: the track record is
+// re-read through the table pointer at every use, and the slot cache is
+// published record-first after the read.
 int __stdcall PreloadBgmTrack(int slot, const char *name)
 {
     BgmTrackDeviceView &audio = reinterpret_cast<BgmTrackDeviceView &>(g_BulletSoundPlayer);
@@ -39,29 +65,20 @@ int __stdcall PreloadBgmTrack(int slot, const char *name)
         audio.trackAllocations[slot] = 0;
     }
     TraceAudioCommand("Streming BGM PreLoad %d\r\n", slot);
-    if (g_MainRuntime.flags & 0x8000)
-    {
-        EnterCriticalSection(&g_MainRuntime.criticalSections[2]);
-        ++g_MainRuntime.criticalDepth[2];
-    }
+    EnterPreloadSection();
+
     HANDLE file = CreateFileA(audio.archivePath, GENERIC_READ, FILE_SHARE_READ, 0,
         OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL | FILE_FLAG_SEQUENTIAL_SCAN, 0);
     if (file == INVALID_HANDLE_VALUE)
     {
         TraceAudioCommand("error : bgmfile is not find %s\r\n", audio.archivePath);
-        if (g_MainRuntime.flags & 0x8000)
-        {
-            LeaveCriticalSection(&g_MainRuntime.criticalSections[2]);
-            --g_MainRuntime.criticalDepth[2];
-        }
+        LeavePreloadSection();
         return -1;
     }
 
-    const int index = FindBgmTrackIndex(reinterpret_cast<BgmTrackDirectoryView *>(&audio), name);
-    const BgmStreamFormatView *format = reinterpret_cast<const BgmStreamFormatView *>(&audio.tracks[index]);
-    SetFilePointer(file, format->dataOffset, 0, FILE_BEGIN);
-    format = reinterpret_cast<const BgmStreamFormatView *>(&audio.tracks[index]);
-    unsigned char *pcm = static_cast<unsigned char *>(malloc(PreloadedBytes(format)));
+    int index = FindBgmTrackIndex(reinterpret_cast<BgmTrackDirectoryView *>(&audio), name);
+    SetFilePointer(file, TrackFormat(audio, index)->dataOffset, 0, FILE_BEGIN);
+    unsigned char *pcm = static_cast<unsigned char *>(malloc(PreloadedBytes(TrackFormat(audio, index))));
     if (!pcm)
     {
         CloseHandle(file);
@@ -69,17 +86,14 @@ int __stdcall PreloadBgmTrack(int slot, const char *name)
         LeaveRuntimeCriticalSection(&g_MainRuntime, 2);
         return -1;
     }
-    format = reinterpret_cast<const BgmStreamFormatView *>(&audio.tracks[index]);
     DWORD read;
-    ReadFile(file, pcm, PreloadedBytes(format), &read, 0);
+    ReadFile(file, pcm, PreloadedBytes(TrackFormat(audio, index)), &read, 0);
     CloseHandle(file);
     LeaveRuntimeCriticalSection(&g_MainRuntime, 2);
-
-    format = reinterpret_cast<const BgmStreamFormatView *>(&audio.tracks[index]);
+    audio.formats[slot] = TrackFormat(audio, index);
     audio.trackAllocations[slot] = pcm;
     audio.pcm[slot] = pcm;
-    audio.formats[slot] = format;
-    audio.pcmBytes[slot] = PreloadedBytes(format);
+    audio.pcmBytes[slot] = PreloadedBytes(audio.formats[slot]);
     return 0;
 }
 

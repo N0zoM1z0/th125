@@ -4522,3 +4522,64 @@ linkages = [
   { offset = 211, type = "DIR32", symbol = "__real@4008000000000000", target = 0x4A2960 },
   { offset = 307, type = "REL32", symbol = "?BulletScaleTweenFactor@@YGMPAUBulletScalarTween@@@Z", target = 0x40C370 },
 ]
+
+[units.preload-bgm-track]
+artifact_kind = "linked-pe"
+source = "src/BgmTrackPrepare.cpp"
+support_sources = ["src/BgmCommandDispatch.cpp", "src/BgmBufferRefill.cpp", "src/BgmPlayback.cpp", "src/BgmFade.cpp", "src/BgmVolume.cpp", "src/BgmTrackLookup.cpp", "src/BgmMemoryPlayer.cpp", "src/SoundPlayerConstruct.cpp", "src/SoundPlayerOwner.cpp", "src/BgmTrackSelect.cpp", "probes/bgm-memory-player-context.cpp", "probes/runtime-critical-context.cpp", "probes/runtime-critical-caller-context.cpp"]
+normal_support_sources = ["src/SoundPlayerOwner.cpp"]
+support_profiles = { "src/BgmMemoryPlayer.cpp" = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GS", "/GL"], "src/BgmTrackLookup.cpp" = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS", "/GL"] }
+output_dir = "build/match-linked/BgmTrackPreload"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "?DispatchAudioCommands@@YAHXZ"
+functions = ["PreloadBgmTrack"]
+symbol = "?PreloadBgmTrack@@YGHHPBD@Z"
+target_address = 0x452630
+size = 505
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 6336 },
+  { offset = 25, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 17000 },
+  { offset = 88, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 17000 },
+  { offset = 108, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 512 },
+  { offset = 117, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 16 },
+  { offset = 127, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 6336 },
+  { offset = 137, type = "REL32", symbol = "_free", target = 0x46B493 },
+  { offset = 147, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 6336 },
+  { offset = 158, type = "DIR32", symbol = "??_C@_0BK@MICDBGMG@Streming?5BGM?5PreLoad?5?$CFd?$AN?6?$AA@", target = 0x4A1A38 },
+  { offset = 163, type = "REL32", symbol = "?TraceAudioCommand@@YAXPBDZZ", target = 0x453840 },
+  { offset = 177, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1424 },
+  { offset = 184, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2112 },
+  { offset = 190, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x497088 },
+  { offset = 196, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2354 },
+  { offset = 219, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 21096 },
+  { offset = 225, type = "DIR32", symbol = "__imp__CreateFileA@28", target = 0x49709C },
+  { offset = 237, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 21096 },
+  { offset = 242, type = "DIR32", symbol = "??_C@_0CB@NDGLLGJA@error?5?3?5bgmfile?5is?5not?5find?5?$CFs?$AN?6@", target = 0x4A1A54 },
+  { offset = 247, type = "REL32", symbol = "?TraceAudioCommand@@YAXPBDZZ", target = 0x453840 },
+  { offset = 256, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1424 },
+  { offset = 263, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2112 },
+  { offset = 269, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49708C },
+  { offset = 275, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2354 },
+  { offset = 291, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0 },
+  { offset = 298, type = "REL32", symbol = "?FindBgmTrackIndex@@YGHPBUBgmTrackDirectoryView@@PBD@Z", target = 0x4523C0 },
+  { offset = 304, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 6532 },
+  { offset = 325, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x4970A0 },
+  { offset = 331, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 6532 },
+  { offset = 341, type = "REL32", symbol = "_malloc", target = 0x46BB9C },
+  { offset = 357, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x4970A4 },
+  { offset = 362, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 21096 },
+  { offset = 367, type = "DIR32", symbol = "??_C@_0CB@NDGLLGJA@error?5?3?5bgmfile?5is?5not?5find?5?$CFs?$AN?6@", target = 0x4A1A54 },
+  { offset = 372, type = "REL32", symbol = "?TraceAudioCommand@@YAXPBDZZ", target = 0x453840 },
+  { offset = 383, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0 },
+  { offset = 388, type = "REL32", symbol = "?LeaveRuntimeCriticalSection@@YGXPAUMainRuntimeView@@H@Z", target = 0x42B420 },
+  { offset = 404, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 6532 },
+  { offset = 424, type = "DIR32", symbol = "__imp__ReadFile@20", target = 0x4970A8 },
+  { offset = 431, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x4970A4 },
+  { offset = 441, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0 },
+  { offset = 446, type = "REL32", symbol = "?LeaveRuntimeCriticalSection@@YGXPAUMainRuntimeView@@H@Z", target = 0x42B420 },
+  { offset = 452, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 6532 },
+  { offset = 465, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 6336 },
+  { offset = 472, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 6400 },
+  { offset = 480, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 6272 },
+  { offset = 494, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 6464 },
+]

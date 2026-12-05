@@ -209,3 +209,4 @@ is-bullet-outside-margin,0x0040C6C0,93,src/BulletBounds.cpp,exact
 bullet-scale-tween-factor,0x0040C370,39,src/BulletScale.cpp,exact
 next-bullet-random-angle,0x0040C770,63,src/BulletScatter.cpp,exact
 step-bullet-scale,0x0040C170,331,src/BulletScale.cpp,exact
+preload-bgm-track,0x00452630,505,src/BgmTrackPrepare.cpp,exact
