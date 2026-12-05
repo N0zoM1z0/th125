@@ -76,31 +76,34 @@ void __stdcall UpdatePlayerCamera(PlayerCameraUpdateView *camera)
         }
         else
         {
-            PlayerSystemView *player=g_PlayerSystem;
             if(!g_PlayerCameraEnemies->target)
             {
-                camera->position=player->position;
+                camera->position=g_PlayerSystem->position;
                 camera->position.y=static_cast<float>(camera->position.y-64.0);
                 camera->offset.x=0.0f;camera->offset.y=-64.0f;camera->offset.z=0.0f;
             }
             else
             {
+                PlayerSystemView *player=g_PlayerSystem;
                 int focus=*reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(player)+0x247c);
                 if(focus==2)camera->radius=56.0f;
                 else if(focus==1)
                 {
                     float distance=PlayerCameraDistance(&player->position,&camera->center);
                     float targetDistance=PlayerCameraDistance(&g_PlayerCameraEnemies->target->position,&player->position);
-                    if(targetDistance>distance)camera->radius=static_cast<float>(distance+2.0);
-                    else if(targetDistance<distance)camera->radius=static_cast<float>(distance-2.0);
+                    if(distance<targetDistance)camera->radius=static_cast<float>(distance+2.0);
+                    else if(distance>targetDistance)camera->radius=static_cast<float>(distance-2.0);
                     if(camera->radius<56.0)camera->radius=56.0f;
-                    if(camera->radius>88.0f)camera->radius=88.0f;
+                    if(camera->radius>=88.0f)camera->radius=88.0f;
                 }
                 else if(camera->radius>=48.0f)camera->radius=static_cast<float>(camera->radius-1.0);
                 else if(camera->radius>=44.0f)camera->radius=static_cast<float>(camera->radius+1.0);
                 if(*reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(player)+0x247c)==0 && g_GameState.playerCharacter!=1)
                 {
-                    CameraVector movement=Difference(player->position,camera->previousPlayerPosition);
+                    CameraVector movement;
+                    movement.x=player->position.x-camera->previousPlayerPosition.x;
+                    movement.y=player->position.y-camera->previousPlayerPosition.y;
+                    movement.z=player->position.z-camera->previousPlayerPosition.z;
                     float length2=movement.y*movement.y+movement.x*movement.x;
                     float heading;
                     if(length2<static_cast<double>(0.1f))heading=PlayerCameraAngleToPlayer(&g_PlayerCameraEnemies->target->position);
@@ -111,15 +114,15 @@ void __stdcall UpdatePlayerCamera(PlayerCameraUpdateView *camera)
                     // easing rate from the size of the turn.
                     if(absolute>=static_cast<double>(0.98174775f))camera->heading+=delta*static_cast<double>(0.06f);
                     else if(absolute>=static_cast<double>(0.7853982f))camera->heading+=delta*static_cast<double>(0.08f);
-                    else if(absolute>0.5890486f)camera->heading+=delta*static_cast<double>(0.12f);
+                    else if(absolute>=0.5890486f)camera->heading+=delta*static_cast<double>(0.12f);
                     else if(absolute>=static_cast<double>(0.3926991f))camera->heading+=delta*static_cast<double>(0.15f);
                     else camera->heading+=delta*static_cast<double>(0.23f);
-                    PlayerCameraVectorPolar(&camera->offset,camera->heading,camera->radius);
+                    camera->offset.SetPolar(camera->heading,camera->radius);
                 }
                 else
                 {
                     camera->offset=Difference(g_PlayerCameraEnemies->target->position,player->position);
-                    PlayerCameraVectorLength(&camera->offset,camera->radius);
+                    PlayerCameraVectorLength(&camera->offset,&camera->offset,camera->radius);
                     camera->heading=PlayerCameraAngleToPlayer(&g_PlayerCameraEnemies->target->position);
                 }
                 camera->position=Sum(camera->offset,g_PlayerSystem->position);

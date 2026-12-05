@@ -5814,3 +5814,34 @@ linkages = [
   { offset = 269, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49708C },
   { offset = 275, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2361 },
 ]
+
+[units.player-camera-vector-length]
+artifact_kind = "linked-pe"
+source = "src/PlayerCameraGeometry.cpp"
+inputs = ["src/PlayerCameraUpdate.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/player-camera-geometry-context.cpp"]
+output_dir = "build/match-linked/PlayerCameraGeometry"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PlayerCameraGeometryProbe@12"
+functions = ["PlayerCameraVectorLength"]
+symbol = "?PlayerCameraVectorLength@@YGXPAUCameraVector@@PBU1@M@Z"
+target_address = 0x43B170
+size = 38
+linkages = [
+  { offset = 3, type = "REL32", symbol = "_D3DXVec3Normalize@8", target = 0x46B1FC },
+]
+
+[units.camera-vector-set-polar]
+artifact_kind = "linked-pe"
+source = "src/PlayerCameraGeometry.cpp"
+inputs = ["src/PlayerCameraUpdate.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/player-camera-geometry-context.cpp"]
+output_dir = "build/match-linked/PlayerCameraGeometry"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PlayerCameraGeometryProbe@12"
+functions = ["CameraVector::SetPolar"]
+symbol = "?SetPolar@CameraVector@@QAEXMM@Z"
+target_address = 0x43B130
+size = 30
+linkages = [
+]

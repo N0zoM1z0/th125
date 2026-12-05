@@ -1147,3 +1147,5 @@ address,span_end,state,evidence
 0x0044DDE0,0x0044DE66,reviewed,Complete 135-byte render-target release over the 32 document slots; 48 instructions and sole RET then INT3; four device-reset callers; no tables or EH
 0x0044DE70,0x0044DF11,reviewed,Complete 162-byte render-target recreation; 56 instructions and sole RET then INT3; four device-reset callers; no tables or EH
 0x00460930,0x00460A50,reviewed,"CreateChildDocumentAnimation complete 289-byte body; all branches, single RET 0x10 and following INT3 gap reviewed"
+0x0043B130,0x0043B14D,reviewed,"CameraVector::SetPolar complete 30-byte body ending RET 8; the following gap holds an uncalled 22-byte 2D length-squared helper at 0x43B150, not part of this owner"
+0x0043B170,0x0043B195,reviewed,PlayerCameraVectorLength complete 38-byte body ending RET 4; following INT3 gap reviewed

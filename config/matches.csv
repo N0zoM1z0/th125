@@ -260,3 +260,5 @@ save-best-shot-data,0x0043D550,1440,src/BestShotSave.cpp,exact
 prepend-active-animation,0x004604D0,118,src/AnimationVmRegistration.cpp,exact
 prepend-secondary-animation,0x004605D0,118,src/AnimationVmRegistration.cpp,exact
 create-child-document-animation,0x00460930,289,src/AnimationCreation.cpp,exact
+camera-vector-set-polar,0x0043B130,30,src/PlayerCameraGeometry.cpp,exact
+player-camera-vector-length,0x0043B170,38,src/PlayerCameraGeometry.cpp,exact
