@@ -34,3 +34,23 @@ float __stdcall PlayerCameraDistance(const CameraVector *position, const CameraV
     float squared = static_cast<float>(dx * dx + dy * dy);
     return static_cast<float>(sqrt(static_cast<double>(squared)));
 }
+
+float __stdcall PlayerCameraAngleTowardPlayer(const CameraVector *position)
+{
+    const CameraVector &player = g_PlayerSystem->position;
+    float dx = player.x - position->x;
+    float dy = player.y - position->y;
+    if (dy == 0.0f && dx == 0.0f) return 1.5707964f;
+    double angle = atan2(static_cast<double>(dy), static_cast<double>(dx));
+    return static_cast<float>(angle);
+}
+
+// TH12's exact SecondaryScriptAngleDifference: the signed turn, wrapped by 2pi.
+float __stdcall PlayerCameraShotAngleDifference(float angle, float reference)
+{
+    if (angle - reference > static_cast<double>(3.1415927f))
+        return static_cast<float>(angle - (reference + static_cast<double>(6.2831855f)));
+    if (reference - angle > static_cast<double>(3.1415927f))
+        return static_cast<float>(angle - (reference - static_cast<double>(6.2831855f)));
+    return angle - reference;
+}

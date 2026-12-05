@@ -388,7 +388,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00428150,20,0x00428163,FUN_00428150,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00428220,40,0x00428247,FUN_00428220,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00428250,47,0x0042827E,FUN_00428250,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00428300,101,0x00428364,FUN_00428300,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00428300,101,0x00428364,FUN_00428300,PlayerCameraShotAngleDifference,player-camera,exact,100.00,,,false,src/PlayerCameraMath.cpp,Cold complete primary PE/MAP/PDB owner; all 3 constants bound; TH12 SecondaryScriptAngleDifference twin,,
 0x004283A0,93,0x004283FC,FUN_004283a0,LaserCapturePosition::OutsidePlayfield,laser-capture,exact,100.00,,,false,src/LaserPlayfield.cpp,Cold complete LTCG owner with four resolved fields; inclusive edges and unordered fallthrough,,laser-outside-playfield
 0x00428400,30,0x0042841D,FUN_00428400,SetLaserRibbonVectorFromAngle,laser-motion,exact,100.00,,,false,src/LaserRibbonVector.cpp,Cold complete x87 FSINCOS leaf; scale both components before narrowing and leave Z untouched; no address fields,,laser-ribbon-polar
 0x00428430,31,0x0042844E,FUN_00428430,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

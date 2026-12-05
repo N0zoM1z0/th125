@@ -5987,3 +5987,21 @@ target_address = 0x435B20
 size = 40
 linkages = [
 ]
+
+[units.player-camera-shot-angle-difference]
+artifact_kind = "linked-pe"
+source = "src/PlayerCameraMath.cpp"
+inputs = ["src/PlayerCameraUpdate.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/player-camera-math-context.cpp"]
+output_dir = "build/match-linked/PlayerCameraMath-shot-angle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "PlayerCameraShotAngleDifferenceProbe@8"
+functions = ["PlayerCameraShotAngleDifference"]
+symbol = "?PlayerCameraShotAngleDifference@@YGMMM@Z"
+target_address = 0x428300
+size = 101
+linkages = [
+  { offset = 16, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x4A2798 },
+  { offset = 35, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x4A2790 },
+  { offset = 69, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x4A2790 },
+]

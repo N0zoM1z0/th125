@@ -270,3 +270,4 @@ player-camera-absolute,0x0040C430,28,src/PlayerCameraMath.cpp,exact
 player-camera-vector-angle,0x0043B240,31,src/PlayerCameraMath.cpp,exact
 player-camera-distance,0x0043B1A0,52,src/PlayerCameraMath.cpp,exact
 get-player-camera-target-health,0x00435B20,40,src/PlayerCameraTarget.cpp,exact
+player-camera-shot-angle-difference,0x00428300,101,src/PlayerCameraMath.cpp,exact
