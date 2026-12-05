@@ -5146,3 +5146,45 @@ size = 10
 linkages = [
   { offset = 4, type = "REL32", symbol = "?ReleasePbgResourceSession@@YIXPAUPbgResourceSessionView@@@Z", target = 0x44A0F0 },
 ]
+
+[units.pbg-file-session-open]
+artifact_kind = "linked-pe"
+source = "src/PbgResourceSessionOps.cpp"
+inputs = ["src/PbgResourceSession.hpp", "src/PbgResourceEntry.hpp", "src/PbgDirectoryLoader.hpp", "src/PbgDirectoryEntries.hpp", "src/PbgLowLevelFile.hpp", "src/Archive.hpp", "src/ByteCipher.hpp"]
+support_sources = ["src/PbgDirectoryLoader.cpp", "src/PbgDirectoryEntries.cpp", "src/PbgResourcePath.cpp", "src/PbgResourceEntryCtor.cpp", "src/PbgResourceEntry.cpp", "probes/pbg-resource-session-context.cpp", "src/ByteCipher.cpp", "src/ArchiveDecompress.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "probes/archive-read-context.cpp"]
+output_dir = "build/match-linked/PbgSessionOpening"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PbgResourceSessionProbe@12"
+functions = ["OpenPbgFileSession"]
+symbol = "?OpenPbgFileSession@@YIEPAUPbgResourceSessionView@@PBD@Z"
+target_address = 0x449FF0
+size = 134
+linkages = [
+  { offset = 7, type = "REL32", symbol = "?ReleasePbgResourceSession@@YIXPAUPbgResourceSessionView@@@Z", target = 0x44A0F0 },
+  { offset = 13, type = "DIR32", symbol = "?g_PbgFileOpenLog@@3QBDB", target = 0x4A0C2C },
+  { offset = 18, type = "REL32", symbol = "?TracePbgResourceEvent@@YAXPBDZZ", target = 0x44A6B0 },
+  { offset = 25, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46B53C },
+  { offset = 38, type = "DIR32", symbol = "?g_PbgFileVtable@@3QBIB", target = 0x4A0D90 },
+  { offset = 70, type = "REL32", symbol = "?LoadPbgSessionDirectory@@YIEPAUPbgResourceSessionView@@PBD@Z", target = 0x44A340 },
+  { offset = 79, type = "REL32", symbol = "?DuplicatePbgResourcePath@@YGPADPBD@Z", target = 0x44A600 },
+  { offset = 96, type = "DIR32", symbol = "?g_PbgFileReadMode@@3QBDB", target = 0x4A0DE8 },
+  { offset = 112, type = "DIR32", symbol = "?g_PbgFileErrorLog@@3QBDB", target = 0x4A0C68 },
+  { offset = 117, type = "REL32", symbol = "?TracePbgResourceEvent@@YAXPBDZZ", target = 0x44A6B0 },
+  { offset = 125, type = "REL32", symbol = "?ReleasePbgResourceSession@@YIXPAUPbgResourceSessionView@@@Z", target = 0x44A0F0 },
+]
+
+[units.pbg-resource-path-duplicate]
+artifact_kind = "linked-pe"
+source = "src/PbgResourcePath.cpp"
+inputs = ["src/PbgResourceSession.hpp", "src/PbgResourceEntry.hpp", "src/PbgDirectoryLoader.hpp", "src/PbgDirectoryEntries.hpp", "src/PbgLowLevelFile.hpp", "src/Archive.hpp", "src/ByteCipher.hpp"]
+support_sources = ["src/PbgResourceSessionOps.cpp", "src/PbgDirectoryLoader.cpp", "src/PbgDirectoryEntries.cpp", "src/PbgResourceEntryCtor.cpp", "src/PbgResourceEntry.cpp", "probes/pbg-resource-session-context.cpp", "src/ByteCipher.cpp", "src/ArchiveDecompress.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "probes/archive-read-context.cpp"]
+output_dir = "build/match-linked/PbgResourcePath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PbgResourceSessionProbe@12"
+functions = ["DuplicatePbgResourcePath"]
+symbol = "?DuplicatePbgResourcePath@@YGPADPBD@Z"
+target_address = 0x44A600
+size = 47
+linkages = [
+  { offset = 17, type = "REL32", symbol = "_malloc", target = 0x46BB9C },
+]

@@ -633,7 +633,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00449F10,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00449FD0,authored,archive,include,target-and-source-observed,pbg-session-constructor
 0x00449FE0,authored,archive,include,target-and-source-observed,pbg-session-destructor
-0x00449FF0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00449FF0,authored,archive,include,target-and-source-observed,pbg-file-session-open
 0x0044A080,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0044A0F0,authored,archive,include,target-and-source-observed,pbg-resource-session-release
 0x0044A190,authored,archive,include,target-and-compiler-observed,read-archived-file
@@ -641,7 +641,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044A300,authored,archive,include,target-and-compiler-observed,find-archive-entry
 0x0044A340,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0044A490,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0044A600,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0044A600,authored,archive,include,target-and-source-observed,pbg-resource-path-duplicate
 0x0044A630,authored,archive,include,target-and-source-observed,pbg-resource-entry-destructor
 0x0044A6B0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0044A700,authored,archive,include,target-and-source-observed,pbg-low-level-file-deleting-destructor

@@ -417,3 +417,5 @@ address,span_end,state,evidence
 0x0044A0F0,0x0044A15C,reviewed,Complete 109-byte session release; 44 instructions and sole RET followed by INT3; seven direct callers including the session destructor and the atexit thunk at 0x4962D6; following uninventoried helper at 0x44A160 is separate
 0x00449FD0,0x00449FDF,reviewed,Complete 16-byte constructor; seven instructions and sole RET; referenced only by the static vector-constructor call at 0x496075 for the 20 sessions at 0x4D1698
 0x00449FE0,0x00449FE9,reviewed,Complete 10-byte destructor; five instructions and sole RET; referenced only by the static vector-constructor call at 0x496070
+0x00449FF0,0x0044A075,reviewed,Complete 134-byte archive session opener; 48 instructions and two RET exits followed by INT3; direct callers 0x42908F and 0x44ABEF; no tables or EH
+0x0044A600,0x0044A62E,reviewed,Complete 47-byte path duplicate; 24 instructions and sole RET followed by INT3; callers 0x44A03E and 0x44A0CA in the two session openers
