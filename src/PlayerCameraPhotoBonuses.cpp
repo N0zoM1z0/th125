@@ -2,9 +2,12 @@
 #include "DebugText.hpp"
 #include <string.h>
 
+#include "AnimationVmLookup.hpp"
+#include "AnimationSpriteSelect.hpp"
+
 void __stdcall InitializeCameraPhotoBonusVm(AnimationVmView *vm,
     const CameraVector *position, int sprite, int layer);
-void __stdcall CreateCameraPhotoBonusVm(unsigned int *id,
+void __stdcall CreateCameraPhotoBonusVm(AnimationVmId *id,
     const CameraVector *position, int sprite, int layer);
 
 struct PhotoBonusTextManagerView : DebugTextManagerView
@@ -18,7 +21,7 @@ struct PhotoBonusHudView
 {
     unsigned char unknown000[0x14d8];
     unsigned char animations[30][0x4bc];
-    unsigned int animationIds[30];
+    AnimationVmId animationIds[30];
     DebugTextId textIds[30];
     int count;
     CameraVector endPosition;
@@ -72,6 +75,44 @@ struct PhotoBonusRows
         FinishValue(text->PrintStyled(&cursor, "*%2.2f", static_cast<double>(value)));
     }
 };
+}
+
+// Restarts an embedded bonus VM on the photo HUD's document and places it.
+void __stdcall InitializeCameraPhotoBonusVm(AnimationVmView *target,
+    const CameraVector *position, int sprite, int layer)
+{
+    CreatedAnimationVmView *vm = reinterpret_cast<CreatedAnimationVmView *>(target);
+    AnimationDocumentView *document = g_PlayerCameraHud->document;
+    ResetCreatedAnimationVm(vm);
+    reinterpret_cast<unsigned char *>(vm)[0x4a5] = 0x10;
+    reinterpret_cast<unsigned char *>(vm)[0x4a4] = 0x10;
+    InitializeDocumentAnimation(vm, document, 0x24);
+    SelectPlayerCameraSprite(vm, g_PlayerCameraHud->document, sprite);
+    vm->position = *position;
+    *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(vm) + 0x404) = layer;
+    *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(vm) + 0x428) = 1;
+}
+
+// Creates a free-standing bonus VM, revalidating its id before each step.
+void __stdcall CreateCameraPhotoBonusVm(AnimationVmId *id,
+    const CameraVector *position, int sprite, int layer)
+{
+    *id = CreateSecondaryDocumentAnimation(g_PlayerCameraHud->document, 0x26);
+    AnimationManagerView *manager = g_AnimationManager;
+    AnimationVmView *vm = FindAnimationVm(manager, *id);
+    if (vm)
+    {
+        CreatedAnimationVmView *created = reinterpret_cast<CreatedAnimationVmView *>(vm);
+        SelectPlayerCameraSprite(created, created->document, sprite);
+    }
+    vm = FindAnimationVm(manager, *id);
+    if (vm) reinterpret_cast<CreatedAnimationVmView *>(vm)->position = *position;
+    vm = FindAnimationVm(manager, *id);
+    if (!vm) id->value = 0;
+    else *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(vm) + 0x404) = layer;
+    vm = FindAnimationVm(manager, *id);
+    if (!vm) id->value = 0;
+    else *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(vm) + 0x428) = 1;
 }
 
 void __stdcall DisplayPlayerCameraPhotoBonuses(const CameraVector *position,

@@ -85,3 +85,28 @@ AnimationVmId __stdcall CreateChildDocumentAnimation(AnimationDocumentView *docu
     }
     return id;
 }
+
+// A document VM on the secondary list, at the origin with the default layer.
+AnimationVmId __stdcall CreateSecondaryDocumentAnimation(AnimationDocumentView *document, int script)
+{
+    if (g_MainRuntime.flags & 0x8000)
+    {
+        EnterCriticalSection(&g_MainRuntime.criticalSections[9]);
+        ++g_MainRuntime.criticalDepth[9];
+    }
+    ++reinterpret_cast<AnimationCreationDocumentView *>(document)->creationCount;
+    CreatedAnimationVmView *vm = AllocateAnimationVm();
+    CameraVector origin = {0.0f, 0.0f, 0.0f};
+    vm->flags2 |= 2;
+    vm->position = origin;
+    InitializeDocumentAnimation(vm, document, script);
+    AnimationVmId id;
+    id = AppendSecondaryAnimation(vm);
+    vm->flags2 &= ~0xc0u;
+    if (g_MainRuntime.flags & 0x8000)
+    {
+        LeaveCriticalSection(&g_MainRuntime.criticalSections[9]);
+        --g_MainRuntime.criticalDepth[9];
+    }
+    return id;
+}

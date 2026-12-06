@@ -6005,3 +6005,50 @@ linkages = [
   { offset = 35, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x4A2790 },
   { offset = 69, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x4A2790 },
 ]
+
+[units.create-secondary-document-animation]
+artifact_kind = "linked-pe"
+source = "src/AnimationCreation.cpp"
+inputs = ["src/AnimationCreation.hpp", "src/AnimationDocument.hpp", "src/AnimationRuntime.hpp", "src/MainRuntime.hpp", "src/CameraVector.hpp", "src/StageTimer.hpp"]
+support_sources = ["src/AnimationVmRegistration.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmConstruct.cpp", "src/AnimationVmReset.cpp", "src/AnimationVmInitialize.cpp", "src/SceneAnimation.cpp", "src/AnimationVmDestroy.cpp", "src/AnimationVmArrayOwner.cpp", "probes/animation-vm-array-context.cpp", "probes/animation-creation-context.cpp", "probes/animation-secondary-creation-context.cpp"]
+output_dir = "build/match-linked/AnimationSecondaryCreation"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationSecondaryCreationProbe@12"
+functions = ["CreateSecondaryDocumentAnimation"]
+symbol = "?CreateSecondaryDocumentAnimation@@YG?AUAnimationVmId@@PAUAnimationDocumentView@@H@Z"
+target_address = 0x41EF20
+size = 189
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1424 },
+  { offset = 31, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2280 },
+  { offset = 37, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x497088 },
+  { offset = 43, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2361 },
+  { offset = 54, type = "REL32", symbol = "?AllocateAnimationVm@@YAPAUCreatedAnimationVmView@@XZ", target = 0x461570 },
+  { offset = 118, type = "REL32", symbol = "?InitializeDocumentAnimation@@YGXPAUCreatedAnimationVmView@@PAUAnimationDocumentView@@H@Z", target = 0x453A50 },
+  { offset = 129, type = "REL32", symbol = "?AppendSecondaryAnimation@@YG?AUAnimationVmId@@PAUCreatedAnimationVmView@@@Z", target = 0x460550 },
+  { offset = 147, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1424 },
+  { offset = 161, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2280 },
+  { offset = 167, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49708C },
+  { offset = 173, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2361 },
+]
+
+[units.initialize-camera-photo-bonus-vm]
+artifact_kind = "linked-pe"
+source = "src/PlayerCameraPhotoBonuses.cpp"
+inputs = ["src/PlayerCameraShotResult.hpp", "src/AnimationCreation.hpp"]
+support_sources = ["src/AnimationVmRegistration.cpp", "src/AnimationCreation.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmConstruct.cpp", "src/AnimationVmReset.cpp", "src/AnimationVmInitialize.cpp", "src/SceneAnimation.cpp", "src/AnimationVmDestroy.cpp", "src/AnimationVmArrayOwner.cpp", "probes/animation-vm-array-context.cpp", "probes/animation-creation-context.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmInterrupt.cpp", "src/AnimationSpriteSelect.cpp", "probes/animation-vm-lookup-context.cpp", "probes/player-camera-photo-bonus-context.cpp"]
+support_profiles = { "src/AnimationVmLookup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"], "src/AnimationVmInterrupt.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"], "src/AnimationSpriteSelect.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"] }
+output_dir = "build/match-linked/PlayerCameraBonusVm"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PlayerCameraBonusProbe@12"
+functions = ["InitializeCameraPhotoBonusVm"]
+symbol = "?InitializeCameraPhotoBonusVm@@YGXPAUAnimationVmView@@PBUCameraVector@@HH@Z"
+target_address = 0x4339C0
+size = 129
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "?g_PlayerCameraHud@@3PAUPlayerCameraHudView@@A", target = 0x4B68C4 },
+  { offset = 22, type = "REL32", symbol = "?ResetCreatedAnimationVm@@YGXPAUCreatedAnimationVmView@@@Z", target = 0x402F50 },
+  { offset = 48, type = "REL32", symbol = "?InitializeDocumentAnimation@@YGXPAUCreatedAnimationVmView@@PAUAnimationDocumentView@@H@Z", target = 0x453A50 },
+  { offset = 54, type = "DIR32", symbol = "?g_PlayerCameraHud@@3PAUPlayerCameraHudView@@A", target = 0x4B68C4 },
+  { offset = 71, type = "REL32", symbol = "?SelectPlayerCameraSprite@@YGHPAUCreatedAnimationVmView@@PAUAnimationDocumentView@@H@Z", target = 0x4538C0 },
+]

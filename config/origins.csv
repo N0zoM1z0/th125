@@ -286,7 +286,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041E9B0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0041EA60,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0041EA80,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0041EF20,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0041EF20,authored,animation-vm,include,target-and-source-observed,create-secondary-document-animation
 0x0041EFF0,authored,bullet-reward,include,target-and-source-observed,add-bullet-reward-charge
 0x0041F080,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0041F0A0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
@@ -481,7 +481,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00432E70,authored,photo-capture,include,target-and-source-observed,player-photo-draw-complete-review
 0x00433000,authored,photo-capture,include,target-and-source-observed,player-photo-draw-complete-review
 0x004332D0,authored,player-camera,include,target-and-source-observed,player-camera-photo-source-review
-0x004339C0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x004339C0,authored,player-camera,include,target-and-source-observed,initialize-camera-photo-bonus-vm
 0x00433A50,authored,photo-storage,include,target-and-source-observed,source-owner-origin-review
 0x00433BB0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00433C20,authored,player-camera,include,target-and-source-observed,player-camera-bonuses-source-review

@@ -169,3 +169,4 @@ inline AnimationVmId SpawnDocumentAnimation(AnimationDocumentView *document,
 }
 AnimationVmId __stdcall CreateChildDocumentAnimation(AnimationDocumentView *document,
     int script, CreatedAnimationVmView *parent, unsigned int flags);
+AnimationVmId __stdcall CreateSecondaryDocumentAnimation(AnimationDocumentView *document, int script);

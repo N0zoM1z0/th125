@@ -1156,3 +1156,5 @@ address,span_end,state,evidence
 0x0043B1A0,0x0043B1D3,reviewed,PlayerCameraDistance complete 52-byte self-realigned body ending RET; following INT3 gap reviewed
 0x00435B20,0x00435B47,reviewed,GetPlayerCameraTargetHealth complete 40-byte body with both RET exits; following gap reviewed
 0x00428300,0x00428364,reviewed,PlayerCameraShotAngleDifference complete 101-byte body with three RET 8 exits; following gap reviewed
+0x0041EF20,0x0041EFDC,reviewed,CreateSecondaryDocumentAnimation complete 189-byte body ending RET 8; following gap reviewed; 16 direct callers
+0x004339C0,0x00433A40,reviewed,InitializeCameraPhotoBonusVm complete 129-byte body ending RET 0xC; following INT3 gap reviewed; 29 direct callers
