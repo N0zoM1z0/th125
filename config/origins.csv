@@ -516,7 +516,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004383D0,authored,player-camera,include,target-and-source-observed,player-camera-start-source-review
 0x00438550,authored,player-camera,include,target-and-source-observed,player-camera-move-source-review
 0x00438C00,authored,player-camera,include,target-and-source-observed,player-camera-release-source-review
-0x00438FF0,authored,player-camera,include,target-and-source-observed,player-camera-release-source-review
+0x00438FF0,authored,player-camera,include,target-and-source-observed,exhaust-player-camera
 0x00439120,authored,player-camera,include,target-and-source-observed,player-camera-score-source-review
 0x00439B70,authored,player-camera,include,target-and-source-observed,player-camera-target-source-review
 0x00439DC0,authored,player-camera,include,target-and-source-observed,player-camera-charge-source-review

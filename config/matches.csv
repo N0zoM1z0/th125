@@ -275,3 +275,4 @@ create-secondary-document-animation,0x0041EF20,189,src/AnimationCreation.cpp,exa
 initialize-camera-photo-bonus-vm,0x004339C0,129,src/PlayerCameraPhotoBonuses.cpp,exact
 player-camera-angle-to-player,0x00436B40,106,src/PlayerCameraAngles.cpp,exact
 player-camera-angle-toward-player,0x00436BB0,106,src/PlayerCameraAngles.cpp,exact
+exhaust-player-camera,0x00438FF0,298,src/PlayerCameraShotRelease.cpp,exact

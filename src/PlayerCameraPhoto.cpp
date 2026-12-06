@@ -43,7 +43,7 @@ static __forceinline void RotatePhotoCorner(CameraVector *corner, float sine, fl
 }
 }
 
-int __stdcall SubmitPlayerCameraPhoto(const CameraVector *center, int slot,
+int __stdcall SubmitPlayerCameraPhoto(int slot, const CameraVector *center,
     int width, int height, float angle, int score, const PlayerCameraShotSummary *summary,
     int successful)
 {

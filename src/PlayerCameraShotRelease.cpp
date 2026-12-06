@@ -67,21 +67,21 @@ unsigned int __stdcall ReleasePlayerCamera(PlayerCameraUpdateView *camera)
     const float enemyAngle = camera->angle;
     const float bulletAngle = camera->angle;
     shots->blocked = 0;
-    int lasers = CapturePlayerCameraLasers(&camera->center, &camera->extent, laserAngle, &shots->blocked);
-    int enemies = CapturePlayerCameraEnemies(&camera->center, &camera->extent, enemyAngle, &shots->blocked);
-    BulletTransformView *bullets = SelectCapturedBullets(
-        reinterpret_cast<const BulletVectorView *>(&camera->center),
-        reinterpret_cast<const BulletVectorView *>(&camera->extent), bulletAngle);
-    camera->SummarizeShot(bullets, &summary, enemies, lasers);
+    camera->SummarizeShot(
+        SelectCapturedBullets(reinterpret_cast<const BulletVectorView *>(&camera->center),
+            reinterpret_cast<const BulletVectorView *>(&camera->extent), bulletAngle),
+        &summary,
+        CapturePlayerCameraEnemies(&camera->center, &camera->extent, enemyAngle, &shots->blocked),
+        CapturePlayerCameraLasers(&camera->center, &camera->extent, laserAngle, &shots->blocked));
     if (camera->flags & 1)
     {
-        SubmitPlayerCameraPhoto(&camera->center, shots->index,
+        SubmitPlayerCameraPhoto(shots->index, &camera->center,
             static_cast<int>(camera->extent.x), static_cast<int>(camera->extent.y),
             camera->angle, summary.score, &summary, 1);
         ++shots->index;
     }
     else
-        SubmitPlayerCameraPhoto(&camera->center, 10,
+        SubmitPlayerCameraPhoto(10, &camera->center,
             static_cast<int>(camera->extent.x), static_cast<int>(camera->extent.y),
             camera->angle, summary.score, &summary, 1);
     ++shots->total;
@@ -110,7 +110,7 @@ void __stdcall ExhaustPlayerCamera(PlayerCameraUpdateView *camera)
     RetireCameraFrame(camera);
     PlayerCameraShotSummary summary;
     memset(&summary, 0, sizeof(summary));
-    SubmitPlayerCameraPhoto(&camera->center, 10, 64, 48, camera->angle, 0, &summary, 0);
+    SubmitPlayerCameraPhoto(10, &camera->center, 64, 48, camera->angle, 0, &summary, 0);
     camera->charge = 0.5f;
     g_AnimationTimeScale = 1.0f;
     ResetShotTimer(&camera->stateTime);

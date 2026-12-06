@@ -6082,3 +6082,31 @@ relocations = [
   { offset = 77, type = "DIR32", symbol = "__real@3fc90fdb", target = 0x004A28B0 },
   { offset = 90, type = "REL32", symbol = "__CIatan2", target = 0x0048D0BA },
 ]
+
+[units.exhaust-player-camera]
+artifact_kind = "linked-pe"
+source = "src/PlayerCameraShotRelease.cpp"
+support_sources = ["src/PlayerCameraUpdate.cpp", "src/PlayerCameraMove.cpp", "src/PlayerCameraCharge.cpp", "src/PlayerCameraShotStart.cpp", "src/PlayerCameraAnimations.cpp", "src/PlayerCameraTarget.cpp", "src/StageTween.cpp", "probes/stage-tween-context.cpp", "src/AngleMath.cpp", "src/BulletSoundQueue.cpp", "probes/bullet-sound-context.cpp", "src/SoundEffectStop.cpp", "probes/sound-effect-stop-context.cpp", "src/BulletAnimationInterrupt.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmInterrupt.cpp", "src/AnimationVmRetire.cpp", "src/AnimationVmPlacement.cpp", "probes/animation-vm-lookup-context.cpp", "probes/animation-vm-placement-context.cpp", "src/AnimationSpriteSelect.cpp", "probes/animation-sprite-select-context.cpp", "src/AnimationCreation.cpp", "src/AnimationVmInitialize.cpp", "probes/main-menu-input-context.cpp", "src/MainMenuInput.cpp", "src/PlayerCameraGeometry.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmReset.cpp", "src/AnimationVmConstruct.cpp", "src/AnimationVmRegistration.cpp", "src/SceneAnimation.cpp", "src/AnimationVmDestroy.cpp", "src/AnimationVmArrayOwner.cpp", "probes/animation-vm-array-context.cpp", "probes/animation-creation-context.cpp", "src/PlayerCameraPhoto.cpp", "src/PlayerCameraPhotoBonuses.cpp", "src/PlayerCameraShotScore.cpp", "src/BulletCancel.cpp", "src/PlayerCameraEnemyCapture.cpp", "probes/animation-manager-teardown-context.cpp", "src/PlayerCameraMath.cpp", "src/PlayerCameraFrame.cpp", "src/PlayerCameraAngles.cpp", "src/PlayerCameraLaserCapture.cpp", "src/PlayerCameraLaserNearby.cpp", "probes/player-camera-update-context.cpp"]
+normal_support_sources = ["src/PlayerCameraAngles.cpp"]
+support_profiles = { "src/SoundEffectStop.cpp" = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"], "src/AnimationVmLookup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"], "src/AnimationVmInterrupt.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"], "src/AnimationVmRetire.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"], "src/AnimationVmPlacement.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"], "src/AnimationSpriteSelect.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"] }
+output_dir = "build/match-linked/PlayerCameraExhaust"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PlayerCameraUpdateProbe@4"
+functions = ["ExhaustPlayerCamera"]
+symbol = "?ExhaustPlayerCamera@@YGXPAUPlayerCameraUpdateView@@@Z"
+target_address = 0x438FF0
+size = 298
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?RetireAnimationVmById@@YGXUAnimationVmId@@@Z", target = 0x460C90 },
+  { offset = 18, type = "REL32", symbol = "?RetireAnimationVmById@@YGXUAnimationVmId@@@Z", target = 0x460C90 },
+  { offset = 27, type = "REL32", symbol = "?RetireAnimationVmById@@YGXUAnimationVmId@@@Z", target = 0x460C90 },
+  { offset = 36, type = "REL32", symbol = "?RetireAnimationVmById@@YGXUAnimationVmId@@@Z", target = 0x460C90 },
+  { offset = 45, type = "REL32", symbol = "?RetireAnimationVmById@@YGXUAnimationVmId@@@Z", target = 0x460C90 },
+  { offset = 60, type = "REL32", symbol = "_memset", target = 0x475B00 },
+  { offset = 97, type = "REL32", symbol = "?SubmitPlayerCameraPhoto@@YGHHPBUCameraVector@@HHMHPBUPlayerCameraShotSummary@@H@Z", target = 0x4332D0 },
+  { offset = 103, type = "DIR32", symbol = "__real@3f000000", target = 0x4A2B88 },
+  { offset = 121, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308 },
+  { offset = 127, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308 },
+  { offset = 215, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308 },
+  { offset = 294, type = "REL32", symbol = "?StopPlayerCameraSound@@YGXH@Z", target = 0x452C50 },
+]
