@@ -7,14 +7,15 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **257 exact owners, 49,841 fully compared bytes and
-1,969 resolved address fields**. Of the 2,061 inventory rows, 1,127 have both
-a reviewed boundary and a classified origin; 707 of them are runtime-library
-rows classified by reviewed TH12/TH11 library twins (see below).
+The ledgers now contain **277 exact owners (243 linked LTCG, 34 normal COFF)
+and 53,698 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. Of the 2,061 inventory rows, 1,141 have both a reviewed boundary and
+a classified origin; 707 of them are runtime-library rows classified by
+reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
 authored-code denominator or a whole-EXE match percentage.
 
-At `4f5075b` (209 owners), the local post-cleanup audit found all **128
+Historical: at `4f5075b` (209 owners), the local post-cleanup audit found all **128
 canonical linked producer receipts current**. Of 147 runtime proof records, 45 have current recorded
 input hashes and 102 are historical; none have missing recorded inputs.
 This was a receipt/hash audit, not a rebuild or rerun. Some fixture inputs
@@ -60,8 +61,10 @@ match ledger changes. Diagnostic links are **not** runtime executables.
 
 TH125 is TH12's engine under the same VC9 RTM build, so many owners are
 byte-identical to exact TH12 or TH11 owners once address fields are masked.
-`scripts/repo-python scripts/scan-twins.py` lists them; TH095 has no such
-game-code twins (only CRT), and only informs photo-gameplay semantics. Port
+`scripts/repo-python scripts/scan-twins.py` lists them. TH095 has no
+byte-level game-code twins (VC7.1, only CRT), but its photo source shapes
+(parameter orders, member functions, flag ladders, loops) carried over
+directly into exact camera code; see the camera section below. Port
 the reference source and its context, adjust TH125 offsets and globals, cold
 build, compare, then accept through `replay-exact-units.py`. Private helpers
 and their usage are in `.analysis/twin-port/tools/README.md`.
@@ -97,7 +100,45 @@ decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
 
-## Recommended next owner: `UpdateBullet`
+## Camera / photo core (most recent work)
+
+The latest sessions targeted the camera/photo gameplay. Exact so far:
+`ExhaustPlayerCamera`, both angle-to-player helpers, distance/vector/polar/
+absolute helpers, shot angle difference, target outside-field and health,
+VM-presence check, photo bonus VM setup, child/secondary animation creators,
+bullet/laser capture selection and nearby-point counters. Not yet exact (shape
+diffs in their best contexts): `ReleasePlayerCamera` 4, `CapturePlayerCameraEnemies` 9,
+`PlayerCameraFrameContainsCircle` 11, `BeginPlayerCameraShot` 21,
+`UpdatePlayerCameraAnimations` 21, `ChargePlayerCamera` 29, `PlayerCameraHasTarget` ~30,
+`SummarizeShot` 40, `MovePlayerCamera` ~50, `UpdatePlayerCamera` ~30-60,
+`SubmitPlayerCameraPhoto` ~230. `DisplayPlayerCameraPhotoBonuses` (`0x433C20`) and
+`UpdatePlayerPhoto` (`0x430AD0`) are not reconstructed.
+
+Durable lessons:
+
+- **Not every owner is LTCG.** `PlayerCameraAngleToPlayer`/`TowardPlayer` are
+  ordinary non-`/GL` `__fastcall` code (ECX parameter, self-realigned frame);
+  they are `artifact_kind = "coff"` units. A plain `ret 0x20` with stack
+  floats (`PlayerCameraFrameContainsCircle`) suggests the same.
+- **TH095 shapes transfer.** `SubmitPlayerCameraPhoto(slot, center, ...)` follows
+  `SavePhoto`; `SummarizeShot` is a camera member like `CalculatePhotoScore`,
+  which is what gives the target's `this`=ECX/bullets=EAX convention.
+- **Real callers matter.** Callees that rely on an aligned caller
+  (`Exhaust`, `Charge`, `BeginShot`, animations) only match when built with
+  `UpdatePlayerCamera` as their caller; a single-forward probe makes them
+  realign. Conversely the target realigns Release, the scorer, `HasTarget`,
+  `Move` and the math helpers even under aligned callers, which our LTCG never
+  does by itself; an extra unaligned forward to the callee is the working
+  context technique. No compiler option tried changes this.
+- The camera input global `g_PlayerCameraInput` is `g_MainMenuInput.saved`
+  (`0x4D8DA0+0x218`) and is address-exposed. The tracked sources still use the
+  separate extern, which is a pending cleanup.
+
+Private resume material: `.analysis/player-camera/NOTES.md` (status table,
+measurement recipes, blockers and what was tried) and
+`.analysis/player-camera/frontier/`.
+
+## Bullet update frontier: `UpdateBullet`
 
 [`src/BulletUpdate.cpp`](../src/BulletUpdate.cpp) at `0x407900` owns **3,636
 bytes**, including both switch tables. The current-source cold
@@ -188,6 +229,12 @@ tar --zstd -xf "$archive" -C .analysis/restored-variants -- build/match-linked/B
 ```
 
 An archived build is historical evidence, not a substitute for a fresh
-cold replay. Ignored artifacts stay in this workspace; Git transfers only
+cold replay.
+
+A later cleanup deleted, without archiving, 118 stale noncanonical camera
+experiment builds (about 263 MB) together with their one-off scratch specs.
+Every canonical producer and every diagnostic build named above or in a
+frontier recipe was kept. The camera frontier recipes in
+`.analysis/player-camera/frontier/` rebuild the useful contexts in a few minutes. Ignored artifacts stay in this workspace; Git transfers only
 maintained code, recipes, ledgers and documentation. Do not publish the
 archives or include private game files with a handoff.

@@ -76,7 +76,8 @@ swap locals changed the segment helper's stack layout.
 The two input systems are distinct. `UpdateInputRepeatState @ 0x465340` has
 its held-copy array at +0x114 and held mask +0x22C. Menu input `0x40E170` uses
 the 0x234-byte view at `0x4D8DA0`, with saved state +0x218 and counters
-+0x94/+0x194. Held starts at eight; repeat starts at 26 then subtracts eight.
++0x94/+0x194. The photo camera reads that saved state directly (it is not a
+separate camera input global), and the object is address-exposed. Held starts at eight; repeat starts at 26 then subtracts eight.
 Released inputs retain cached counters.
 
 SelectionCounter is 0xD8 bytes: index/previous/count at 0/4/8, history arrays

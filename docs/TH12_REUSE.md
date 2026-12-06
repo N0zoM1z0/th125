@@ -5,7 +5,8 @@ Historical lead list. Current acceptance and priorities are in the ledgers and
 
 TH12 is the stronger engine-code reference for this target. Both executables
 use VC9 RTM, and complete target-code scans find many shared code shapes.
-TH095 remains useful for camera/gameplay vocabulary; its structures and
+TH095 remains useful for camera/gameplay vocabulary and source shapes
+(parameter orders, member functions, control flow); its layouts and VC7.1
 compiler profiles cannot be substituted.
 
 The scan verifies both private executable identities, reads TH12 units marked
