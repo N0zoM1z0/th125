@@ -9,7 +9,6 @@
 int __stdcall PlayerCameraFrameContainsCircle(float x, float y, float width, float height,
     float angle, float pointX, float pointY, float radius);
 float __stdcall PlayerCameraShotAngleDifference(float angle, float reference);
-float __stdcall PlayerCameraAngleTowardPlayer(const CameraVector *position);
 
 extern int *g_PlayerCameraSceneKind;
 struct PlayerCameraLaserScoreView { unsigned char unknown000[0x48c]; int points; };

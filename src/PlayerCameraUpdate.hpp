@@ -35,7 +35,8 @@ extern PlayerCameraHudView *g_PlayerCameraHud;
 
 void __stdcall UpdatePlayerCamera(PlayerCameraUpdateView *camera);
 float __stdcall PlayerCameraAbsolute(float value);
-float __stdcall PlayerCameraAngleToPlayer(const CameraVector *position);
+float __fastcall PlayerCameraAngleToPlayer(const CameraVector *position);
+float __fastcall PlayerCameraAngleTowardPlayer(const CameraVector *position);
 float __stdcall PlayerCameraVectorAngle(const CameraVector *vector);
 float __stdcall PlayerCameraDistance(const CameraVector *a, const CameraVector *b);
 void __stdcall PlayerCameraVectorLength(CameraVector *out, const CameraVector *vector, float magnitude);

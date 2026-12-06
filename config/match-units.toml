@@ -6052,3 +6052,33 @@ linkages = [
   { offset = 54, type = "DIR32", symbol = "?g_PlayerCameraHud@@3PAUPlayerCameraHudView@@A", target = 0x4B68C4 },
   { offset = 71, type = "REL32", symbol = "?SelectPlayerCameraSprite@@YGHPAUCreatedAnimationVmView@@PAUAnimationDocumentView@@H@Z", target = 0x4538C0 },
 ]
+
+[units.player-camera-angle-to-player]
+artifact_kind = "coff"
+source = "src/PlayerCameraAngles.cpp"
+inputs = ["src/PlayerCameraUpdate.hpp", "src/CameraVector.hpp"]
+object = "build/match/PlayerCameraAngles.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+symbol = "?PlayerCameraAngleToPlayer@@YIMPBUCameraVector@@@Z"
+target_address = 0x00436B40
+size = 106
+relocations = [
+  { offset = 10, type = "DIR32", symbol = "?g_PlayerSystem@@3PAUPlayerSystemView@@A", target = 0x004B68C8 },
+  { offset = 77, type = "DIR32", symbol = "__real@3fc90fdb", target = 0x004A28B0 },
+  { offset = 90, type = "REL32", symbol = "__CIatan2", target = 0x0048D0BA },
+]
+
+[units.player-camera-angle-toward-player]
+artifact_kind = "coff"
+source = "src/PlayerCameraAngles.cpp"
+inputs = ["src/PlayerCameraUpdate.hpp", "src/CameraVector.hpp"]
+object = "build/match/PlayerCameraAngles.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+symbol = "?PlayerCameraAngleTowardPlayer@@YIMPBUCameraVector@@@Z"
+target_address = 0x00436BB0
+size = 106
+relocations = [
+  { offset = 10, type = "DIR32", symbol = "?g_PlayerSystem@@3PAUPlayerSystemView@@A", target = 0x004B68C8 },
+  { offset = 77, type = "DIR32", symbol = "__real@3fc90fdb", target = 0x004A28B0 },
+  { offset = 90, type = "REL32", symbol = "__CIatan2", target = 0x0048D0BA },
+]

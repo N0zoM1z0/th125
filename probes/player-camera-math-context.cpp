@@ -7,12 +7,6 @@ extern "C" float __stdcall PlayerCameraDistanceProbe(const CameraVector *positio
     return PlayerCameraDistance(position, reference);
 }
 
-// The camera aims at its locked boss target.
-extern "C" float __stdcall PlayerCameraAngleToPlayerProbe()
-{
-    return PlayerCameraAngleToPlayer(&g_PlayerCameraEnemies->target->position);
-}
-
 extern "C" float __stdcall PlayerCameraVectorAngleProbe(const CameraVector *vector)
 {
     return PlayerCameraVectorAngle(vector);
