@@ -8,6 +8,9 @@
 
 // Camera subobject rooted at player +0x2484. A storage view only: creating
 // this view must not impose a new construction policy on the player's VMs.
+struct BulletTransformView;
+struct PlayerCameraShotSummary;
+
 struct PlayerCameraUpdateView
 {
     int state;
@@ -24,6 +27,11 @@ struct PlayerCameraUpdateView
     CameraVector center, extent;
     float angle, previousAngle, angleOffset;
     int shutterArmed;
+
+    // Scores a released shot: captured bullets, enemies and lasers (TH095's
+    // CalculatePhotoScore member, called with the camera as this).
+    int SummarizeShot(BulletTransformView *bullets, PlayerCameraShotSummary *summary,
+        int enemies, int lasers);
 };
 struct PlayerCameraInputView { unsigned int current, previous, repeat, pressed; };
 struct PlayerCameraEnemyView { unsigned char unknown000[0x11f4]; CameraVector position; };

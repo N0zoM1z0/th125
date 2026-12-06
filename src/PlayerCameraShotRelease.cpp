@@ -52,30 +52,27 @@ unsigned int __stdcall ReleasePlayerCamera(PlayerCameraUpdateView *camera)
     const float pi = 3.1415927410125732f;
     const float halfPi = 1.5707963705062866f;
     const double tolerance = static_cast<double>(0.03f);
-    float snap;
     if (fabsf(NormalizeAngle(PlayerCameraAngleDifference(camera->angle, pi))) < tolerance)
-        snap = pi;
+        camera->angle = NormalizeAngle(pi);
     else if (fabsf(NormalizeAngle(static_cast<float>(camera->angle + static_cast<double>(pi)))) < tolerance)
-        snap = pi;
+        camera->angle = NormalizeAngle(pi);
     else if (fabsf(NormalizeAngle(PlayerCameraAngleDifference(camera->angle, halfPi))) < tolerance)
-        snap = halfPi;
+        camera->angle = NormalizeAngle(halfPi);
     else if (tolerance > fabsf(NormalizeAngle(static_cast<float>(camera->angle + static_cast<double>(halfPi)))))
-        snap = -halfPi;
+        camera->angle = NormalizeAngle(-halfPi);
     else if (fabsf(camera->angle) < tolerance)
-        snap = 0.0f;
-    else goto captured;
-    camera->angle = NormalizeAngle(snap);
-
-captured:
+        camera->angle = NormalizeAngle(0.0f);
     CameraShotCountersView *shots = reinterpret_cast<CameraShotCountersView *>(camera);
-    const float captureAngle = camera->angle;
+    const float laserAngle = camera->angle;
+    const float enemyAngle = camera->angle;
+    const float bulletAngle = camera->angle;
     shots->blocked = 0;
-    int lasers = CapturePlayerCameraLasers(&camera->center, &camera->extent, captureAngle, &shots->blocked);
-    int enemies = CapturePlayerCameraEnemies(&camera->center, &camera->extent, captureAngle, &shots->blocked);
+    int lasers = CapturePlayerCameraLasers(&camera->center, &camera->extent, laserAngle, &shots->blocked);
+    int enemies = CapturePlayerCameraEnemies(&camera->center, &camera->extent, enemyAngle, &shots->blocked);
     BulletTransformView *bullets = SelectCapturedBullets(
         reinterpret_cast<const BulletVectorView *>(&camera->center),
-        reinterpret_cast<const BulletVectorView *>(&camera->extent), captureAngle);
-    SummarizePlayerCameraShot(camera, bullets, enemies, lasers, &summary);
+        reinterpret_cast<const BulletVectorView *>(&camera->extent), bulletAngle);
+    camera->SummarizeShot(bullets, &summary, enemies, lasers);
     if (camera->flags & 1)
     {
         SubmitPlayerCameraPhoto(&camera->center, shots->index,
@@ -88,17 +85,19 @@ captured:
             static_cast<int>(camera->extent.x), static_cast<int>(camera->extent.y),
             camera->angle, summary.score, &summary, 1);
     ++shots->total;
-    camera->charge = static_cast<float>(camera->charge - (g_GameState.playerCharacter ? 0.5 : 1.0));
-    if (camera->charge <= 0.0f) camera->charge = 0.0f;
-    if (shots->index < shots->limit)
-        camera->state = 2;
-    else
+    float charge;
+    if (!g_GameState.playerCharacter) charge = static_cast<float>(camera->charge - 1.0);
+    else charge = static_cast<float>(camera->charge - 0.5);
+    camera->charge = charge;
+    if (charge <= 0.0f) camera->charge = 0.0f;
+    if (shots->index >= shots->limit)
     {
         camera->charge = 0.0f;
         camera->state = 4;
         g_PlayerSystem->state = 3;
         ResetShotTimer(&g_PlayerSystem->timer1);
     }
+    else camera->state = 2;
     g_AnimationTimeScale = 1.0f;
     ResetShotTimer(&camera->stateTime);
     StopPlayerCameraSound(0x3d);
