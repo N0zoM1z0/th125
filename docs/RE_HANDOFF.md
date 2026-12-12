@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **277 exact owners (243 linked LTCG, 34 normal COFF)
-and 53,698 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. Of the 2,061 inventory rows, 1,141 have both a reviewed boundary and
+The ledgers now contain **279 exact owners (243 linked LTCG, 36 normal COFF)
+and 53,932 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. Of the 2,061 inventory rows, 1,145 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
@@ -112,7 +112,23 @@ diffs in their best contexts): `ReleasePlayerCamera` 4, `CapturePlayerCameraEnem
 `UpdatePlayerCameraAnimations` 21, `ChargePlayerCamera` 29, `PlayerCameraHasTarget` ~30,
 `SummarizeShot` 40, `MovePlayerCamera` ~50, `UpdatePlayerCamera` ~30-60,
 `SubmitPlayerCameraPhoto` ~230. `DisplayPlayerCameraPhotoBonuses` (`0x433C20`) and
-`UpdatePlayerPhoto` (`0x430AD0`) are not reconstructed.
+`UpdatePlayerPhoto` (`0x430AD0`) have complete nonexact source candidates
+in `src/PlayerCameraPhotoBonuses.cpp` and `src/PlayerPhotoUpdate.cpp`; see
+the function ledger for their historical paired-fixture evidence.
+
+New candidate `InitializePlayerCamera` (`0x436E50`, 1031 target / 1040
+emitted bytes, 223 decoded instructions each) reconstructs camera reset,
+three timers, four gauge VMs and the two character-specific frame presets.
+All 17 direct calls occur in the same order; 45 normalized instruction
+shape differences remain, notably save/restore scheduling, VM pointer
+reuse and HUD loads. Its caller `EnablePlayerCameraForScene` (`0x40D4E0`,
+45 / 43 bytes) enables three tasks; the candidate lacks the native ECX
+save/restore pair. Neither is exact or runtime-validated. The diagnostic
+recipe is `.analysis/gpt-web/camera-initialize.json`: VC9 `/O2 /Ob1 /GL`,
+real reset, init, sprite-select and creation supports, ordinary COFF
+`AngleMath.cpp`, entry `EnablePlayerCameraForScene`. The initial all-LTCG
+trial emitted 1052 bytes. The second trial has no accepted positional
+relocation mapping; do not use its speculative field numbers as evidence.
 
 Durable lessons:
 

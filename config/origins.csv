@@ -126,7 +126,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040D350,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040D370,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040D410,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0040D4E0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0040D4E0,authored,player-camera,include,target-and-source-observed,camera-initialize-candidate
 0x0040D680,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040D840,authored,menu-load,include,target-and-compiler-observed,main-menu-load-entry-candidate
 0x0040D850,authored,menu-load,include,target-and-compiler-observed,main-menu-load-worker-candidate
@@ -509,7 +509,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00436B40,authored,player-camera,include,target-and-source-observed,player-camera-angle-to-player
 0x00436BB0,authored,player-camera,include,target-and-source-observed,player-camera-angle-toward-player
 0x00436C20,authored,player-contact,include,target-and-source-observed,player-hit-animation-timer-and-sound
-0x00436E50,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00436E50,authored,player-camera,include,target-and-source-observed,camera-initialize-candidate
 0x00437260,authored,player-camera,include,target-and-source-observed,player-camera-update-source-and-native-review
 0x004380B0,authored,player-camera,include,target-and-source-observed,player-camera-animations-source-review
 0x00438330,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
