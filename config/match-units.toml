@@ -8144,3 +8144,40 @@ linkages = [
   { offset = 175, type = "DIR32", symbol = "_GUID_NULL", target = 0x49B12C, addend = 12 },
   { offset = 200, type = "REL32", symbol = "?CreateFileBgmPlayer@@YGJPAUBgmSoundDevice@@PAPAVCStreamingSound@@PBDU_GUID@@KPAXIPBUBgmStreamFormatView@@@Z", target = 0x4656A0 },
 ]
+
+[units.destroy-runtime-owned-thread]
+artifact_kind = "linked-pe"
+source = "src/RuntimeFrontOwnership.cpp"
+support_sources = ["src/RuntimeFrontFactory.cpp", "src/RuntimeThread.cpp", "src/CallbackTaskRemoval.cpp", "src/AnimationDocumentDestroy.cpp", "src/AnimationDocumentMarks.cpp", "src/AnimationVmConstruct.cpp", "src/AnimationVmDestroy.cpp", "src/ScoreDataRelease.cpp", "src/DebugTextOwnership.cpp", "probes/runtime-front-ownership-context.cpp"]
+normal_support_sources = ["src/CallbackTaskRemoval.cpp", "src/AnimationVmDestroy.cpp"]
+support_profiles = { "src/RuntimeFrontFactory.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"], "src/ScoreDataRelease.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"] }
+output_dir = "build/match-linked/RuntimeFrontOwnership"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeFrontOwnershipProbe@12"
+functions = ["RuntimeOwnedThread::~RuntimeOwnedThread"]
+symbol = "??1RuntimeOwnedThread@@UAE@XZ"
+target_address = 0x4640D0
+size = 16
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "??_7RuntimeOwnedThread@@6B@", target = 0x4A2260 },
+  { offset = 10, type = "REL32", symbol = "?Stop@RuntimeThreadView@@QAEXXZ", target = 0x4640F0 },
+]
+
+[units.delete-runtime-owned-thread]
+artifact_kind = "linked-pe"
+source = "src/RuntimeFrontOwnership.cpp"
+support_sources = ["src/RuntimeFrontFactory.cpp", "src/RuntimeThread.cpp", "src/CallbackTaskRemoval.cpp", "src/AnimationDocumentDestroy.cpp", "src/AnimationDocumentMarks.cpp", "src/AnimationVmConstruct.cpp", "src/AnimationVmDestroy.cpp", "src/ScoreDataRelease.cpp", "src/DebugTextOwnership.cpp", "probes/runtime-front-ownership-context.cpp"]
+normal_support_sources = ["src/CallbackTaskRemoval.cpp", "src/AnimationVmDestroy.cpp"]
+support_profiles = { "src/RuntimeFrontFactory.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"], "src/ScoreDataRelease.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"] }
+output_dir = "build/match-linked/RuntimeFrontOwnership"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeFrontOwnershipProbe@12"
+functions = ["RuntimeOwnedThread::~RuntimeOwnedThread"]
+symbol = "??_GRuntimeOwnedThread@@UAEPAXI@Z"
+target_address = 0x4640A0
+size = 36
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "??_7RuntimeOwnedThread@@6B@", target = 0x4A2260 },
+  { offset = 10, type = "REL32", symbol = "?Stop@RuntimeThreadView@@QAEXXZ", target = 0x4640F0 },
+  { offset = 23, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46B5A1 },
+]
