@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **280 exact owners (243 linked LTCG, 37 normal COFF)
-and 53,952 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. Of the 2,061 inventory rows, 1,146 have both a reviewed boundary and
+The ledgers now contain **284 exact owners (246 linked LTCG, 38 normal COFF)
+and 55,229 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. Of the 2,062 inventory rows, 1,150 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
@@ -99,6 +99,34 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## Straight laser initialization and audio teardown
+
+Four new owners passed selective cold replay: `ReleaseSoundManager`
+(`0x452250`, 275 bytes, 25 address fields), `StopRuntimeSoundThreads`
+(`0x451D80`, 173 bytes, 13 fields), `LineLaserColorScript` (`0x420B10`,
+57 bytes, two fields, normal COFF) and `LineLaserInitializationView::Initialize`
+(`0x420800`, 772 bytes, 16 fields). The 57-byte callback was missing from the
+previous inventory. The new initializers/teardown owners have no separate
+runtime-fixture evidence; the linked comparison is not whole-program closure.
+
+- The sound release uses the TH125 69-voice and 58-sample tables, rather than
+  TH12's smaller tables. Its two address fields at offsets 54 and 61 denote
+  the voice-table end/sample-table start at `g_BulletSoundPlayer + 0x2000`;
+  the diagnostic anchor allocator initially associated them with an unrelated
+  import. The accepted manifest binds the actual array boundary.
+- The straight-laser candidate converged from 686 bytes/100 normalized
+  instruction-shape differences to 746/50, 772/15, 772/8, then exact 772/0.
+  The winning natural C++ uses a typed configuration projection, explicit
+  sprite descriptor selection and hook publication, a reusable integer-frame
+  timer setter, a local sound index, and rounded geometric values retained
+  across the final polar conversion. Keep the independent member-pointer
+  caller and normal-COFF color callback in the linked context. This gives a
+  complete recovered owner, not merely its leaf helpers.
+- The remaining 791-byte sound-effect initializer still has six positional
+  byte differences in the WAV failure logger. Directly passing the indexed
+  filename expression to `AppendLog` produced the same six differences,
+  so the maintained source and prior best diagnostic were preserved.
 
 ## Camera / photo core (most recent work)
 
