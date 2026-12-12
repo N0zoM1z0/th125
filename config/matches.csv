@@ -294,3 +294,4 @@ runtime-sound-loading-thread,0x00451E30,57,src/RuntimeSoundLoading.cpp,exact
 decelerate-and-turn-line-laser,0x00421530,284,src/LineLaserDirection.cpp,exact
 decelerate-and-turn-curved-laser,0x00427070,284,src/CurvedLaserDirection.cpp,exact
 read-shared-replay-bytes,0x004635D0,69,src/SharedFileRead.cpp,exact
+transition-line-laser,0x00422FC0,579,src/LineLaserTransition.cpp,exact

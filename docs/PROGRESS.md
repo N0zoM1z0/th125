@@ -1,8 +1,8 @@
 # TH125 reconstruction progress
 
 - Function inventory rows: 2,063 (includes provisional and runtime/library entries).
-- Reviewed exact source owners: 295.
-- Complete compared owner bytes: 56,499.
+- Reviewed exact source owners: 296.
+- Complete compared owner bytes: 57,078.
 - Authored-code denominator and whole-product closure: not established.
 
 | Unit | Target | Bytes |
@@ -302,3 +302,4 @@
 | decelerate-and-turn-line-laser | `0x00421530` | 284 |
 | decelerate-and-turn-curved-laser | `0x00427070` | 284 |
 | read-shared-replay-bytes | `0x004635D0` | 69 |
+| transition-line-laser | `0x00422FC0` | 579 |
