@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **334 exact owners (293 linked LTCG, 41 normal COFF)
-and 63,575 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. Of the 2,068 inventory rows, 1,228 have both a reviewed boundary and
+The ledgers now contain **336 exact owners (295 linked LTCG, 41 normal COFF)
+and 64,392 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. Of the 2,068 inventory rows, 1,234 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
@@ -99,6 +99,62 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## Screenshot capture and presentation checkpoint
+
+Two complete screenshot owners are now exact:
+
+| Owner | Target | Bytes | Address fields |
+| --- | --- | ---: | ---: |
+| RuntimeScreenshotWriteThread | 0x4297A0 | 293 | 29 |
+| CaptureRuntimeScreenshot | 0x4298D0 | 524 | 39 |
+
+The writer copies the runtime filename to a 4096-byte local buffer,
+writes the 14-byte BMP file header, 40-byte information header and
+640x480x3 pixel data, then closes the shared file, frees both buffers
+and clears the thread slot. The capture owner waits for a previous
+writer, acquires and locks the backbuffer, converts four-byte pixels
+to bottom-up 24-bit BGR rows, builds the BMP headers and starts the
+writer. The runtime screenshot state is observed at +0x6D0 and
+presentation data at +0xF4. The native debug-print provider at
+0x42B610 is a one-byte RET; it is not a newly credited owner.
+
+The complete capture candidate went from 540 bytes to 524 bytes with
+five differing positions using the actual hotkey and presentation call
+graph, then to 524/524 exact by separating the row offset and destination
+and source pointer initialization. All 68 address fields were resolved
+and both owners passed eight linked Oracle controls. The writer also
+passed its targeted cold replay after the capture source edit. All
+four referenced screenshot diagnostic strings were compared including
+their terminators. Native unsupported-format and allocation-failure
+behavior is preserved rather than silently fixed; independent runtime
+testing of the COM surfaces, failure paths and thread lifecycle remains
+open.
+
+The following complete source candidates are kept because they supply
+real capture callers and the adjacent presentation graph:
+
+| Owner | Native / candidate bytes | Independently bound fields | Differing positions |
+| --- | ---: | ---: | ---: |
+| PresentRuntimeDevice 0x44F290 | 119 / 126 | 15/15 | 119 |
+| HandleRuntimeScreenshotHotkey 0x44F540 | 170 / 170 | 11/11 | 9 |
+| CopyBackBufferToAnimationTexture 0x45FB20 | 313 / 311 | 3/3 | 48 |
+| FlushAnimationBackBufferCopies 0x44DF20 | 48 / 58 | 2/2 | 56 |
+
+The hotkey creates the snapshot directory, selects an unused numbered
+filename and dispatches capture. The presentation owner retains the
+failed-device reset sequence and timing updates. The copy owners
+resolve animation textures, copy rectangles from the backbuffer and
+invalidate four queued copy requests. The small hotkey candidate's
+remaining differences are stack locations and size, not an unresolved
+address field. The raw branch hit at 0x44543A for the flush owner is
+a short-JL displacement byte, not an instruction boundary. Candidate
+recipes and independent review records are in .analysis/gpt-web/
+with the suffix -capture-context. These four owners do not enter
+matches.csv.
+
+No new assembly, artificial padding, whole-product replay or independent
+runtime equivalence proof was added.
 
 ## Runtime surface recreation follow-up
 
