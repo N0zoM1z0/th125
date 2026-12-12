@@ -403,7 +403,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004284F0,authored,runtime-scene,include,target-and-source-observed,release-runtime-front-resources
 0x00428590,authored,runtime-scene,include,target-and-source-observed,load-runtime-front-resources-focused
 0x004286F0,authored,runtime-scene,include,target-and-source-observed,initialize-runtime-front
-0x004287E0,authored,runtime-scene,include,target-and-source-observed,runtime-front-ownership
+0x004287E0,authored,runtime-scene,include,target-and-source-observed,destroy-runtime-front
 0x004289A0,authored,runtime-scene,include,target-and-source-observed,runtime-front-ownership
 0x00428A60,authored,runtime-scene,include,target-and-source-observed,update-runtime-front
 0x00428AC0,authored,runtime-scene,include,target-and-source-observed,draw-runtime-front-small

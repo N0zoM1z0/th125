@@ -52,6 +52,7 @@ RuntimeFrontOwnedStorage::~RuntimeFrontOwnedStorage()
         delete text;
     ReleaseFrontSlot(0);
     SaveBestShotData();
-    delete g_ScoreData;
+    if (g_ScoreData)
+        delete g_ScoreData;
     g_ScoreData = 0;
 }

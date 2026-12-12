@@ -379,3 +379,4 @@ destroy-bullet-manager,0x004075F0,287,src/BulletManagerOwnership.cpp,exact
 create-bullet-manager,0x00407710,199,src/BulletManagerOwnership.cpp,exact
 delete-bullet-manager,0x00407800,28,src/BulletManagerOwnership.cpp,exact
 destroy-debug-text-manager,0x00401240,475,src/DebugTextOwnership.cpp,exact
+destroy-runtime-front,0x004287E0,440,src/RuntimeFrontOwnership.cpp,exact

@@ -1,8 +1,8 @@
 # TH125 reconstruction progress
 
 - Function inventory rows: 2,077 (includes provisional and runtime/library entries).
-- Reviewed exact source owners: 380.
-- Complete compared owner bytes: 72,770.
+- Reviewed exact source owners: 381.
+- Complete compared owner bytes: 73,210.
 - Authored-code denominator and whole-product closure: not established.
 
 | Unit | Target | Bytes |
@@ -387,3 +387,4 @@
 | create-bullet-manager | `0x00407710` | 199 |
 | delete-bullet-manager | `0x00407800` | 28 |
 | destroy-debug-text-manager | `0x00401240` | 475 |
+| destroy-runtime-front | `0x004287E0` | 440 |
