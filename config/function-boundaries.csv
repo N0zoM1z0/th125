@@ -1347,3 +1347,5 @@ address,span_end,state,evidence
 0x0044DFD0,0x0044E90C,reviewed,Complete 2365-byte WinMain through sole RET16; one incoming call at 0x46D0A5; no foreign interior entry or owned table/EH; three INT3 before separate callback-owner delete wrapper at 0x44E910.
 0x0044FA00,0x0044FF39,reviewed,Complete 1338-byte graphics device startup through both RET exits; one call from WinMain; two apparent interior branches are operands of neighboring instructions; no owned EH/table; six following INT3.
 0x00450BE0,0x00450C42,reviewed,Complete 99-byte viewport setup through the tail jump to PrimeDeviceBackBuffers; one entry call and 13 following INT3; apparent interior pointer at 0x469C07 crosses data fields; no owned EH/table.
+0x0044EB10,0x0044ECA9,reviewed,Complete 410-byte path and platform setup through sole RET; one WinMain entry call and six following INT3; apparent interior branches are USER32 import operands in MainWindowProc; no EH/table.
+0x0044F7B0,0x0044F9F0,reviewed,Complete 577-byte window creation through both RET exits; one WinMain entry call and 15 following INT3; no interior entry or owned EH/table.

@@ -1446,21 +1446,27 @@ The stop command uses the verified `dummy` literal at `0x49F2F0`.
 `WinMain` (`0x44DFD0`), from singleton setup and configuration through the
 message/render loop, D3D reset and resize, restart, and final platform
 cleanup. The full 2,365-byte owner ends at `RET 16`; the adjacent delete
-wrappers are separate. `.analysis/runtime-entry/entry-shutdown.json` cold
-links the actual caller with the shutdown and audio graph. WinMain emits
-2,364 bytes with 2,154 differing positions: all 164 candidate address fields
-bind, versus 215 in the native owner. Register reuse turns many native
-absolute references into base-relative accesses. The smaller context
-reproduces the 0x112C aligned frame using the clock-sample local; the full
-linked graph spills additional bases and currently allocates 0x113C. The
-real caller leaves `ShutdownRuntime` at the same 12 entry differences. All
-62 affected units passed targeted cold replay after the WinMain checkpoint.
+wrappers are separate. `.analysis/runtime-entry/entry-graphics-graph.json`
+cold links the actual caller, Win32 and D3D startup, shutdown, and the audio
+graph. Direct global accesses restore the native 0x112C frame; the linked
+2,350-byte WinMain has 1,837 differing positions and all 221 candidate fields
+bind (215 in the native owner). The real caller still leaves `ShutdownRuntime`
+at the same 12 entry differences. All 62 affected units passed targeted cold
+replay after the initial WinMain checkpoint.
+
+[`src/RuntimeWindowStartup.cpp`](../src/RuntimeWindowStartup.cpp) restores
+power settings, working directories, and window creation. The complete
+410-byte `InitializeRuntimePaths` (`0x44EB10`) is exact with 37 fields and
+eight Oracle controls in the real WinMain context. `CreateRuntimeWindow`
+(`0x44F7B0`) is still 570 of 577 bytes with 542 differing positions and
+all 43 fields bound. No native startup runtime proof is claimed.
 
 [`src/RuntimeGraphicsStart.cpp`](../src/RuntimeGraphicsStart.cpp) restores
 `CreateRuntimeGraphicsDevice` (`0x44FA00`): presentation setup, HAL/REF
 fallback, camera matrices, and the texture-format capability check. The
-cold candidate is 1,336 of 1,338 bytes with 1,267 differing positions.
-All 115 candidate fields bind, versus 116 in the native owner, and all 14
+cold candidate is 1,336 of 1,338 bytes with 1,153 differing positions in
+that full graph. All 115 candidate fields bind, versus 116 in the native
+owner, and all 14
 Japanese messages match. Remaining issues include stack alignment and
 retaining separate HAL/REF success tails. The positive camera distance is
 rounded to float before negation, preserving the native x87 operation order.

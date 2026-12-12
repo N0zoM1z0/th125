@@ -35,7 +35,7 @@ int CreateRuntimeGraphicsDevice();
 int RegisterRuntimeTasks();
 int __stdcall DispatchRuntimeFrameUnpaced(RuntimeFramePacingView *pacing);
 int __stdcall DispatchRuntimeFrameFixed(RuntimeFramePacingView *pacing);
-void __cdecl TraceRuntimeDeviceReset(const char *format, ...);
+void __cdecl TraceRuntime(const char *format, ...);
 void __stdcall WriteRuntimeLog(const char *path);
 
 extern RuntimeFramePacingView g_RuntimePacing;
@@ -70,6 +70,16 @@ typedef char RuntimeEntryGraphicsOffsets[(offsetof(RuntimeEntryGraphicsView, pre
     offsetof(RuntimeEntryGraphicsView, adapterMode) == 0x19c &&
     offsetof(RuntimeEntryGraphicsView, primarySurface) == 0x1ac) ? 1 : -1];
 typedef char RuntimeEntryConfigOffset[(offsetof(RuntimeEntryConfigurationView, settings) == 0x1c8) ? 1 : -1];
+
+inline RuntimeEntryGraphicsView &EntryGraphics()
+{
+    return reinterpret_cast<RuntimeEntryGraphicsView &>(g_MainRuntime);
+}
+
+inline ReplaySettingsSnapshotView &EntryConfiguration()
+{
+    return reinterpret_cast<RuntimeEntryConfigurationView &>(g_MainRuntime).settings;
+}
 
 __forceinline void ReleaseRuntimeInterface(void *&object)
 {
@@ -119,11 +129,8 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int)
     MSG message;
     BYTE keyboard[256];
     char path[4096];
-    RuntimeEntryGraphicsView &graphics = reinterpret_cast<RuntimeEntryGraphicsView &>(g_MainRuntime);
-    ReplaySettingsSnapshotView &settings = reinterpret_cast<RuntimeEntryConfigurationView &>(g_MainRuntime).settings;
-    RuntimeFramePacingView *pacing = &g_RuntimePacing;
 
-    pacing->instance = instance;
+    g_RuntimePacing.instance = instance;
     timeBeginPeriod(1);
     int *startupStorage = new int(0);
     g_MainRuntime.flags |= 0x8000;
@@ -142,16 +149,16 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int)
         goto releasePlatform;
 
     g_MainRuntime.instance = instance;
-    InitializeRuntimePaths(pacing);
+    InitializeRuntimePaths(&g_RuntimePacing);
     if (LoadRuntimeConfiguration(&g_MainRuntime) != 0)
         goto releasePlatform;
 
     GetKeyboardState(keyboard);
-    if ((settings.flags38 & 0x100) || (keyboard[VK_SHIFT] & 0x80))
+    if ((EntryConfiguration().flags38 & 0x100) || (keyboard[VK_SHIFT] & 0x80))
         DialogBoxParamA(instance, MAKEINTRESOURCEA(203), 0, RuntimeConfigurationDialog, 0);
     if (g_RuntimeWindowFlags & RuntimeDialogExitMask)
         goto releasePlatform;
-    g_RuntimeWindowFlags = (g_RuntimeWindowFlags & ~RuntimeWindowScaleMask) | ((settings.value1d & 3) << 2);
+    g_RuntimeWindowFlags = (g_RuntimeWindowFlags & ~RuntimeWindowScaleMask) | ((EntryConfiguration().value1d & 3) << 2);
     ComputeRuntimeExecutableChecksum();
 
 restart:
@@ -169,12 +176,12 @@ restart:
     ClearRuntimeKeyboardState();
     InitializeRuntimeInput();
     g_RuntimeSoundThreadControl.Stop();
-    StartRuntimeSoundLoading(pacing->window);
+    StartRuntimeSoundLoading(g_RuntimePacing.window);
     if (CreateRuntimeGraphicsDevice() != 0)
         goto releasePlatform;
 
     g_AnimationManager = reinterpret_cast<AnimationManagerView *>(new AnimationVmRemovalManagerView);
-    if (!graphics.presentation.Windowed)
+    if (!EntryGraphics().presentation.Windowed)
     {
         WINNLSEnableIME(0, FALSE);
         while (ShowCursor(FALSE) >= 0) {}
@@ -183,19 +190,19 @@ restart:
     g_SceneClockMinimum = 0.0;
     {
         double now = ReadSceneClock();
-        pacing->previousFrameStart = pacing->frameStart = pacing->frameDeadline = now;
+        g_RuntimePacing.previousFrameStart = g_RuntimePacing.frameStart = g_RuntimePacing.frameDeadline = now;
         now = ReadSceneClock();
-        pacing->lastPresent = pacing->beforePresent = now;
+        g_RuntimePacing.lastPresent = g_RuntimePacing.beforePresent = now;
     }
-    SetForegroundWindow(pacing->window);
+    SetForegroundWindow(g_RuntimePacing.window);
 
     result = RegisterRuntimeTasks();
     if (result == 0)
     {
         g_RuntimeWindowFlags |= RuntimeStarted;
         result = 0;
-        pacing->drawCounter = -4;
-        while (!pacing->quitRequested)
+        g_RuntimePacing.drawCounter = -4;
+        while (!g_RuntimePacing.quitRequested)
         {
             if (PeekMessageA(&message, 0, 0, 0, PM_REMOVE))
             {
@@ -208,11 +215,11 @@ restart:
             if (status == D3D_OK && !(g_RuntimeWindowFlags & RuntimeResizePending))
             {
                 if (g_RuntimeWindowFlags & RuntimeFixedStep)
-                    result = DispatchRuntimeFrameFixed(pacing);
-                else if (graphics.presentation.PresentationInterval == D3DPRESENT_INTERVAL_ONE && settings.value1e == 0)
-                    result = DispatchRuntimeFrame(pacing);
+                    result = DispatchRuntimeFrameFixed(&g_RuntimePacing);
+                else if (EntryGraphics().presentation.PresentationInterval == D3DPRESENT_INTERVAL_ONE && EntryConfiguration().value1e == 0)
+                    result = DispatchRuntimeFrame(&g_RuntimePacing);
                 else
-                    result = DispatchRuntimeFrameUnpaced(pacing);
+                    result = DispatchRuntimeFrameUnpaced(&g_RuntimePacing);
                 if (result != 0)
                     break;
                 g_MainRuntime.flags &= ~0x10;
@@ -224,31 +231,31 @@ restart:
                 {
                     if (!(g_RuntimeWindowFlags & RuntimeWindowScaleMask))
                     {
-                        GetWindowRect(pacing->window, &graphics.windowRect);
-                        graphics.windowedPresentation = graphics.presentation;
-                        graphics.presentation.PresentationInterval = (g_RuntimeWindowFlags & RuntimeFixedStep)
+                        GetWindowRect(g_RuntimePacing.window, &EntryGraphics().windowRect);
+                        EntryGraphics().windowedPresentation = EntryGraphics().presentation;
+                        EntryGraphics().presentation.PresentationInterval = (g_RuntimeWindowFlags & RuntimeFixedStep)
                             ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
-                        graphics.presentation.FullScreen_RefreshRateInHz = 60;
-                        graphics.presentation.Windowed = FALSE;
-                        graphics.presentation.BackBufferFormat = settings.value1a != 0 ? D3DFMT_R5G6B5 : D3DFMT_X8R8G8B8;
+                        EntryGraphics().presentation.FullScreen_RefreshRateInHz = 60;
+                        EntryGraphics().presentation.Windowed = FALSE;
+                        EntryGraphics().presentation.BackBufferFormat = EntryConfiguration().value1a != 0 ? D3DFMT_R5G6B5 : D3DFMT_X8R8G8B8;
                     }
                     else
                     {
-                        graphics.presentation.BackBufferFormat = graphics.adapterMode.Format;
-                        graphics.presentation.FullScreen_RefreshRateInHz = 0;
-                        graphics.presentation.PresentationInterval = ((g_RuntimeWindowFlags & RuntimeFixedStep) ||
-                            graphics.adapterMode.RefreshRate != 60) ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
-                        graphics.presentation.Windowed = TRUE;
+                        EntryGraphics().presentation.BackBufferFormat = EntryGraphics().adapterMode.Format;
+                        EntryGraphics().presentation.FullScreen_RefreshRateInHz = 0;
+                        EntryGraphics().presentation.PresentationInterval = ((g_RuntimeWindowFlags & RuntimeFixedStep) ||
+                            EntryGraphics().adapterMode.RefreshRate != 60) ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
+                        EntryGraphics().presentation.Windowed = TRUE;
                     }
                 }
                 ReleaseRuntimeSurfaces();
                 ReleaseAnimationRenderTargets();
-                status = static_cast<IDirect3DDevice9 *>(g_MainRuntime.d3dDevice)->Reset(&graphics.presentation);
+                status = static_cast<IDirect3DDevice9 *>(g_MainRuntime.d3dDevice)->Reset(&EntryGraphics().presentation);
                 if (status != D3D_OK)
                 {
                     if (status == D3DERR_DEVICELOST)
                     {
-                        TraceRuntimeDeviceReset("Reset error D3DERR_DEVICELOST\n", status);
+                        TraceRuntime("Reset error D3DERR_DEVICELOST\n", status);
                         continue;
                     }
                     const char *error = 0;
@@ -261,7 +268,7 @@ restart:
                     else if (status == E_OUTOFMEMORY)
                         error = "Reset error E_OUTOFMEMORY\n";
                     if (error)
-                        TraceRuntimeDeviceReset(error, status);
+                        TraceRuntime(error, status);
                     break;
                 }
 
@@ -291,21 +298,21 @@ restart:
                             height = GetSystemMetrics(SM_CYFIXEDFRAME) * 2 + 480;
                         }
                         height += GetSystemMetrics(SM_CYCAPTION);
-                        SetWindowLongA(pacing->window, GWL_STYLE, WS_VISIBLE | WS_OVERLAPPEDWINDOW);
-                        SetWindowPos(pacing->window, HWND_TOP, graphics.windowRect.left, graphics.windowRect.top,
+                        SetWindowLongA(g_RuntimePacing.window, GWL_STYLE, WS_VISIBLE | WS_OVERLAPPEDWINDOW);
+                        SetWindowPos(g_RuntimePacing.window, HWND_TOP, EntryGraphics().windowRect.left, EntryGraphics().windowRect.top,
                             width, height, SWP_FRAMECHANGED | SWP_SHOWWINDOW);
-                        ShowWindow(pacing->window, SW_SHOWNORMAL);
+                        ShowWindow(g_RuntimePacing.window, SW_SHOWNORMAL);
                         WINNLSEnableIME(0, TRUE);
                         while (ShowCursor(TRUE) < 0) {}
                     }
                     else
                     {
-                        SetWindowLongA(pacing->window, GWL_STYLE, WS_VISIBLE | WS_POPUP);
-                        SetWindowPos(pacing->window, HWND_TOP, 0, 0, 640, 480, SWP_FRAMECHANGED);
+                        SetWindowLongA(g_RuntimePacing.window, GWL_STYLE, WS_VISIBLE | WS_POPUP);
+                        SetWindowPos(g_RuntimePacing.window, HWND_TOP, 0, 0, 640, 480, SWP_FRAMECHANGED);
                         WINNLSEnableIME(0, FALSE);
                         while (ShowCursor(FALSE) >= 0) {}
                         SetCursor(0);
-                        pacing->fullscreenCursorState = 0;
+                        g_RuntimePacing.fullscreenCursorState = 0;
                     }
                 }
                 EnsureRuntimeSurfaces(&g_MainRuntime);
@@ -318,12 +325,12 @@ restart:
         result = 2;
     }
 
-    settings.value1d = (g_RuntimeWindowFlags >> 2) & 3;
-    if (settings.value1d)
+    EntryConfiguration().value1d = (g_RuntimeWindowFlags >> 2) & 3;
+    if (EntryConfiguration().value1d)
     {
-        GetWindowRect(pacing->window, &graphics.windowRect);
-        settings.value28 = graphics.windowRect.left;
-        settings.value2c = graphics.windowRect.top;
+        GetWindowRect(g_RuntimePacing.window, &EntryGraphics().windowRect);
+        EntryConfiguration().value28 = EntryGraphics().windowRect.left;
+        EntryConfiguration().value2c = EntryGraphics().windowRect.top;
     }
     ShutdownRuntime(&g_MainRuntime);
     delete reinterpret_cast<CallbackTaskRuntimeView *>(g_CallbackTaskManager);
@@ -335,17 +342,17 @@ releasePlatform:
     ReleaseSoundManager();
     delete reinterpret_cast<AnimationVmRemovalManagerView *>(g_AnimationManager);
     g_AnimationManager = 0;
-    ReleaseRuntimeSurface(graphics.primarySurface);
-    ReleaseRuntimeSurface(graphics.secondarySurface);
-    ReleaseRuntimeSurface(graphics.tertiarySurface);
+    ReleaseRuntimeSurface(EntryGraphics().primarySurface);
+    ReleaseRuntimeSurface(EntryGraphics().secondarySurface);
+    ReleaseRuntimeSurface(EntryGraphics().tertiarySurface);
     ReleaseRuntimeInterface(g_MainRuntime.d3dDevice);
     ReleaseRuntimeInterface(g_MainRuntime.d3dInterface);
-    if (pacing->window)
+    if (g_RuntimePacing.window)
     {
-        ShowWindow(pacing->window, SW_HIDE);
-        MoveWindow(pacing->window, 0, 0, 0, 0, FALSE);
-        DestroyWindow(pacing->window);
-        pacing->window = 0;
+        ShowWindow(g_RuntimePacing.window, SW_HIDE);
+        MoveWindow(g_RuntimePacing.window, 0, 0, 0, 0, FALSE);
+        DestroyWindow(g_RuntimePacing.window);
+        g_RuntimePacing.window = 0;
     }
     while (ShowCursor(TRUE) < 0) {}
     if (result == 2)
@@ -353,7 +360,7 @@ releasePlatform:
         g_RuntimeLog.buffer.end = g_RuntimeLog.buffer.text;
         g_RuntimeLog.buffer.text[0] = '\0';
         AppendLog(&g_RuntimeLog.buffer, kRestartLog);
-        if (!graphics.presentation.Windowed)
+        if (!EntryGraphics().presentation.Windowed)
             WINNLSEnableIME(0, TRUE);
         for (int i = 0; i < 60; ++i)
         {
@@ -366,7 +373,7 @@ releasePlatform:
 
     strcpy(path, g_SaveWorkingDirectory);
     strcat(path, "th125.cfg");
-    WriteWholeFile(path, &settings, sizeof(settings));
+    WriteWholeFile(path, &EntryConfiguration(), sizeof(ReplaySettingsSnapshotView));
     timeEndPeriod(1);
     strcpy(path, g_SaveWorkingDirectory);
     strcat(path, "log.txt");

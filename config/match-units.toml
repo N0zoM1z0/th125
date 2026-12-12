@@ -9087,3 +9087,55 @@ linkages = [
   { offset = 86, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 220 },
   { offset = 95, type = "REL32", symbol = "?PrimeDeviceBackBuffers@@YAXXZ", target = 0x450B40 },
 ]
+
+[units.initialize-runtime-paths]
+artifact_kind = "linked-pe"
+source = "src/RuntimeWindowStartup.cpp"
+support_sources = ["src/RuntimeEntry.cpp"]
+support_profiles = { "src/RuntimeEntry.cpp" = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS", "/GL"] }
+output_dir = "build/match-linked/RuntimeWindowStartup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "WinMain@16"
+functions = ["InitializeRuntimePaths"]
+symbol = "?InitializeRuntimePaths@@YAXPAURuntimeFramePacingView@@@Z"
+target_address = 0x44EB10
+size = 410
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__imp__SystemParametersInfoA@16", target = 0x497278 },
+  { offset = 11, type = "DIR32", symbol = "?g_RuntimeScreenSaverActive@@3IA", target = 0x4D3804 },
+  { offset = 24, type = "DIR32", symbol = "?g_RuntimeLowPowerActive@@3IA", target = 0x4D3808 },
+  { offset = 37, type = "DIR32", symbol = "?g_RuntimePowerOffActive@@3IA", target = 0x4D380C },
+  { offset = 78, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2848 },
+  { offset = 84, type = "DIR32", symbol = "__imp__QueryPerformanceFrequency@4", target = 0x4970F8 },
+  { offset = 89, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2856 },
+  { offset = 95, type = "DIR32", symbol = "__imp__QueryPerformanceCounter@4", target = 0x4970D4 },
+  { offset = 109, type = "DIR32", symbol = "??_C@_07FMLNDKFM@APPDATA?$AA@", target = 0x4A10A0 },
+  { offset = 115, type = "DIR32", symbol = "__imp__GetEnvironmentVariableA@12", target = 0x4970DC },
+  { offset = 141, type = "DIR32", symbol = "??_C@_0P@HJDEPND@?2ShanghaiAlice?$AA@", target = 0x4A10A8 },
+  { offset = 149, type = "DIR32", symbol = "??_C@_0P@HJDEPND@?2ShanghaiAlice?$AA@", target = 0x4A10A8, addend = 4 },
+  { offset = 158, type = "DIR32", symbol = "??_C@_0P@HJDEPND@?2ShanghaiAlice?$AA@", target = 0x4A10A8, addend = 8 },
+  { offset = 168, type = "DIR32", symbol = "??_C@_0P@HJDEPND@?2ShanghaiAlice?$AA@", target = 0x4A10A8, addend = 12 },
+  { offset = 178, type = "DIR32", symbol = "??_C@_0P@HJDEPND@?2ShanghaiAlice?$AA@", target = 0x4A10A8, addend = 14 },
+  { offset = 183, type = "DIR32", symbol = "?g_SaveWorkingDirectory@@3PADA", target = 0x4D1801 },
+  { offset = 191, type = "REL32", symbol = "__mkdir", target = 0x46C71D },
+  { offset = 218, type = "DIR32", symbol = "??_C@_06HCFOLMJF@?2th125?$AA@", target = 0x4A10B8 },
+  { offset = 227, type = "DIR32", symbol = "??_C@_06HCFOLMJF@?2th125?$AA@", target = 0x4A10B8, addend = 4 },
+  { offset = 237, type = "DIR32", symbol = "??_C@_06HCFOLMJF@?2th125?$AA@", target = 0x4A10B8, addend = 6 },
+  { offset = 242, type = "DIR32", symbol = "?g_SaveWorkingDirectory@@3PADA", target = 0x4D1801 },
+  { offset = 250, type = "REL32", symbol = "__mkdir", target = 0x46C71D },
+  { offset = 270, type = "DIR32", symbol = "??_C@_01KICIPPFI@?2?$AA@", target = 0x4A10C0 },
+  { offset = 276, type = "DIR32", symbol = "??_C@_03PMGGPEJJ@?$CFd?6?$AA@", target = 0x4A10C4 },
+  { offset = 284, type = "REL32", symbol = "?TraceRuntime@@YAXPBDZZ", target = 0x44DC50 },
+  { offset = 307, type = "DIR32", symbol = "__imp__GetModuleFileNameA@12", target = 0x4970B4 },
+  { offset = 319, type = "REL32", symbol = "_strrchr", target = 0x46C0B0 },
+  { offset = 335, type = "DIR32", symbol = "??_C@_03PMGGPEJJ@?$CFd?6?$AA@", target = 0x4A10C4 },
+  { offset = 340, type = "REL32", symbol = "?TraceRuntime@@YAXPBDZZ", target = 0x44DC50 },
+  { offset = 349, type = "REL32", symbol = "__chdir", target = 0x46C5E5 },
+  { offset = 354, type = "DIR32", symbol = "??_C@_06HOJHLELG@replay?$AA@", target = 0x49FB68 },
+  { offset = 359, type = "REL32", symbol = "__mkdir", target = 0x46C71D },
+  { offset = 365, type = "REL32", symbol = "__chdir", target = 0x46C5E5 },
+  { offset = 373, type = "DIR32", symbol = "??_C@_0L@FACOJKPJ@dwmapi?4dll?$AA@", target = 0x4A13EC },
+  { offset = 379, type = "DIR32", symbol = "__imp__LoadLibraryA@4", target = 0x4970F0 },
+  { offset = 390, type = "DIR32", symbol = "??_C@_0BF@NHEDPMMO@DwmEnableComposition?$AA@", target = 0x4A13F8 },
+  { offset = 397, type = "DIR32", symbol = "__imp__GetProcAddress@8", target = 0x4970EC },
+]
