@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **296 exact owners (255 linked LTCG, 41 normal COFF)
-and 57,078 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. Of the 2,063 inventory rows, 1,167 have both a reviewed boundary and
+The ledgers now contain **300 exact owners (259 linked LTCG, 41 normal COFF)
+and 58,116 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. Of the 2,063 inventory rows, 1,173 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
@@ -99,6 +99,55 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## Infinite laser transition and line area splitting checkpoint
+
+Four more complete linked owners passed targeted cold replay, with eight
+Oracle controls per owner: `OpenSharedFileForRead` (`0x4634B0`, 180 bytes,
+17 address fields), `ApplyLaserArea` (`0x420730`, 92 bytes, one field),
+`TransitionActiveLasers` (`0x420790`, 48 bytes, one field), and
+`InfiniteLaserTransitionView::Transition` (`0x424BF0`, 718 bytes, 29 fields).
+The file-open source was already present; the actual read/close caller
+context and both native log strings are now verified. The two manager
+dispatchers preserve the next link before calling the per-laser virtual
+method; the circular dispatcher also publishes the query center.
+
+The infinite transition counts every sixteen-unit segment but emits
+animations only inside the 16-unit margin and optional rewards inside the
+32-unit margin. The candidate converged from 708 bytes/45 normalized
+instruction-shape differences through 712/20 and 718/6 to 718/0. Distinct
+inline clipping tests recover the non-realigned native frame. Returning the
+actual AnimationVmId from the creation helper rather than discarding it
+inside a void helper separates the ID result slot from the double-precision
+position temporary, eliminating the final 43 positional differences. Keep
+the existing reward, RNG and animation providers in the accepted context.
+Three apparent aligned interior pointers are NLB/ENB locale tags, not code
+references; the actual vtable entry is at 0x49EFE0.
+
+Two new complete natural C++ candidates are retained:
+
+| Owner | Target / candidate bytes | Diagnostic evidence | Recipe in `.analysis/gpt-web/` |
+| --- | ---: | --- | --- |
+| LineLaserAreaView::ApplyArea `0x4229D0` | 1517 / 1533 | 86 normalized shape differences; all 39 candidate fields independently bound | `line-laser-area-second.json` |
+| InfiniteLaserProgramView::AdvanceProgram `0x424FE0` | 179 / 175 | 18 instruction-shape differences; neither owner has external address fields | `infinite-laser-program-increment.json` |
+
+The area owner includes the full fixed-size sampling buffer, circle test,
+reward and animation emission, leading removed run, surviving run
+shortening, and allocation/list publication of later surviving segments.
+The first candidate was 1569 bytes/137 shape differences. The third trial
+restored the missing security-cookie call but added a float constant and
+worsened shape differences to 113. The separate animation ID experiment
+did not materially improve the second version. Both experiments were
+reverted. The target has 40 external address fields including three
+security-cookie checks; the retained candidate has 39, missing one cookie
+check. It retains the native 256-sample buffer contract. The infinite
+program candidate handles all four observed command cases and default
+advance, but the compiler coalesces cursor stores and changes register
+allocation. See `review-area-program.py` and the recipe-specific reviewed
+JSON for the independent diagnostic field bindings. Neither candidate is
+credited as exact. No new independent runtime equivalence proof is claimed
+for any of the six owners. No new ASM or manual padding was introduced;
+existing support implementations remain unchanged.
 
 ## Straight laser transition, replay read and contact checkpoint
 
