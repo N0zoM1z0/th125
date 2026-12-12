@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **284 exact owners (246 linked LTCG, 38 normal COFF)
-and 55,229 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. Of the 2,062 inventory rows, 1,150 have both a reviewed boundary and
+The ledgers now contain **288 exact owners (248 linked LTCG, 40 normal COFF)
+and 55,475 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. Of the 2,062 inventory rows, 1,154 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
@@ -99,6 +99,48 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## Infinite laser and motion frontier
+
+Four additional owners pass targeted cold comparison: SetStageTimer
+(`0x402CF0`, 59 bytes), curved-laser wait control (`0x427310`, 57 bytes),
+ResumeSessionSoundEffects (`0x4300F0`, 50 bytes), and
+InitializeSoundManagerQueue (`0x453870`, 80 bytes). The last two use
+normal COFF; the queue initializer clears the full 0x539c-byte manager and
+establishes 69 voice/metadata associations. The stage-vector-tween regression
+also passed. Both new linked units passed eight Oracle checks each.
+
+The following **non-exact natural C++ candidates** are compiled and retained.
+Their external fields were independently identified using symbol/global
+addresses and constant contents; the native and candidate external target
+multiplicities agree. No matches.csv credit or paired runtime proof is
+claimed for these candidates.
+
+| Owner | Target / candidate bytes | External fields | Diagnostic recipe in `.analysis/gpt-web/` |
+| --- | ---: | ---: | --- |
+| Infinite laser initialization `0x423330` | 551 / 531 | 13 | `infinite-laser-family.json` |
+| Line laser drawing `0x421BE0` | 182 / 181 | 12 | `straight-laser-draw.json` |
+| Infinite laser drawing `0x423890` | 182 / 181 | 12 | `infinite-laser-draw.json` |
+| Line acceleration `0x421650` | 231 / 216 | 5 | `laser-acceleration-reference-profile.json` |
+| Curved acceleration `0x427220` | 231 / 216 | 5 | same recipe, second member |
+| Infinite laser update `0x423560` | 816 / 820 | 20 | `infinite-laser-update-contact-vec3.json` |
+| Laser/player contact `0x43A490` | 593 / 597 | 7 | same recipe, contact helper |
+
+The update's 816-byte full target includes 798 executable bytes, the
+native two-byte alignment and four 32-bit switch entries. Its five
+owner-local fields (table reference and four entries) were checked against
+the four phase thresholds, not treated as executable instructions. The real
+contact helper recovers its private EAX/stack argument convention in the
+update context. Remaining differences include the order of the angle store,
+the x87 velocity scale load and virtual capture argument scheduling.
+The contact helper still differs in stack temporaries, repeated extent
+scaling and x87 return cleanup. Initialization and both acceleration owners
+need natural stack/float scheduling convergence; neither explicit local
+alignment nor redundant storage was retained merely to obtain a match.
+Draw owners need the original renderer argument convention.
+See the local `review-laser-owners.py` and `laser-frontier-review.json`
+for the diagnostic field review. These diagnostic builds do not replace the
+exact acceptance recipes.
 
 ## Straight laser initialization and audio teardown
 
