@@ -312,3 +312,6 @@ initialize-secondary-context,0x00469610,28,src/SecondaryProgram.cpp,exact
 select-secondary-script,0x00469630,36,src/SecondaryProgram.cpp,exact
 update-runtime-frame-timing,0x0041AD70,257,src/RuntimeFrameTiming.cpp,exact
 draw-runtime-frame-rate,0x0041AE80,220,src/RuntimeFrameRate.cpp,exact
+create-runtime-frame-timing,0x0041ACD0,90,src/RuntimeFrameTimingLifecycle.cpp,exact
+destroy-runtime-frame-timing,0x0041AC70,95,src/RuntimeFrameTimingLifecycle.cpp,exact
+register-runtime-frame-timing,0x0041AC10,86,src/RuntimeFrameTimingRegister.cpp,exact

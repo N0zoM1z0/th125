@@ -239,9 +239,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041AB90,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0041ABB0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0041ABD0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0041AC10,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0041AC70,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0041ACD0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0041AC10,authored,runtime-timing,include,target-and-source-observed,register-runtime-frame-timing
+0x0041AC70,authored,runtime-timing,include,target-and-source-observed,destroy-runtime-frame-timing
+0x0041ACD0,authored,runtime-timing,include,target-and-source-observed,create-runtime-frame-timing
 0x0041AD70,authored,runtime-timing,include,target-and-source-observed,update-runtime-frame-timing
 0x0041AE80,authored,runtime-timing,include,target-and-source-observed,draw-runtime-frame-rate
 0x0041AF90,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c

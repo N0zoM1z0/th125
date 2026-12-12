@@ -1214,3 +1214,6 @@ address,span_end,state,evidence
 0x004245C0,0x00424BE7,reviewed,"Complete 1576-byte body, 449 instructions, 2 RET exits and 8 following INT3 bytes; vtable references [['0x49efe8', '0x4245c0']]; observed direct calls (0); no foreign interior relative branches or owned tables/EH."
 0x00469660,0x004696A6,reviewed,"Complete 71-byte body, 22 instructions, 2 RET exits and 9 following INT3 bytes; vtable references []; observed direct calls (31); no foreign interior relative branches or owned tables/EH."
 0x0041AE80,0x0041AF5B,reviewed,"Complete 220-byte body, 59 instructions and three RET 4 exits, four following INT3 bytes; direct callback at 0x41AF61; no observed foreign interior branch or owned tables/EH."
+0x0041ACD0,0x0041AD29,reviewed,"Complete 90-byte body; 35 instructions, 2 RET exits, 6 following INT3 bytes; observed calls ['0x429178']; no foreign interior relative branch or local table/EH."
+0x0041AC70,0x0041ACCE,reviewed,"Complete 95-byte body; 23 instructions, 1 RET exits, 1 following INT3 bytes; observed calls ['0x41ad14', '0x41ad32', '0x41ad5d', '0x429265']; no foreign interior relative branch or local table/EH."
+0x0041AC10,0x0041AC65,reviewed,"Complete 86-byte body; 31 instructions, 1 RET exits, 10 following INT3 bytes; observed calls ['0x41ad04']; no foreign interior relative branch or local table/EH."
