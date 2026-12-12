@@ -20,6 +20,12 @@ struct RuntimeSurfaceOwnerView
     unsigned char unknown54c[0x588 - 0x54c];
     AnimationDocumentView *animation;
 };
+// A document binds its script to the already allocated surface VM.
+__forceinline void BindSurfaceAnimation(AnimationDocumentView *document, int script,
+    CreatedAnimationVmView *vm)
+{
+    InitializeDocumentAnimation(vm, document, script);
+}
 typedef char SurfacePrimaryOffset[(offsetof(RuntimeSurfaceOwnerView, primarySurface) == 0x1ac) ? 1 : -1];
 typedef char SurfaceVmOffset[(offsetof(RuntimeSurfaceOwnerView, primaryVm) == 0x1bc) ? 1 : -1];
 typedef char SurfaceCameraOffset[(offsetof(RuntimeSurfaceOwnerView, cameras) == 0x204) ? 1 : -1];
@@ -31,13 +37,17 @@ void __stdcall EnsureRuntimeSurfaces(MainRuntimeView *self)
     RuntimeSurfaceOwnerView &runtime = *reinterpret_cast<RuntimeSurfaceOwnerView *>(self);
     if (runtime.primarySurface)
         return;
+    const volatile RuntimeSurfaceOwnerView &published = runtime;
     runtime.animation->textures[2].texture->GetSurfaceLevel(0, &runtime.primarySurface);
-    InitializeDocumentAnimation(runtime.primaryVm, runtime.animation, 82);
+    CreatedAnimationVmView *primaryVm = published.primaryVm;
+    BindSurfaceAnimation(published.animation, 82, primaryVm);
     if (!runtime.primarySurface)
         runtime.cameras[2] = runtime.cameras[0];
     runtime.animation->textures[3].texture->GetSurfaceLevel(0, &runtime.secondarySurface);
-    InitializeDocumentAnimation(runtime.secondaryVm, runtime.animation, 85);
-    InitializeDocumentAnimation(runtime.overlayVm, runtime.animation, 82);
+    CreatedAnimationVmView *secondaryVm = published.secondaryVm;
+    BindSurfaceAnimation(published.animation, 85, secondaryVm);
+    CreatedAnimationVmView *overlayVm = published.overlayVm;
+    BindSurfaceAnimation(published.animation, 82, overlayVm);
     runtime.device->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &runtime.backBuffer);
 }
 

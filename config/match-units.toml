@@ -7346,3 +7346,20 @@ linkages = [
   { offset = 21, type = "DIR32", symbol = "__real@4084000000000000", target = 0x4A27E0 },
   { offset = 28, type = "DIR32", symbol = "__real@407e000000000000", target = 0x4A27D8 },
 ]
+
+[units.ensure-runtime-surfaces]
+artifact_kind = "linked-pe"
+source = "src/RuntimeSurfaces.cpp"
+support_sources = ["probes/runtime-surfaces-context.cpp", "src/AnimationVmInitialize.cpp", "src/AnimationVmReset.cpp", "src/AnimationCreation.cpp", "src/AnimationVmRegistration.cpp", "src/AnimationVmPool.cpp", "probes/animation-creation-context.cpp"]
+output_dir = "build/match-linked/RuntimeSurfacesPublished"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "RuntimeSurfacesProbe@4"
+functions = ["EnsureRuntimeSurfaces"]
+symbol = "?EnsureRuntimeSurfaces@@YGXPAUMainRuntimeView@@@Z"
+target_address = 0x42B210
+size = 206
+linkages = [
+  { offset = 71, type = "REL32", symbol = "?InitializeDocumentAnimation@@YGXPAUCreatedAnimationVmView@@PAUAnimationDocumentView@@H@Z", target = 0x453A50 },
+  { offset = 149, type = "REL32", symbol = "?InitializeDocumentAnimation@@YGXPAUCreatedAnimationVmView@@PAUAnimationDocumentView@@H@Z", target = 0x453A50 },
+  { offset = 171, type = "REL32", symbol = "?InitializeDocumentAnimation@@YGXPAUCreatedAnimationVmView@@PAUAnimationDocumentView@@H@Z", target = 0x453A50 },
+]
