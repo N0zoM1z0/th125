@@ -75,7 +75,7 @@ StageSceneOwnedStorage::~StageSceneOwnedStorage()
             if (document)
             {
                 DestroyAnimationDocumentContents(document);
-                ::operator delete(*slot);
+                delete *slot;
                 *slot = 0;
             }
         }

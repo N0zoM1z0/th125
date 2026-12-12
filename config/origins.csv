@@ -25,7 +25,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004033B0,authored,animation-vm,include,target-and-compiler-observed,construct-animation-vm-array-owner
 0x00403470,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00403480,authored,stage-lifecycle,include,target-and-source-observed,initialize-stage-scene-storage
-0x00403700,authored,stage-scene,include,target-and-source-observed,destroy-stage-scene-storage-slot
+0x00403700,authored,stage-scene,include,target-and-source-observed,destroy-stage-scene-storage
 0x00403960,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00403980,authored,stage-scene,include,target-and-source-observed,create-stage-scene-storage
 0x00403A60,authored,stage-rendering,include,target-and-source-observed,update-stage-scene-storage-merged

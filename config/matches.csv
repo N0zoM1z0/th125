@@ -389,3 +389,4 @@ delete-numeric-popup,0x0043EEC0,28,src/NumericPopupOwnership.cpp,exact
 clear-scene-completion-records,0x0043D060,95,src/SceneCompletionRecordLinks.cpp,exact
 detach-completion-replay-entry,0x0043D110,37,src/SceneCompletionRecordLinks.cpp,exact
 destroy-scene-completion-records,0x0043B830,442,src/SceneCompletionRecordOwnership.cpp,exact
+destroy-stage-scene-storage,0x00403700,603,src/StageSceneOwnership.cpp,exact
