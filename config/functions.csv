@@ -117,7 +117,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0040C8D0,229,0x0040C9B4,FUN_0040c8d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040CA10,215,0x0040CAE6,FUN_0040ca10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040CAF0,94,0x0040CB4D,FUN_0040caf0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0040CB90,437,0x0040CD44,FUN_0040cb90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0040CB90,437,0x0040CD44,FUN_0040cb90,UpdateSceneCompletionState,scene-timing,exact,100.00,,,false,src/SceneCompletionUpdate.cpp,Cold linked 437/437 bytes and all fifteen fields exact; eight Oracle checks passed.,,"Active frame advance, score decay and rounding, replay gate, follower interrupt hysteresis, target position smoothing and published position reload for animation placement. No independent paired runtime proof."
 0x0040CD50,336,0x0040CE9F,FUN_0040cd50,SettleSceneCompletionTiming,scene-timing,exact,100.00,,,false,src/SceneCompletionTiming.cpp,Cold linked 336/336 bytes and all seventeen fields exact; eight Oracle checks passed.,,"Clock start/finish, 0.0167-second rounding, live record publication/replay lookup and invalid-code fallback. No independent paired runtime proof."
 0x0040CF00,630,0x0040D175,FUN_0040cf00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040D180,99,0x0040D1E2,FUN_0040d180,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

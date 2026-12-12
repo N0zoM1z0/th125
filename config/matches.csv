@@ -320,3 +320,4 @@ release-runtime-surfaces,0x0042B2E0,80,src/RuntimeSurfaces.cpp,exact
 settle-scene-completion-timing,0x0040CD50,336,src/SceneCompletionTiming.cpp,exact
 check-scene-completion-code,0x0040C7B0,79,src/SceneCompletionCode.cpp,exact
 set-scene-completion-code,0x0040C800,53,src/SceneCompletionCode.cpp,exact
+update-scene-completion-state,0x0040CB90,437,src/SceneCompletionUpdate.cpp,exact

@@ -1224,3 +1224,4 @@ address,span_end,state,evidence
 0x0040CD50,0x0040CE9F,reviewed,"Complete 336-byte body; 106 instructions, 3 RET exits; next owner or 0 following INT3 bytes; observed calls ['0x40ceaa', '0x44ed08', '0x44f08e', '0x44f300', '0x44f52c']; no foreign interior relative branch or local table/EH."
 0x0040C7B0,0x0040C7FE,reviewed,"Complete 79-byte body; 33 instructions, 1 RET exits; next owner or 1 following INT3 bytes; observed calls ['0x40ce7d']; no foreign interior relative branch or local table/EH."
 0x0040C800,0x0040C834,reviewed,"Complete 53-byte body; 20 instructions, 1 RET exits; next owner or 11 following INT3 bytes; observed calls ['0x40ce91']; no foreign interior relative branch or local table/EH."
+0x0040CB90,0x0040CD44,reviewed,"Complete 437-byte body, 128 instructions through RET, eleven following INT3 bytes; direct callback 0x40CEE3; no observed foreign interior branch or owned table/EH."
