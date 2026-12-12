@@ -28,7 +28,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00403980,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00403A60,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00404170,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x004045E0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x004045E0,authored,stage-rendering,include,target-and-source-observed,draw-stage-scene-overlay
 0x004049B0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00404F90,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x004050C0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
@@ -879,7 +879,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045FFE0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x004601E0,authored,animation-vm,include,target-and-source-observed,source-owner-origin-review
 0x004602D0,authored,animation-vm,include,target-and-source-observed,source-owner-origin-review
-0x004603D0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x004603D0,authored,animation-rendering,include,target-and-source-observed,draw-scene-animation-layer-external
 0x00460450,authored,animation-vm,include,target-and-compiler-observed,append-active-animation
 0x004604D0,authored,animation-vm,include,target-and-source-observed,prepend-active-animation
 0x00460550,authored,animation-vm,include,target-and-compiler-observed,append-secondary-animation
