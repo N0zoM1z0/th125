@@ -338,3 +338,5 @@ capture-runtime-screenshot,0x004298D0,524,src/RuntimeScreenshot.cpp,exact
 initialize-stage-scene-storage,0x00403480,630,src/StageSceneLifecycle.cpp,exact
 create-stage-scene-storage,0x00403980,159,src/StageSceneOwnership.cpp,exact
 prime-device-back-buffers,0x00450B40,157,src/DeviceBackBuffers.cpp,exact
+check-rotated-capture-point,0x00464740,218,src/PhotoPointCapture.cpp,exact
+check-rotated-capture-circle,0x00464920,542,src/PhotoPointCapture.cpp,exact
