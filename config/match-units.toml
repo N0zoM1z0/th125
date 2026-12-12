@@ -7296,3 +7296,22 @@ target_address = 0x40ECE0
 size = 123
 linkages = [
 ]
+
+[units.create-stage-mesh-row]
+artifact_kind = "linked-pe"
+source = "src/StageSceneMeshRow.cpp"
+support_sources = ["src/StageSceneMesh.cpp", "src/StageSceneMeshPublish.cpp", "src/AnimationIdCollection.cpp", "src/AnimationCreation.cpp", "src/AnimationVmRegistration.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmInitialize.cpp", "src/AnimationVmReset.cpp", "probes/animation-creation-context.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmInterrupt.cpp", "probes/animation-vm-lookup-context.cpp", "probes/stage-scene-mesh-context.cpp"]
+output_dir = "build/match-linked/StageSceneMeshRow"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageSceneMeshProbe@20"
+functions = ["CreateStageMeshRow"]
+symbol = "?CreateStageMeshRow@@YG?AUAnimationVmId@@H@Z"
+target_address = 0x42B0B0
+size = 168
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1416 },
+  { offset = 17, type = "REL32", symbol = "?CreateDocumentAnimation@@YG?AUAnimationVmId@@PAUAnimationDocumentView@@HHIPBUCameraVector@@@Z", target = 0x4607A0 },
+  { offset = 25, type = "DIR32", symbol = "?g_AnimationManager@@3PAUAnimationManagerView@@A", target = 0x4D0CB4 },
+  { offset = 31, type = "REL32", symbol = "?FindAnimationVm@@YGPAUAnimationVmView@@PAUAnimationManagerView@@UAnimationVmId@@@Z", target = 0x460B50 },
+  { offset = 60, type = "REL32", symbol = "_malloc", target = 0x46BB9C },
+]

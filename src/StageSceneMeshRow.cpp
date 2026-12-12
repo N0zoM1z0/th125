@@ -19,8 +19,7 @@ struct StageMeshRow
 
 AnimationVmId __stdcall CreateStageMeshRow(int columns)
 {
-    AnimationVmId id;
-    id = CreateDocumentAnimation(reinterpret_cast<StageMeshRuntime &>(g_MainRuntime).animation,
+    AnimationVmId id = CreateDocumentAnimation(reinterpret_cast<StageMeshRuntime &>(g_MainRuntime).animation,
         82, 29, 0, 0);
     CreatedAnimationVmView *vm = reinterpret_cast<CreatedAnimationVmView *>(FindAnimationVm(g_AnimationManager, id));
     if (!vm) id.value = 0;
