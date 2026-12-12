@@ -335,3 +335,4 @@ hide-stage-scene-mesh,0x0040ED60,38,src/StageSceneMeshGeometry.cpp,exact
 ensure-runtime-surfaces,0x0042B210,206,src/RuntimeSurfaces.cpp,exact
 runtime-screenshot-write-thread,0x004297A0,293,src/RuntimeScreenshotWorker.cpp,exact
 capture-runtime-screenshot,0x004298D0,524,src/RuntimeScreenshot.cpp,exact
+initialize-stage-scene-storage,0x00403480,630,src/StageSceneLifecycle.cpp,exact

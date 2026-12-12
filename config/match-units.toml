@@ -7459,3 +7459,39 @@ linkages = [
   { offset = 487, type = "REL32", symbol = "__beginthread", target = 0x46BFED },
   { offset = 495, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1744 },
 ]
+
+[units.initialize-stage-scene-storage]
+artifact_kind = "linked-pe"
+source = "src/StageSceneLifecycle.cpp"
+support_sources = ["src/StageSceneCallbacks.cpp", "src/StageSceneLoad.cpp", "src/StageSceneObjectUpdate.cpp", "probes/stage-scene-load-context.cpp", "src/LogBuffer.cpp", "src/ResourceFile.cpp", "src/AnimationDocumentLoad.cpp", "probes/animation-document-load-context.cpp", "probes/resource-file-context.cpp", "src/ErrorLog.cpp", "probes/error-log-context.cpp", "src/CallbackTaskRegistration.cpp", "src/AnimationManagerConstruct.cpp", "src/AnimationVmConstruct.cpp", "src/AnimationVmDestroy.cpp", "src/AnimationVmReset.cpp", "src/AnimationManagerData.cpp", "probes/animation-manager-construct-context.cpp", "probes/stage-scene-lifecycle-context.cpp"]
+support_profiles = { "src/CallbackTaskRegistration.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/StageSceneLifecycleTyped"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageSceneLifecycleProbe@8"
+functions = ["InitializeStageSceneStorage"]
+symbol = "?InitializeStageSceneStorage@@YGHPAUStageScriptView@@PBD@Z"
+target_address = 0x403480
+size = 630
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 84 },
+  { offset = 27, type = "DIR32", symbol = "?g_StageScript@@3PAUStageScriptView@@A", target = 0x4B6778 },
+  { offset = 32, type = "REL32", symbol = "?LoadStageSceneStorage@@YGHPAUStageScriptView@@PBD@Z", target = 0x404F90 },
+  { offset = 41, type = "DIR32", symbol = "?g_StageSceneLoadError@@3QBDB", target = 0x49E47C },
+  { offset = 46, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x4B3300 },
+  { offset = 51, type = "REL32", symbol = "?AppendErrorLog@@YAPBDPAUErrorLogBufferView@@PBDZZ", target = 0x463740 },
+  { offset = 90, type = "DIR32", symbol = "__real@c4160000", target = 0x4A2EF4 },
+  { offset = 109, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1076 },
+  { offset = 131, type = "DIR32", symbol = "__real@43960000", target = 0x4A2EF0 },
+  { offset = 148, type = "DIR32", symbol = "__real@44160000", target = 0x4A2EEC },
+  { offset = 245, type = "DIR32", symbol = "__real@4b12a310", target = 0x4A2EE8 },
+  { offset = 286, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46B53C },
+  { offset = 346, type = "DIR32", symbol = "?StageSceneTickCallback@@YIHPAX@Z", target = 0x404940 },
+  { offset = 363, type = "REL32", symbol = "?RegisterTickTask@@YGHPAUCallbackTaskView@@H@Z", target = 0x461730 },
+  { offset = 373, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46B53C },
+  { offset = 431, type = "DIR32", symbol = "?StageSceneDrawCallback@@YIHPAX@Z", target = 0x404970 },
+  { offset = 448, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 0x4617D0 },
+  { offset = 458, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46B53C },
+  { offset = 516, type = "DIR32", symbol = "?StageSceneOverlayCallback@@YIHPAX@Z", target = 0x404980 },
+  { offset = 533, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 0x4617D0 },
+  { offset = 579, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308 },
+]
