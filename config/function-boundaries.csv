@@ -1377,3 +1377,7 @@ address,span_end,state,evidence
 0x00450AA0,0x00450AEE,reviewed,Complete 79-byte input wrapper through sole RET then one INT3; one WinMain call; no interior entry or owned table/EH.
 0x0042FEF0,0x0043004F,reviewed,"Complete 352-byte body, 89 instructions through RET; distinct next entry starts at 0x430050. Direct callers 0x42FC18, 0x431622 and 0x4431D8; no observed interior entry or owned table/EH."
 0x004358A0,0x00435963,reviewed,"Complete 196-byte body, 49 instructions through RET 8 and twelve following INT3; direct caller 0x43158B. The marker factory is separate; no observed interior entry or owned table/EH."
+0x0041A760,0x0041A781,reviewed,"Complete 34-byte score addition and saturation, seven instructions through RET 4 and fourteen INT3; two direct callers, no interior entry or owned table/EH."
+0x0041D000,0x0041D021,reviewed,"Complete 34-byte scene score lookup, seven instructions through RET and fourteen INT3; six direct callers, no interior entry or owned table/EH."
+0x0042B7A0,0x0042B7C4,reviewed,"Complete 37-byte active best shot lookup, seven instructions through RET and eleven INT3; fourteen direct callers, no interior entry or owned table/EH."
+0x00430340,0x00430363,reviewed,"Complete 36-byte timing ratio, thirteen instructions through RET and twelve INT3; one direct caller, no interior entry or owned table/EH."

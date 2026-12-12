@@ -1,5 +1,6 @@
 #include "PlayerPhotoUpdate.hpp"
 #include "PlayerPhotoEffects.hpp"
+#include "PhotoCaptureRecords.hpp"
 #include "LaserPhotoClear.hpp"
 #include "PlayerCameraShotResult.hpp"
 #include "AnimationVmRetire.hpp"
@@ -19,10 +20,6 @@ void __stdcall ResumePhotoAnimation(unsigned int *id);
 void __stdcall ClearEnemiesInPhoto(const CameraVector *center, const CameraVector *size, float angle);
 void __stdcall FinishEnemyPhotoCapture(PlayerCameraEnemyManagerView *manager);
 void __stdcall CreatePhotoFlash(int kind, int duration, int mode, unsigned int color, int layer);
-void __stdcall AddPhotoScore(int score);
-SceneScoreRecordView *CurrentPhotoSceneScore();
-BestShotRecordView *CurrentBestShot();
-float CurrentPhotoQuality();
 extern RuntimeFramePacingView g_RuntimePacing;
 
 namespace

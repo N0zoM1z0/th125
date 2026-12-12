@@ -426,3 +426,7 @@ set-runtime-joystick-axis-range,0x00450A30,108,src/RuntimeInputStartup.cpp,exact
 initialize-runtime-input,0x00450AA0,79,src/RuntimeInputStartup.cpp,exact
 refresh-photo-animation-geometry,0x0042FEF0,352,src/PlayerPhotoAnimation.cpp,exact
 create-photo-animation,0x004358A0,196,src/PlayerPhotoAnimation.cpp,exact
+add-photo-score,0x0041A760,34,src/PhotoCaptureRecords.cpp,exact
+current-photo-scene-score,0x0041D000,34,src/PhotoCaptureRecords.cpp,exact
+current-best-shot,0x0042B7A0,37,src/PhotoCaptureRecords.cpp,exact
+current-photo-quality,0x00430340,36,src/PhotoCaptureRecords.cpp,exact

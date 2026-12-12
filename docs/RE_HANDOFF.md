@@ -1348,7 +1348,7 @@ the function ledger for their historical paired-fixture evidence.
 The cold `UpdatePlayerPhoto` graph emits 7,771 of the native 8,051 bytes,
 up from 6,627 after recovering the unrolled crop tests and six-pixel ramp
 groups. All 113 emitted fields bind (123 native). Call multiplicities now
-agree; ten native global loads and 7,700 positional differences remain.
+agree; ten native global loads and 7,697 positional differences remain.
 The native photo path writes only the byte-wide pacing counter, not its
 neighbors. The old four-byte store fails the adjacent-byte control.
 The current source passed 49,152 guarded native/source pairs across the
@@ -1364,6 +1364,19 @@ native scheduling. The distinct marker factory, VM position sum, planar
 rotation and directed triangle fill are maintained candidates, not exact.
 `ClearLasersInPhoto` also passed its targeted replay. The comparison of
 the two animation callees does not establish runtime or whole-product closure.
+
+Four success-path record owners also compare exactly: `AddPhotoScore`,
+`CurrentPhotoSceneScore`, `CurrentBestShot` and `CurrentPhotoQuality`
+(141 total bytes, 11 resolved fields). Linking them into the full photo
+graph preserves the owner length and resolves the same 113 address fields.
+The actual scene timer ratio is rounded to float before conversion to a
+percentage. All seven affected units cold-replayed.
+
+The larger enemy-clearing dependency (`0x412660`) is still diagnostic:
+807 of 852 bytes, 763 differences and all 39 emitted fields resolved.
+The real enemy tick callback at `0x410B50` restores the 108-byte cleanup
+owner's input ABI; 19 positional differences remain in saved-register and
+timer-call scheduling. Scratch recipes: `.analysis/player-photo-update/success/`.
 
 New candidate `InitializePlayerCamera` (`0x436E50`, 1031 target / 1040
 emitted bytes, 223 decoded instructions each) reconstructs camera reset,
