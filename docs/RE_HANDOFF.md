@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **384 exact owners (341 linked LTCG, 43 normal COFF)
-and 73,420 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. The inventory now has 2,079 rows. The previous library-twin review
+The ledgers now contain **390 exact owners (347 linked LTCG, 43 normal COFF)
+and 74,412 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. The inventory now has 2,082 rows. The previous library-twin review
 classified 707 runtime-library rows (see below).
 The inventory includes provisional and library entries; it is not an
 authored-code denominator or a whole-EXE match percentage.
@@ -98,6 +98,51 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## Numeric popup and scene record ownership checkpoint
+
+Six new complete linked owners passed targeted cold replay (992 bytes):
+
+| Owner | Address | Bytes | Resolved fields |
+| --- | --- | ---: | ---: |
+| NumericPopupOwner destructor | `0x43ED00` | 273 | 23 |
+| CreateNumericPopup | `0x43EE20` | 117 | 7 |
+| DeleteNumericPopup | `0x43EEC0` | 28 | 3 |
+| SceneCompletionOwnedRecords::ClearScene | `0x43D060` | 95 | 1 |
+| CompletionReplayEntry destructor | `0x43D110` | 37 | 0 |
+| SceneCompletionOwnedRecords destructor | `0x43B830` | 442 | 38 |
+
+The numeric popup owner contains a genuine embedded animation VM and
+thirteen 0x40-byte popup entries. The timer starts at entry +0x1c,
+active/digit count are +0x38/+0x39. Separate factory and destructor
+compiler profiles preserve the observed no-EH allocation owner and the
+real EH destructor. The destructor's 38 auxiliary code bytes and 44
+bytes of FuncInfo/unwind metadata compare exactly with four auxiliary
+address fields. Recipe: `.analysis/gpt-web/verify-numeric-popup-eh.py`.
+
+The scene-record owner contains 140 intrusive record lists, live-record
+pointers and 140 actual 0x24-byte replay entries. The replay links point
+to embedded link nodes rather than the entry start. Independently observed
+0x24/0x68/0xa0 allocations give the correct typed scalar-delete expressions;
+these eliminate the final four primary-byte differences in the destructor.
+Its 54 EH code bytes and 44 metadata bytes also compare exactly with five
+auxiliary fields. Recipe:
+`.analysis/gpt-web/verify-scene-completion-record-eh.py`.
+The two already matched link members were replayed after the typed-layout
+and constructor changes and remain exact.
+
+Maintained candidates (no exact credit): numeric popup initialization
+230/230 bytes, two scheduling-byte differences; numeric popup update
+162 native/166 candidate bytes, nine normalized instruction differences;
+numeric popup drawing 881 native/867 candidate bytes, 105 normalized
+instruction-shape differences (full field rebinding still open).
+Scene-record factory 202 native/203 candidate bytes and replay-entry
+constructor 51 native/39 candidate bytes remain provisional.
+The 603-byte stage-scene destructor still has its prior four differing
+bytes; the alternate VM support context did not improve it.
+
+Only affected units were cold-replayed. No new independent paired runtime
+proof or whole-executable closure is claimed.
 
 ## Bullet pool and front/debug-text ownership closure
 
