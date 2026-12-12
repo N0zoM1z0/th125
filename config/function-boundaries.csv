@@ -1178,3 +1178,4 @@ address,span_end,state,evidence
 0x00421740,0x00421BDA,reviewed,"Complete 1179-byte body, 350 decoded instructions and three RET exits; five following INT3 bytes; vtable entry 0x49EF14; no observed foreign rel32 interior targets, switch tables or EH actions."
 0x00451D20,0x00451D61,reviewed,Complete 66-byte entry with sole RET 4 and fourteen following INT3 bytes; no interior rel32 references or owned tables/EH
 0x00451E30,0x00451E68,reviewed,Complete 57-byte thread body with sole RET and seven following INT3 bytes; entry referenced by CreateThread setup; no interior rel32 references or owned tables/EH
+0x00420B50,0x0042115B,reviewed,1512 executable bytes ending RET and five 32-bit case pointers plus 16 byte indices; vtable pointer 0x49EF0C; no foreign interior rel32 references and four following INT3 bytes
