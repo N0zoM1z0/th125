@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **336 exact owners (295 linked LTCG, 41 normal COFF)
-and 64,392 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. Of the 2,068 inventory rows, 1,234 have both a reviewed boundary and
+The ledgers now contain **337 exact owners (296 linked LTCG, 41 normal COFF)
+and 65,022 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. Of the 2,068 inventory rows, 1,238 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
@@ -155,6 +155,58 @@ matches.csv.
 
 No new assembly, artificial padding, whole-product replay or independent
 runtime equivalence proof was added.
+
+## Stage scene initialization and paced presentation checkpoint
+
+The complete `InitializeStageSceneStorage` owner at 0x403480 now
+matches 630/630 bytes, with all 21 address fields resolved and eight
+positive/negative Oracle checks passed. Its native extent covers 178
+instructions, two returns, and ten following INT3 bytes. The source
+publishes the selected scene and resource owner, calls the recovered
+stage loader, copies the camera record and sets the initial vectors
+and distance, creates inactive update/draw/overlay tasks with priorities
+13/2/5, and initializes the timer and state. The first 630-byte candidate
+had 45 differing byte positions near the timer initialization. Unifying
+the field projection and using a typed timer member method recovered
+the complete native write order without altering existing timer code.
+The real callback registration and animation manager caller context
+preserves the compiler's private parameter conventions. The three
+callback wrappers are retained source providers, not separate Exact
+owners. The diagnostic error string matches the target's bytes including
+its terminator.
+
+Three additional full source candidates extend the screenshot and
+presentation graph:
+
+| Owner | Target / candidate bytes | Independently bound fields | Recipe in .analysis/gpt-web/ |
+| --- | ---: | ---: | --- |
+| PresentRuntimeFramePaced 0x44F440 | 243 / 250 | 24/24 | present-runtime-frame-paced-normal-clock.json |
+| DispatchRuntimeFrame 0x44F310 | 290 / 279 | 27/27 candidate, 28 native | dispatch-runtime-frame-normal-clock.json |
+| ResetAnimationBatchBuffers 0x458E90 | 56 / 56 | 1/1 | reset-animation-batch-buffers.json |
+
+The paced owner implements the 60Hz clock interval and 3.5ms sleep
+adjustment, screenshot dispatch, device reset recovery, presentation
+timestamps and both timing callbacks. It still has an aligned frame
+instead of the native PUSH/POP ECX frame; 236 positions differ after
+independent address binding. The dispatch candidate executes tick tasks,
+stops the worker for terminal results, schedules draw frames by the
+signed draw counter and runtime frame-skip setting, clears texture
+stage zero (the native COM slot is SetTexture, not SetVertexShader),
+presents the frame and publishes processing time. The ordinary clock
+provider recovers its stack parameter, but the callback manager argument
+is still specialized away in this diagnostic: one native root read is
+absent and 271 byte positions differ. The buffer reset candidate uses
+both observed buffer extents, restores the cursors and clears counters;
+23 positions differ due to register and store order.
+
+Alternative texture accessors and separate document/index locals did
+not improve the previously committed 311-byte backbuffer copy candidate.
+Alternative timing-provider contexts did not solve all stack alignment
+differences. The earlier accepted screenshot capture and writer
+recipes remain unchanged and both pass their retained canonical
+comparisons. All new work is ordinary C++ without added assembly,
+manual padding or machine-code patches. No new independent runtime
+equivalence proof or full cold replay is claimed.
 
 ## Runtime surface recreation follow-up
 
