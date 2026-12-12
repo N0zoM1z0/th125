@@ -1368,3 +1368,4 @@ address,span_end,state,evidence
 0x004502A0,0x004503F7,reviewed,Complete 344-byte startup-title check through sole RET then eight INT3; separate 0x450400 foreground-window helper; one WinMain call; apparent interior references span instructions or operands; no owned table/EH.
 0x00450410,0x00450510,reviewed,Complete 257-byte executable checksum through three RET exits then fifteen INT3; one WinMain call; apparent internal branches are IAT and IID operands; no owned table/EH.
 0x00450520,0x00450631,reviewed,Complete 274-byte shortcut resolver through sole RET4 then fourteen INT3; one startup-title check caller; no interior entry or owned table/EH.
+0x00450640,0x004507DF,reviewed,Complete 400-byte body through both RET16 exits plus four in-owner switch destinations at 0x4507D0; one dialog-proc address in WinMain; apparent branch at 0x450613 is an IAT operand; no EH.

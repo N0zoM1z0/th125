@@ -1474,8 +1474,15 @@ address fields with eight Oracle controls. The real config writer and
 both disk and archive loader callers preserve the private file-call
 conventions. Separate missing-file and invalid-file log calls share one
 compiler-generated tail, preserving the native stack-probe and cookie
-frame. All 13 filename/diagnostic strings match. No independent runtime
-proof is claimed.
+frame. All 13 filename/diagnostic strings match.
+
+[`src/RuntimeConfigurationDialog.cpp`](../src/RuntimeConfigurationDialog.cpp)
+recovers the complete WinMain dialog callback at `0x450640`. The 400
+instruction bytes and four switch entries (416 bytes, 22 fields) pass
+cold replay and nine Oracle controls. Dialog resource 203 confirms the
+startup checkbox, four mode radios and start button. Getting a start
+command clears the dialog outcome bits before falling through the
+close path. No independent startup runtime proof is claimed.
 
 [`src/RuntimeGraphicsStart.cpp`](../src/RuntimeGraphicsStart.cpp) restores
 `CreateRuntimeGraphicsDevice` (`0x44FA00`): presentation setup, HAL/REF

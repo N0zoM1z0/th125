@@ -418,3 +418,4 @@ check-runtime-launch,0x004502A0,344,src/RuntimeLaunch.cpp,exact
 compute-runtime-executable-checksum,0x00450410,257,src/RuntimeLaunch.cpp,exact
 resolve-runtime-shortcut,0x00450520,274,src/RuntimeLaunch.cpp,exact
 create-runtime-graphics-device,0x0044FA00,1338,src/RuntimeGraphicsStart.cpp,exact
+runtime-configuration-dialog,0x00450640,416,src/RuntimeConfigurationDialog.cpp,exact
