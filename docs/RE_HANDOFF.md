@@ -7,8 +7,8 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **333 exact owners (292 linked LTCG, 41 normal COFF)
-and 63,369 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+The ledgers now contain **334 exact owners (293 linked LTCG, 41 normal COFF)
+and 63,575 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
 summary. Of the 2,068 inventory rows, 1,228 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
@@ -99,6 +99,17 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## Runtime surface recreation follow-up
+
+EnsureRuntimeSurfaces (0x42B210, 206 bytes) now compares exact with all
+three address fields resolved. The published VM and document pointer
+reads and a typed binding helper recover the native load sequence.
+The committed recipe records eight linked Oracle controls and the
+ReleaseRuntimeSurfaces companion regression. Both retained comparisons
+were independently rechecked at this checkpoint (206/206 and 80/80).
+Original source qualifiers and runtime equivalence remain unproved.
+This supersedes the older surface-recreation candidate below.
 
 ## Stage script execution and distortion mesh checkpoint
 
