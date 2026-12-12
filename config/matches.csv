@@ -287,3 +287,4 @@ set-stage-timer,0x00402CF0,59,src/StageTween.cpp,exact
 wait-curved-laser,0x00427310,57,src/CurvedLaserWait.cpp,exact
 resume-session-sound-effects,0x004300F0,50,src/SoundSessionResume.cpp,exact
 initialize-sound-manager-queue,0x00453870,80,src/SoundManagerInitialize.cpp,exact
+stop-session-sound-effects,0x0041E380,77,src/SoundSessionStop.cpp,exact

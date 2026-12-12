@@ -6333,3 +6333,19 @@ relocations = [
   { offset = 68, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 0x2000 },
   { offset = 75, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0 },
 ]
+
+[units.stop-session-sound-effects]
+artifact_kind = "coff"
+source = "src/SoundSessionStop.cpp"
+inputs = ["src/BulletSoundQueue.hpp", "src/SoundEffectPlayback.hpp", "src/BgmFade.hpp"]
+object = "build/match/SoundSessionStop.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["StopSessionSoundEffects"]
+symbol = "?StopSessionSoundEffects@@YAXXZ"
+target_address = 0x41E380
+size = 77
+relocations = [
+  { offset = 4, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 32 },
+  { offset = 13, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 6536 },
+  { offset = 68, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 8192 },
+]
