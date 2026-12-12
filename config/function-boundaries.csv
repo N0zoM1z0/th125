@@ -1296,3 +1296,4 @@ address,span_end,state,evidence
 0x004653D0,0x0046542E,reviewed,"Recovered missed entry; full 95-byte body through RET, preceding and following INT3; no foreign interior entry or local EH/table."
 0x00428490,0x004284ED,reviewed,Complete 94-byte owner with three returns and two following INT3; no local EH/table or foreign interior entry.
 0x00428A60,0x00428AB2,reviewed,Complete 83-byte owner through RET and thirteen following INT3; no foreign interior entry or local EH/table.
+0x004286F0,0x004287DD,reviewed,Complete 238-byte owner through RET4 and two following INT3; no foreign interior entry or EH/table.

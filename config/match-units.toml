@@ -8063,3 +8063,28 @@ linkages = [
   { offset = 56, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1424 },
   { offset = 66, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1368 },
 ]
+
+[units.initialize-runtime-front]
+artifact_kind = "linked-pe"
+source = "src/RuntimeFrontInitialize.cpp"
+support_sources = ["src/RuntimeFrontCallbacks.cpp", "src/CallbackTaskRegistration.cpp", "src/RuntimeThread.cpp", "probes/runtime-front-initialize-context.cpp"]
+support_profiles = { "src/CallbackTaskRegistration.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/RuntimeFrontInitializeDynamic"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "RuntimeFrontInitializeProbe@12"
+functions = ["InitializeRuntimeFront"]
+symbol = "?InitializeRuntimeFront@@YGHPAURuntimeFrontView@@@Z"
+target_address = 0x4286F0
+size = 238
+linkages = [
+  { offset = 11, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46B53C },
+  { offset = 71, type = "DIR32", symbol = "?RuntimeFrontTickCallback@@YIHPAX@Z", target = 0x428B30 },
+  { offset = 88, type = "REL32", symbol = "?RegisterTickTask@@YGHPAUCallbackTaskView@@H@Z", target = 0x461730 },
+  { offset = 98, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46B53C },
+  { offset = 156, type = "DIR32", symbol = "?RuntimeFrontDrawCallback@@YIHPAX@Z", target = 0x428B40 },
+  { offset = 173, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 0x4617D0 },
+  { offset = 184, type = "REL32", symbol = "?Stop@RuntimeThreadView@@QAEXXZ", target = 0x4640F0 },
+  { offset = 195, type = "DIR32", symbol = "?LoadRuntimeFrontResources@@YAIXZ", target = 0x428590 },
+  { offset = 204, type = "DIR32", symbol = "?LoadRuntimeFrontResources@@YAIXZ", target = 0x428590 },
+  { offset = 219, type = "REL32", symbol = "__beginthreadex", target = 0x46CE43 },
+]

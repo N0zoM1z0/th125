@@ -361,3 +361,4 @@ release-runtime-front-resources,0x004284F0,160,src/RuntimeFrontResources.cpp,exa
 initialize-input-binding-defaults,0x004653D0,95,src/JoystickDefaults.cpp,exact
 load-runtime-front-documents,0x00428490,94,src/RuntimeFrontDocuments.cpp,exact
 update-runtime-front,0x00428A60,83,src/RuntimeFrontCallbacks.cpp,exact
+initialize-runtime-front,0x004286F0,238,src/RuntimeFrontInitialize.cpp,exact
