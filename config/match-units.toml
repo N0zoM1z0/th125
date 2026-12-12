@@ -6222,3 +6222,18 @@ linkages = [
   { offset = 151, type = "DIR32", symbol = "?g_SoundEffectThread@@3PAXA", target = 0x4D8C48 },
   { offset = 161, type = "DIR32", symbol = "?g_SoundEffectWorker@@3PAXA", target = 0x4D8C4C },
 ]
+
+[units.line-laser-color-script]
+artifact_kind = "coff"
+source = "src/LineLaserAnimation.cpp"
+inputs = ["src/LineLaserInitialize.hpp", "src/StraightLaserConstruct.hpp", "src/CurvedLaserCapture.hpp", "src/BulletTransform.hpp", "src/AnimationCreation.hpp", "src/StageTimer.hpp"]
+object = "build/match/LineLaserAnimation.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-"]
+functions = ["LineLaserColorScript"]
+symbol = "?LineLaserColorScript@@YIHPAUCreatedAnimationVmView@@H@Z"
+target_address = 0x420B10
+size = 57
+relocations = [
+  { offset = 26, type = "DIR32", symbol = "?g_BulletSprites@@3PAUBulletSpriteMetadata@@A", target = 0x4B0D48, addend = 4 },
+  { offset = 51, type = "DIR32", symbol = "?g_BulletSprites@@3PAUBulletSpriteMetadata@@A", target = 0x4B0D48, addend = 4 },
+]
