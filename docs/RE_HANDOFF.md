@@ -1345,12 +1345,16 @@ diffs in their best contexts): `ReleasePlayerCamera` 4, `CapturePlayerCameraEnem
 in `src/PlayerCameraPhotoBonuses.cpp` and `src/PlayerPhotoUpdate.cpp`; see
 the function ledger for their historical paired-fixture evidence.
 
-The cold `UpdatePlayerPhoto` graph with real animation, raster, laser and
-allocation dependencies emits 6,627 of the native 8,051 bytes. All 112
-emitted fields bind (123 native); 7,650 positional differences remain.
-The native crop tests and edge ramps are more heavily unrolled, and VM
-visibility, shared globals and capture-branch scheduling still differ.
-The graph and complete comparisons are in `.analysis/player-photo-update/`.
+The cold `UpdatePlayerPhoto` graph emits 7,771 of the native 8,051 bytes,
+up from 6,627 after recovering the unrolled crop tests and six-pixel ramp
+groups. All 113 emitted fields bind (123 native). Call multiplicities now
+agree; ten native global loads and 7,700 positional differences remain.
+The native photo path writes only the byte-wide pacing counter, not its
+neighbors. The old four-byte store fails the adjacent-byte control.
+The current source passed 49,152 guarded native/source pairs across the
+frame-one copy queue, frame-two surface borders, indicators and bonus
+tail. These do not cover the live capture/save graph.
+See `.analysis/player-photo-update/` for the graph and complete comparison.
 
 Two direct callees pass full cold PE/MAP/PDB comparison and eight Oracle
 controls each: `RefreshPhotoAnimationGeometry` (`0x42FEF0`, 352 bytes,
@@ -1358,8 +1362,8 @@ one field) and `CreatePhotoAnimation` (`0x4358A0`, 196 bytes, 11 fields).
 Publishing layer zero before copying position preserves the factory's
 native scheduling. The distinct marker factory, VM position sum, planar
 rotation and directed triangle fill are maintained candidates, not exact.
-`ClearLasersInPhoto` also passed its targeted replay; there is no new paired
-runtime result or whole-product claim.
+`ClearLasersInPhoto` also passed its targeted replay. The comparison of
+the two animation callees does not establish runtime or whole-product closure.
 
 New candidate `InitializePlayerCamera` (`0x436E50`, 1031 target / 1040
 emitted bytes, 223 decoded instructions each) reconstructs camera reset,

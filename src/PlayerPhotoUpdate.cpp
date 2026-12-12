@@ -6,6 +6,7 @@
 #include "PhotoGeometry.hpp"
 #include "DebugText.hpp"
 #include "GameState.hpp"
+#include "RuntimeFramePacing.hpp"
 #include <math.h>
 #include <string.h>
 #include <time.h>
@@ -22,7 +23,7 @@ void __stdcall AddPhotoScore(int score);
 SceneScoreRecordView *CurrentPhotoSceneScore();
 BestShotRecordView *CurrentBestShot();
 float CurrentPhotoQuality();
-extern int g_PhotoCaptureDelay;
+extern RuntimeFramePacingView g_RuntimePacing;
 
 namespace
 {
@@ -138,9 +139,22 @@ static __forceinline void CopyPhotoComment(char *out, const char *in)
 {
     do { *out++ = *in; } while (*in++);
 }
+static __forceinline AnimationVmView *FindPhotoAnimation(unsigned int id)
+{
+    if (!id)
+        return 0;
+    AnimationVmLinkView *link;
+    for (link = g_AnimationManager->active; link; link = link->next)
+        if (link->vm->id == static_cast<int>(id))
+            return link->vm;
+    for (link = g_AnimationManager->secondary; link; link = link->next)
+        if (link->vm->id == static_cast<int>(id))
+            return link->vm;
+    return 0;
+}
 static __forceinline void HidePhotoAnimation(unsigned int id)
 {
-    AnimationVmView *vm = g_AnimationManager->FindVm(id);
+    AnimationVmView *vm = FindPhotoAnimation(id);
     if (vm)
     {
         vm->flags &= ~2u;
@@ -170,15 +184,46 @@ static __forceinline void FadePhotoRows(PhotoUpdateHud *hud, D3DLOCKED_RECT *loc
             FadePhotoAlpha(static_cast<unsigned char *>(locked->pBits)+locked->Pitch*row+x*4+3,factor);
     }
 }
-static __forceinline void FadePhotoColumns(PhotoUpdateHud *hud, D3DLOCKED_RECT *locked, int row, bool right)
+static __forceinline void AdvancePhotoColumnAlpha(unsigned char *alpha, unsigned char &factor)
 {
-    unsigned char factor=0;
-    int x=right ? hud->crop.right-1 : hud->crop.left;
-    for (int i=0; i<12; ++i, x+=right ? -1 : 1)
+    const unsigned char sample = *alpha;
+    factor += 19;
+    if (sample)
+        *alpha = static_cast<unsigned char>(sample * static_cast<unsigned int>(factor) / 255);
+}
+
+template<int Step>
+static __forceinline void FadePhotoColumns(D3DLOCKED_RECT *locked, int row, int x)
+{
+    unsigned char factor = 0;
+    unsigned char *alpha = static_cast<unsigned char *>(locked->pBits) + locked->Pitch * row + (x + Step) * 4 + 3;
+    // The ramp advances by six pixels twice, in either direction.
+    for (int group = 2; group; --group, alpha += Step * 24)
     {
-        factor+=19;
-        FadePhotoAlpha(static_cast<unsigned char *>(locked->pBits)+locked->Pitch*row+x*4+3,factor);
+        AdvancePhotoColumnAlpha(alpha - Step * 4, factor);
+        AdvancePhotoColumnAlpha(alpha, factor);
+        AdvancePhotoColumnAlpha(alpha + Step * 4, factor);
+        AdvancePhotoColumnAlpha(alpha + Step * 8, factor);
+        AdvancePhotoColumnAlpha(alpha + Step * 12, factor);
+        AdvancePhotoColumnAlpha(alpha + Step * 16, factor);
     }
+}
+static __forceinline void AppendPhotoCropCorner(const RECT &crop, const CameraVector &corner,
+    CameraVector *points, int &count)
+{
+    if (corner.x <= static_cast<float>(crop.right) && static_cast<float>(crop.left) <= corner.x &&
+        corner.y <= static_cast<float>(crop.bottom) && static_cast<float>(crop.top) <= corner.y)
+    {
+        points[count].x = corner.x;
+        points[count++].y = corner.y;
+    }
+}
+static __forceinline void TranslatePhotoCorners(CameraVector &inner, CameraVector &outer, float x, float y)
+{
+    inner.x -= x;
+    inner.y -= y;
+    outer.x -= x;
+    outer.y -= y;
 }
 static __forceinline void SetPhotoBonusAlpha(PhotoVmView *vm, int alpha)
 {
@@ -205,41 +250,51 @@ static __forceinline void SetPhotoBonusAlpha(PhotoVmView *vm, int alpha)
 int __stdcall UpdatePlayerPhoto(PhotoCameraView *camera)
 {
     PhotoUpdateHud *hud=reinterpret_cast<PhotoUpdateHud *>(camera);
-    if (hud->flags&1)
+    const unsigned int captureFlags=hud->flags;
+    if (captureFlags&1)
     {
-        if (hud->time==1)
+        const int phase=hud->time;
+        if (phase==1)
         {
             CameraVector screen={static_cast<float>(hud->center.x+128.0+192.0),
                 static_cast<float>(hud->center.y+16.0),0};
             if (!hud->successful)
             {
-                hud->flags|=2;
-                hud->crop.left=hud->crop.top=0;
+                hud->flags=captureFlags|2;
+                hud->crop.top=hud->crop.left=0;
                 hud->crop.right=hud->textureWidth;
                 hud->crop.bottom=hud->textureHeight;
             }
             else
             {
-                int originalWidth=hud->textureWidth, originalHeight=hud->textureHeight;
-                int left=static_cast<int>(screen.x)-originalWidth/2;
-                int right=left+originalWidth;
+                int originalWidth=hud->textureWidth;
+                int halfWidth=originalWidth/2;
+                int left=static_cast<int>(screen.x)-halfWidth;
                 hud->clippedLeft=hud->clippedTop=hud->clippedRight=hud->clippedBottom=0;
+                int right=left+originalWidth;
                 int sourceLeft=left;
                 if (static_cast<float>(left)<128.0f) { sourceLeft=128; hud->clippedLeft=1; }
                 if (static_cast<float>(right)>=512.0f) { right=511; hud->clippedRight=1; }
-                int top=static_cast<int>(screen.y)-originalHeight/2, bottom=top+originalHeight;
+                int originalHeight=hud->textureHeight;
+                int halfHeight=originalHeight/2;
+                int top=static_cast<int>(screen.y)-halfHeight;
+                int bottom=top+originalHeight;
                 int sourceTop=top;
                 if (static_cast<float>(top)<16.0f) { sourceTop=16; hud->clippedTop=1; }
                 if (static_cast<double>(bottom)>=464.0) { bottom=463; hud->clippedBottom=1; }
+                CameraVector rectangle[4];
                 hud->crop.left=sourceLeft-left;
+                const float cropLeft=static_cast<float>(hud->crop.left);
+                rectangle[0].x=rectangle[3].x=cropLeft;
                 hud->crop.top=sourceTop-top;
+                const float cropTop=static_cast<float>(hud->crop.top);
+                rectangle[0].y=rectangle[1].y=cropTop;
                 hud->crop.right=right-left;
+                const float cropRight=static_cast<float>(hud->crop.right);
+                rectangle[1].x=rectangle[2].x=cropRight;
                 hud->crop.bottom=bottom-top;
-                CameraVector rectangle[4]={
-                    {static_cast<float>(hud->crop.left),static_cast<float>(hud->crop.top),0},
-                    {static_cast<float>(hud->crop.right),static_cast<float>(hud->crop.top),0},
-                    {static_cast<float>(hud->crop.right),static_cast<float>(hud->crop.bottom),0},
-                    {static_cast<float>(hud->crop.left),static_cast<float>(hud->crop.bottom),0}};
+                const float cropBottom=static_cast<float>(hud->crop.bottom);
+                rectangle[2].y=rectangle[3].y=cropBottom;
                 CameraVector points[24];
                 int count=0;
                 for (int i=0; i<4; ++i)
@@ -258,15 +313,10 @@ int __stdcall UpdatePlayerPhoto(PhotoCameraView *camera)
                         points[count].x=rectangle[i].x;
                         points[count++].y=rectangle[i].y;
                     }
-                for (int i=0; i<4; ++i)
-                    if (hud->outer[i].x<=static_cast<float>(hud->crop.right) &&
-                        static_cast<float>(hud->crop.left)<=hud->outer[i].x &&
-                        hud->outer[i].y<=static_cast<float>(hud->crop.bottom) &&
-                        static_cast<float>(hud->crop.top)<=hud->outer[i].y)
-                    {
-                        points[count].x=hud->outer[i].x;
-                        points[count++].y=hud->outer[i].y;
-                    }
+                AppendPhotoCropCorner(hud->crop, hud->outer[0], points, count);
+                AppendPhotoCropCorner(hud->crop, hud->outer[1], points, count);
+                AppendPhotoCropCorner(hud->crop, hud->outer[2], points, count);
+                AppendPhotoCropCorner(hud->crop, hud->outer[3], points, count);
                 int minX=999,minY=999,maxX=-999,maxY=-999;
                 for (int i=0; i<count; ++i)
                 {
@@ -286,16 +336,15 @@ int __stdcall UpdatePlayerPhoto(PhotoCameraView *camera)
                 hud->textureHeight=maxY-minY;
                 left+=minX;
                 top+=minY;
-                hud->crop.left=hud->crop.top=0;
+                hud->crop.top=hud->crop.left=0;
                 hud->crop.right=maxX-minX;
                 hud->crop.bottom=maxY-minY;
-                for (int i=0; i<4; ++i)
-                {
-                    hud->inner[i].x-=static_cast<float>(minX);
-                    hud->inner[i].y-=static_cast<float>(minY);
-                    hud->outer[i].x-=static_cast<float>(minX);
-                    hud->outer[i].y-=static_cast<float>(minY);
-                }
+                float cropX = static_cast<float>(minX);
+                float cropY = static_cast<float>(minY);
+                TranslatePhotoCorners(hud->inner[0], hud->outer[0], cropX, cropY);
+                TranslatePhotoCorners(hud->inner[1], hud->outer[1], cropX, cropY);
+                TranslatePhotoCorners(hud->inner[2], hud->outer[2], cropX, cropY);
+                TranslatePhotoCorners(hud->inner[3], hud->outer[3], cropX, cropY);
                 sourceLeft=left;
                 sourceTop=top;
                 if (static_cast<float>(sourceLeft)<128.0f) sourceLeft=128;
@@ -304,24 +353,29 @@ int __stdcall UpdatePlayerPhoto(PhotoCameraView *camera)
                     sourceLeft=static_cast<int>(512.0-hud->crop.right);
                 if (static_cast<double>(sourceTop+hud->crop.bottom)>464.0)
                     sourceTop=static_cast<int>(464.0-hud->crop.bottom);
+                const int width=hud->crop.right-hud->crop.left;
+                const int height=hud->crop.bottom-hud->crop.top;
+                const int destinationX=hud->crop.left, destinationY=hud->crop.top;
+                const int x=sourceLeft+destinationX, y=sourceTop+destinationY;
+                const int slot=hud->slot;
                 PhotoCopyRequest *requests=reinterpret_cast<PhotoCopyRequest *>(g_AnimationManager);
                 for (unsigned int i=0; i<4; ++i)
                     if (requests[i].life<0)
                     {
                         PhotoCopyRequest *request=&reinterpret_cast<PhotoCopyRequest *>(g_AnimationManager)[i];
-                        request->textureIndex=hud->slot;
-                        request->sourceX=sourceLeft+hud->crop.left;
-                        request->sourceY=sourceTop+hud->crop.top;
+                        request->textureIndex=slot;
+                        request->sourceX=x;
+                        request->sourceY=y;
                         request->life=30;
-                        request->width=hud->crop.right-hud->crop.left;
-                        request->height=hud->crop.bottom-hud->crop.top;
-                        request->destinationX=hud->crop.left;
-                        request->destinationY=hud->crop.top;
-                        request->destinationWidth=hud->crop.right-hud->crop.left;
-                        request->destinationHeight=hud->crop.bottom-hud->crop.top;
+                        request->width=width;
+                        request->height=height;
+                        request->destinationX=destinationX;
+                        request->destinationY=destinationY;
+                        request->destinationWidth=width;
+                        request->destinationHeight=height;
                         break;
                     }
-                g_PhotoCaptureDelay=99;
+                g_RuntimePacing.drawCounter=99;
                 g_SceneController->flags|=0x80;
                 hud->flags&=~2u;
             }
@@ -330,7 +384,7 @@ int __stdcall UpdatePlayerPhoto(PhotoCameraView *camera)
             HidePhotoAnimation(menu->animationIds[0]);
             HidePhotoAnimation(menu->animationIds[1]);
         }
-        else if (hud->time==2)
+        else if (phase==2)
         {
             CameraVector screen={static_cast<float>(hud->center.x+128.0+192.0),
                 static_cast<float>(hud->center.y+16.0),hud->center.z};
@@ -452,13 +506,13 @@ int __stdcall UpdatePlayerPhoto(PhotoCameraView *camera)
                         unsigned int bytes=hud->document->textures[hud->slot].bytesPerPixel;
                         memset(row+hud->crop.left*bytes,0xfe,bytes*3);
                     }
-                    else FadePhotoColumns(hud,&locked,y,false);
+                    else FadePhotoColumns<1>(&locked,y,hud->crop.left);
                     if (!hud->clippedRight || hud->document->textures[hud->slot].bytesPerPixel!=4)
                     {
                         unsigned int bytes=hud->document->textures[hud->slot].bytesPerPixel;
                         memset(row+(hud->crop.right-3)*bytes,0xfe,bytes*3);
                     }
-                    else FadePhotoColumns(hud,&locked,y,true);
+                    else FadePhotoColumns<-1>(&locked,y,hud->crop.right-1);
                 }
             }
             else
@@ -472,9 +526,9 @@ int __stdcall UpdatePlayerPhoto(PhotoCameraView *camera)
                 for (int y=hud->crop.top; y<hud->crop.bottom; ++y)
                 {
                     if (hud->clippedLeft && hud->document->textures[hud->slot].bytesPerPixel==4)
-                        FadePhotoColumns(hud,&locked,y,false);
+                        FadePhotoColumns<1>(&locked,y,hud->crop.left);
                     if (hud->clippedRight && hud->document->textures[hud->slot].bytesPerPixel==4)
-                        FadePhotoColumns(hud,&locked,y,true);
+                        FadePhotoColumns<-1>(&locked,y,hud->crop.right-1);
                 }
                 FillPhotoTriangle(camera,&hud->outer[0],&hud->outer[1],&hud->outer[2],0,&locked);
                 FillPhotoTriangle(camera,&hud->outer[0],&hud->outer[3],&hud->outer[2],0,&locked);
@@ -482,32 +536,33 @@ int __stdcall UpdatePlayerPhoto(PhotoCameraView *camera)
             surface->UnlockRect();
             surface->Release();
         }
-        else if (hud->time==10)
+        else if (phase==10)
         {
-            if (!(hud->flags&2) && hud->slot!=10)
+            if (!(captureFlags&2) && hud->slot!=10)
             {
                 SetAnimationInterrupt(hud->indicatorIds[PhotoPlayer()->shotIndex],1);
                 int next=PhotoPlayer()->shotIndex+1;
                 if (next<=PhotoPlayer()->limit)
                 {
                     CameraVector position={0,0,0};
-                    if (g_PlayerSystem->position.y<284.0f && g_PlayerSystem->position.y>228.0 &&
-                        g_PlayerSystem->position.x<96.0f && g_PlayerSystem->position.x>-96.0f)
+                    PlayerSystemView *player=g_PlayerSystem;
+                    if (player->position.y<284.0f && player->position.y>228.0 &&
+                        player->position.x<96.0f && player->position.x>-96.0f)
                         position.y=96.0f;
-                    int script;
-                    if (next==PhotoPlayer()->limit) script=0x2e;
+                    if (next==PhotoPlayer()->limit)
+                        CreateDocumentAnimation(hud->document,0x2e,0x17,0,&position);
                     else
                     {
                         CreateDocumentAnimation(hud->document,0x2d,0x17,0,&position);
-                        script=PhotoPlayer()->limit-PhotoPlayer()->shotIndex+0x2d;
+                        int script=PhotoPlayer()->limit-PhotoPlayer()->shotIndex+0x2d;
+                        CreateDocumentAnimation(hud->document,script,0x17,0,&position);
                     }
-                    CreateDocumentAnimation(hud->document,script,0x17,0,&position);
                 }
             }
         }
-        else if (hud->time==35)
+        else if (phase==35)
         {
-            if (!(hud->flags&2) && hud->slot!=10)
+            if (!(captureFlags&2) && hud->slot!=10)
             {
                 int previous=PhotoPlayer()->shotIndex-1;
                 SetAnimationInterrupt(hud->indicatorIds[PhotoPlayer()->shotIndex],1);
@@ -548,18 +603,21 @@ int __stdcall UpdatePlayerPhoto(PhotoCameraView *camera)
         // The right-hand region includes its centerline and signed zero.
         // Unordered comparisons fail the activation predicate.
         double threshold=hud->bonusEnd.y+32.0;
-        bool sameSide=(hud->bonusEnd.x<320.0f && g_PlayerSystem->position.x<0.0f) ||
-            (hud->bonusEnd.x>=320.0f && g_PlayerSystem->position.x>=0.0f);
+        PlayerSystemView *player=g_PlayerSystem;
         if (!(hud->flags&8))
         {
-            if (g_PlayerSystem->position.y<threshold && sameSide)
+            if (player->position.y<threshold &&
+                ((hud->bonusEnd.x<320.0f && player->position.x<0.0f) ||
+                 (hud->bonusEnd.x>=320.0f && player->position.x>=0.0f)))
             {
                 hud->flags|=8;
                 for (int i=0; i<hud->bonusCount; ++i)
                     SetPhotoBonusAlpha(reinterpret_cast<PhotoVmView *>(hud->bonusVms[i]),32);
             }
         }
-        else if (!(g_PlayerSystem->position.y<threshold && sameSide))
+        else if (!(player->position.y<threshold) ||
+            !((hud->bonusEnd.x<320.0f && player->position.x<0.0f) ||
+              (hud->bonusEnd.x>=320.0f && player->position.x>=0.0f)))
         {
             hud->flags&=~8u;
             for (int i=0; i<hud->bonusCount; ++i)
