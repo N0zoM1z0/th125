@@ -330,3 +330,5 @@ disable-stage-runtime-fog,0x00429FA0,54,src/StageSceneCamera.cpp,exact
 load-stage-scene-storage,0x00404F90,297,src/StageSceneLoad.cpp,exact
 publish-stage-scene-mesh,0x0040ECE0,123,src/StageSceneMeshPublish.cpp,exact
 create-stage-mesh-row,0x0042B0B0,168,src/StageSceneMeshRow.cpp,exact
+refresh-stage-scene-mesh-vertices,0x0040EC60,124,src/StageSceneMeshGeometry.cpp,exact
+hide-stage-scene-mesh,0x0040ED60,38,src/StageSceneMeshGeometry.cpp,exact

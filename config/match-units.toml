@@ -7315,3 +7315,34 @@ linkages = [
   { offset = 31, type = "REL32", symbol = "?FindAnimationVm@@YGPAUAnimationVmView@@PAUAnimationManagerView@@UAnimationVmId@@@Z", target = 0x460B50 },
   { offset = 60, type = "REL32", symbol = "_malloc", target = 0x46BB9C },
 ]
+
+[units.hide-stage-scene-mesh]
+artifact_kind = "linked-pe"
+source = "src/StageSceneMeshGeometry.cpp"
+support_sources = ["src/StageSceneMeshRow.cpp", "src/StageSceneMeshPublish.cpp", "src/AnimationIdCollection.cpp", "src/AnimationCreation.cpp", "src/AnimationVmRegistration.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmInitialize.cpp", "src/AnimationVmReset.cpp", "probes/animation-creation-context.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmInterrupt.cpp", "probes/animation-vm-lookup-context.cpp", "probes/stage-scene-mesh-context.cpp", "src/StageSceneMesh.cpp", "src/StageSceneObjectUpdate.cpp", "src/StageSceneLoad.cpp", "src/LogBuffer.cpp", "src/ResourceFile.cpp", "src/AnimationDocumentLoad.cpp", "probes/animation-document-load-context.cpp", "probes/resource-file-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "probes/stage-tween-context.cpp", "src/AngleMath.cpp", "src/StageSceneScript.cpp", "src/Random.cpp", "src/AnimationScriptRandom.cpp", "probes/random16-context.cpp", "src/Random16.cpp", "probes/stage-scene-update-context.cpp", "src/StageSceneUpdate.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/StageSceneMeshReset"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageSceneUpdateProbe@8"
+functions = ["HideStageSceneMesh"]
+symbol = "?HideStageSceneMesh@@YGXPAUStageSceneMesh@@@Z"
+target_address = 0x40ED60
+size = 38
+linkages = [
+]
+
+[units.refresh-stage-scene-mesh-vertices]
+artifact_kind = "linked-pe"
+source = "src/StageSceneMeshGeometry.cpp"
+support_sources = ["src/StageSceneMeshPublish.cpp", "probes/stage-scene-mesh-geometry-context.cpp"]
+output_dir = "build/match-linked/StageSceneMeshGeometry"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageSceneMeshGeometryProbe@24"
+functions = ["RefreshStageSceneMeshVertices"]
+symbol = "?RefreshStageSceneMeshVertices@@YGXPAUStageSceneMesh@@@Z"
+target_address = 0x40EC60
+size = 124
+linkages = [
+  { offset = 21, type = "DIR32", symbol = "__real@4084000000000000", target = 0x4A27E0 },
+  { offset = 28, type = "DIR32", symbol = "__real@407e000000000000", target = 0x4A27D8 },
+]
