@@ -402,7 +402,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004286F0,238,0x004287DD,FUN_004286f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004287E0,440,0x00428997,FUN_004287e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004289A0,117,0x00428A14,FUN_004289a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00428A60,83,0x00428AB2,FUN_00428a60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00428A60,83,0x00428AB2,FUN_00428a60,UpdateRuntimeFront,runtime-scene,exact,100.00,,,false,src/RuntimeFrontCallbacks.cpp,Complete cold linked comparison with all six address fields resolved.,,"On the first update initialize render surfaces, enable all three debug-text tasks, clear startup flag, request menu scene and clear the front pending flag."
 0x00428AC0,107,0x00428B2A,FUN_00428ac0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00428B30,10,0x00428B39,FUN_00428b30,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00428B40,10,0x00428B49,FUN_00428b40,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

@@ -8043,3 +8043,23 @@ linkages = [
   { offset = 73, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x463660 },
   { offset = 86, type = "REL32", symbol = "?CreatePlayerPhoto@@YAPAUOwnedPlayerPhoto@@XZ", target = 0x4307A0 },
 ]
+
+[units.update-runtime-front]
+artifact_kind = "linked-pe"
+source = "src/RuntimeFrontCallbacks.cpp"
+support_sources = ["probes/runtime-front-callbacks-context.cpp", "src/AnimationCreation.cpp", "probes/animation-creation-context.cpp"]
+output_dir = "build/match-linked/RuntimeFrontCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "RuntimeFrontCallbacksProbe@8"
+functions = ["UpdateRuntimeFront"]
+symbol = "?UpdateRuntimeFront@@YGHPAURuntimeFrontView@@@Z"
+target_address = 0x428A60
+size = 83
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0 },
+  { offset = 11, type = "REL32", symbol = "?EnsureRuntimeSurfaces@@YGXPAUMainRuntimeView@@@Z", target = 0x42B210 },
+  { offset = 16, type = "DIR32", symbol = "?g_DebugTextManager@@3PAUDebugTextManagerView@@A", target = 0x4B6770 },
+  { offset = 22, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 11136 },
+  { offset = 56, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1424 },
+  { offset = 66, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1368 },
+]
