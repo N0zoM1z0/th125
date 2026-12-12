@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **365 exact owners (322 linked LTCG, 43 normal COFF)
-and 70,877 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. The inventory now has 2,075 rows. The previous library-twin review
+The ledgers now contain **372 exact owners (329 linked LTCG, 43 normal COFF)
+and 71,367 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. The inventory now has 2,077 rows. The previous library-twin review
 classified 707 runtime-library rows (see below).
 The inventory includes provisional and library entries; it is not an
 authored-code denominator or a whole-EXE match percentage.
@@ -98,6 +98,55 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## Front ownership, help scene and green trail checkpoint
+
+Seven new complete linked owners passed targeted cold replay (490 bytes):
+
+| Owner | Address | Bytes | Resolved fields |
+| --- | --- | ---: | ---: |
+| RuntimeOwnedThread destructor | `0x4640D0` | 16 | 2 |
+| RuntimeOwnedThread scalar deleting destructor | `0x4640A0` | 36 | 3 |
+| LoadRuntimeHelpImage | `0x41E770` | 67 | 5 |
+| RuntimeHelpView::HideAnimation | `0x41E660` | 21 | 1 |
+| RuntimeHelpView::SelectAnimation | `0x41E680` | 21 | 1 |
+| RuntimeHelpView::DeselectAnimation | `0x41E6A0` | 21 | 1 |
+| InitializeSecondaryGreenTrailEffect | `0x40F130` | 308 | 9 |
+
+The thread cleanup uses actual virtual C++ destruction and conditional
+scalar deallocation. The green-trail initializer owns a 0xd8 allocation,
+randomizes its angle with the shared RNG, initializes its timer and sixteen
+packed colors, and publishes the VM position/layer. Its floating constants
+were independently verified in native data.
+
+The help worker loads the selected PNG and reloads the published owner
+after resource I/O. The natural member interfaces recover all three
+animation interrupt helpers' original private argument assignment.
+The image worker was cold-replayed again after the shared header change.
+
+Maintained candidates (not exact):
+
+- `UpdateRuntimeSceneAux` (0x41EA80): complete 1064-byte owner includes
+  1042 code bytes, two compiler alignment bytes and five switch entries.
+  The latest member-interface focused candidate is 1020 bytes; all 55
+  candidate address fields were decoded but not all independently rebound.
+  All five help-page substates, outer state, texture upload, menu input,
+  sound/animation dispatch and time advancement are represented in C++.
+  Recipe: `.analysis/gpt-web/update-runtime-scene-aux-member-focused.json`.
+- `InitializeRuntimeSceneAux` (0x41E7C0): 261/261 bytes, ten fields,
+  eight remaining byte differences in epilogue scheduling. The help.anm
+  worker (0x41E710) is 90/90 bytes, eight fields, two register bytes differ.
+  Both source variants were restored to their best observed form after
+  unsuccessful scheduling trials.
+- `RuntimeFrontOwnedStorage::~RuntimeFrontOwnedStorage` (0x4287E0):
+  440 native / 434 candidate bytes with normal-COFF VM destructor support.
+  Both unwind-state shapes agree, but primary bytes and full EH metadata
+  are not exact. `CreateRuntimeFront` (117/119 bytes) remains a candidate.
+- `StartRuntimeFrontOverlay` (84/90 bytes) and
+  `RuntimeHelpView::CreateAnimation` (29/38 bytes) remain candidates.
+
+Only affected units were cold-replayed. No new independent paired runtime
+test or whole-product closure is claimed.
 
 ## Front scene loading and file-backed BGM checkpoint
 
