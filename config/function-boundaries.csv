@@ -1165,3 +1165,4 @@ address,span_end,state,evidence
 0x00436E50,0x00437256,reviewed,Complete 223-instruction body through ret 4; nine following INT3 bytes; direct caller 0x40D506; no foreign rel32 interior candidates in text scan.
 0x0040D4E0,0x0040D50C,reviewed,Complete 14-instruction body through ret; three following INT3 bytes; three direct entry calls at 0x40DB39/0x41DB3E/0x41DCF7; no foreign rel32 interior candidates in text scan.
 0x0043B0F0,0x0043B103,reviewed,Five instructions through RET; twelve following INT3 bytes; direct entry references and interior scan reviewed
+0x00452250,0x00452362,reviewed,"Complete 275-byte body through RET, thirteen following INT3 bytes; direct entry call 0x44E66E; no foreign rel32 interior candidates, indirect jumps or EH actions."

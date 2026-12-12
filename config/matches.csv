@@ -279,3 +279,4 @@ exhaust-player-camera,0x00438FF0,298,src/PlayerCameraShotRelease.cpp,exact
 reset-and-transition-lasers,0x004206B0,121,src/LaserManagerTransition.cpp,exact
 seek-stage-script-marker,0x00406080,113,src/StageScriptSeek.cpp,exact
 player-camera-input-held-duration,0x0043B0F0,20,src/PlayerCameraInput.cpp,exact
+release-sound-manager,0x00452250,275,src/SoundManagerRelease.cpp,exact
