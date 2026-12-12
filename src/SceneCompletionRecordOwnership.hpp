@@ -1,5 +1,6 @@
 #pragma once
 #include "CallbackTask.hpp"
+#include "ReplaySettingsSnapshot.hpp"
 
 struct CompletionRecordStorage;
 struct CompletionRecordLink
@@ -35,15 +36,45 @@ struct CompletionReplayEntry
 };
 typedef char CompletionReplayEntrySize[(sizeof(CompletionReplayEntry) == 0x24) ? 1 : -1];
 
-struct CompletionFileHeader { unsigned char data[0x24]; };
-struct CompletionCaptureBuffer { unsigned char data[0x68]; };
-struct CompletionLiveRecord { unsigned char data[0xa0]; };
+struct CompletionFileHeader
+{
+    unsigned int magic;
+    union { unsigned int versionWord; struct { unsigned short version, reserved06; }; };
+    unsigned int unknown08, unknown0c, flags10, unknown14, unknown18;
+    unsigned int compressedSize, unpackedSize;
+    CompletionFileHeader();
+};
+struct CompletionCaptureBuffer
+{
+    unsigned char unknown000[0x18];
+    ReplaySettingsSnapshotView settings;
+    int unknown054, character;
+    unsigned int unknown05c[3];
+    CompletionCaptureBuffer();
+};
+struct CompletionLiveRecord
+{
+    short scene, seed;
+    unsigned int sampleCount, unknown008, value00c;
+    short value010, unknown012;
+    unsigned int value014;
+    short value018, value01a, value01c, value01e;
+    unsigned char unknown020[0xc];
+    unsigned int value02c, value030, value034, value038, value03c, unknown040, value044, unknown048;
+    unsigned int codes[20], flags;
+    CompletionLiveRecord();
+};
+typedef char CompletionFileHeaderSize[(sizeof(CompletionFileHeader) == 0x24) ? 1 : -1];
+typedef char CompletionCaptureBufferSize[(sizeof(CompletionCaptureBuffer) == 0x68) ? 1 : -1];
+typedef char CompletionLiveRecordSize[(sizeof(CompletionLiveRecord) == 0xa0) ? 1 : -1];
+typedef char CompletionLiveRecordCodesOffset[(offsetof(CompletionLiveRecord, codes) == 0x4c) ? 1 : -1];
 
 struct SceneCompletionOwnedRecords
 {
     unsigned char unknown000[8];
     CallbackTaskView *tickTask, *drawTask;
-    unsigned char unknown010[8];
+    int mode;
+    unsigned int unknown014;
     CompletionFileHeader *recordHeader;
     CompletionCaptureBuffer *recordBuffer;
     CompletionLiveRecord *live[140];
@@ -51,9 +82,12 @@ struct SceneCompletionOwnedRecords
     CompletionRecordLink *currentLink;
     int linkCount;
     CompletionReplayEntry replay[140];
-    unsigned char unknown1c98[0xc];
+    unsigned char *replayPayload;
+    int unknown1c9c, frame;
     CallbackTaskView *extraTask;
-    unsigned char unknown1ca8[0x1db0 - 0x1ca8];
+    int selectedScene;
+    unsigned int unknown1cac;
+    char replayFilename[256];
 
     CompletionRecordLink *AppendScene(int scene);
     void ClearScene(int scene);
@@ -72,3 +106,7 @@ SceneCompletionOwnedRecords *__stdcall CreateSceneCompletionRecords(int mode);
 
 typedef char CompletionRecordSize[(sizeof(CompletionRecordStorage) == 0xe24) ? 1 : -1];
 typedef char CompletionRecordLinkOffset[(offsetof(CompletionRecordStorage, link) == 0xe18) ? 1 : -1];
+
+struct SceneRecordSessionContext;
+int __stdcall InitializeSceneCompletionRecords(SceneCompletionOwnedRecords *records, int mode, SceneRecordSessionContext *context);
+int __stdcall LoadSceneCompletionReplay(SceneCompletionOwnedRecords *records, const char *filename);

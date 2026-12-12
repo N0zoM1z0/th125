@@ -392,3 +392,4 @@ destroy-scene-completion-records,0x0043B830,442,src/SceneCompletionRecordOwnersh
 destroy-stage-scene-storage,0x00403700,603,src/StageSceneOwnership.cpp,exact
 detach-scene-completion-record,0x0043CFE0,55,src/SceneCompletionRecordAppend.cpp,exact
 initialize-replay-settings-snapshot,0x0041E540,137,src/ReplaySettingsSnapshot.cpp,exact
+create-scene-completion-records,0x0043B9F0,202,src/SceneCompletionRecordOwnership.cpp,exact
