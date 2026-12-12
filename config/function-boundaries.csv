@@ -1261,3 +1261,4 @@ address,span_end,state,evidence
 0x00403700,0x0040395A,reviewed,"Complete 603-byte body, 145 instructions, 1 RET exits, 5 following INT3 bytes; no foreign interior branches or owned table. EH handler and unwind code/data closure separately reviewed."
 0x00450B40,0x00450BDC,reviewed,"Complete 157-byte body, 61 instructions through RET, 3 following INT3 bytes; observed calls ['0x450c3e']; no foreign interior branches or owned table/EH."
 0x00464920,0x00464B3D,reviewed,"Complete 542-byte body, 208 instructions, 6 RET exits, 2 following INT3 bytes; no foreign interior relative branches or owned tables/EH."
+0x00464B40,0x00464C23,reviewed,"Complete 228-byte body, 80 instructions and 2 RET exits, 12 following INT3 bytes; no observed foreign interior branches or owned tables/EH."

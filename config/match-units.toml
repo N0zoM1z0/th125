@@ -7573,3 +7573,20 @@ linkages = [
   { offset = 61, type = "REL32", symbol = "__CIcos", target = 0x48D240 },
   { offset = 141, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4A27C0 },
 ]
+
+[units.player-camera-frame-contains-circle]
+artifact_kind = "linked-pe"
+source = "src/PlayerCameraFrame.cpp"
+support_sources = ["probes/photo-frame-containment-context.cpp"]
+output_dir = "build/match-linked/PhotoFrameContainment"
+profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
+entry = "PhotoFrameContainmentProbe@32"
+functions = ["PlayerCameraFrameContainsCircle"]
+symbol = "?PlayerCameraFrameContainsCircle@@YGHMMMMMMMM@Z"
+target_address = 0x464B40
+size = 228
+linkages = [
+  { offset = 41, type = "REL32", symbol = "__CIsin", target = 0x48D110 },
+  { offset = 61, type = "REL32", symbol = "__CIcos", target = 0x48D240 },
+  { offset = 132, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4A27C0 },
+]
