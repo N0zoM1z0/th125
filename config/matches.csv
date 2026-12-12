@@ -355,3 +355,4 @@ advance-runtime-scene-selection,0x0042B360,52,src/RuntimeSceneSelection.cpp,exac
 delete-runtime-scene,0x0041D9B0,38,src/RuntimeSceneOwners.cpp,exact
 update-runtime-scene,0x0042AE50,596,src/RuntimeSceneUpdate.cpp,exact
 destroy-runtime-scene-aux,0x0041E8D0,220,src/RuntimeSceneAuxOwner.cpp,exact
+poll-keyboard-input,0x00462270,938,src/KeyboardInput.cpp,exact

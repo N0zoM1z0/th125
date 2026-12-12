@@ -929,7 +929,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00461D60,105,0x00461DC8,FUN_00461d60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00461E30,806,0x00462155,FUN_00461e30,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00462160,267,0x0046226A,FUN_00462160,PollJoystickButtons,input,exact,100.00,,,false,src/JoystickButtons.cpp,Cold complete PE/MAP/PDB owner; 13 resolved fields; TH12 exact twin covering the WinMM and DirectInput paths,,
-0x00462270,938,0x00462619,FUN_00462270,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00462270,938,0x00462619,FUN_00462270,PollKeyboardInput,input,exact,100.00,,,false,src/KeyboardInput.cpp,Cold complete COFF comparison with all 13 address fields resolved.,,"TH125-specific virtual-key and DirectInput scan-code bit assignments, reacquisition on errors, joystick merge and input state publication."
 0x00462DC0,75,0x00462E0A,FUN_00462dc0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00462E10,284,0x00462F2B,FUN_00462e10,ScatterXorBlocks,archive,exact,100.00,,,false,src/ByteCipher.cpp,Cold complete PE/MAP/PDB owner; 3 bound fields; replay-exact-units.py --unit scatter-xor-blocks,,Reviewed complete target instructions and all returns
 0x00462F30,284,0x0046304B,FUN_00462f30,GatherXorBlocks,archive,exact,100.00,,,false,src/ByteCipher.cpp,Cold complete PE/MAP/PDB owner; 3 bound fields; replay-exact-units.py --unit gather-xor-blocks,,Reviewed complete target instructions and all returns

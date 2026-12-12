@@ -929,7 +929,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00461D60,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00461E30,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00462160,authored,input,include,target-and-source-observed,poll-joystick-buttons
-0x00462270,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00462270,authored,input,include,target-and-source-observed,poll-keyboard-input
 0x00462DC0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00462E10,authored,archive,include,target-and-compiler-observed,scatter-xor-blocks
 0x00462F30,authored,archive,include,target-and-compiler-observed,gather-xor-blocks
