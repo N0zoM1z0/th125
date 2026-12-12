@@ -7,8 +7,8 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **345 exact owners (304 linked LTCG, 41 normal COFF)
-and 66,670 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+The ledgers now contain **347 exact owners (306 linked LTCG, 41 normal COFF)
+and 67,003 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
 summary. Of the 2,070 inventory rows, 1,253 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
@@ -99,6 +99,29 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## GDI font and outlined text checkpoint
+
+Two complete linked owners passed affected cold replay: the 222-byte
+`DrawDefaultFontSurfaceText` at 0x44C750 (eight address fields) and the
+111-byte `TextFontSettings` constructor at 0x44BE00 (four fields). The
+constructor uses the real VC9 normal-COFF string destructor instance for
+its exceptional path; its handler at 0x4957EB and unwind action at 0x4957E0
+also match all 38 code bytes, four fields and 44 bytes of owned FuncInfo /
+unwind data. The normal font wrapper retains its inlined string cleanup.
+The target's 13-byte Gothic name plus terminator was checked independently.
+
+The complete 525-byte `DrawOutlinedSurfaceText` at 0x44C830 is a natural
+C++ candidate: it tests null text, selects the GDI font, sets transparent
+background, draws six outline rectangles and the main text, and restores
+the previous selected object. Using a real `RECT[7]` and `SIZE` extent
+eliminated the aligned-stack frame and most stack-slot differences.
+All six GDI address fields are bound; only offsets 79, 241, 326 and 502
+still differ, corresponding to the saved GDI handle and bottom-edge
+spill slots. Do not claim it exact. Retained recipe:
+`.analysis/gpt-web/draw-outlined-surface-text.json`. No full replay or
+paired runtime test was performed. The native gap after the constructor
+contains several additional font methods not included in this checkpoint.
 
 ## Photo containment, line laser scoring and debug text lifecycle checkpoint
 
