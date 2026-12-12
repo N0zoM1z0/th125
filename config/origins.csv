@@ -1003,11 +1003,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00466E60,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x004670D0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00468D60,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00468DF0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00468E90,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00468DF0,authored,secondary-script,include,target-and-source-observed,read-secondary-int-argument-candidate
+0x00468E90,authored,secondary-script,include,target-and-source-observed,read-secondary-float-argument-candidate
 0x00468F40,authored,secondary-script,include,target-and-source-observed,read-secondary-int-reference
 0x00468FB0,authored,secondary-script,include,target-and-source-observed,read-secondary-float-reference
-0x00469050,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00469050,authored,secondary-script,include,target-and-source-observed,secondary-int-destination-candidate
 0x00469080,authored,secondary-script,include,target-and-source-observed,secondary-float-destination
 0x004690E0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00469130,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
