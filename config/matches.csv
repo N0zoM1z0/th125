@@ -326,3 +326,4 @@ destroy-scene-completion,0x0040CA10,215,src/SceneCompletionLifecycle.cpp,exact
 release-scene-completion,0x0040CB70,29,src/SceneCompletionLifecycle.cpp,exact
 register-scene-completion,0x0040C8D0,229,src/SceneCompletionRegister.cpp,exact
 draw-stage-scene-overlay,0x004045E0,854,src/StageSceneOverlay.cpp,exact
+disable-stage-runtime-fog,0x00429FA0,54,src/StageSceneCamera.cpp,exact
