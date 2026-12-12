@@ -10,7 +10,9 @@ bool __stdcall DrawOutlinedSurfaceText(TextSurfaceView *state, const char *text,
     HDC dc = state->dc;
     HGDIOBJ previous = SelectObject(dc, font);
     SetBkMode(dc, TRANSPARENT);
-    RECT first, main, second, third, fourth, fifth, sixth;
+    RECT bounds[7];
+    RECT &first = bounds[0], &main = bounds[1], &second = bounds[2],
+        &third = bounds[3], &fourth = bounds[4], &fifth = bounds[5], &sixth = bounds[6];
     if (outline != CLR_INVALID)
     {
         SetTextColor(dc, outline);

@@ -345,3 +345,4 @@ load-runtime-version-data,0x00429070,174,src/RuntimeVersionData.cpp,exact
 construct-debug-text-manager,0x00401010,142,src/DebugTextOwnership.cpp,exact
 release-debug-text-manager,0x00401490,28,src/DebugTextOwnership.cpp,exact
 draw-default-font-surface-text,0x0044C750,222,src/TextFontSettings.cpp,exact
+construct-default-text-font-settings,0x0044BE00,111,src/TextFontSettings.cpp,exact
