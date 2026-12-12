@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **302 exact owners (261 linked LTCG, 41 normal COFF)
-and 58,670 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. Of the 2,062 inventory rows, 1,178 have both a reviewed boundary and
+The ledgers now contain **305 exact owners (264 linked LTCG, 41 normal COFF)
+and 59,004 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. Of the 2,062 inventory rows, 1,184 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
@@ -99,6 +99,46 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## Secondary script value accessors
+
+Three complete linked owners in `src/SecondaryScriptValues.cpp` now pass
+targeted cold replay: `ReadSecondaryIntReference` (0x468F40, 100 bytes,
+one field), `ReadSecondaryFloatReference` (0x468FB0, 145 bytes, three
+fields) and `SecondaryFloatDestination` (0x469080, 89 bytes, two fields).
+The TH12 source shapes were adapted to the verified TH125 stack prefix:
+data at VM +8, top at +0x1008, frame at +0x100c, global owner at +0x1014.
+Positive references address the current frame, -1 reads a typed stack
+value, and other negative references invoke the global interface.
+Each exact owner passed eight Oracle controls and the three-owner
+selective regression after exploratory source changes.
+
+Three additional complete candidates in the same translation unit have
+reviewed native boundaries and independently bound fields:
+
+| Owner | Target / candidate bytes | Remaining differences |
+| --- | ---: | --- |
+| ReadSecondaryIntArgument 0x468DF0 | 146 / 146 | Two positional bytes: add -4 vs sub 4 |
+| ReadSecondaryFloatArgument 0x468E90 | 175 / 179 | Extra initial result spill; 151 differing positions |
+| SecondaryIntDestination 0x469050 | 48 / 48 | Two positional bytes: order of address additions |
+
+The unsuccessful common-pop and result-lifetime experiments were reverted.
+Do not introduce undefined underflow return values to remove the float
+argument's initial spill. The best source keeps the observed input seed.
+The integer destination abuts the next owner without padding. All four
+candidate address fields match native multiplicity; no candidate exact
+credit or independent runtime proof is claimed. The three exact and
+three candidate recipes share the same cold producer. Private recipe and
+independent review JSON files are in `.analysis/gpt-web/`.
+
+Additional curved-area cursor and loop-increment trials preserved the
+prior 819-byte/four-difference frontier, not an exact match. The curved
+photo scoring candidate's retained global-root variant is 772 bytes
+for a 774-byte target; two further lookup shapes emitted 780 and 786
+bytes and retained one more of the target's animation-root loads,
+but still had register and stack layout differences. Keep the committed
+772-byte candidate and its private evidence. These trials were not
+credited as new exact bytes.
 
 ## Curved laser retirement, area clipping and photo clear checkpoint
 
