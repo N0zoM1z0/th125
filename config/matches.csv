@@ -291,3 +291,4 @@ stop-session-sound-effects,0x0041E380,77,src/SoundSessionStop.cpp,exact
 reset-sound-manager-effects,0x00452A20,187,src/SoundManagerEffects.cpp,exact
 start-runtime-sound-loading,0x00451D20,66,src/RuntimeSoundLoading.cpp,exact
 runtime-sound-loading-thread,0x00451E30,57,src/RuntimeSoundLoading.cpp,exact
+decelerate-and-turn-line-laser,0x00421530,284,src/LineLaserDirection.cpp,exact

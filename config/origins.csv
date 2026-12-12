@@ -346,7 +346,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00420B10,authored,laser-manager,include,target-and-source-observed,line-laser-color-script
 0x00420B50,authored,laser-update,include,target-and-source-observed,line-laser-program-reviewed-fourth
 0x00421160,authored,laser-construction,include,target-and-source-observed,line-laser-reflection-complete-review
-0x00421530,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00421530,authored,laser-motion,include,target-and-source-observed,decelerate-and-turn-line-laser
 0x00421650,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00421740,authored,laser-motion,include,target-and-source-observed,line-laser-update-candidate
 0x00421BE0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
