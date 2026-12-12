@@ -1350,3 +1350,14 @@ address,span_end,state,evidence
 0x0044EB10,0x0044ECA9,reviewed,Complete 410-byte path and platform setup through sole RET; one WinMain entry call and six following INT3; apparent interior branches are USER32 import operands in MainWindowProc; no EH/table.
 0x0044F7B0,0x0044F9F0,reviewed,Complete 577-byte window creation through both RET exits; one WinMain entry call and 15 following INT3; no interior entry or owned EH/table.
 0x0044DD20,0x0044DD82,reviewed,Complete 99-byte log writer through sole RET4; one WinMain entry call and 13 following INT3; no foreign interior entry or EH/table.
+0x00428C70,0x00428DB0,reviewed,Complete 321-byte draw begin callback through sole RET then 15 INT3; one address in RegisterRuntimeTasks; no interior entry or EH/table.
+0x00428DC0,0x00428E4C,reviewed,Complete 141-byte secondary render-target callback through sole RET then three INT3; one registration address; no interior entry or EH/table.
+0x00428E50,0x00428EDC,reviewed,Complete 141-byte primary render-target callback through sole RET then three INT3; one registration address; no interior entry or EH/table.
+0x00428EE0,0x00428F39,reviewed,Complete 90-byte back-buffer callback through sole RET then six INT3; one registration address; no interior entry or EH/table.
+0x00428F40,0x00428F60,reviewed,Complete 33-byte final draw callback through sole RET then 15 INT3; one registration address; no interior entry or EH/table.
+0x00428F70,0x00428FCF,reviewed,Complete 96-byte primary surface draw through sole RET; next owner immediately follows; no interior entry or EH/table.
+0x00428FD0,0x0042902F,reviewed,Complete 96-byte secondary surface draw through sole RET; next owner immediately follows; apparent branch at 0x42908B is an operand of LoadRuntimeVersionData; no interior entry or EH/table.
+0x00429030,0x0042906B,reviewed,Complete 60-byte overlay draw through sole RET then four INT3; no interior entry or EH/table.
+0x00429120,0x00429201,reviewed,Complete 226-byte tick initialization callback through sole RET then 14 INT3; one registration address; no interior entry or EH/table.
+0x004294B0,0x00429791,reviewed,Complete 738-byte runtime task registration through sole RET then 14 INT3; one WinMain call; apparent pointer at 0x499ED3 crosses data fields; no interior entry or EH/table.
+0x004521B0,0x0045221A,reviewed,Complete 107-byte sample loader through both RET exits then five INT3; two CreateThread callback addresses; no interior entry or EH; the separate 58-pointer data table is not part of the code extent.

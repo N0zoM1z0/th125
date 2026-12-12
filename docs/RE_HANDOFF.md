@@ -1487,6 +1487,24 @@ The shutdown document helper at `0x440F00` releases slots 24, 25 and 23 in
 that order. Its complete 133 bytes and nine fields passed targeted cold
 replay and eight Oracle controls. No new runtime proof is claimed.
 
+[`src/RuntimeTaskStartup.cpp`](../src/RuntimeTaskStartup.cpp) restores the
+738-byte WinMain dependency `RegisterRuntimeTasks` (`0x4294B0`). Native
+registration publishes one tick and eight draw tasks. The complete 712-byte
+candidate has 650 differing positions: all 32 candidate fields bind, and
+the eight missing native fields are copies of the singleton context address
+held in a register. Linking the real task graph leaves WinMain at 1,580
+differences. `InitializeRuntimeTickTask` is exact at 226 bytes and 27 fields;
+the existing variable-camera context preserves the native camera argument.
+
+[`src/RuntimeDrawTasks.cpp`](../src/RuntimeDrawTasks.cpp) restores the draw
+callbacks, including target clears, batch/cache resets and overlay layers.
+The three target switches (141, 141 and 90 bytes) and the 33-byte end-of-draw
+callback are exact. All five accepted owners passed targeted cold replay and
+eight Oracle checks each. The other draw callbacks remain candidates. The
+sound preload worker's complete 107-byte native / 109-byte candidate bodies
+bind all 11 fields; all 58 sample filenames match in table order, not in
+placement. No independent startup or renderer runtime proof is claimed.
+
 ## Music room
 
 [`src/MusicRoom.cpp`](../src/MusicRoom.cpp) restores the four music-room
