@@ -8842,3 +8842,17 @@ linkages = [
   { offset = 550, type = "DIR32", symbol = "??1CreatedAnimationVmView@@QAE@XZ", target = 0x403140 },
   { offset = 577, type = "REL32", symbol = "??_M@YGXPAXIHP6EX0@Z@Z", target = 0x46BA70 },
 ]
+
+[units.detach-scene-completion-record]
+artifact_kind = "linked-pe"
+source = "src/SceneCompletionRecordAppend.cpp"
+support_sources = ["probes/scene-completion-record-append-context.cpp"]
+output_dir = "build/match-linked/SceneCompletionRecordAppend"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneCompletionRecordAppendProbe@16"
+functions = ["CompletionRecordStorage::Detach"]
+symbol = "?Detach@CompletionRecordStorage@@QAEXXZ"
+target_address = 0x43CFE0
+size = 55
+linkages = [
+]

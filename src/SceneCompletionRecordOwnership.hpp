@@ -9,8 +9,13 @@ struct CompletionRecordLink
 };
 struct CompletionRecordStorage
 {
-    unsigned char unknown000[0xe18];
+    unsigned char unknown000[0xa8c];
+    CompletionRecordStorage *owner;
+    unsigned char replayData[0xe14 - 0xa90];
+    void *replayCursor;
     CompletionRecordLink link;
+    CompletionRecordStorage();
+    void Detach();
 };
 
 // A replay entry owns its embedded intrusive link, not the linked records.
@@ -43,12 +48,14 @@ struct SceneCompletionOwnedRecords
     CompletionCaptureBuffer *recordBuffer;
     CompletionLiveRecord *live[140];
     CompletionRecordLink lists[140];
-    unsigned char unknown8e0[8];
+    CompletionRecordLink *currentLink;
+    int linkCount;
     CompletionReplayEntry replay[140];
     unsigned char unknown1c98[0xc];
     CallbackTaskView *extraTask;
     unsigned char unknown1ca8[0x1db0 - 0x1ca8];
 
+    CompletionRecordLink *AppendScene(int scene);
     void ClearScene(int scene);
     SceneCompletionOwnedRecords();
     ~SceneCompletionOwnedRecords();
@@ -62,3 +69,6 @@ struct SceneCompletionRecordTables;
 extern SceneCompletionRecordTables *g_SceneCompletionRecords;
 
 SceneCompletionOwnedRecords *__stdcall CreateSceneCompletionRecords(int mode);
+
+typedef char CompletionRecordSize[(sizeof(CompletionRecordStorage) == 0xe24) ? 1 : -1];
+typedef char CompletionRecordLinkOffset[(offsetof(CompletionRecordStorage, link) == 0xe18) ? 1 : -1];
