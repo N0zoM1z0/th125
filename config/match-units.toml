@@ -6574,3 +6574,48 @@ size = 48
 linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_PlayerCameraLaserScore@@3PAUPlayerCameraLaserScoreView@@A", target = 0x4B68A4 },
 ]
+
+[units.transition-infinite-laser]
+artifact_kind = "linked-pe"
+source = "src/InfiniteLaserTransition.cpp"
+support_sources = ["probes/infinite-laser-transition-context.cpp", "src/LaserRibbonVector.cpp", "src/AnimationVmReset.cpp", "src/AnimationVmInitialize.cpp", "src/AnimationVmRegistration.cpp", "src/AnimationVmPool.cpp", "src/AnimationCreation.cpp", "probes/animation-creation-context.cpp", "src/BulletReward.cpp", "src/BulletCapture.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "probes/stage-tween-context.cpp", "src/Random.cpp", "src/AnimationScriptRandom.cpp", "probes/random16-context.cpp", "src/Random16.cpp"]
+normal_support_sources = ["src/LaserRibbonVector.cpp"]
+support_profiles = { "src/BulletReward.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/InfiniteLaserTransitionId"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "InfiniteLaserTransitionProbe@24"
+functions = ["Transition"]
+symbol = "?Transition@InfiniteLaserTransitionView@@QAEHHH@Z"
+target_address = 0x424BF0
+size = 718
+linkages = [
+  { offset = 33, type = "DIR32", symbol = "__real@41000000", target = 0x4A2904 },
+  { offset = 67, type = "REL32", symbol = "?FromAngleMagnitude@LaserRibbonVectorView@@QAEXMM@Z", target = 0x428400 },
+  { offset = 171, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4A2820 },
+  { offset = 218, type = "DIR32", symbol = "__real@c068000000000000", target = 0x4A2818 },
+  { offset = 243, type = "DIR32", symbol = "__real@4068000000000000", target = 0x4A27F0 },
+  { offset = 287, type = "DIR32", symbol = "__real@407c000000000000", target = 0x4A2810 },
+  { offset = 304, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1424 },
+  { offset = 324, type = "DIR32", symbol = "?g_PlayerCameraLaserScore@@3PAUPlayerCameraLaserScoreView@@A", target = 0x4B68A4 },
+  { offset = 341, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2280 },
+  { offset = 347, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x497088 },
+  { offset = 353, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2361 },
+  { offset = 364, type = "REL32", symbol = "?AllocateAnimationVm@@YAPAUCreatedAnimationVmView@@XZ", target = 0x461570 },
+  { offset = 374, type = "DIR32", symbol = "__real@4060000000000000", target = 0x4A2828 },
+  { offset = 396, type = "DIR32", symbol = "__real@4068000000000000", target = 0x4A27F0 },
+  { offset = 427, type = "REL32", symbol = "?InitializeDocumentAnimation@@YGXPAUCreatedAnimationVmView@@PAUAnimationDocumentView@@H@Z", target = 0x453A50 },
+  { offset = 438, type = "REL32", symbol = "?AppendActiveAnimation@@YG?AUAnimationVmId@@PAUCreatedAnimationVmView@@@Z", target = 0x460450 },
+  { offset = 444, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1424 },
+  { offset = 455, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2280 },
+  { offset = 461, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49708C },
+  { offset = 467, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2361 },
+  { offset = 486, type = "DIR32", symbol = "__real@4040000000000000", target = 0x4A2D40 },
+  { offset = 496, type = "DIR32", symbol = "__real@c068000000000000", target = 0x4A2818 },
+  { offset = 513, type = "DIR32", symbol = "__real@4068000000000000", target = 0x4A27F0 },
+  { offset = 534, type = "DIR32", symbol = "__real@0000000000000000", target = 0x4A27B8 },
+  { offset = 549, type = "DIR32", symbol = "__real@407c000000000000", target = 0x4A2810 },
+  { offset = 569, type = "REL32", symbol = "?SpawnBulletReward@@YGHPBUBulletVectorView@@H@Z", target = 0x41FA20 },
+  { offset = 579, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4A2820 },
+  { offset = 591, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4A2820 },
+  { offset = 653, type = "DIR32", symbol = "__real@4020000000000000", target = 0x4A2920 },
+]

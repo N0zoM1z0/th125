@@ -1191,3 +1191,4 @@ address,span_end,state,evidence
 0x00420790,0x004207BF,reviewed,Complete 48-byte body through RET; observed script dispatcher calls; no foreign interior rel32 branches or owned tables/EH.
 0x004229D0,0x00422FBC,reviewed,"Complete 1517-byte body; 454 instructions, 3 RET exits, 3 following INT3 bytes; vtable reference [['0x49ef28', '0x4229d0']]; no observed foreign interior relative branches or local tables/EH."
 0x00424FE0,0x00425092,reviewed,"Complete 179-byte body; 43 instructions, 1 RET exits, 13 following INT3 bytes; vtable reference [['0x49efcc', '0x424fe0']]; no observed foreign interior relative branches or local tables/EH."
+0x00424BF0,0x00424EBD,reviewed,"Complete 718-byte body, 206 instructions, three RET 8 exits, two following INT3 bytes; vtable pointer 0x49EFE0. Three aligned apparent interior data references are NLB/ENB locale tags in a string table; no foreign rel32 interior references or local tables/EH."
