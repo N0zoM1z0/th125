@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **300 exact owners (259 linked LTCG, 41 normal COFF)
-and 58,116 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. Of the 2,063 inventory rows, 1,173 have both a reviewed boundary and
+The ledgers now contain **302 exact owners (261 linked LTCG, 41 normal COFF)
+and 58,670 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. Of the 2,062 inventory rows, 1,176 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
@@ -99,6 +99,44 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## Curved laser retirement, area clipping and photo clear checkpoint
+
+Two new complete linked owners passed targeted cold replay with eight
+Oracle controls each: `CurvedLaserTransitionView::Transition`
+(`0x427E50`, 435 bytes, 22 address fields) and `ClearLasersInPhoto`
+(`0x4205A0`, 119 bytes, one field). The curved retirement visits every
+third node for rewards and effects; natural typed vector copy and the
+order of the read-only node pointer and loop counter restored its
+original register allocation. The photo rectangle dispatch publishes
+the center/extent, gates on state and active status, and preserves the
+next link across virtual calls. Its real caller is `UpdatePlayerPhoto`
+at 0x43168D. The previously provisional void declaration is now an int
+return in a shared interface. No other exact context depends on that
+changed caller. Existing photo-update runtime evidence is historical
+with respect to the corrected declaration; it was not rerun here.
+
+The previously split `0x427B10` / `0x427B54` inventory entries are
+one complete 819-byte curved area owner. The latter address is an
+internal branch target after the protection gate and uses the live
+incoming stack frame. The actual virtual entry is 0x49EF88. The complete
+`CurvedLaserAreaView::ApplyArea` candidate implements circle sampling,
+every-third-node effects and optional rewards, all-hit removal,
+leading-run removal, trailing truncation and full 32-byte node
+compaction. It has converged from 847 bytes/28 normalized instruction
+differences to 819 bytes/0 normalized instruction differences, with
+four positional byte differences remaining. All 22 source and native
+address fields are independently identified with equal multiplicities.
+The four bytes are the encodings of two independent loop-variable
+reloads after effect emission (offsets 479, 481, 483 and 485).
+The alternate initialization order moves the mismatch to the entry
+stores; it does not establish exactness. Keep the best candidate and
+its receipt, `curved-laser-area-pointer-const.json` in
+`.analysis/gpt-web/`. Review the matching report from
+`review-area-program.py` before further trials. No exact credit for
+this owner. No independent paired runtime test was added for the
+three owners, no ASM or manual padding was introduced, and the
+existing support implementations are unchanged.
 
 ## Infinite laser transition and line area splitting checkpoint
 
