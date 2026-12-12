@@ -115,8 +115,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040C7B0,authored,scene-timing,include,target-and-source-observed,check-scene-completion-code
 0x0040C800,authored,scene-timing,include,target-and-source-observed,set-scene-completion-code
 0x0040C8D0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0040CA10,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0040CAF0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0040CA10,authored,scene-timing,include,target-and-source-observed,destroy-scene-completion
+0x0040CAF0,authored,scene-timing,include,target-and-source-observed,create-scene-completion
+0x0040CB70,authored,scene-timing,include,target-and-source-observed,release-scene-completion
 0x0040CB90,authored,scene-timing,include,target-and-source-observed,update-scene-completion-state
 0x0040CD50,authored,scene-timing,include,target-and-source-observed,settle-scene-completion-timing
 0x0040CF00,authored,scene-timing,include,target-and-source-observed,initialize-scene-completion-id
