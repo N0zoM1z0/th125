@@ -357,3 +357,4 @@ update-runtime-scene,0x0042AE50,596,src/RuntimeSceneUpdate.cpp,exact
 destroy-runtime-scene-aux,0x0041E8D0,220,src/RuntimeSceneAuxOwner.cpp,exact
 poll-keyboard-input,0x00462270,938,src/KeyboardInput.cpp,exact
 initialize-winmm-joystick-capabilities,0x00461D60,105,src/JoystickCapabilities.cpp,exact
+release-runtime-front-resources,0x004284F0,160,src/RuntimeFrontResources.cpp,exact
