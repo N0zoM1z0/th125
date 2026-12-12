@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **322 exact owners (281 linked LTCG, 41 normal COFF)
-and 61,144 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. Of the 2,066 inventory rows, 1,207 have both a reviewed boundary and
+The ledgers now contain **329 exact owners (288 linked LTCG, 41 normal COFF)
+and 62,916 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. Of the 2,067 inventory rows, 1,220 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
@@ -99,6 +99,64 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## Stage scene rendering, culling and resource loading checkpoint
+
+The intervening commits before this pass completed the scene completion
+lifecycle (create 94 bytes, destroy 215, release 29, register 229) and the
+854-byte stage overlay at 0x4045E0. The starting checkpoint was 327 exact
+owners and 62,565 bytes. The current pass adds two exact owners:
+
+| Owner | Target | Bytes | Address fields |
+| --- | --- | ---: | ---: |
+| DisableStageRuntimeFog | 0x429FA0 | 54 | 2 |
+| LoadStageSceneStorage | 0x404F90 | 297 | 11 |
+
+The fog helper flushes pending draws before changing cached fog enable
+and returns the device HRESULT. The loader retains the source blob,
+allocates and copies its stage data, loads the animation slot selected
+by the variant bit, relocates the object table and instance/script
+offsets, and allocates the VM array. The 297-byte loader converged
+from 294 bytes/14 normalized instruction-shape differences to
+297/0 with 17 register-encoding differences, then to exact using
+typed data views and ordinary locals for allocation size, copy size,
+source pointer and VM count. Both owners passed cold replay and eight
+Oracle checks apiece. The overlay remained exact after sharing rendering
+state definitions and correcting the counter view.
+
+The retained complete non-exact owners are:
+
+| Owner | Native / candidate bytes | Bound fields | Recipe in `.analysis/gpt-web/` |
+| --- | ---: | ---: | --- |
+| DrawStageSceneStorage 0x404170 | 1131 / 1133 | 80/80 | draw-stage-scene-storage-final.json |
+| CullStageSceneObject 0x4049B0 | 1503 / 1492 | 11/11 | cull-stage-scene-object-counters.json |
+| DrawStageSceneLayer 0x405160 | 722 / 719 | 29/29 | draw-stage-scene-layer-counters.json |
+| UpdateStageSceneObjects 0x4050C0 | 154 / 152 | 1/1 | update-stage-scene-objects-locals.json |
+| SelectStageRuntimeCamera 0x406FF0 | 62 / 70 | 1/1 | select-stage-runtime-camera-stage-main.json (historical, before counter-view cleanup) |
+
+The main draw pass began with uncommitted source and 48 normalized
+instruction-shape differences; an exploratory context reached 11,
+and the retained full layer/renderer context has 13. The shared fields
+at +0x3608/+0x360c/+0x3610 are accepted object, rejected object and
+drawn primitive counters, not a vector. The layer traversal verifies
+their uses and the distance-squared field at +0x27ac. Culling uses
+sixteen box/central sample points, D3DX translation and projection,
+and the native viewport bounds (128..512, 16..464). Vector and corner
+construction experiments did not close the x87 scheduling gap. The
+layer candidate includes variable-length primitive traversal, VM position
+and scale, per-mode fog and depth-write changes, and visibility flags.
+The object update advances active object VMs and clears the active flag
+when no live script cursor survives. The last two small candidates
+still differ in native private receiver convention and local layout.
+
+The standalone layer/culling diagnostic context is stronger than some
+combined variants; these recipes are not claims of whole-game closure.
+The main draw pass now has genuine layer and renderer source providers.
+All retained candidate fields above were independently mapped rather
+than credited through positional normalization. The candidates are not
+in the exact ledger. No new independent paired runtime proof, assembly
+or manual padding was introduced. Only affected exact units were
+replayed, not the entire corpus.
 
 ## Scene completion lifecycle and runtime surfaces checkpoint
 
