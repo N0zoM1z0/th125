@@ -256,17 +256,14 @@ restart:
                         TraceRuntime("Reset error D3DERR_DEVICELOST\n", status);
                         continue;
                     }
-                    const char *error = 0;
                     if (status == D3DERR_DRIVERINTERNALERROR)
-                        error = "Reset error D3DERR_DRIVERINTERNALERROR\n";
+                        TraceRuntime("Reset error D3DERR_DRIVERINTERNALERROR\n", status);
                     else if (status == D3DERR_INVALIDCALL)
-                        error = "Reset error D3DERR_INVALIDCALL\n";
+                        TraceRuntime("Reset error D3DERR_INVALIDCALL\n", status);
                     else if (status == D3DERR_OUTOFVIDEOMEMORY)
-                        error = "Reset error D3DERR_OUTOFVIDEOMEMORY\n";
+                        TraceRuntime("Reset error D3DERR_OUTOFVIDEOMEMORY\n", status);
                     else if (status == E_OUTOFMEMORY)
-                        error = "Reset error E_OUTOFMEMORY\n";
-                    if (error)
-                        TraceRuntime(error, status);
+                        TraceRuntime("Reset error E_OUTOFMEMORY\n", status);
                     break;
                 }
 

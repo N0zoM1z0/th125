@@ -1445,13 +1445,15 @@ The stop command uses the verified `dummy` literal at `0x49F2F0`.
 `WinMain` (`0x44DFD0`), from singleton setup and configuration through the
 message/render loop, D3D reset and resize, restart, and final platform
 cleanup. The full 2,365-byte owner ends at `RET 16`; the adjacent delete
-wrappers are separate. `.analysis/runtime-entry/entry-persistence.json`
-cold links Win32 and D3D startup, shutdown, audio, and the real file writer.
-WinMain emits all 2,365 bytes and the native 0x112C frame; its final 322
-bytes match, with 1,580 differing positions elsewhere. All 221 candidate
-fields bind (215 in the native owner). `ShutdownRuntime` remains at the
-same 12 entry differences. All 62 affected units passed targeted cold
-replay after the initial WinMain checkpoint.
+wrappers are separate. `.analysis/runtime-entry/entry-reset-current.json`
+cold links the real startup, frame modes, and shutdown dependencies.
+WinMain emits all 2,365 bytes and the native 0x112C frame, with 1,305
+differing positions (down from 1,599 in the same graph). All 221 candidate
+fields bind (215 native). Giving each reset failure its own literal trace
+call avoids the format-pointer moves, but VC9 still emits three extra
+trace calls rather than the native shared tail. All 13 affected exact
+units passed targeted cold replay. `ShutdownRuntime` still differs in its
+first 12 bytes.
 
 `WriteRuntimeLog` (`0x44DD20`) is exact at 99 bytes and 12 fields, with
 eight Oracle controls. The real `WriteWholeFile` preserves the native
@@ -1503,8 +1505,8 @@ replay and eight Oracle controls. No new runtime proof is claimed.
 registration publishes one tick and eight draw tasks. The complete 712-byte
 candidate has 650 differing positions: all 32 candidate fields bind, and
 the eight missing native fields are copies of the singleton context address
-held in a register. Linking the real task graph leaves WinMain at 1,580
-differences. `InitializeRuntimeTickTask` is exact at 226 bytes and 27 fields;
+held in a register. Its caller still needs the native result and branch
+layout. `InitializeRuntimeTickTask` is exact at 226 bytes and 27 fields;
 the existing variable-camera context preserves the native camera argument.
 
 [`src/RuntimeDrawTasks.cpp`](../src/RuntimeDrawTasks.cpp) restores the draw
