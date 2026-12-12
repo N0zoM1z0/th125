@@ -583,7 +583,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0043EB90,7,0x0043EB96,FUN_0043eb90,ForwardSoundTestCallback,sound-test,unclassified,0.00,,,false,,Two native instructions and nine following INT3 reviewed,,ECX-to-EAX forwarder to 0x43e920; complete callee identity and source remain open; no exact credit
 0x0043EBA0,10,0x0043EBA9,FUN_0043eba0,DrawSoundTestCallback,sound-test,unclassified,0.00,,,false,,Target-pinned Ghidra decompile and native instruction inspection; identity provisional,,Ten-byte forwarding callback to 0x43eaa0; no independent exact credit
 0x0043EC10,230,0x0043ECF5,FUN_0043ec10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0043ED00,273,0x0043EE10,FUN_0043ed00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0043ED00,273,0x0043EE10,FUN_0043ed00,NumericPopupOwner::~NumericPopupOwner,numeric-popup,exact,100.00,,,false,src/NumericPopupOwnership.cpp,Cold complete linked comparison with 23 address fields; 38 EH code and 44 metadata bytes exact.,,"Unregister both callbacks, clear published owner, naturally inline actual VM destructor."
 0x0043EE20,117,0x0043EE94,FUN_0043ee20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043EEC0,28,0x0043EEDB,FUN_0043eec0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043EF90,881,0x0043F300,FUN_0043ef90,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
