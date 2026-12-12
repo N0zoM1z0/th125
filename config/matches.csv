@@ -317,3 +317,6 @@ destroy-runtime-frame-timing,0x0041AC70,95,src/RuntimeFrameTimingLifecycle.cpp,e
 register-runtime-frame-timing,0x0041AC10,86,src/RuntimeFrameTimingRegister.cpp,exact
 release-runtime-frame-timing,0x0041AD50,29,src/RuntimeFrameTimingLifecycle.cpp,exact
 release-runtime-surfaces,0x0042B2E0,80,src/RuntimeSurfaces.cpp,exact
+settle-scene-completion-timing,0x0040CD50,336,src/SceneCompletionTiming.cpp,exact
+check-scene-completion-code,0x0040C7B0,79,src/SceneCompletionCode.cpp,exact
+set-scene-completion-code,0x0040C800,53,src/SceneCompletionCode.cpp,exact
