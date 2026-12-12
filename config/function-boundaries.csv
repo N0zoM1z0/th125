@@ -1293,3 +1293,4 @@ address,span_end,state,evidence
 0x00461E30,0x00462155,reviewed,Complete 806-byte body with four return paths and ten following INT3; no interior refs or owned table/EH.
 0x004653C0,0x004653C0,reviewed,Actual one-byte release-build RET and fifteen following INT3; no separate match credit.
 0x004284F0,0x0042858F,reviewed,"Complete 160-byte body through RET; no foreign interior entry, local tables or EH."
+0x004653D0,0x0046542E,reviewed,"Recovered missed entry; full 95-byte body through RET, preceding and following INT3; no foreign interior entry or local EH/table."

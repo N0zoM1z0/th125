@@ -8006,3 +8006,14 @@ linkages = [
   { offset = 134, type = "REL32", symbol = "?DestroyAnimationDocumentContents@@YGXPAUAnimationDocumentView@@@Z", target = 0x45F630 },
   { offset = 142, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46B5A1 },
 ]
+
+[units.initialize-input-binding-defaults]
+artifact_kind = "coff"
+source = "src/JoystickDefaults.cpp"
+inputs = ["src/JoystickInput.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp"]
+object = "build/match/JoystickDefaults.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+symbol = "?InitializeInputBindingDefaults@InputBindingDefaultsView@@QAEPAU1@XZ"
+target_address = 0x4653D0
+size = 95
+relocations = []
