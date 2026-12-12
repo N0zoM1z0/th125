@@ -106,7 +106,7 @@ int __stdcall UpdateRuntimeSceneAux(RuntimeSceneAuxOwnerView *owner)
             }
             help->image = 0;
             help->document->textures[1].texture->PreLoad();
-            CreateHelpAnimation(help, 9);
+            help->CreateAnimation(9);
             help->pageState = 4;
             SetStageTimer(&help->time, 0);
             // fall through to the page input
@@ -134,9 +134,9 @@ int __stdcall UpdateRuntimeSceneAux(RuntimeSceneAuxOwnerView *owner)
                 SetAnimationInterruptById(help->ids[9], 1);
                 for (int i = 0; i < 8; ++i)
                 {
-                    CreateHelpAnimation(help, i);
-                    if (help->selection.index == i) SelectHelpAnimation(help, i);
-                    else DeselectHelpAnimation(help, i);
+                    help->CreateAnimation(i);
+                    if (help->selection.index == i) help->SelectAnimation(i);
+                    else help->DeselectAnimation(i);
                 }
             }
             break;
@@ -149,7 +149,7 @@ loadPage:
             sprintf(help->filename, g_RuntimeHelpImageFormat, help->selection.index);
             StartRuntimeWorker(&g_MainRuntime, reinterpret_cast<RuntimeThreadProcedure>(LoadRuntimeHelpImage));
             for (int i = 0; i < 8; ++i)
-                HideHelpAnimation(help, i);
+                help->HideAnimation(i);
             break;
         }
         break;

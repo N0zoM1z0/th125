@@ -19,6 +19,11 @@ struct RuntimeHelpView
     int pageState;
     char filename[128];
     unsigned int imageBytes;
+
+    void CreateAnimation(int script);
+    void HideAnimation(int script);
+    void SelectAnimation(int script);
+    void DeselectAnimation(int script);
 };
 typedef char RuntimeHelpSize[(sizeof(RuntimeHelpView) == 0x1bc) ? 1 : -1];
 typedef char RuntimeHelpSelectionOffset[(offsetof(RuntimeHelpView, selection) == 0x28) ? 1 : -1];
@@ -26,9 +31,5 @@ typedef char RuntimeHelpIdsOffset[(offsetof(RuntimeHelpView, ids) == 0x100) ? 1 
 typedef char RuntimeHelpDocumentOffset[(offsetof(RuntimeHelpView, document) == 0x12c) ? 1 : -1];
 typedef char RuntimeHelpImageBytesOffset[(offsetof(RuntimeHelpView, imageBytes) == 0x1b8) ? 1 : -1];
 
-void __stdcall CreateHelpAnimation(RuntimeHelpView *help, int script);
-void __stdcall HideHelpAnimation(RuntimeHelpView *help, int script);
-void __stdcall SelectHelpAnimation(RuntimeHelpView *help, int script);
-void __stdcall DeselectHelpAnimation(RuntimeHelpView *help, int script);
 void LoadRuntimeHelpImage();
 int __stdcall UpdateRuntimeSceneAux(RuntimeSceneAuxOwnerView *owner);

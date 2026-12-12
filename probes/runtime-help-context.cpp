@@ -8,10 +8,10 @@ extern "C" int __stdcall RuntimeHelpProbe(RuntimeHelpView *help, MainRuntimeView
     const char *filename, unsigned int *size)
 {
     if (operation == 0) return UpdateRuntimeSceneAux(reinterpret_cast<RuntimeSceneAuxOwnerView *>(help));
-    if (operation == 1) CreateHelpAnimation(help, script);
-    else if (operation == 2) HideHelpAnimation(help, script);
-    else if (operation == 3) SelectHelpAnimation(help, script);
-    else if (operation == 4) DeselectHelpAnimation(help, script);
+    if (operation == 1) help->CreateAnimation(script);
+    else if (operation == 2) help->HideAnimation(script);
+    else if (operation == 3) help->SelectAnimation(script);
+    else if (operation == 4) help->DeselectAnimation(script);
     else if (operation == 5) return StartRuntimeWorker(runtime, entry);
     else if (operation == 6) SetAnimationInterruptById(help->ids[script], interrupt);
     else if (operation == 7) RunAnimationInterruptById(help->ids[script], interrupt);
