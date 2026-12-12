@@ -1365,3 +1365,6 @@ address,span_end,state,evidence
 0x0044ED10,0x0044EE76,reviewed,Complete 359-byte fixed-step dispatch through three RET4 exits then nine INT3; one WinMain call; apparent interior branch at 0x44ECB8 is part of an IAT operand; no owned table/EH.
 0x0044EE80,0x0044F0C2,reviewed,Complete 579-byte fixed-step presenter through sole RET then 13 INT3; one fixed-step dispatch caller; no interior entry or owned table/EH.
 0x0044F0D0,0x0044F289,reviewed,Complete 442-byte timer-driven dispatch through three RET4 exits then six INT3; one WinMain call; no interior entry or owned table/EH.
+0x004502A0,0x004503F7,reviewed,Complete 344-byte startup-title check through sole RET then eight INT3; separate 0x450400 foreground-window helper; one WinMain call; apparent interior references span instructions or operands; no owned table/EH.
+0x00450410,0x00450510,reviewed,Complete 257-byte executable checksum through three RET exits then fifteen INT3; one WinMain call; apparent internal branches are IAT and IID operands; no owned table/EH.
+0x00450520,0x00450631,reviewed,Complete 274-byte shortcut resolver through sole RET4 then fourteen INT3; one startup-title check caller; no interior entry or owned table/EH.

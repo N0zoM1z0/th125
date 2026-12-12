@@ -9665,3 +9665,91 @@ linkages = [
   { offset = 229, type = "DIR32", symbol = "?g_SceneCompletionTiming@@3PAUSceneCompletionTimingView@@A", target = 0x4B6780 },
   { offset = 237, type = "REL32", symbol = "?SettleSceneCompletionTiming@@YAXXZ", target = 0x40CD50 },
 ]
+
+[units.check-runtime-launch]
+artifact_kind = "linked-pe"
+source = "src/RuntimeLaunch.cpp"
+support_sources = ["src/RuntimeEntry.cpp", "src/ResourceFile.cpp", "src/FileSystem.cpp", "probes/resource-file-context.cpp"]
+normal_support_sources = ["src/FileSystem.cpp"]
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS", "/GL"]
+entry = "WinMain@16"
+support_profiles = { "src/RuntimeEntry.cpp" = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS", "/GL"], "src/ResourceFile.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/RuntimeLaunchCheck"
+functions = ["CheckRuntimeLaunch"]
+symbol = "?CheckRuntimeLaunch@@YAHXZ"
+target_address = 0x4502A0
+size = 344
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x4AC138 },
+  { offset = 40, type = "REL32", symbol = "_memset", target = 0x475B00 },
+  { offset = 64, type = "DIR32", symbol = "__imp__GetModuleFileNameA@12", target = 0x4970B4 },
+  { offset = 80, type = "DIR32", symbol = "__imp__GetConsoleTitleA@8", target = 0x4970D8 },
+  { offset = 91, type = "DIR32", symbol = "__imp__GetStartupInfoA@4", target = 0x4970E4 },
+  { offset = 111, type = "REL32", symbol = "_strrchr", target = 0x46C0B0 },
+  { offset = 126, type = "REL32", symbol = "?FileExists@@YGHPBD@Z", target = 0x463230 },
+  { offset = 147, type = "DIR32", symbol = "??_C@_04PCJMIFHK@?4lnk?$AA@", target = 0x4A1438 },
+  { offset = 153, type = "REL32", symbol = "__stricmp", target = 0x46CCF0 },
+  { offset = 174, type = "REL32", symbol = "?ResolveRuntimeShortcut@@YGHPBDPAD@Z", target = 0x450520 },
+  { offset = 184, type = "REL32", symbol = "_strrchr", target = 0x46C0B0 },
+  { offset = 189, type = "DIR32", symbol = "??_C@_04PCJMIFHK@?4lnk?$AA@", target = 0x4A1438 },
+  { offset = 195, type = "REL32", symbol = "__stricmp", target = 0x46CCF0 },
+  { offset = 288, type = "DIR32", symbol = "?g_RuntimePacing@@3URuntimeFramePacingView@@A", target = 0x4D17D8, addend = 40 },
+  { offset = 295, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1424 },
+  { offset = 304, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1424 },
+  { offset = 310, type = "DIR32", symbol = "?g_RuntimeInstanceMutex@@3PAXA", target = 0x4D94C0 },
+  { offset = 333, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46B484 },
+]
+
+[units.compute-runtime-executable-checksum]
+artifact_kind = "linked-pe"
+source = "src/RuntimeLaunch.cpp"
+support_sources = ["src/RuntimeEntry.cpp", "src/ResourceFile.cpp", "src/FileSystem.cpp", "probes/resource-file-context.cpp"]
+normal_support_sources = ["src/FileSystem.cpp"]
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS", "/GL"]
+entry = "WinMain@16"
+support_profiles = { "src/RuntimeEntry.cpp" = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS", "/GL"], "src/ResourceFile.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/RuntimeLaunchChecksum"
+functions = ["ComputeRuntimeExecutableChecksum"]
+symbol = "?ComputeRuntimeExecutableChecksum@@YAHXZ"
+target_address = 0x450410
+size = 257
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x4AC138 },
+  { offset = 34, type = "DIR32", symbol = "__imp__GetModuleFileNameA@12", target = 0x4970B4 },
+  { offset = 61, type = "REL32", symbol = "?LoadResourceFile@@YGPAEPBDPAIH@Z", target = 0x463050 },
+  { offset = 89, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46B484 },
+  { offset = 169, type = "DIR32", symbol = "??_C@_0O@LBADGBOI@main?5sum?5?$CFd?$AN?6?$AA@", target = 0x4A1440 },
+  { offset = 174, type = "REL32", symbol = "?TraceRuntime@@YAXPBDZZ", target = 0x44DC50 },
+  { offset = 184, type = "REL32", symbol = "_free", target = 0x46B493 },
+  { offset = 198, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2460 },
+  { offset = 205, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2456 },
+  { offset = 222, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46B484 },
+  { offset = 246, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46B484 },
+]
+
+[units.resolve-runtime-shortcut]
+artifact_kind = "linked-pe"
+source = "src/RuntimeLaunch.cpp"
+support_sources = ["src/RuntimeEntry.cpp", "src/ResourceFile.cpp", "src/FileSystem.cpp", "probes/resource-file-context.cpp"]
+normal_support_sources = ["src/FileSystem.cpp"]
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS", "/GL"]
+entry = "WinMain@16"
+support_profiles = { "src/RuntimeEntry.cpp" = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS", "/GL"], "src/ResourceFile.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/RuntimeLaunchShortcut"
+functions = ["ResolveRuntimeShortcut"]
+symbol = "?ResolveRuntimeShortcut@@YGHPBDPAD@Z"
+target_address = 0x450520
+size = 274
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x4AC138 },
+  { offset = 46, type = "DIR32", symbol = "__imp__CoInitialize@4", target = 0x4972FC },
+  { offset = 56, type = "DIR32", symbol = "_IID_IShellLinkA", target = 0x498C7C },
+  { offset = 64, type = "DIR32", symbol = "_CLSID_ShellLink", target = 0x49A89C },
+  { offset = 70, type = "DIR32", symbol = "__imp__CoCreateInstance@20", target = 0x497300 },
+  { offset = 94, type = "DIR32", symbol = "_IID_IPersistFile", target = 0x49AD0C },
+  { offset = 130, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46B53C },
+  { offset = 152, type = "DIR32", symbol = "__imp__MultiByteToWideChar@24", target = 0x4970E0 },
+  { offset = 209, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46B5A1 },
+  { offset = 242, type = "DIR32", symbol = "__imp__CoUninitialize@0", target = 0x4972F8 },
+  { offset = 261, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46B484 },
+]

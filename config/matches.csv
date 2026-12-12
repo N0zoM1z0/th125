@@ -414,3 +414,6 @@ dispatch-runtime-frame-unpaced,0x0044F0D0,442,src/RuntimeFrameDispatch.cpp,exact
 present-runtime-device,0x0044F290,119,src/RuntimePresent.cpp,exact
 dispatch-runtime-frame,0x0044F310,290,src/RuntimeFrameDispatch.cpp,exact
 present-runtime-frame-paced,0x0044F440,243,src/RuntimeFramePacing.cpp,exact
+check-runtime-launch,0x004502A0,344,src/RuntimeLaunch.cpp,exact
+compute-runtime-executable-checksum,0x00450410,257,src/RuntimeLaunch.cpp,exact
+resolve-runtime-shortcut,0x00450520,274,src/RuntimeLaunch.cpp,exact

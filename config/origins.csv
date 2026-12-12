@@ -756,9 +756,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044F7B0,authored,runtime,include,target-and-source-observed,create-runtime-window-candidate
 0x0044FA00,authored,runtime-rendering,include,target-and-source-observed,create-runtime-graphics-device-candidate
 0x0044FF40,authored,runtime,include,target-and-source-observed,initialize-runtime-device-state
-0x004502A0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00450410,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00450520,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x004502A0,authored,runtime,include,target-and-compiler-observed,check-runtime-launch
+0x00450410,authored,runtime,include,target-and-compiler-observed,compute-runtime-executable-checksum
+0x00450520,authored,runtime,include,target-and-compiler-observed,resolve-runtime-shortcut
 0x004507E0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00450AA0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00450B40,authored,runtime-rendering,include,target-and-source-observed,prime-device-back-buffers

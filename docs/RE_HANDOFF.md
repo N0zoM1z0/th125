@@ -7,10 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **399 exact owners (356 linked LTCG, 43 normal COFF)
-and 77,254 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. The inventory now has 2,083 rows. The previous library-twin review
-classified 707 runtime-library rows (see below).
+See [PROGRESS.md](PROGRESS.md) for the current exact-owner and byte counts.
+The previous library-twin review classified 707 runtime-library rows
+(see below).
 The inventory includes provisional and library entries; it is not an
 authored-code denominator or a whole-EXE match percentage.
 
@@ -1541,6 +1540,23 @@ controls. The four existing units affected by the startup/header changes
 also passed targeted cold replay. The delay-state offsets and timing
 constants were checked; final data placement and runtime behavior remain
 unproven.
+
+### Launch path and image checksum
+
+[`src/RuntimeLaunch.cpp`](../src/RuntimeLaunch.cpp) matches all three
+startup owners: `CheckRuntimeLaunch` (`0x4502A0`, 344 bytes / 18 fields),
+`ComputeRuntimeExecutableChecksum` (`0x450410`, 257 / 11), and
+`ResolveRuntimeShortcut` (`0x450520`, 274 / 11). Their canonical
+replays and eight Oracle controls per owner passed. The shortcut path
+uses `IShellLinkA` and `IPersistFile`; all three referenced GUIDs were
+checked against the target. Separating the null-destination return value
+from the COM success flag recovers the shortcut's shared epilogue and
+the caller's private argument assignment. The checksum retains the
+allocation base across its word loop and excludes the final full word.
+The launch-title marker is at pacing +0x28, immediately before the save
+path. The gap after the launch check contains a separate foreground-window
+helper at `0x450400`. None of this establishes final data placement or
+whole-game startup behavior.
 
 ## Music room
 
