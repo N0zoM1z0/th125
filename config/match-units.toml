@@ -6769,3 +6769,47 @@ target_address = 0x469750
 size = 41
 linkages = [
 ]
+
+[units.find-secondary-subroutine]
+artifact_kind = "linked-pe"
+source = "src/SecondarySubroutine.cpp"
+support_sources = ["src/SecondaryProgram.cpp", "probes/secondary-program-context.cpp"]
+output_dir = "build/match-linked/SecondarySubroutine"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryProgramProbe@16"
+functions = ["FindSecondarySubroutine"]
+symbol = "?FindSecondarySubroutine@@YGPAUSecondaryInstruction@@PAUSecondaryProgramView@@PBD@Z"
+target_address = 0x469510
+size = 126
+linkages = [
+]
+
+[units.initialize-secondary-context]
+artifact_kind = "linked-pe"
+source = "src/SecondaryProgram.cpp"
+support_sources = ["src/SecondarySubroutine.cpp", "probes/secondary-program-context.cpp"]
+output_dir = "build/match-linked/SecondaryProgram"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryProgramProbe@16"
+functions = ["SecondaryManagerProgramView::Initialize"]
+symbol = "?Initialize@SecondaryManagerProgramView@@QAEHPAUSecondaryProgramView@@PBD@Z"
+target_address = 0x469610
+size = 28
+linkages = [
+  { offset = 8, type = "REL32", symbol = "?FindSecondarySubroutine@@YGPAUSecondaryInstruction@@PAUSecondaryProgramView@@PBD@Z", target = 0x469510 },
+]
+
+[units.select-secondary-script]
+artifact_kind = "linked-pe"
+source = "src/SecondaryProgram.cpp"
+support_sources = ["src/SecondarySubroutine.cpp", "probes/secondary-program-context.cpp"]
+output_dir = "build/match-linked/SecondaryProgram"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryProgramProbe@16"
+functions = ["SecondaryManagerProgramView::Select"]
+symbol = "?Select@SecondaryManagerProgramView@@QAEHPAUSecondaryProgramView@@PBD@Z"
+target_address = 0x469630
+size = 36
+linkages = [
+  { offset = 6, type = "REL32", symbol = "?FindSecondarySubroutine@@YGPAUSecondaryInstruction@@PAUSecondaryProgramView@@PBD@Z", target = 0x469510 },
+]

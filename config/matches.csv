@@ -307,3 +307,6 @@ secondary-float-destination,0x00469080,89,src/SecondaryScriptValues.cpp,exact
 pop-secondary-value,0x004696B0,83,src/SecondaryStackOperations.cpp,exact
 begin-secondary-stack-frame,0x00469710,64,src/SecondaryStackOperations.cpp,exact
 end-secondary-stack-frame,0x00469750,41,src/SecondaryStackOperations.cpp,exact
+find-secondary-subroutine,0x00469510,126,src/SecondarySubroutine.cpp,exact
+initialize-secondary-context,0x00469610,28,src/SecondaryProgram.cpp,exact
+select-secondary-script,0x00469630,36,src/SecondaryProgram.cpp,exact

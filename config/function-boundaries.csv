@@ -1206,3 +1206,6 @@ address,span_end,state,evidence
 0x004696B0,0x00469702,reviewed,"Complete 83-byte body, 30 decoded instructions, 3 RET exits; next owner or INT3 boundary, no foreign interior relative references or owned tables/EH."
 0x00469710,0x0046974F,reviewed,"Complete 64-byte body, 18 decoded instructions, 2 RET exits; next owner or INT3 boundary, no foreign interior relative references or owned tables/EH."
 0x00469750,0x00469778,reviewed,"Complete 41-byte body, 10 decoded instructions, 1 RET exits; next owner or INT3 boundary, no foreign interior relative references or owned tables/EH."
+0x00469510,0x0046958D,reviewed,"Complete 126-byte body; 56 instructions, 2 RET exits and 2 following INT3 bytes; no observed foreign interior branch or owned table/EH."
+0x00469610,0x0046962B,reviewed,"Complete 28-byte body; 10 instructions, 1 RET exits and 4 following INT3 bytes; no observed foreign interior branch or owned table/EH."
+0x00469630,0x00469653,reviewed,"Complete 36-byte body; 13 instructions, 1 RET exits and 12 following INT3 bytes; no observed foreign interior branch or owned table/EH."
