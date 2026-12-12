@@ -398,3 +398,4 @@ set-bullet-effect-tween,0x0040C540,228,src/BulletEffectTween.cpp,exact
 release-runtime-shutdown-documents,0x00440F00,133,src/RuntimeShutdown.cpp,exact
 skip-music-room-line,0x00448FE0,59,src/MusicRoom.cpp,exact
 read-music-room-line,0x00449020,89,src/MusicRoom.cpp,exact
+initialize-runtime-viewport,0x00450BE0,99,src/RuntimeGraphicsStart.cpp,exact

@@ -1345,3 +1345,5 @@ address,span_end,state,evidence
 0x00448FE0,0x0044901A,reviewed,Complete 59-byte native body through sole RET; five following INT3 and one direct entry call; no foreign interior entry or EH/table.
 0x00449020,0x00449078,reviewed,Complete 89-byte native body through sole RET4; seven following INT3 and three direct entry calls; no foreign interior entry or EH/table.
 0x0044DFD0,0x0044E90C,reviewed,Complete 2365-byte WinMain through sole RET16; one incoming call at 0x46D0A5; no foreign interior entry or owned table/EH; three INT3 before separate callback-owner delete wrapper at 0x44E910.
+0x0044FA00,0x0044FF39,reviewed,Complete 1338-byte graphics device startup through both RET exits; one call from WinMain; two apparent interior branches are operands of neighboring instructions; no owned EH/table; six following INT3.
+0x00450BE0,0x00450C42,reviewed,Complete 99-byte viewport setup through the tail jump to PrimeDeviceBackBuffers; one entry call and 13 following INT3; apparent interior pointer at 0x469C07 crosses data fields; no owned EH/table.

@@ -9061,3 +9061,29 @@ symbol = "?ReadMusicRoomLine@@YGPAEPAEPAHPAD@Z"
 target_address = 0x449020
 size = 89
 linkages = []
+
+[units.initialize-runtime-viewport]
+artifact_kind = "linked-pe"
+source = "src/RuntimeGraphicsStart.cpp"
+support_sources = ["src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/RuntimeDeviceState.cpp", "src/DeviceBackBuffers.cpp", "src/AnimationBatchRendering.cpp", "src/AnimationBackBufferCopy.cpp"]
+support_profiles = { "src/LogBuffer.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ErrorLog.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/RuntimeDeviceState.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/DeviceBackBuffers.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationBatchRendering.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationBackBufferCopy.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/InitializeRuntimeViewport"
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "?CreateRuntimeGraphicsDevice@@YAHXZ"
+functions = ["InitializeRuntimeViewport"]
+symbol = "?InitializeRuntimeViewport@@YAXXZ"
+target_address = 0x450BE0
+size = 99
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_AnimationManager@@3PAUAnimationManagerView@@A", target = 0x4D0CB4 },
+  { offset = 12, type = "REL32", symbol = "?Flush@AnimationDrawBatchView@@QAEXXZ", target = 0x458ED0 },
+  { offset = 19, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 8 },
+  { offset = 25, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 236 },
+  { offset = 31, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 220 },
+  { offset = 43, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 224 },
+  { offset = 53, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 240 },
+  { offset = 59, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 228 },
+  { offset = 69, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 232 },
+  { offset = 86, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 220 },
+  { offset = 95, type = "REL32", symbol = "?PrimeDeviceBackBuffers@@YAXXZ", target = 0x450B40 },
+]
