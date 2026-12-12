@@ -1442,6 +1442,20 @@ register saves after rather than before the drain loop. This owner is not
 exact. The linked diagnostic is `.analysis/audio-exact/shutdown-maintained.json`.
 The stop command uses the verified `dummy` literal at `0x49F2F0`.
 
+[`src/RuntimeEntry.cpp`](../src/RuntimeEntry.cpp) restores its native caller,
+`WinMain` (`0x44DFD0`), from singleton setup and configuration through the
+message/render loop, D3D reset and resize, restart, and final platform
+cleanup. The full 2,365-byte owner ends at `RET 16`; the adjacent delete
+wrappers are separate. `.analysis/runtime-entry/entry-shutdown.json` cold
+links the actual caller with the shutdown and audio graph. WinMain emits
+2,364 bytes with 2,154 differing positions: all 164 candidate address fields
+bind, versus 215 in the native owner. Register reuse turns many native
+absolute references into base-relative accesses. The smaller context
+reproduces the 0x112C aligned frame using the clock-sample local; the full
+linked graph spills additional bases and currently allocates 0x113C. The
+real caller leaves `ShutdownRuntime` at the same 12 entry differences. No
+new exact credit or independent runtime proof is claimed.
+
 The shutdown document helper at `0x440F00` releases slots 24, 25 and 23 in
 that order. Its complete 133 bytes and nine fields passed targeted cold
 replay and eight Oracle controls. No new runtime proof is claimed.

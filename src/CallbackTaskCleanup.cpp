@@ -2,7 +2,10 @@
 #include "MainRuntime.hpp"
 #include "RuntimeThread.hpp"
 
-CallbackTaskRuntimeView::CallbackTaskRuntimeView() : paused(0) {}
+CallbackTaskRuntimeView::~CallbackTaskRuntimeView()
+{
+    Shutdown();
+}
 
 void __stdcall ClearCallbackTasks(CallbackTaskRuntimeView *manager, CallbackTaskView *root)
 {

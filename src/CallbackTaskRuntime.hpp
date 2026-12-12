@@ -7,7 +7,8 @@ struct CallbackTaskRuntimeView
     CallbackTaskLinkView *next;
     int paused;
 
-    CallbackTaskRuntimeView();
+    CallbackTaskRuntimeView() : paused(0) {}
+    ~CallbackTaskRuntimeView();
     // The shared unlink routine takes the manager in ECX and the task in EDX.
     void __fastcall RemoveTask(CallbackTaskView *task);
     void RemoveTaskLocked(CallbackTaskView *task);

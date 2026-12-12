@@ -735,7 +735,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044DDE0,authored,animation-document,include,target-and-source-observed,release-animation-render-targets
 0x0044DE70,authored,animation-document,include,target-and-source-observed,recreate-animation-render-targets
 0x0044DF20,authored,runtime-rendering,include,target-and-source-observed,flush-animation-backbuffer-copies-capture-context
-0x0044DFD0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0044DFD0,authored,runtime,include,target-and-source-observed,winmain-candidate
 0x0044E960,authored,window,include,target-and-source-observed,main-window-proc
 0x0044EB10,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0044ED10,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
