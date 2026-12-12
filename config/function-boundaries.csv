@@ -1299,3 +1299,5 @@ address,span_end,state,evidence
 0x004286F0,0x004287DD,reviewed,Complete 238-byte owner through RET4 and two following INT3; no foreign interior entry or EH/table.
 0x004656A0,0x00465959,reviewed,"Complete 698-byte body through RET32, six following INT3; no foreign interior entry; EH closure reviewed separately."
 0x00452500,0x004525DC,reviewed,Complete 221-byte owner through RET4 and three following INT3; no foreign interior entry or EH/table.
+0x00428590,0x004286E8,reviewed,Recovered complete 345-byte body through both RET paths; seven following INT3; no foreign interior entry or local EH/table.
+0x00428AC0,0x00428B2A,reviewed,Complete 107-byte body through RET; five following INT3; no foreign interior entry or local EH/table.

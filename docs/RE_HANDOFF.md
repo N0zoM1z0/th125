@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **359 exact owners (317 linked LTCG, 42 normal COFF)
-and 69,448 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. The inventory now has 2,073 rows. The previous library-twin review
+The ledgers now contain **365 exact owners (322 linked LTCG, 43 normal COFF)
+and 70,877 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. The inventory now has 2,075 rows. The previous library-twin review
 classified 707 runtime-library rows (see below).
 The inventory includes provisional and library entries; it is not an
 authored-code denominator or a whole-EXE match percentage.
@@ -98,6 +98,52 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## Front scene loading and file-backed BGM checkpoint
+
+Six additional source owners passed targeted cold replay (1,429 bytes):
+
+| Owner | Address | Bytes | Resolved fields |
+| --- | --- | ---: | ---: |
+| InputBindingDefaultsView::InitializeInputBindingDefaults | `0x4653D0` | 95 | 0 |
+| LoadRuntimeFrontDocuments | `0x428490` | 94 | 11 |
+| UpdateRuntimeFront | `0x428A60` | 83 | 6 |
+| InitializeRuntimeFront | `0x4286F0` | 238 | 10 |
+| CreateFileBgmPlayer | `0x4656A0` | 698 | 14 |
+| PrepareRuntimeMusicArchive | `0x452500` | 221 | 10 |
+
+The file-backed BGM factory restores the full original stream-open,
+buffer creation, notification allocation, failure and player-publication
+paths. Keeping the count as a natural formal parameter specialized to
+16 by the actual archive caller reproduces the native allocation overflow
+check and register scheduling. Declaring the loop index before the
+notification offset eliminates the last five differing code bytes.
+The primary 698-byte owner is exact; the 40-byte EH handler at 0x4956BB,
+11-byte unwind action at 0x4956B0 and 44-byte FuncInfo/unwind map at
+0x4AA130..0x4AA15B also compare exactly, with five auxiliary code
+fields independently resolved. The retained private review script is
+`.analysis/gpt-web/verify-file-bgm-eh.py`. The 221-byte archive
+preparation owner passes its own canonical cold build.
+
+Front initialization now registers both real callbacks (priorities 3
+and 58) and starts the actual resource worker. Dynamic task priorities
+in the diagnostic caller prevent incorrect LTCG constant propagation.
+The first tick initializes runtime surfaces and enables the debug-text
+tasks. Front document loading and photo creation are separate from
+resource teardown.
+
+Maintained candidates: LoadRuntimeFrontResources (0x428590, newly
+reviewed 345-byte owner) compiles to 333 bytes, with all 36 fields
+identified and 333 differing positional bytes; DrawRuntimeFront
+(0x428AC0) compiles to 111 bytes versus 107, with four fields
+identified and 91 differing positions. The original entry inventory
+omitted the complete resource worker and joystick binding initializer.
+The 806-byte MergeJoystickInput alignment trial was worse and reverted;
+the previous 805-byte candidate remains unchanged.
+
+Only affected units were cold-replayed. Four new linked owners also
+passed 32 positive/negative Oracle controls; no new paired runtime
+test or whole-product closure is claimed.
 
 ## Keyboard, joystick and scene teardown checkpoint
 
