@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **337 exact owners (296 linked LTCG, 41 normal COFF)
-and 65,022 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. Of the 2,068 inventory rows, 1,238 have both a reviewed boundary and
+The ledgers now contain **341 exact owners (300 linked LTCG, 41 normal COFF)
+and 66,098 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. Of the 2,068 inventory rows, 1,242 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
@@ -99,6 +99,73 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## Stage scene ownership and photo capture geometry checkpoint
+
+Four new complete owners passed targeted cold replay:
+
+| Owner | Target | Bytes | Address fields |
+| --- | --- | ---: | ---: |
+| CreateStageSceneStorage | 0x403980 | 159 | 7 |
+| PrimeDeviceBackBuffers | 0x450B40 | 157 | 8 |
+| CheckRotatedCapturePoint | 0x464740 | 218 | 3 |
+| CheckRotatedCaptureCircle | 0x464920 | 542 | 3 |
+
+The stage factory allocates the observed 0x377c-byte storage, constructs
+the two embedded VM arrays, initializes scene storage and conditionally
+destroys/frees it on failure. Its owner at 0x403980 is exact; its
+compiler-generated EH handler at 0x495F0B and one allocation-delete
+unwind action at 0x495F00 also compare exact (38 code bytes and 44 data
+bytes, with four auxiliary address fields resolved). The typed owner
+projection coexists with the already accepted AnimationVmArrayOwnerView
+constructor at 0x4033B0 to avoid modifying widely shared input headers.
+That constructor is not counted twice; nominal class unification and
+whole-program integration remain open.
+
+The complete StageSceneOwnedStorage destructor (0x403700, 603 bytes)
+is now maintained as a 603-byte C++ candidate, with all 47 address
+fields independently bound and four differing byte positions. It
+removes three tasks under the runtime lock, frees the data/source/VM
+allocations, releases the animation ID collection, tears down the
+document slot, clears the two stage roots, and destroys the embedded
+VM arrays. Its EH handler at 0x495C06, two array-destruction unwind
+actions at 0x495BD0 and 0x495BEB, and FuncInfo/unwind map at 0x4AA5A0
+compare exact independently (81 code bytes and 52 data bytes, seven
+auxiliary fields). The remaining primary differences at offsets
+468, 469, 533 and 538 are the register encodings for the reloaded
+document pointer and second array address. The pointer/reference
+variants, full initializer graph and actual document destructor
+profile/caller graph did not change these four differences.
+Do not claim the destructor as exact. Its retained recipe is
+.analysis/gpt-web/destroy-stage-scene-storage-slot.json; the private
+review-stage-scene-ownership-eh.py checks both EH closures, including
+primary PDB data ownership. No EH auxiliary bytes were added separately
+to the progress ledger.
+
+PrimeDeviceBackBuffers clears and presents twice, resetting the
+device independently on each failed Present, using the presentation
+parameters at runtime +0xF4.
+
+The two photo predicates now have exact complete C++ bodies in
+PhotoPointCapture.cpp. The point test transforms to the rectangle's
+local axes and compares both inclusive half-extents. The circle
+intersection tests the two expanded strips, then the four corners
+with a strict squared-radius comparison. TH128 supplied useful source
+shapes; TH125's observed x87 rounding behavior was recovered by
+retaining double half-extent expressions and reusing the original
+center parameters for the rounded corner-relative coordinates. The
+circle candidate converged from 495 bytes to 542 bytes with two
+differing stack displacements, then 542/542 by storing rotated Y in
+the original vector's Y member. The comparison does not add an extra
+half-extent or radius-squared float rounding. No existing accepted
+caller depended on PhotoPointCapture.cpp before this change; earlier
+paired capture results are historical for the changed source.
+
+All four new exact owners have 21 resolved address fields and passed
+32 positive/negative Oracle controls. The final retained artifacts
+and both exception closures were rechecked. No full cold replay,
+new independent runtime equivalence proof, assembly or manual code
+padding was added.
 
 ## Screenshot capture and presentation checkpoint
 
