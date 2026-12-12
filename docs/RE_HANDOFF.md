@@ -1518,6 +1518,30 @@ sound preload worker's complete 107-byte native / 109-byte candidate bodies
 bind all 11 fields; all 58 sample filenames match in table order, not in
 placement. No independent startup or renderer runtime proof is claimed.
 
+### Frame dispatch and presentation
+
+All six WinMain frame-mode owners are now exact. The shared tick/draw
+schedule is in [`src/RuntimeFrameDispatch.cpp`](../src/RuntimeFrameDispatch.cpp).
+The timer-driven path handles clock rollback and advances the 60 Hz deadline;
+the fixed-step path feeds the adaptive sleep and raster-status wait in
+[`src/RuntimeFrameFixed.cpp`](../src/RuntimeFrameFixed.cpp).
+
+| Mode | Dispatch owner | Present owner |
+| --- | --- | --- |
+| Paced | `0x44F310`, 290 bytes | `0x44F440`, 243 bytes |
+| Fixed-step | `0x44ED10`, 359 bytes | `0x44EE80`, 579 bytes |
+| Timer-driven | `0x44F0D0`, 442 bytes | `0x44F290`, 119 bytes |
+
+The real task dispatcher preserves its native stack argument. The variable
+surface context keeps `EnsureRuntimeSurfaces` from moving its argument to
+EAX in the three present paths. Spelling the deadline comparison as
+`deadline < frameStart` recovers the native x87 operand order. The six
+owners match all 2,032 bytes and 162 fields; each passed eight Oracle
+controls. The four existing units affected by the startup/header changes
+also passed targeted cold replay. The delay-state offsets and timing
+constants were checked; final data placement and runtime behavior remain
+unproven.
+
 ## Music room
 
 [`src/MusicRoom.cpp`](../src/MusicRoom.cpp) restores the four music-room

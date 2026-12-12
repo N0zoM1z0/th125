@@ -18,9 +18,9 @@ void __stdcall PresentRuntimeFramePaced(RuntimeFramePacingView *self)
     if (reinterpret_cast<unsigned char *>(&g_MainRuntime)[0x1eb] == 1)
     {
         double elapsed = now - self->lastPresent;
-        if (elapsed < 1.0 / 60.0 && elapsed > 0.0)
+        if (elapsed < g_RuntimeFrameInterval && elapsed > 0.0)
         {
-            int delay = static_cast<int>((self->lastPresent + 1.0 / 60.0 - now) * 1000.0 - 3.5);
+            int delay = static_cast<int>((self->lastPresent + g_RuntimeFrameInterval - now) * 1000.0 - 3.5);
             if (delay > 0) Sleep(delay);
         }
     }

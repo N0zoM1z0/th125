@@ -408,3 +408,9 @@ end-runtime-draw,0x00428F40,33,src/RuntimeDrawTasks.cpp,exact
 initialize-runtime-tick-task,0x00429120,226,src/RuntimeTaskStartup.cpp,exact
 begin-runtime-draw,0x00428C70,321,src/RuntimeDrawTasks.cpp,exact
 load-runtime-configuration,0x00429AE0,643,src/RuntimeConfiguration.cpp,exact
+dispatch-runtime-frame-fixed,0x0044ED10,359,src/RuntimeFrameDispatch.cpp,exact
+present-runtime-frame-fixed,0x0044EE80,579,src/RuntimeFrameFixed.cpp,exact
+dispatch-runtime-frame-unpaced,0x0044F0D0,442,src/RuntimeFrameDispatch.cpp,exact
+present-runtime-device,0x0044F290,119,src/RuntimePresent.cpp,exact
+dispatch-runtime-frame,0x0044F310,290,src/RuntimeFrameDispatch.cpp,exact
+present-runtime-frame-paced,0x0044F440,243,src/RuntimeFramePacing.cpp,exact

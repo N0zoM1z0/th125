@@ -33,8 +33,6 @@ void InitializeRuntimeInput();
 int __stdcall StartRuntimeSoundLoading(HWND window);
 int CreateRuntimeGraphicsDevice();
 int RegisterRuntimeTasks();
-int __stdcall DispatchRuntimeFrameUnpaced(RuntimeFramePacingView *pacing);
-int __stdcall DispatchRuntimeFrameFixed(RuntimeFramePacingView *pacing);
 void __cdecl TraceRuntime(const char *format, ...);
 void __stdcall WriteRuntimeLog(const char *path);
 
