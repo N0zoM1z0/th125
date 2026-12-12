@@ -310,3 +310,4 @@ end-secondary-stack-frame,0x00469750,41,src/SecondaryStackOperations.cpp,exact
 find-secondary-subroutine,0x00469510,126,src/SecondarySubroutine.cpp,exact
 initialize-secondary-context,0x00469610,28,src/SecondaryProgram.cpp,exact
 select-secondary-script,0x00469630,36,src/SecondaryProgram.cpp,exact
+update-runtime-frame-timing,0x0041AD70,257,src/RuntimeFrameTiming.cpp,exact
