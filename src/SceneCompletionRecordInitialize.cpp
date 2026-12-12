@@ -54,13 +54,7 @@ int __fastcall SceneRecordDraw(void *context);
 
 inline CompletionFileHeader::CompletionFileHeader()
 {
-    versionWord = 0;
-    unknown08 = 0;
-    unknown0c = 0;
-    unknown14 = 0;
-    unknown18 = 0;
-    compressedSize = 0;
-    unpackedSize = 0;
+    memset(this, 0, sizeof(*this));
     magic = 0x35323174;
     version = 1;
     flags10 = 0x100;
@@ -101,21 +95,23 @@ int __stdcall InitializeSceneCompletionRecords(SceneCompletionOwnedRecords *reco
         {
             record->value030 = 0;
             record->value034 = 0;
-            record->value00c = state.value004;
-            record->value010 = static_cast<short>(state.value008);
-            record->value014 = state.value01c;
-            record->value018 = static_cast<short>(state.value03c);
-            record->value01a = static_cast<short>(state.value040);
-            record->value01c = static_cast<short>(state.value044);
-            record->value01e = static_cast<short>(state.value048);
-            record->value02c = state.value078;
-            record->value038 = state.value070;
-            record->value044 = state.value088;
         }
+        record->value00c = state.value004;
+        record->value010 = static_cast<short>(state.value008);
+        record->value014 = state.value01c;
+        record->value018 = static_cast<short>(state.value03c);
+        record->value01a = static_cast<short>(state.value040);
+        record->value01c = static_cast<short>(state.value044);
+        record->value01e = static_cast<short>(state.value048);
+        record->value02c = state.value078;
+        record->value038 = state.value070;
+        record->value044 = state.value088;
+
+        unsigned int *slot = record->codes;
         unsigned int code = 0;
         for (int i = 0; i < 20; ++i)
         {
-            record->codes[i] = code;
+            *slot++ = code;
             code -= 0x21522153u;
         }
         CallbackTaskView *task = MakeRecordTask(records, SceneRecordCaptureTick);
@@ -146,10 +142,11 @@ int __stdcall InitializeSceneCompletionRecords(SceneCompletionOwnedRecords *reco
         g_TextRandomState.seed = record->seed;
         g_TextRandomState.calls = 0;
         state.value004 = record->value00c;
-        state.value008 = record->value010;
-        if (state.value008 > state.maximum08)
+        int value = record->value010;
+        state.value008 = value;
+        if (value > state.maximum08)
             state.value008 = state.maximum08;
-        else if (state.value008 < state.minimum08)
+        else if (value < state.minimum08)
             state.value008 = state.minimum08;
         state.value01c = record->value014;
         state.value03c = record->value018;

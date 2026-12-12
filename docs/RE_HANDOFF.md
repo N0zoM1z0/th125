@@ -127,10 +127,13 @@ exact. No extra credit for EH bytes or overlapping owners.
 
 Maintained natural C++ candidates (not exact):
 - `InitializeSceneCompletionRecords` at 0x43B2F0: full 1336-byte native
-  record/playback/load-only initializer. First linked body 1341 bytes,
-  38 normalized shape differences; current 1327 bytes, 20 shape
-  differences. All 72 candidate address fields independently match native
-  identities and multiplicities, with 1189 positional differences left.
+  record/playback/load-only initializer. Restarting guards only the two
+  field resets; the game-state snapshot is unconditional. Header zeroing
+  and the code-fill loop now recover their native instruction sequences.
+  The current 1338-byte body has 586 positional differences after rebinding
+  all 72 fields. The outstanding differences are in RNG snapshot/restore
+  scheduling, loop setup order and the replay loader's private calling
+  convention.
 - `LoadSceneCompletionReplay` at 0x43C680: full 425-byte native owner,
   current 427 bytes. Restores file/archive branches, native disk header
   validation, both byte transforms, decompression and replay-pointer
