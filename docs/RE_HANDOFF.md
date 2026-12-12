@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **317 exact owners (276 linked LTCG, 41 normal COFF)
-and 60,159 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. Of the 2,066 inventory rows, 1,200 have both a reviewed boundary and
+The ledgers now contain **322 exact owners (281 linked LTCG, 41 normal COFF)
+and 61,144 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. Of the 2,066 inventory rows, 1,207 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
@@ -99,6 +99,74 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## Scene completion lifecycle and runtime surfaces checkpoint
+
+Five new complete linked owners passed targeted cold replay:
+
+| Owner | Target | Bytes | Address fields |
+| --- | --- | ---: | ---: |
+| ReleaseRuntimeSurfaces | 0x42B2E0 | 80 | 7 |
+| SettleSceneCompletionTiming | 0x40CD50 | 336 | 17 |
+| CheckSceneCompletionCode | 0x40C7B0 | 79 | 0 |
+| SetSceneCompletionCode | 0x40C800 | 53 | 0 |
+| UpdateSceneCompletionState | 0x40CB90 | 437 | 15 |
+
+The timing owner at 0x4B6780 starts and settles the real scene clock,
+rounds the elapsed time to 0.0167-second intervals, encodes the completion
+record and selects live publication or replay retrieval. The TH125
+record arithmetic differs from TH11: the seconds field is modulo 1000,
+the hundredths field modulo 100, and the checks use the corresponding
+signed remainders. The record table root is 0x4B68CC, with live slots at
++0x20, replay records at +0x8F8 with stride 0x24, and record codes at
++0x4C. Accessor views avoid assuming full allocation sizes or counts.
+All three timing/code owners were cold-replayed again after this cleanup.
+
+The 437-byte update owner advances active frames and the timer, clears
+the replay flag after 60 ticks, decreases and rounds score after 300
+ticks, issues follower interrupts at the 96/128 vertical thresholds,
+smooths the target position and updates the associated animation VM.
+The complete C++ source converged from 454 bytes/26 normalized
+instruction-shape differences through 453/18 and 453/14 to 437/0.
+Typed vector operators and an explicit const-volatile published-position
+read after VM lookup recover the native memory reload rather than
+keeping a live x87 value across the call. The volatile-qualified view is
+a reconstruction of the observed reads, not proof of the original
+declaration or of cross-thread synchronization.
+
+Two additional complete non-exact candidates are retained:
+
+| Owner | Target / candidate bytes | Fields | Recipe in `.analysis/gpt-web/` |
+| --- | ---: | ---: | --- |
+| EnsureRuntimeSurfaces 0x42B210 | 206 / 206 | 3/3 | ensure-runtime-surfaces.json |
+| InitializeSceneCompletion 0x40CF00 | 630 / 629 | 28/28 | initialize-scene-completion-id.json |
+
+The surface creation candidate acquires two render-target surfaces,
+initializes animation scripts 82/85/82, copies a fallback camera and
+acquires the back buffer. It differs in 18 byte positions, corresponding
+to three swapped independent VM/document pointer load pairs. Explicit
+local VM pointers did not improve the scheduling, so the simpler
+variant was retained. Its companion release owner is exact.
+
+The scene initialization candidate resets the timer, copies the name,
+creates follower/name/position animations and other effects, formats
+the name, queues the sound, updates the two child durations and computes
+the initial score. It retains the actual decoded script operand, which
+the native initializer replaces with the current scene timer. The
+second version uses an explicit animation ID and assigns the duration
+parameter, retaining the native two-stack-argument cleanup. All 28
+native address fields have independently identified matching source
+fields; 12 normalized instruction differences and 201 differing byte
+positions remain. The owner includes the two child-found blocks after
+its RET. The original requires a valid name and the expected animation
+children; the candidate does not establish those runtime preconditions.
+The creator and right-aligned text providers remain non-exact elsewhere.
+
+All five exact owners have 39 resolved address fields and passed 32
+positive/negative Oracle controls; the three-owner record-view regression
+passed a further 16 controls. No full replay, new independent runtime
+proof, assembly or manual padding was added. Existing provider code was
+not rewritten. The whole-game build and runtime equivalence remain open.
 
 ## Frame timing lifecycle and infinite laser photo scoring checkpoint
 
