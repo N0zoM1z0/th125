@@ -311,3 +311,4 @@ find-secondary-subroutine,0x00469510,126,src/SecondarySubroutine.cpp,exact
 initialize-secondary-context,0x00469610,28,src/SecondaryProgram.cpp,exact
 select-secondary-script,0x00469630,36,src/SecondaryProgram.cpp,exact
 update-runtime-frame-timing,0x0041AD70,257,src/RuntimeFrameTiming.cpp,exact
+draw-runtime-frame-rate,0x0041AE80,220,src/RuntimeFrameRate.cpp,exact
