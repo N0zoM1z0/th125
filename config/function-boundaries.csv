@@ -1164,3 +1164,4 @@ address,span_end,state,evidence
 0x00406080,0x004060F0,reviewed,"Complete 113-byte body ending RET, 15 CC bytes before separate routine at 0x406100; script-dispatch caller 0x417103. No external branch into interior; unaligned rdata hit is the byte representation of adjacent float constants."
 0x00436E50,0x00437256,reviewed,Complete 223-instruction body through ret 4; nine following INT3 bytes; direct caller 0x40D506; no foreign rel32 interior candidates in text scan.
 0x0040D4E0,0x0040D50C,reviewed,Complete 14-instruction body through ret; three following INT3 bytes; three direct entry calls at 0x40DB39/0x41DB3E/0x41DCF7; no foreign rel32 interior candidates in text scan.
+0x0043B0F0,0x0043B103,reviewed,Five instructions through RET; twelve following INT3 bytes; direct entry references and interior scan reviewed

@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **279 exact owners (243 linked LTCG, 36 normal COFF)
-and 53,932 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. Of the 2,061 inventory rows, 1,145 have both a reviewed boundary and
+The ledgers now contain **280 exact owners (243 linked LTCG, 37 normal COFF)
+and 53,952 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. Of the 2,061 inventory rows, 1,146 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
@@ -148,7 +148,9 @@ Durable lessons:
   context technique. No compiler option tried changes this.
 - The camera input global `g_PlayerCameraInput` is `g_MainMenuInput.saved`
   (`0x4D8DA0+0x218`) and is address-exposed. The tracked sources still use the
-  separate extern, which is a pending cleanup.
+  separate extern, which is a pending cleanup. The 20-byte
+  `PlayerCameraInputDirection` is now exact COFF: it reads heldFrames[0]
+  if saved.current bit zero is set, otherwise returns 999.
 
 Private resume material: `.analysis/player-camera/NOTES.md` (status table,
 measurement recipes, blockers and what was tried) and

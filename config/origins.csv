@@ -530,7 +530,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043AF50,unknown,player-lifecycle,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0043AF70,authored,player-camera,include,target-and-source-observed,player-camera-target-outside-field
 0x0043B010,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0043B0F0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0043B0F0,authored,player-camera,include,target-and-source-observed,player-camera-input-held-duration
 0x0043B130,authored,player-camera,include,target-and-source-observed,camera-vector-set-polar
 0x0043B170,authored,player-camera,include,target-and-source-observed,player-camera-vector-length
 0x0043B1A0,authored,player-camera,include,target-and-source-observed,player-camera-distance

@@ -6140,3 +6140,18 @@ relocations = [
   { offset = 1, type = "DIR32", symbol = "?g_PlayerCameraLaserScore@@3PAUPlayerCameraLaserScoreView@@A", target = 0x4B68A4, addend = 0 },
   { offset = 62, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308, addend = 0 },
 ]
+
+[units.player-camera-input-held-duration]
+artifact_kind = "coff"
+source = "src/PlayerCameraInput.cpp"
+inputs = ["src/MainMenuInput.hpp"]
+object = "build/match/PlayerCameraInput.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+functions = ["PlayerCameraInputDirection"]
+symbol = "?PlayerCameraInputDirection@@YAIXZ"
+target_address = 0x43B0F0
+size = 20
+relocations = [
+  { offset = 2, type = "DIR32", symbol = "?g_MainMenuInput@@3UMainMenuInputView@@A", target = 0x4D8DA0, addend = 536 },
+  { offset = 8, type = "DIR32", symbol = "?g_MainMenuInput@@3UMainMenuInputView@@A", target = 0x4D8DA0, addend = 148 },
+]
