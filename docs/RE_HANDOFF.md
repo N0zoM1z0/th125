@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **390 exact owners (347 linked LTCG, 43 normal COFF)
-and 74,412 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. The inventory now has 2,082 rows. The previous library-twin review
+The ledgers now contain **394 exact owners (351 linked LTCG, 43 normal COFF)
+and 75,409 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. The inventory now has 2,083 rows. The previous library-twin review
 classified 707 runtime-library rows (see below).
 The inventory includes provisional and library entries; it is not an
 authored-code denominator or a whole-EXE match percentage.
@@ -99,6 +99,55 @@ decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
 
+## Stage scene destructor and replay initialization checkpoint
+
+Four additional complete linked owners passed targeted cold replay (997 bytes):
+
+| Owner | Address | Bytes | Resolved fields |
+| --- | --- | ---: | ---: |
+| StageSceneOwnedStorage destructor | `0x403700` | 603 | 47 |
+| CompletionRecordStorage::Detach | `0x43CFE0` | 55 | 0 |
+| ReplaySettingsSnapshotView::Initialize | `0x41E540` | 137 | 6 |
+| CreateSceneCompletionRecords | `0x43B9F0` | 202 | 11 |
+
+The stage destructor's remaining four differences were resolved by using
+the typed document delete expression after the actual document teardown.
+Both owned VM-array unwind actions and the handler compare exactly (81
+code bytes and 52 metadata bytes, seven auxiliary fields). The existing
+stage factory remains exact after cold replay, including its EH closure.
+The replay settings snapshot preserves TH125's version value 0x120501
+and all 18 bytes of joystick bindings.
+
+The scene-record factory now links the real mode-dependent initialization
+and constructs the actual 140-entry replay array. Its 202 primary bytes,
+38 EH code bytes and 44 metadata bytes compare exactly, with 11 primary
+and four auxiliary fields. The existing scene-record destructor and
+three list/link members were replayed after layout changes; all remain
+exact. No extra credit for EH bytes or overlapping owners.
+
+Maintained natural C++ candidates (not exact):
+- `InitializeSceneCompletionRecords` at 0x43B2F0: full 1336-byte native
+  record/playback/load-only initializer. First linked body 1341 bytes,
+  38 normalized shape differences; current 1327 bytes, 20 shape
+  differences. All 72 candidate address fields independently match native
+  identities and multiplicities, with 1189 positional differences left.
+- `LoadSceneCompletionReplay` at 0x43C680: full 425-byte native owner,
+  current 427 bytes. Restores file/archive branches, native disk header
+  validation, both byte transforms, decompression and replay-pointer
+  publication. All 23 candidate fields independently identified (22
+  native fields plus one extra cookie check); 384 positional differences.
+- `SceneCompletionOwnedRecords::AppendScene` at 0x43CF40: full 150-byte
+  native and candidate, both allocation fields resolved, 18 positional
+  differences remain in construction scheduling (initially 51).
+- The replay-entry constructor, numeric popup initializer/update/draw,
+  and help state machine remain open.
+
+Private comparison recipes:
+`.analysis/gpt-web/initialize-scene-completion-records-integrated.json`,
+`.analysis/gpt-web/review-scene-record-initialize-fields.py`,
+`.analysis/gpt-web/verify-scene-record-factory-eh.py`.
+No full cold replay or new independent paired runtime proof was performed.
+
 ## Numeric popup and scene record ownership checkpoint
 
 Six new complete linked owners passed targeted cold replay (992 bytes):
@@ -136,10 +185,9 @@ Maintained candidates (no exact credit): numeric popup initialization
 162 native/166 candidate bytes, nine normalized instruction differences;
 numeric popup drawing 881 native/867 candidate bytes, 105 normalized
 instruction-shape differences (full field rebinding still open).
-Scene-record factory 202 native/203 candidate bytes and replay-entry
-constructor 51 native/39 candidate bytes remain provisional.
-The 603-byte stage-scene destructor still has its prior four differing
-bytes; the alternate VM support context did not improve it.
+The scene-record factory and 603-byte stage-scene destructor have since
+been matched in the newer checkpoint above. The replay-entry constructor
+(51 native/39 candidate bytes) remains provisional.
 
 Only affected units were cold-replayed. No new independent paired runtime
 proof or whole-executable closure is claimed.
