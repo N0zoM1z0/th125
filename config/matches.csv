@@ -349,3 +349,4 @@ construct-default-text-font-settings,0x0044BE00,111,src/TextFontSettings.cpp,exa
 assign-text-font-face,0x0044BEB0,33,src/TextFontOperations.cpp,exact
 create-text-font-handle,0x0044BEE0,75,src/TextFontOperations.cpp,exact
 release-text-font-handle,0x0044BF30,20,src/TextFontOperations.cpp,exact
+update-runtime-frame,0x00428BC0,169,src/RuntimeFrameUpdate.cpp,exact

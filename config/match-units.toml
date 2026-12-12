@@ -7751,3 +7751,28 @@ size = 20
 linkages = [
   { offset = 9, type = "DIR32", symbol = "__imp__DeleteObject@4", target = 0x497030 },
 ]
+
+[units.update-runtime-frame]
+artifact_kind = "linked-pe"
+source = "src/RuntimeFrameUpdate.cpp"
+support_sources = ["src/RuntimeSceneUpdate.cpp", "src/SceneAssetRuntime.cpp", "probes/runtime-scene-update-context.cpp"]
+output_dir = "build/match-linked/RuntimeFrameUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeSceneUpdateProbe@12"
+functions = ["UpdateRuntimeFrame"]
+symbol = "?UpdateRuntimeFrame@@YIHPAUMainRuntimeView@@@Z"
+target_address = 0x428BC0
+size = 169
+linkages = [
+  { offset = 32, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1368 },
+  { offset = 41, type = "REL32", symbol = "?DispatchAudioCommands@@YAHXZ", target = 0x452CE0 },
+  { offset = 46, type = "REL32", symbol = "?AdvanceBgmFade@@YAXXZ", target = 0x42B620 },
+  { offset = 51, type = "REL32", symbol = "?PollKeyboardInput@@YAIXZ", target = 0x462270 },
+  { offset = 56, type = "REL32", symbol = "?ProcessAnimationDocumentQueue@@YAHXZ", target = 0x45F520 },
+  { offset = 72, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 11076 },
+  { offset = 82, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 11076 },
+  { offset = 92, type = "DIR32", symbol = "?g_MainMenuInput@@3UMainMenuInputView@@A", target = 0x4D8DA0, addend = 12 },
+  { offset = 103, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 11072 },
+  { offset = 126, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 11072 },
+  { offset = 158, type = "REL32", symbol = "?UpdateRuntimeScene@@YGHPAUMainRuntimeView@@@Z", target = 0x42AE50 },
+]
