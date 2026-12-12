@@ -119,7 +119,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040CAF0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040CB90,authored,scene-timing,include,target-and-source-observed,update-scene-completion-state
 0x0040CD50,authored,scene-timing,include,target-and-source-observed,settle-scene-completion-timing
-0x0040CF00,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0040CF00,authored,scene-timing,include,target-and-source-observed,initialize-scene-completion-id
 0x0040D180,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040D2B0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040D2F0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
