@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **305 exact owners (264 linked LTCG, 41 normal COFF)
-and 59,004 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. Of the 2,062 inventory rows, 1,184 have both a reviewed boundary and
+The ledgers now contain **312 exact owners (271 linked LTCG, 41 normal COFF)
+and 59,639 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. Of the 2,065 inventory rows, 1,194 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
@@ -99,6 +99,72 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## Secondary program, runtime timing and infinite area checkpoint
+
+Seven new complete linked owners passed targeted cold replay:
+
+| Owner | Target | Bytes | Address fields |
+| --- | --- | ---: | ---: |
+| PopSecondaryValue | 0x4696B0 | 83 | 1 |
+| BeginSecondaryStackFrame | 0x469710 | 64 | 0 |
+| EndSecondaryStackFrame | 0x469750 | 41 | 0 |
+| FindSecondarySubroutine | 0x469510 | 126 | 0 |
+| SecondaryManagerProgramView::Initialize | 0x469610 | 28 | 1 |
+| SecondaryManagerProgramView::Select | 0x469630 | 36 | 1 |
+| UpdateRuntimeFrameTiming | 0x41AD70 | 257 | 8 |
+
+The pop, initialize and select owners were missing from the provisional
+inventory. The generic typed stack operations and frame lifecycle preserve
+the original stack index/underflow protocol. The program manager view has its
+program pointer at TH125 +0x11ac, rather than the reference game's layout.
+The subroutine search uses the sorted name table at +0x8c and skips the
+16-byte body header. The program view models only the observed prefix and
+does not construct an incomplete object or invent an extension implementation.
+Runtime timing uses the 4-byte-packed FPS state, the real ReadSceneClock
+provider, the scene flags at +0x60, and the runtime frame-skip byte at +0x1e6.
+The native timing root at 0x4B6790 is also established by the allocation owner.
+All eleven exact address fields were resolved; 44 positive/negative Oracle
+controls passed (four per field-free owner, eight for the others).
+
+Three new complete non-exact owners are maintained:
+
+| Owner | Target / candidate bytes | Fields | Recipe in `.analysis/gpt-web/` |
+| --- | ---: | ---: | --- |
+| PushSecondaryValue 0x469660 | 71 / 70 | 0 | push-secondary-value.json |
+| SecondaryProgramView::Install 0x469300 | 513 / 513 | 3/3 | install-secondary-program.json |
+| InfiniteLaserAreaView::ApplyArea 0x4245C0 | 1576 / 1567 | 48/48 candidate; 49 native | infinite-laser-area-nested.json |
+
+The push candidate folds the pointer addition into its payload store, rather
+than the native separate ADD and store. The full program installer validates
+the SCPT signature/version, builds or merges the sorted subroutine table,
+publishes the new file and calls the virtual extension handler. All three
+CRT call targets are independently bound. The 513-byte candidate has 349
+differing positions after binding; file-slot, integer-count and /Os trials did
+not improve the complete match and were reverted. The original three-owner
+lookup/selection context was cold-replayed again after restoring the source.
+
+The infinite area owner samples the beam at sixteen-unit intervals,
+rechecks distance before optional reward emission, clips effect emission to
+the playfield, preserves or truncates the leading run and creates line lasers
+for later surviving runs. The new line configuration is zero-initialized,
+not copied from the infinite beam. The source converged from 1617 bytes/158
+normalized instruction-shape differences through 1590/99 to 1567/38 by
+retaining the x87 distance expression and nesting the hit-processing branch.
+All 48 candidate fields were independently bound; the only native-only field
+is one 32.0 constant reference. It retains the native fixed 256-marker buffer.
+The retained version has 1024 differing byte positions after binding, so
+neither the shape metric nor the near-equal extent is exact credit.
+
+The existing 791-byte InitializeSoundEffects frontier was also cold-built
+with the actual loading-thread provider and dynamic initializer caller
+(`sound-init-actual-loader.json`). It still has six differing register-encoding
+bytes in the failure logger and all 28 address fields, while the 796-byte
+LoadSoundEffectVoice and 272-byte SetPrimaryAudioFormat contributions are
+exact in that diagnostic. No sound source or accepted recipe changed.
+No new independent paired runtime tests or whole-game closure are claimed
+for any of these owners. New source is natural C++, with no assembly or
+manual padding; existing support dependencies remain unchanged.
 
 ## Secondary script value accessors
 
