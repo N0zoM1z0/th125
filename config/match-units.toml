@@ -7257,3 +7257,28 @@ linkages = [
   { offset = 12, type = "DIR32", symbol = "?g_AnimationManager@@3PAUAnimationManagerView@@A", target = 0x4D0CB4 },
   { offset = 17, type = "REL32", symbol = "?Flush@AnimationDrawBatchView@@QAEXXZ", target = 0x458ED0 },
 ]
+
+[units.load-stage-scene-storage]
+artifact_kind = "linked-pe"
+source = "src/StageSceneLoad.cpp"
+support_sources = ["src/StageSceneObjectUpdate.cpp", "probes/stage-scene-load-context.cpp", "src/LogBuffer.cpp", "src/ResourceFile.cpp", "src/AnimationDocumentLoad.cpp", "probes/animation-document-load-context.cpp", "probes/resource-file-context.cpp"]
+output_dir = "build/match-linked/StageSceneLoadLocals"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageSceneLoadProbe@12"
+functions = ["LoadStageSceneStorage"]
+symbol = "?LoadStageSceneStorage@@YGHPAUStageScriptView@@PBD@Z"
+target_address = 0x404F90
+size = 297
+linkages = [
+  { offset = 16, type = "DIR32", symbol = "?g_StageSceneFilename@@3PADA", target = 0x4D9590 },
+  { offset = 33, type = "DIR32", symbol = "?g_StageSceneFilename@@3PADA", target = 0x4D9590 },
+  { offset = 78, type = "DIR32", symbol = "?g_StageSceneFilename@@3PADA", target = 0x4D9590 },
+  { offset = 85, type = "REL32", symbol = "?LoadResourceFile@@YGPAEPBDPAIH@Z", target = 0x463050 },
+  { offset = 110, type = "REL32", symbol = "_malloc", target = 0x46BB9C },
+  { offset = 133, type = "REL32", symbol = "_memcpy", target = 0x4762D0 },
+  { offset = 159, type = "REL32", symbol = "?LoadAnimationDocumentSlot@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x45EFB0 },
+  { offset = 175, type = "DIR32", symbol = "?g_StageAnimationLoadError@@3QBDB", target = 0x49E52C },
+  { offset = 180, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x4B3300 },
+  { offset = 185, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x463660 },
+  { offset = 278, type = "REL32", symbol = "_malloc", target = 0x46BB9C },
+]

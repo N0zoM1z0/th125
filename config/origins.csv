@@ -30,7 +30,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00404170,authored,stage-rendering,include,target-and-source-observed,draw-stage-scene-storage-final
 0x004045E0,authored,stage-rendering,include,target-and-source-observed,draw-stage-scene-overlay
 0x004049B0,authored,stage-rendering,include,target-and-source-observed,cull-stage-scene-object-counters
-0x00404F90,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00404F90,authored,stage-rendering,include,target-and-source-observed,load-stage-scene-storage
 0x004050C0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00405160,authored,stage-rendering,include,target-and-source-observed,draw-stage-scene-layer-counters
 0x00405440,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
