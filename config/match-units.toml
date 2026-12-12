@@ -6370,3 +6370,46 @@ linkages = [
   { offset = 147, type = "DIR32", symbol = "__real@c0b3880000000000", target = 0x4A2898 },
   { offset = 152, type = "REL32", symbol = "__ftol2_sse", target = 0x48CA30 },
 ]
+
+[units.start-runtime-sound-loading]
+artifact_kind = "linked-pe"
+source = "src/RuntimeSoundLoading.cpp"
+support_sources = ["src/SoundEffectInit.cpp", "src/SoundEffectLoad.cpp", "src/SoundPrimaryFormat.cpp", "src/LogBuffer.cpp", "probes/runtime-sound-loading-context.cpp"]
+output_dir = "build/match-linked/RuntimeSoundLoadingContext"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeSoundLoadingProbe@12"
+functions = ["StartRuntimeSoundLoading"]
+symbol = "?StartRuntimeSoundLoading@@YGHPAUHWND__@@@Z"
+target_address = 0x451D20
+size = 66
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0 },
+  { offset = 13, type = "REL32", symbol = "_memset", target = 0x475B00 },
+  { offset = 25, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 21376 },
+  { offset = 32, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0 },
+  { offset = 37, type = "DIR32", symbol = "?RuntimeSoundLoadingThread@@YAXXZ", target = 0x451E30 },
+  { offset = 46, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 21384 },
+  { offset = 52, type = "DIR32", symbol = "__imp__CreateThread@24", target = 0x4970FC },
+  { offset = 57, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 21368 },
+]
+
+[units.runtime-sound-loading-thread]
+artifact_kind = "linked-pe"
+source = "src/RuntimeSoundLoading.cpp"
+support_sources = ["src/SoundEffectInit.cpp", "src/SoundEffectLoad.cpp", "src/SoundPrimaryFormat.cpp", "src/LogBuffer.cpp", "probes/runtime-sound-loading-context.cpp"]
+output_dir = "build/match-linked/RuntimeSoundLoadingContext"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeSoundLoadingProbe@12"
+functions = ["RuntimeSoundLoadingThread"]
+symbol = "?RuntimeSoundLoadingThread@@YAXXZ"
+target_address = 0x451E30
+size = 57
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 21384 },
+  { offset = 7, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0 },
+  { offset = 12, type = "REL32", symbol = "?InitializeSoundEffects@SoundEffectInitView@@QAEHPAUHWND__@@@Z", target = 0x451E70 },
+  { offset = 18, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 21380 },
+  { offset = 28, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x497084 },
+  { offset = 38, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 21380 },
+  { offset = 48, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 21388 },
+]

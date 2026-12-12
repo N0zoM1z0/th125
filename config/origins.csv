@@ -759,8 +759,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00451790,unknown,scene-message,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x004517D0,authored,scene-message,include,target-and-source-observed,source-owner-origin-review
 0x00451C60,authored,scene-message,include,target-and-source-observed,source-owner-origin-review
-0x00451D20,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00451D20,authored,audio,include,target-and-source-observed,start-runtime-sound-loading
 0x00451D80,authored,audio,include,target-and-source-observed,stop-runtime-sound-threads
+0x00451E30,authored,audio,include,target-and-source-observed,runtime-sound-loading-thread
 0x00451E70,authored,sound-effect,include,target-and-source-observed,initialize-sound-effects
 0x00452250,authored,audio,include,target-and-source-observed,release-sound-manager
 0x00452370,authored,sound-effect,include,target-and-source-observed,find-sound-wave-chunk
