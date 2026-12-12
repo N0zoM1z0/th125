@@ -407,7 +407,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00428BC0,169,0x00428C68,FUN_00428bc0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00428DC0,141,0x00428E4C,FUN_00428dc0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00428E50,141,0x00428EDC,FUN_00428e50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00429070,174,0x0042911D,FUN_00429070,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00429070,174,0x0042911D,FUN_00429070,LoadRuntimeVersionData,runtime-resource,exact,100.00,,,false,src/RuntimeVersionData.cpp,Cold linked 174/174 bytes and all fifteen address fields exact; eight Oracle checks pass; all four source strings verified including terminators.,,"Open the archive, format version resource filename, publish size and data pointer, and report either failure path. No independent runtime proof."
 0x00429210,441,0x004293C8,FUN_00429210,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00429400,163,0x004294A2,FUN_00429400,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004294B0,738,0x00429791,FUN_004294b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
