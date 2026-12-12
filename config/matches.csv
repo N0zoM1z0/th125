@@ -406,3 +406,4 @@ select-primary-runtime-target,0x00428E50,141,src/RuntimeDrawTasks.cpp,exact
 select-runtime-back-buffer,0x00428EE0,90,src/RuntimeDrawTasks.cpp,exact
 end-runtime-draw,0x00428F40,33,src/RuntimeDrawTasks.cpp,exact
 initialize-runtime-tick-task,0x00429120,226,src/RuntimeTaskStartup.cpp,exact
+begin-runtime-draw,0x00428C70,321,src/RuntimeDrawTasks.cpp,exact

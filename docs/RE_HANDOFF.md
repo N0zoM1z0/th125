@@ -1498,9 +1498,13 @@ the existing variable-camera context preserves the native camera argument.
 
 [`src/RuntimeDrawTasks.cpp`](../src/RuntimeDrawTasks.cpp) restores the draw
 callbacks, including target clears, batch/cache resets and overlay layers.
-The three target switches (141, 141 and 90 bytes) and the 33-byte end-of-draw
-callback are exact. All five accepted owners passed targeted cold replay and
-eight Oracle checks each. The other draw callbacks remain candidates. The
+`BeginRuntimeDraw` is exact at 321 bytes and 13 fields with the real
+`RuntimeCameraView::Apply` body. The unresolved callee had changed its
+argument register and prevented zero-register reuse across the clear and
+cache reset. The three target switches (141, 141 and 90 bytes) and the
+33-byte end-of-draw callback are also exact. All six accepted owners passed
+targeted cold replay and eight Oracle checks each. The three surface VM
+passes remain candidates. The
 sound preload worker's complete 107-byte native / 109-byte candidate bodies
 bind all 11 fields; all 58 sample filenames match in table order, not in
 placement. No independent startup or renderer runtime proof is claimed.

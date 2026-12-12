@@ -9170,8 +9170,8 @@ linkages = [
 [units.select-secondary-runtime-target]
 artifact_kind = "linked-pe"
 source = "src/RuntimeDrawTasks.cpp"
-support_sources = ["src/AnimationBatchRendering.cpp", "src/CallbackTaskRegistration.cpp", "src/ResourceFile.cpp", "src/RuntimeTaskStartup.cpp", "src/AnimationBackBufferCopy.cpp", "src/SoundEffectPreload.cpp"]
-support_profiles = { "src/AnimationBatchRendering.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/CallbackTaskRegistration.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ResourceFile.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnimationBackBufferCopy.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+support_sources = ["src/AnimationBatchRendering.cpp", "src/CallbackTaskRegistration.cpp", "src/ResourceFile.cpp", "src/RuntimeTaskStartup.cpp", "src/AnimationBackBufferCopy.cpp", "src/SoundEffectPreload.cpp", "src/RuntimeCamera.cpp"]
+support_profiles = { "src/AnimationBatchRendering.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/CallbackTaskRegistration.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ResourceFile.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnimationBackBufferCopy.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/RuntimeCamera.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 output_dir = "build/match-linked/RuntimeDrawTasks"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
 entry = "?RegisterRuntimeTasks@@YAHXZ"
@@ -9196,8 +9196,8 @@ linkages = [
 [units.select-primary-runtime-target]
 artifact_kind = "linked-pe"
 source = "src/RuntimeDrawTasks.cpp"
-support_sources = ["src/AnimationBatchRendering.cpp", "src/CallbackTaskRegistration.cpp", "src/ResourceFile.cpp", "src/RuntimeTaskStartup.cpp", "src/AnimationBackBufferCopy.cpp", "src/SoundEffectPreload.cpp"]
-support_profiles = { "src/AnimationBatchRendering.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/CallbackTaskRegistration.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ResourceFile.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnimationBackBufferCopy.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+support_sources = ["src/AnimationBatchRendering.cpp", "src/CallbackTaskRegistration.cpp", "src/ResourceFile.cpp", "src/RuntimeTaskStartup.cpp", "src/AnimationBackBufferCopy.cpp", "src/SoundEffectPreload.cpp", "src/RuntimeCamera.cpp"]
+support_profiles = { "src/AnimationBatchRendering.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/CallbackTaskRegistration.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ResourceFile.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnimationBackBufferCopy.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/RuntimeCamera.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 output_dir = "build/match-linked/RuntimeDrawTasks"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
 entry = "?RegisterRuntimeTasks@@YAHXZ"
@@ -9222,8 +9222,8 @@ linkages = [
 [units.select-runtime-back-buffer]
 artifact_kind = "linked-pe"
 source = "src/RuntimeDrawTasks.cpp"
-support_sources = ["src/AnimationBatchRendering.cpp", "src/CallbackTaskRegistration.cpp", "src/ResourceFile.cpp", "src/RuntimeTaskStartup.cpp", "src/AnimationBackBufferCopy.cpp", "src/SoundEffectPreload.cpp"]
-support_profiles = { "src/AnimationBatchRendering.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/CallbackTaskRegistration.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ResourceFile.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnimationBackBufferCopy.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+support_sources = ["src/AnimationBatchRendering.cpp", "src/CallbackTaskRegistration.cpp", "src/ResourceFile.cpp", "src/RuntimeTaskStartup.cpp", "src/AnimationBackBufferCopy.cpp", "src/SoundEffectPreload.cpp", "src/RuntimeCamera.cpp"]
+support_profiles = { "src/AnimationBatchRendering.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/CallbackTaskRegistration.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ResourceFile.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnimationBackBufferCopy.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/RuntimeCamera.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 output_dir = "build/match-linked/RuntimeDrawTasks"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
 entry = "?RegisterRuntimeTasks@@YAHXZ"
@@ -9244,8 +9244,8 @@ linkages = [
 [units.end-runtime-draw]
 artifact_kind = "linked-pe"
 source = "src/RuntimeDrawTasks.cpp"
-support_sources = ["src/AnimationBatchRendering.cpp", "src/CallbackTaskRegistration.cpp", "src/ResourceFile.cpp", "src/RuntimeTaskStartup.cpp", "src/AnimationBackBufferCopy.cpp", "src/SoundEffectPreload.cpp"]
-support_profiles = { "src/AnimationBatchRendering.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/CallbackTaskRegistration.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ResourceFile.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnimationBackBufferCopy.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+support_sources = ["src/AnimationBatchRendering.cpp", "src/CallbackTaskRegistration.cpp", "src/ResourceFile.cpp", "src/RuntimeTaskStartup.cpp", "src/AnimationBackBufferCopy.cpp", "src/SoundEffectPreload.cpp", "src/RuntimeCamera.cpp"]
+support_profiles = { "src/AnimationBatchRendering.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/CallbackTaskRegistration.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ResourceFile.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnimationBackBufferCopy.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/RuntimeCamera.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 output_dir = "build/match-linked/RuntimeDrawTasks"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
 entry = "?RegisterRuntimeTasks@@YAHXZ"
@@ -9258,6 +9258,34 @@ linkages = [
   { offset = 8, type = "REL32", symbol = "?Flush@AnimationDrawBatchView@@QAEXXZ", target = 0x458ED0 },
   { offset = 16, type = "DIR32", symbol = "?g_RuntimeCamera3D@@3URuntimeCameraView@@A", target = 0x4D0ED4, addend = 232 },
   { offset = 27, type = "DIR32", symbol = "?g_RuntimeCamera3D@@3URuntimeCameraView@@A", target = 0x4D0ED4, addend = 236 },
+]
+
+[units.begin-runtime-draw]
+artifact_kind = "linked-pe"
+source = "src/RuntimeDrawTasks.cpp"
+support_sources = ["src/AnimationBatchRendering.cpp", "src/CallbackTaskRegistration.cpp", "src/ResourceFile.cpp", "src/RuntimeTaskStartup.cpp", "src/AnimationBackBufferCopy.cpp", "src/SoundEffectPreload.cpp", "src/RuntimeCamera.cpp"]
+support_profiles = { "src/AnimationBatchRendering.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/CallbackTaskRegistration.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ResourceFile.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnimationBackBufferCopy.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/RuntimeCamera.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/RuntimeDrawTasks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "?RegisterRuntimeTasks@@YAHXZ"
+functions = ["BeginRuntimeDraw"]
+symbol = "?BeginRuntimeDraw@@YIHPAX@Z"
+target_address = 0x428C70
+size = 321
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 8 },
+  { offset = 25, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 428 },
+  { offset = 48, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 428 },
+  { offset = 53, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 8 },
+  { offset = 73, type = "DIR32", symbol = "?g_RuntimeCameraSquare@@3URuntimeCameraView@@A", target = 0x4D1104, addend = 204 },
+  { offset = 79, type = "DIR32", symbol = "?g_RuntimeCameraSquare@@3URuntimeCameraView@@A", target = 0x4D1104, addend = 212 },
+  { offset = 85, type = "DIR32", symbol = "?g_RuntimeCameraSquare@@3URuntimeCameraView@@A", target = 0x4D1104, addend = 208 },
+  { offset = 96, type = "DIR32", symbol = "?g_RuntimeCameraSquare@@3URuntimeCameraView@@A", target = 0x4D1104, addend = 216 },
+  { offset = 107, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 8 },
+  { offset = 118, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2496 },
+  { offset = 146, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2496 },
+  { offset = 167, type = "DIR32", symbol = "?g_AnimationManager@@3PAUAnimationManagerView@@A", target = 0x4D0CB4 },
+  { offset = 269, type = "REL32", symbol = "?Apply@RuntimeCameraView@@QAEXXZ", target = 0x42A6E0 },
 ]
 
 [units.initialize-runtime-tick-task]
