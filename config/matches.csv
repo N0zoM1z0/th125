@@ -366,3 +366,4 @@ create-file-bgm-player,0x004656A0,698,src/BgmFilePlayer.cpp,exact
 prepare-runtime-music-archive,0x00452500,221,src/BgmArchivePrepare.cpp,exact
 destroy-runtime-owned-thread,0x004640D0,16,src/RuntimeFrontOwnership.cpp,exact
 delete-runtime-owned-thread,0x004640A0,36,src/RuntimeFrontOwnership.cpp,exact
+load-runtime-help-image,0x0041E770,67,src/RuntimeHelpImage.cpp,exact

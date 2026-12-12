@@ -1303,3 +1303,12 @@ address,span_end,state,evidence
 0x00428AC0,0x00428B2A,reviewed,Complete 107-byte body through RET; five following INT3; no foreign interior entry or local EH/table.
 0x004287E0,0x00428997,reviewed,Complete 440-byte primary owner and eight following INT3; separate EH handler and two unwind actions; no foreign interior entry.
 0x004289A0,0x00428A14,reviewed,Complete 117-byte body and eleven following INT3; two returns and no owner-local table or EH.
+0x0041E770,0x0041E7B2,reviewed,"Recovered missing 67-byte owner, full 12 instructions through RET, thirteen following INT3; no interior refs or EH."
+0x0041E710,0x0041E769,reviewed,Complete native owner through all returns; no exterior interior reference or EH.
+0x0041E7C0,0x0041E8C4,reviewed,Complete native owner through all returns; no exterior interior reference or EH.
+0x0041E3E0,0x0041E433,reviewed,Complete native owner through all returns; no exterior interior reference or EH.
+0x0041E640,0x0041E65C,reviewed,Complete native owner through all returns; no exterior interior reference or EH.
+0x0041E660,0x0041E674,reviewed,Complete native owner through all returns; no exterior interior reference or EH.
+0x0041E680,0x0041E694,reviewed,Complete native owner through all returns; no exterior interior reference or EH.
+0x0041E6A0,0x0041E6B4,reviewed,Complete native owner through all returns; no exterior interior reference or EH.
+0x0041EA80,0x0041EEA7,reviewed,Complete 1042 instruction bytes plus two compiler alignment bytes and five owned switch cells; all entries internal; no exterior interior reference or EH.
