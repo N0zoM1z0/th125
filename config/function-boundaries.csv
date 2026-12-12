@@ -1196,3 +1196,4 @@ address,span_end,state,evidence
 0x00427B10,0x00427E42,reviewed,"Complete 819-byte owner; 228 instructions and two RET 16 exits, thirteen following INT3 bytes; vtable entry 0x49EF88; internal 0x427B54 begins main branch with incoming frame, not separate owner; no foreign interior rel32 targets or local tables/EH."
 0x004205A0,0x00420616,reviewed,"Complete 119-byte body, 42 instructions and RET 4, nine following INT3 bytes; actual caller 0x43168D in UpdatePlayerPhoto; no observed foreign interior relative branches or local tables/EH."
 0x0040BFD0,0x0040C006,reviewed,"Complete 55-byte body, 19 instructions and RET; nine following INT3 bytes; direct calls 0x4162E7, 0x416357, 0x41C1A3; no observed foreign interior relative targets or local tables/EH."
+0x00427800,0x00427B05,reviewed,"Complete 774-byte body, 225 instructions, two RET 24 exits and ten following INT3 bytes; native vtable entry 0x49EF8C; no observed foreign interior relative targets or local tables/EH."

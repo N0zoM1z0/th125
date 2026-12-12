@@ -9,7 +9,7 @@ establish the original TU partition, linker layout, or a working full game.
 
 The ledgers now contain **302 exact owners (261 linked LTCG, 41 normal COFF)
 and 58,670 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. Of the 2,062 inventory rows, 1,176 have both a reviewed boundary and
+summary. Of the 2,062 inventory rows, 1,178 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
@@ -137,6 +137,19 @@ its receipt, `curved-laser-area-pointer-const.json` in
 this owner. No independent paired runtime test was added for the
 three owners, no ASM or manual padding was introduced, and the
 existing support implementations are unchanged.
+
+The additional complete bullet-pool retirement candidate
+`DespawnAllBullets` (`0x40BFD0`, 55 native / 53 candidate bytes) has
+both address fields bound. Only the native ECX stack save/restore is
+missing in its best natural loop; no padding was added. The complete
+curved photo scoring owner `0x427800` is also retained as a candidate
+(774 target / 772 candidate bytes, 24/24
+source fields independently bound, 26 native fields).
+It recovers both inlined VM-list lookups, boss-image overlap and the
+speed/width score tiers. Native-only address targets: [['DIR32', '0x4d0cb4', 2]].
+See `bullet-despawn-all-loop.json` and `curved-laser-photo-global.json`, with
+their reviewed reports. These two candidates have no exact or new
+runtime proof.
 
 ## Infinite laser transition and line area splitting checkpoint
 
