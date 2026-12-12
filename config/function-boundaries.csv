@@ -1335,3 +1335,4 @@ address,span_end,state,evidence
 0x0043D0D0,0x0043D102,reviewed,Complete native primary body through all returns; EH where present remains separate.
 0x0043CFE0,0x0043D016,reviewed,"Complete 55-byte owner and nine following INT3; apparent interior address spans unaligned float data, no foreign entry or EH."
 0x0043CF40,0x0043CFD5,reviewed,Complete 150-byte owner through RET; ten following INT3; no foreign interior entry or local EH.
+0x0041E540,0x0041E5C8,reviewed,Complete 137-byte owner with seven following INT3; no interior entry or EH.

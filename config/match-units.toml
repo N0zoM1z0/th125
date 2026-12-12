@@ -8856,3 +8856,23 @@ target_address = 0x43CFE0
 size = 55
 linkages = [
 ]
+
+[units.initialize-replay-settings-snapshot]
+artifact_kind = "linked-pe"
+source = "src/ReplaySettingsSnapshot.cpp"
+support_sources = ["probes/replay-settings-snapshot-context.cpp"]
+output_dir = "build/match-linked/ReplaySettingsSnapshot"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "ReplaySettingsSnapshotProbe@4"
+functions = ["InitializeReplaySettingsSnapshot"]
+symbol = "?Initialize@ReplaySettingsSnapshotView@@QAEXXZ"
+target_address = 0x41E540
+size = 137
+linkages = [
+  { offset = 8, type = "REL32", symbol = "_memset", target = 0x475B00 },
+  { offset = 59, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x4D8FD4 },
+  { offset = 67, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x4D8FD4, addend = 4 },
+  { offset = 76, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x4D8FD4, addend = 8 },
+  { offset = 85, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x4D8FD4, addend = 12 },
+  { offset = 94, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x4D8FD4, addend = 16 },
+]
