@@ -1278,3 +1278,6 @@ address,span_end,state,evidence
 0x0044BEB0,0x0044BED0,reviewed,Complete 33-byte member; one return; 15 following INT3; no interior refs or EH.
 0x0044BEE0,0x0044BF2A,reviewed,Complete 75-byte member; one return; five following INT3; no interior refs or EH.
 0x0044BF30,0x0044BF43,reviewed,Complete 20-byte member; one return; 12 following INT3; no interior refs or EH.
+0x0044CA40,0x0044CB08,reviewed,Complete 201-byte owner decoded through all returns; 7 following INT3; no real external interior entry or owner-local tables/EH.
+0x0044CB10,0x0044CBE8,reviewed,Complete 217-byte owner decoded through all returns; 7 following INT3; no real external interior entry or owner-local tables/EH.
+0x0044CBF0,0x0044CE80,reviewed,Complete 657-byte owner decoded through all returns; 15 following INT3; no real external interior entry or owner-local tables/EH.

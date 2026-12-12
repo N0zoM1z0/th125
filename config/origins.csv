@@ -701,9 +701,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044C600,authored,animation-text,include,target-and-source-observed,source-owner-origin-review
 0x0044C750,authored,text-rendering,include,target-and-source-observed,draw-default-font-surface-text
 0x0044C830,authored,text-rendering,include,target-and-source-observed,text-font-settings-candidate
-0x0044CA40,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0044CB10,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0044CBF0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0044CA40,unknown,text-rendering,review,target-and-source-observed,read-text-surface
+0x0044CB10,unknown,text-rendering,review,target-and-source-observed,write-text-surface
+0x0044CBF0,unknown,text-rendering,review,target-and-source-observed,blend-text-surface
 0x0044CEB0,authored,animation-text,include,target-and-compiler-observed,initialize-text-resources
 0x0044D040,authored,animation-text,include,target-and-source-observed,source-owner-origin-review
 0x0044D2C0,authored,animation-text,include,target-and-source-observed,source-owner-origin-review
