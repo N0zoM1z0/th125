@@ -9035,3 +9035,29 @@ linkages = [
   { offset = 109, type = "REL32", symbol = "?DestroyAnimationDocumentContents@@YGXPAUAnimationDocumentView@@@Z", target = 0x45F630 },
   { offset = 117, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46B5A1 },
 ]
+
+[units.skip-music-room-line]
+artifact_kind = "linked-pe"
+source = "src/MusicRoom.cpp"
+support_sources = ["src/ResourceFile.cpp"]
+output_dir = "build/match-linked/MusicRoomParsing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateMusicRoom@@YGHPAUMusicRoomView@@@Z"
+functions = ["SkipMusicRoomLine"]
+symbol = "?SkipMusicRoomLine@@YGPAEPAEPAH@Z"
+target_address = 0x448FE0
+size = 59
+linkages = []
+
+[units.read-music-room-line]
+artifact_kind = "linked-pe"
+source = "src/MusicRoom.cpp"
+support_sources = ["src/ResourceFile.cpp"]
+output_dir = "build/match-linked/MusicRoomParsing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateMusicRoom@@YGHPAUMusicRoomView@@@Z"
+functions = ["ReadMusicRoomLine"]
+symbol = "?ReadMusicRoomLine@@YGPAEPAEPAHPAD@Z"
+target_address = 0x449020
+size = 89
+linkages = []

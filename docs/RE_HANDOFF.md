@@ -7,8 +7,8 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **397 exact owners (354 linked LTCG, 43 normal COFF)
-and 77,106 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+The ledgers now contain **399 exact owners (356 linked LTCG, 43 normal COFF)
+and 77,254 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
 summary. The inventory now has 2,083 rows. The previous library-twin review
 classified 707 runtime-library rows (see below).
 The inventory includes provisional and library entries; it is not an
@@ -1446,6 +1446,24 @@ The shutdown document helper at `0x440F00` releases slots 24, 25 and 23 in
 that order. Its complete 133 bytes and nine fields passed targeted cold
 replay and eight Oracle controls. No new runtime proof is claimed.
 
+## Music room
+
+[`src/MusicRoom.cpp`](../src/MusicRoom.cpp) restores the four music-room
+states, including resource loading, row tweens, input and BGM dispatch,
+and teardown. `UpdateMusicRoom` (`0x448680`) owns 2,396 bytes, including
+its four switch entries. The cold 2,312-byte candidate binds all 93 fields
+and differs at 2,276 positions. The main owner is not exact. The build
+recipe is `.analysis/audio-exact/music/current.json`. The linked filename,
+hidden title, idle command and all eight description strings were checked
+against the target; this does not establish placement of the data table.
+
+`SkipMusicRoomLine` (`0x448FE0`, 59 bytes) and `ReadMusicRoomLine`
+(`0x449020`, 89 bytes) are exact, with no address fields and four Oracle
+controls each. The actual resource loader preserves the caller's separate
+count and line buffers; an unresolved loader lost the saved count across
+the line copy in the generated code. All 18 existing units affected by the
+expanded scene-menu slot view passed targeted cold replay.
+
 ## Other large owner frontiers
 
 The numbers below describe **retained diagnostic builds**, not acceptance.
@@ -1456,7 +1474,6 @@ use as a relink donor. The relink helper is for diagnostics only.
 | --- | --- | --- |
 | `AdvanceBulletTransformProgram` `0x409200` | 3,284 target / 3,288 emitted; 1,688 differences, 88 bound fields. **Historical receipt**. | `.analysis/bullet-transform/frontier/main-Maintained.json` and `next.md`; compare whole body, all three tables and the 64-byte index map. Focus on two-record child spawn (`0x80000`), packed loads/cursor publication and the tail. |
 | `SpawnSingleBullet` `0x4089B0` | 2,124 / 2,056; 1,796 differences, 55 candidate fields bound. **Historical receipt**. | `.analysis/bullet-spawn/frontier/exclusion-reviewed.json`. Keep the float-rounded squared distance, not separately rounded coordinate deltas. |
-| `UpdateMusicRoom` `0x448680` | 2,396 / 2,296; 2,275 differences, 92 candidate fields bound including the four-way switch. | `.analysis/bullet-update/frontier/music-room-tick-graph.json`. The draft covers the resource load, title entrance, input/reveal and teardown. One input-repeat field is missing. |
 | `DispatchAudioCommands` `0x452CE0` | 1,292 / 1,292; 58 differences and 90 fields, including all eight switch entries. Current cold baseline. Both runtime callers preserve the same differences. | `.analysis/audio-exact/baseline.json`; effect-slot allocation, fade reload, signed pan guards and phase-3 buffer temps. |
 | `PumpBgmStream` `0x4666D0` | 543 / 541; 285 differences, six fields. **Historical receipt**. Identical masked bytes to TH12/TH11 `UpdateMusicStream`, exact in neither. | `.analysis/vm-interrupt/stream-read-context/pump-lock-reviewed.json`; remaining read-loop, unlock, drain and cursor-delta layout. Two initial zero stores are lock pointers. |
 | `InitializeSoundEffects` `0x451E70` | 791 / 791; six differing register-encoding bytes, 28 fields. **Current receipt**. | `.analysis/vm-interrupt/sound-init-failure-layout-context.json`; remaining failed-filename loads near `0x45214E`. The three diagnostics were checked separately. |

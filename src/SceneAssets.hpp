@@ -46,9 +46,9 @@ struct SceneAssetsView
     AnimationDocumentView *document;
     unsigned char unknown014[0xe9c - 0x14];
     int selectedSceneIndex;
-    // Observed prefix through the comment animation at index 0x6A.
-    int animationIds[0x6b];
-    unsigned char unknown104c[0x65e0 - 0x104c];
+    // Observed slots through the music-room overlay at index 0x86.
+    int animationIds[0x87];
+    unsigned char unknown10bc[0x65e0 - 0x10bc];
     unsigned int flags;
     unsigned char unknown65e4[8];
     SceneAssetQueueView photoRequests;

@@ -633,9 +633,9 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004482B0,478,0x0044848D,FUN_004482b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00448490,294,0x004485B5,FUN_00448490,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004485C0,184,0x00448677,FUN_004485c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00448680,2380,0x00448FCB,FUN_00448680,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00448FE0,59,0x0044901A,FUN_00448fe0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00449020,89,0x00449078,FUN_00449020,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00448680,2396,0x00448FDB,FUN_00448680,UpdateMusicRoom,music-room,candidate,0.00,,,false,src/MusicRoom.cpp,"Complete 2396-byte target / 2312-byte candidate; all 93 fields including the local switch independently resolved; 2276 differing byte positions.",,Restores music comment loading title motion selection audio commands and teardown. No independent runtime proof.
+0x00448FE0,59,0x0044901A,FUN_00448fe0,SkipMusicRoomLine,music-room,exact,100.00,,,false,src/MusicRoom.cpp,Cold complete 59-byte linked owner without address fields; four Oracle controls passed.,,Advances the music comment cursor across text and CR/LF separators while decrementing remaining bytes.
+0x00449020,89,0x00449078,FUN_00449020,ReadMusicRoomLine,music-room,exact,100.00,,,false,src/MusicRoom.cpp,Cold complete 89-byte linked owner without address fields; four Oracle controls passed.,,Terminates and copies the current line then advances across CR/LF separators.
 0x00449080,278,0x00449195,FUN_00449080,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004491A0,2222,0x00449A4D,FUN_004491a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00449A80,22,0x00449A95,FUN_00449a80,SceneAssetQueueView::PushPointer,photo-assets,exact,100.00,,,false,src/SceneAssets.cpp,Cold complete PE/MAP/PDB owner; 0 address fields; replay-exact-units.py --unit push-scene-asset-pointer,,All fifteen slots shift on pop; distinct pointer/word push targets

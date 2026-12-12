@@ -1341,3 +1341,6 @@ address,span_end,state,evidence
 0x0043C680,0x0043C828,reviewed,Complete 425-byte native body through shared return; seven following INT3; no foreign interior entry or owned EH/table.
 0x00429210,0x004293C8,reviewed,Complete 441-byte native body through RET and seven INT3 before separate code at 0x4293D0; the apparent absolute interior pointer at 0x45D539 spans a CALL opcode and relative displacement; no foreign entry or EH/table.
 0x00440F00,0x00440F84,reviewed,Complete 133-byte native body through sole RET and 11 INT3; both entry calls reviewed; no foreign interior entry or EH/table.
+0x00448680,0x00448FDB,reviewed,2380 instruction bytes through five returns plus four owned switch pointers at 0x448FCC; four following INT3; apparent exterior pointers cross unrelated instructions; no EH.
+0x00448FE0,0x0044901A,reviewed,Complete 59-byte native body through sole RET; five following INT3 and one direct entry call; no foreign interior entry or EH/table.
+0x00449020,0x00449078,reviewed,Complete 89-byte native body through sole RET4; seven following INT3 and three direct entry calls; no foreign interior entry or EH/table.
