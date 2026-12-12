@@ -375,7 +375,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00426610,authored,laser-motion,include,target-and-source-observed,curved-laser-point-select-review
 0x00426690,authored,laser-rendering,include,target-and-source-observed,curved-laser-draw-complete-review
 0x00426A20,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00427070,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00427070,authored,laser-motion,include,target-and-source-observed,decelerate-and-turn-curved-laser
 0x00427190,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00427220,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00427310,authored,laser-motion,include,target-and-source-observed,wait-curved-laser
