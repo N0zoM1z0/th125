@@ -7363,3 +7363,46 @@ linkages = [
   { offset = 149, type = "REL32", symbol = "?InitializeDocumentAnimation@@YGXPAUCreatedAnimationVmView@@PAUAnimationDocumentView@@H@Z", target = 0x453A50 },
   { offset = 171, type = "REL32", symbol = "?InitializeDocumentAnimation@@YGXPAUCreatedAnimationVmView@@PAUAnimationDocumentView@@H@Z", target = 0x453A50 },
 ]
+
+[units.runtime-screenshot-write-thread]
+artifact_kind = "linked-pe"
+source = "src/RuntimeScreenshotWorker.cpp"
+support_sources = ["src/RuntimeScreenshot.cpp", "src/SharedFile.cpp", "src/LogBuffer.cpp", "probes/runtime-screenshot-context.cpp"]
+output_dir = "build/match-linked/RuntimeScreenshotWorker"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeScreenshotProbe@4"
+functions = ["RuntimeScreenshotWriteThread"]
+symbol = "?RuntimeScreenshotWriteThread@@YAXPAX@Z"
+target_address = 0x4297A0
+size = 293
+linkages = [
+  { offset = 6, type = "REL32", symbol = "__chkstk", target = 0x4889B0 },
+  { offset = 11, type = "DIR32", symbol = "___security_cookie", target = 0x4AC138 },
+  { offset = 34, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1772 },
+  { offset = 55, type = "REL32", symbol = "?OpenSharedFileForWrite@@YGHPBD@Z", target = 0x4633F0 },
+  { offset = 60, type = "DIR32", symbol = "?g_SharedFile@@3PAXA", target = 0x4AD270 },
+  { offset = 66, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49708C },
+  { offset = 72, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x4970A4 },
+  { offset = 91, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1748 },
+  { offset = 98, type = "DIR32", symbol = "__imp__WriteFile@20", target = 0x4970AC },
+  { offset = 111, type = "DIR32", symbol = "?g_SharedFile@@3PAXA", target = 0x4AD270 },
+  { offset = 120, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1424 },
+  { offset = 131, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2112 },
+  { offset = 139, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2354 },
+  { offset = 145, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1764 },
+  { offset = 155, type = "REL32", symbol = "?WriteSharedFile@@YGHPBXI@Z", target = 0x463570 },
+  { offset = 161, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1768 },
+  { offset = 171, type = "REL32", symbol = "?WriteSharedFile@@YGHPBXI@Z", target = 0x463570 },
+  { offset = 176, type = "DIR32", symbol = "?g_SharedFile@@3PAXA", target = 0x4AD270 },
+  { offset = 190, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1424 },
+  { offset = 201, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2112 },
+  { offset = 209, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2354 },
+  { offset = 214, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1764 },
+  { offset = 226, type = "REL32", symbol = "_free", target = 0x46B493 },
+  { offset = 235, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1764 },
+  { offset = 240, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1768 },
+  { offset = 250, type = "REL32", symbol = "_free", target = 0x46B493 },
+  { offset = 259, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1768 },
+  { offset = 273, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1744 },
+  { offset = 282, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46B484 },
+]
