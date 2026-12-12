@@ -88,7 +88,7 @@ int __stdcall InitializeSceneCompletionRecords(SceneCompletionOwnedRecords *reco
         if (g_SceneController)
             records->recordBuffer->settings = SessionSettings();
         record->scene = static_cast<short>(state.scene);
-        record->seed = g_TextRandomState.seed;
+        memcpy(&record->seed, &g_TextRandomState.seed, sizeof(record->seed));
         g_TextRandomState.calls = 0;
         record->flags = (record->flags & ~1u) | (RuntimeSceneState(&g_MainRuntime).restarting & 1);
         if (RuntimeSceneState(&g_MainRuntime).restarting)
@@ -107,8 +107,8 @@ int __stdcall InitializeSceneCompletionRecords(SceneCompletionOwnedRecords *reco
         record->value038 = state.value070;
         record->value044 = state.value088;
 
-        unsigned int *slot = record->codes;
         unsigned int code = 0;
+        unsigned int *slot = record->codes;
         for (int i = 0; i < 20; ++i)
         {
             *slot++ = code;
@@ -139,7 +139,7 @@ int __stdcall InitializeSceneCompletionRecords(SceneCompletionOwnedRecords *reco
         entry.values[3] = entry.values[2];
         entry.values[5] = -1;
         state.character = records->recordBuffer->character;
-        g_TextRandomState.seed = record->seed;
+        memcpy(&g_TextRandomState.seed, &record->seed, sizeof(record->seed));
         g_TextRandomState.calls = 0;
         state.value004 = record->value00c;
         int value = record->value010;

@@ -8903,3 +8903,91 @@ linkages = [
   { offset = 147, type = "REL32", symbol = "??1SceneCompletionOwnedRecords@@QAE@XZ", target = 0x43B830 },
   { offset = 153, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46B5A1 },
 ]
+
+[units.initialize-scene-completion-records]
+artifact_kind = "linked-pe"
+source = "src/SceneCompletionRecordInitialize.cpp"
+support_sources = ["src/SceneCompletionRecordOwnership.cpp", "src/SceneCompletionRecordLinks.cpp", "src/SceneCompletionRecordAppend.cpp", "src/ReplaySettingsSnapshot.cpp", "src/SceneCompletionReplayLoad.cpp", "src/CallbackTaskRegistration.cpp", "src/CallbackTaskRemoval.cpp", "probes/scene-completion-record-initialize-context.cpp", "src/SharedFileRead.cpp", "src/SharedFile.cpp", "src/FileSystem.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "probes/byte-cipher-context.cpp"]
+normal_support_sources = ["src/CallbackTaskRemoval.cpp"]
+support_profiles = { "src/CallbackTaskRegistration.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ReplaySettingsSnapshot.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"], "src/SceneCompletionReplayLoad.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SharedFile.cpp" = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"] }
+output_dir = "build/match-linked/SceneCompletionRecordInitializeIntegrated"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneCompletionRecordInitializeProbe@32"
+functions = ["InitializeSceneCompletionRecords"]
+symbol = "?InitializeSceneCompletionRecords@@YGHPAUSceneCompletionOwnedRecords@@HPAUSceneRecordSessionContext@@@Z"
+target_address = 0x43B2F0
+size = 1336
+linkages = [
+  { offset = 22, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 84 },
+  { offset = 30, type = "DIR32", symbol = "?g_SceneCompletionRecords@@3PAUSceneCompletionRecordTables@@A", target = 0x4B68CC },
+  { offset = 35, type = "REL32", symbol = "?ClearScene@SceneCompletionOwnedRecords@@QAEXH@Z", target = 0x43D060 },
+  { offset = 41, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 84 },
+  { offset = 48, type = "REL32", symbol = "?AppendScene@SceneCompletionOwnedRecords@@QAEPAUCompletionRecordLink@@H@Z", target = 0x43CF40 },
+  { offset = 61, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46B53C },
+  { offset = 127, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46B53C },
+  { offset = 144, type = "REL32", symbol = "?Initialize@ReplaySettingsSnapshotView@@QAEXXZ", target = 0x41E540 },
+  { offset = 154, type = "REL32", symbol = "_memset", target = 0x475B00 },
+  { offset = 176, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46B53C },
+  { offset = 197, type = "REL32", symbol = "_memset", target = 0x475B00 },
+  { offset = 210, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 84 },
+  { offset = 219, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 84 },
+  { offset = 228, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 52 },
+  { offset = 241, type = "DIR32", symbol = "?g_SceneController@@3PAUSceneLifecycleView@@A", target = 0x4B6898 },
+  { offset = 270, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 84 },
+  { offset = 280, type = "DIR32", symbol = "?g_TextRandomState@@3UTextRandomStateView@@A", target = 0x4D091C },
+  { offset = 290, type = "DIR32", symbol = "?g_TextRandomState@@3UTextRandomStateView@@A", target = 0x4D091C, addend = 4 },
+  { offset = 302, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1380 },
+  { offset = 317, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1380 },
+  { offset = 331, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 4 },
+  { offset = 341, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 8 },
+  { offset = 351, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 28 },
+  { offset = 361, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 60 },
+  { offset = 372, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 64 },
+  { offset = 383, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 68 },
+  { offset = 394, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 72 },
+  { offset = 404, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 120 },
+  { offset = 413, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 112 },
+  { offset = 422, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 136 },
+  { offset = 467, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46B53C },
+  { offset = 533, type = "DIR32", symbol = "?SceneRecordCaptureTick@@YIHPAX@Z", target = 0x43C830 },
+  { offset = 544, type = "REL32", symbol = "?RegisterTickTask@@YGHPAUCallbackTaskView@@H@Z", target = 0x461730 },
+  { offset = 554, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46B53C },
+  { offset = 614, type = "DIR32", symbol = "?SceneRecordAuxiliaryTick@@YIHPAX@Z", target = 0x43C850 },
+  { offset = 631, type = "REL32", symbol = "?RegisterTickTask@@YGHPAUCallbackTaskView@@H@Z", target = 0x461730 },
+  { offset = 644, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46B53C },
+  { offset = 702, type = "DIR32", symbol = "?SceneRecordDraw@@YIHPAX@Z", target = 0x43C890 },
+  { offset = 719, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 0x4617D0 },
+  { offset = 728, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 84 },
+  { offset = 769, type = "DIR32", symbol = "?g_SceneCompletionRecords@@3PAUSceneCompletionRecordTables@@A", target = 0x4B68CC },
+  { offset = 774, type = "REL32", symbol = "?LoadSceneCompletionReplay@@YGHPAUSceneCompletionOwnedRecords@@PBD@Z", target = 0x43C680 },
+  { offset = 797, type = "DIR32", symbol = "?g_SceneController@@3PAUSceneLifecycleView@@A", target = 0x4B6898 },
+  { offset = 815, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 84 },
+  { offset = 863, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 52 },
+  { offset = 876, type = "DIR32", symbol = "?g_TextRandomState@@3UTextRandomStateView@@A", target = 0x4D091C },
+  { offset = 882, type = "DIR32", symbol = "?g_TextRandomState@@3UTextRandomStateView@@A", target = 0x4D091C, addend = 4 },
+  { offset = 891, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 4 },
+  { offset = 901, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 124 },
+  { offset = 909, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 8 },
+  { offset = 917, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 128 },
+  { offset = 927, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 8 },
+  { offset = 936, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 28 },
+  { offset = 946, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 60 },
+  { offset = 956, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 64 },
+  { offset = 966, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 68 },
+  { offset = 976, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 72 },
+  { offset = 985, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 120 },
+  { offset = 994, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 112 },
+  { offset = 1000, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 84 },
+  { offset = 1019, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 132 },
+  { offset = 1029, type = "DIR32", symbol = "?g_GameState@@3UGameStateView@@A", target = 0x4B3058, addend = 136 },
+  { offset = 1034, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46B53C },
+  { offset = 1092, type = "DIR32", symbol = "?SceneRecordPlaybackTick@@YIHPAX@Z", target = 0x43C840 },
+  { offset = 1109, type = "REL32", symbol = "?RegisterTickTask@@YGHPAUCallbackTaskView@@H@Z", target = 0x461730 },
+  { offset = 1119, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46B53C },
+  { offset = 1177, type = "DIR32", symbol = "?SceneRecordAuxiliaryTick@@YIHPAX@Z", target = 0x43C850 },
+  { offset = 1194, type = "REL32", symbol = "?RegisterTickTask@@YGHPAUCallbackTaskView@@H@Z", target = 0x461730 },
+  { offset = 1207, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46B53C },
+  { offset = 1265, type = "DIR32", symbol = "?SceneRecordDraw@@YIHPAX@Z", target = 0x43C890 },
+  { offset = 1282, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 0x4617D0 },
+  { offset = 1315, type = "REL32", symbol = "?LoadSceneCompletionReplay@@YGHPAUSceneCompletionOwnedRecords@@PBD@Z", target = 0x43C680 },
+]

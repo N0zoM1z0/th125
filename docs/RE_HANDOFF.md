@@ -7,8 +7,8 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **394 exact owners (351 linked LTCG, 43 normal COFF)
-and 75,409 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+The ledgers now contain **395 exact owners (352 linked LTCG, 43 normal COFF)
+and 76,745 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
 summary. The inventory now has 2,083 rows. The previous library-twin review
 classified 707 runtime-library rows (see below).
 The inventory includes provisional and library entries; it is not an
@@ -101,7 +101,7 @@ remain `unknown`.
 
 ## Stage scene destructor and replay initialization checkpoint
 
-Four additional complete linked owners passed targeted cold replay (997 bytes):
+Five additional complete linked owners passed targeted cold replay (2,333 bytes):
 
 | Owner | Address | Bytes | Resolved fields |
 | --- | --- | ---: | ---: |
@@ -109,6 +109,7 @@ Four additional complete linked owners passed targeted cold replay (997 bytes):
 | CompletionRecordStorage::Detach | `0x43CFE0` | 55 | 0 |
 | ReplaySettingsSnapshotView::Initialize | `0x41E540` | 137 | 6 |
 | CreateSceneCompletionRecords | `0x43B9F0` | 202 | 11 |
+| InitializeSceneCompletionRecords | `0x43B2F0` | 1,336 | 72 |
 
 The stage destructor's remaining four differences were resolved by using
 the typed document delete expression after the actual document teardown.
@@ -125,20 +126,19 @@ and four auxiliary fields. The existing scene-record destructor and
 three list/link members were replayed after layout changes; all remain
 exact. No extra credit for EH bytes or overlapping owners.
 
+The record/playback/load-only initializer is exact. Restarting guards
+only two field resets; the game-state snapshot is unconditional. Copying
+the 16-bit RNG seed as bytes preserves its representation in both directions.
+The real file/archive call graph recovers the replay loader's private argument
+assignment. The initializer has no EH or owned table; all 1,336 bytes and
+72 fields passed cold comparison and eight Oracle controls.
+
 Maintained natural C++ candidates (not exact):
-- `InitializeSceneCompletionRecords` at 0x43B2F0: full 1336-byte native
-  record/playback/load-only initializer. Restarting guards only the two
-  field resets; the game-state snapshot is unconditional. Header zeroing
-  and the code-fill loop now recover their native instruction sequences.
-  The current 1338-byte body has 586 positional differences after rebinding
-  all 72 fields. The outstanding differences are in RNG snapshot/restore
-  scheduling, loop setup order and the replay loader's private calling
-  convention.
-- `LoadSceneCompletionReplay` at 0x43C680: full 425-byte native owner,
-  current 427 bytes. Restores file/archive branches, native disk header
-  validation, both byte transforms, decompression and replay-pointer
-  publication. All 23 candidate fields independently identified (22
-  native fields plus one extra cookie check); 384 positional differences.
+- `LoadSceneCompletionReplay` at 0x43C680: 425/425 bytes, 22 independently
+  resolved fields and 102 positional differences in the initializer's
+  linked context. The path buffer is 256 bytes; there is one cookie check.
+  Disk validation, both transforms, decompression and replay-pointer
+  publication remain in the candidate.
 - `SceneCompletionOwnedRecords::AppendScene` at 0x43CF40: full 150-byte
   native and candidate, both allocation fields resolved, 18 positional
   differences remain in construction scheduling (initially 51).
@@ -146,8 +146,8 @@ Maintained natural C++ candidates (not exact):
   and help state machine remain open.
 
 Private comparison recipes:
-`.analysis/gpt-web/initialize-scene-completion-records-integrated.json`,
-`.analysis/gpt-web/review-scene-record-initialize-fields.py`,
+`.analysis/gpt-web/initialize-scene-completion-records-load-graph.json`,
+`.analysis/gpt-web/review-scene-record-graph-fields.py`,
 `.analysis/gpt-web/verify-scene-record-factory-eh.py`.
 No full cold replay or new independent paired runtime proof was performed.
 

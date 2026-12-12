@@ -16,7 +16,7 @@ extern const char g_SceneReplayPathFormat[] = "replay/%s";
 
 int __stdcall LoadSceneCompletionReplay(SceneCompletionOwnedRecords *records, const char *filename)
 {
-    char path[260];
+    char path[256];
     unsigned int fileSize;
     unsigned char *compressed;
     strcpy(records->replayFilename, filename);
