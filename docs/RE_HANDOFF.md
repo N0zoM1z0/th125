@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **288 exact owners (248 linked LTCG, 40 normal COFF)
-and 55,475 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. Of the 2,062 inventory rows, 1,154 have both a reviewed boundary and
+The ledgers now contain **292 exact owners (251 linked LTCG, 41 normal COFF)
+and 55,862 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. Of the 2,063 inventory rows, 1,160 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
@@ -99,6 +99,49 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## Straight laser update, program and sound loading checkpoint
+
+Since `50c80e5`, four more complete owners passed targeted cold replay:
+StopSessionSoundEffects (`0x41E380`, 77 bytes, normal COFF),
+ResetSoundManagerEffects (`0x452A20`, 187 bytes),
+StartRuntimeSoundLoading (`0x451D20`, 66 bytes), and
+RuntimeSoundLoadingThread (`0x451E30`, 57 bytes). The latter was missing from
+the original inventory. All 24 external fields across these four owners are
+resolved; each of the three linked units passed eight Oracle controls.
+The sound-loading probe retains a dynamic initializer call so LTCG does
+not specialize away the manager argument in the actual thread call. The
+startup clears the full 0x539c-byte manager. The worker's original cdecl
+entry is cast to the Win32 thread callback type, as in the observed target
+and TH11 reference. No new runtime fixture proof is claimed for these owners.
+
+Two substantial non-exact owners are now maintained in C++:
+
+| Owner | Target / candidate bytes | Evidence | Diagnostic recipe in `.analysis/gpt-web/` |
+| --- | ---: | --- | --- |
+| LineLaserUpdateView::Update `0x421740` | 1179 / 1166 | 29/29 candidate external fields; 13 normalized instruction differences | `line-laser-update-second.json` |
+| LineLaserProgramView::AdvanceProgram `0x420B50` | 1548 / 1540 | 24 external fields and seven local fields identified; exact 16-byte index map; 39 normalized instruction differences | `line-laser-program-fourth.json` |
+
+The straight laser update includes action rescans, wait/protection counters,
+length and travel limits, boundary and player contact, and VM advancement.
+The remaining native-only external field is the double 1.0 multiply in the
+timer subtraction; the compiler simplifies it away. The C++ candidate
+initializes a scratch Z coordinate to avoid undefined use, unlike the native
+XY path. Review x87 scheduling and the real call contexts rather than adding
+redundant storage or padding. See `line-laser-update-reviewed.json`.
+
+The program extent includes 1512 executable bytes, five 32-bit switch
+addresses, and sixteen byte indices; the old 1512-byte inventory extent
+excluded the tables. The four trial contexts converged from 1588 to 1540
+bytes, with normalized instruction differences falling from 84 to 39.
+The index map and corresponding five case paths agree. The indexed
+`g_BulletSprites` global at 0x420E63 must not be confused with the manager's
+0x4fc0d8 member displacement. See `line-laser-program-reviewed-fourth.json`.
+Both large owners remain candidates; neither receives exact byte credit or
+new paired runtime claims. The unsuccessful infinite-laser update local-value
+and vector-operator trials were reverted to the previous better source.
+The 83-byte AdvanceStageTimer near-match is also left unchanged: its shared
+translation unit would affect 33 accepted units in 18 build contexts.
 
 ## Infinite laser and motion frontier
 
