@@ -1,4 +1,4 @@
-#include "RuntimeFramePacing.hpp"
+#include "RuntimeEntryPaths.hpp"
 #include "ResourceFile.hpp"
 #include <shlobj.h>
 #include <stdlib.h>
@@ -7,16 +7,9 @@
 int __stdcall FileExists(const char *path);
 void __cdecl TraceRuntime(const char *format, ...);
 extern HANDLE g_RuntimeInstanceMutex;
-extern RuntimeFramePacingView g_RuntimePacing;
 
 namespace
 {
-struct RuntimeLaunchPathView
-{
-    unsigned char unknown000[0x28];
-    unsigned char alternatePath;
-};
-
 struct RuntimeExecutableChecksumView
 {
     unsigned char unknown000[0x998];
@@ -85,7 +78,7 @@ int CheckRuntimeLaunch()
                 strcpy(title, startup.lpTitle);
             }
             if (strcmp(executable, title) != 0)
-                reinterpret_cast<RuntimeLaunchPathView &>(g_RuntimePacing).alternatePath = 1;
+                reinterpret_cast<RuntimeEntryPathsView &>(g_RuntimePacing).alternateLaunchPath = 1;
         }
         g_MainRuntime.flags &= ~0x40;
     }

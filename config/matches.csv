@@ -417,3 +417,4 @@ present-runtime-frame-paced,0x0044F440,243,src/RuntimeFramePacing.cpp,exact
 check-runtime-launch,0x004502A0,344,src/RuntimeLaunch.cpp,exact
 compute-runtime-executable-checksum,0x00450410,257,src/RuntimeLaunch.cpp,exact
 resolve-runtime-shortcut,0x00450520,274,src/RuntimeLaunch.cpp,exact
+create-runtime-graphics-device,0x0044FA00,1338,src/RuntimeGraphicsStart.cpp,exact

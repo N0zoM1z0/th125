@@ -3,7 +3,7 @@
 #include "ReplaySettingsSnapshot.hpp"
 #include "RuntimeCameraFlat.hpp"
 #include "RuntimeDeviceState.hpp"
-#include "RuntimeFramePacing.hpp"
+#include "RuntimeEntryPaths.hpp"
 #include <string.h>
 
 extern "C" D3DMATRIX *WINAPI D3DXMatrixLookAtLH(D3DMATRIX *out,
@@ -11,9 +11,7 @@ extern "C" D3DMATRIX *WINAPI D3DXMatrixLookAtLH(D3DMATRIX *out,
 extern "C" D3DMATRIX *WINAPI D3DXMatrixPerspectiveFovLH(D3DMATRIX *out,
     float fieldOfView, float aspect, float nearPlane, float farPlane);
 
-extern RuntimeFramePacingView g_RuntimePacing;
 extern unsigned int g_RuntimeWindowFlags;
-extern unsigned char g_RuntimeAlternateLaunchPath;
 
 void PrimeDeviceBackBuffers();
 void InitializeRuntimeViewport();
@@ -69,32 +67,33 @@ enum GraphicsStartupFlags
     WindowFixedStep = 0x10
 };
 
-const char kUnexpectedRefresh[] = "\x83\x8a\x83t\x83\x8c\x83\x62\x83V\x83\x85\x83\x8c\x81[\x83g\x82\xaa"
+}
+
+extern const char g_RuntimeGraphicsUnexpectedRefresh[] = "\x83\x8a\x83t\x83\x8c\x83\x62\x83V\x83\x85\x83\x8c\x81[\x83g\x82\xaa"
     "60Hz\x82\xc5\x82\xcd\x82\xa0\x82\xe8\x82\xdc\x82\xb9\x82\xf1\r\n";
-const char kDefaultColorDepth[] = "\x8f\x89\x89\xf1\x8bN\x93\xae\x81\x41\x89\xe6\x96\xca\x82\xf0 32Bits "
+extern const char g_RuntimeGraphicsDefaultColorDepth[] = "\x8f\x89\x89\xf1\x8bN\x93\xae\x81\x41\x89\xe6\x96\xca\x82\xf0 32Bits "
     "\x82\xc5\x8f\x89\x8a\xfa\x89\xbb\x82\xb5\x82\xdc\x82\xb5\x82\xbd\r\n";
-const char kChangeRefresh[] = "\x83\x8a\x83t\x83\x8c\x83\x62\x83V\x83\x85\x83\x8c\x81[\x83g\x82\xf0"
+extern const char g_RuntimeGraphicsChangeRefresh[] = "\x83\x8a\x83t\x83\x8c\x83\x62\x83V\x83\x85\x83\x8c\x81[\x83g\x82\xf0"
     "60Hz\x82\xc9\x95\xcf\x8dX\x82\xf0\x8e\x8e\x82\xdd\x82\xdc\x82\xb7\r\n";
-const char kTryAsynchronous[] = "VSync\x94\xf1\x93\xaf\x8a\xfa\x89\xc2\x94\x5c\x82\xa9\x82\xc7\x82\xa4\x82\xa9"
+extern const char g_RuntimeGraphicsTryAsynchronous[] = "VSync\x94\xf1\x93\xaf\x8a\xfa\x89\xc2\x94\x5c\x82\xa9\x82\xc7\x82\xa4\x82\xa9"
     "\x82\xf0\x8e\x8e\x82\xdd\x82\xdc\x82\xb7\r\n";
-const char kNoHardwareVertex[] = "T&L HAL \x82\xcd\x8eg\x97p\x82\xc5\x82\xab\x82\xc8\x82\xa2\x82\xe6\x82\xa4\x82\xc5\x82\xb7\r\n";
-const char kNoHal[] = "HAL \x82\xe0\x8eg\x97p\x82\xc5\x82\xab\x82\xc8\x82\xa2\x82\xe6\x82\xa4\x82\xc5\x82\xb7\r\n";
-const char kRefreshChangeFailed[] = "\x83\x8a\x83t\x83\x8c\x83\x62\x83V\x83\x85\x83\x8c\x81[\x83g"
+extern const char g_RuntimeGraphicsNoHardwareVertex[] = "T&L HAL \x82\xcd\x8eg\x97p\x82\xc5\x82\xab\x82\xc8\x82\xa2\x82\xe6\x82\xa4\x82\xc5\x82\xb7\r\n";
+extern const char g_RuntimeGraphicsNoHal[] = "HAL \x82\xe0\x8eg\x97p\x82\xc5\x82\xab\x82\xc8\x82\xa2\x82\xe6\x82\xa4\x82\xc5\x82\xb7\r\n";
+extern const char g_RuntimeGraphicsRefreshChangeFailed[] = "\x83\x8a\x83t\x83\x8c\x83\x62\x83V\x83\x85\x83\x8c\x81[\x83g"
     "\x82\xaa\x95\xcf\x8dX\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1\r\n";
-const char kDeviceCreationFailed[] = "Direct3D \x82\xcc\x8f\x89\x8a\xfa\x89\xbb\x82\xc9\x8e\xb8\x94s\x81\x41"
+extern const char g_RuntimeGraphicsDeviceCreationFailed[] = "Direct3D \x82\xcc\x8f\x89\x8a\xfa\x89\xbb\x82\xc9\x8e\xb8\x94s\x81\x41"
     "\x82\xb1\x82\xea\x82\xc5\x82\xcd\x83Q\x81[\x83\x80\x82\xcd\x8fo\x97\x88\x82\xdc\x82\xb9\x82\xf1\r\n";
-const char kUsingReference[] = "REF \x82\xc5\x93\xae\x8d\xec\x82\xb5\x82\xdc\x82\xb7\x82\xaa\x81\x41"
+extern const char g_RuntimeGraphicsUsingReference[] = "REF \x82\xc5\x93\xae\x8d\xec\x82\xb5\x82\xdc\x82\xb7\x82\xaa\x81\x41"
     "\x8f\x64\x82\xb7\x82\xac\x82\xc4\x8b\xb0\x82\xe7\x82\xad\x83Q\x81[\x83\x80\x82\xc9\x82\xc8\x82\xe8\x82\xdc\x82\xb9\x82\xf1...\r\n";
-const char kUsingHal[] = "HAL \x82\xc5\x93\xae\x8d\xec\x82\xb5\x82\xdc\x82\xb7\r\n";
-const char kUsingHardwareVertex[] = "T&L HAL \x82\xc5\x93\xae\x8d\xec\x82\xb5\x82\xdc\x81`\x82\xb7\r\n";
-const char kEmulateAdd[] = "D3DTEXOPCAPS_ADD \x82\xf0\x83T\x83|\x81[\x83g\x82\xb5\x82\xc4\x82\xa2\x82\xdc\x82\xb9\x82\xf1\x81\x41"
+extern const char g_RuntimeGraphicsUsingHal[] = "HAL \x82\xc5\x93\xae\x8d\xec\x82\xb5\x82\xdc\x82\xb7\r\n";
+extern const char g_RuntimeGraphicsUsingHardwareVertex[] = "T&L HAL \x82\xc5\x93\xae\x8d\xec\x82\xb5\x82\xdc\x81`\x82\xb7\r\n";
+extern const char g_RuntimeGraphicsEmulateAdd[] = "D3DTEXOPCAPS_ADD \x82\xf0\x83T\x83|\x81[\x83g\x82\xb5\x82\xc4\x82\xa2\x82\xdc\x82\xb9\x82\xf1\x81\x41"
     "\x90\x46\x89\xc1\x8eZ\x83G\x83~\x83\x85\x83\x8c\x81[\x83g\x83\x82\x81[\x83h\x82\xc5\x93\xae\x8d\xec\x82\xb5\x82\xdc\x82\xb7\r\n";
-const char kSmallTextures[] = "512 \x88\xc8\x8f\xe3\x82\xcc\x83\x65\x83N\x83X\x83`\x83\x83\x82\xf0"
+extern const char g_RuntimeGraphicsSmallTextures[] = "512 \x88\xc8\x8f\xe3\x82\xcc\x83\x65\x83N\x83X\x83`\x83\x83\x82\xf0"
     "\x83T\x83|\x81[\x83g\x82\xb5\x82\xc4\x82\xa2\x82\xdc\x82\xb9\x82\xf1\x81\x42\x96w\x82\xc7\x82\xcc"
     "\x8aG\x82\xaa\x83{\x83P\x82\xc4\x95\x5c\x8e\xa6\x82\xb3\x82\xea\x82\xdc\x82\xb7\x81\x42\r\n";
-const char kReducedColor[] = "D3DFMT_A8R8G8B8 \x82\xf0\x83T\x83|\x81[\x83g\x82\xb5\x82\xc4\x82\xa2\x82\xdc\x82\xb9\x82\xf1\x81\x41"
+extern const char g_RuntimeGraphicsReducedColor[] = "D3DFMT_A8R8G8B8 \x82\xf0\x83T\x83|\x81[\x83g\x82\xb5\x82\xc4\x82\xa2\x82\xdc\x82\xb9\x82\xf1\x81\x41"
     "\x8c\xb8\x90\x46\x83\x82\x81[\x83h\x82\xc5\x93\xae\x8d\xec\x82\xb5\x82\xdc\x82\xb7\r\n";
-}
 
 int CreateRuntimeGraphicsDevice()
 {
@@ -108,18 +107,10 @@ int CreateRuntimeGraphicsDevice()
 
     if (settings.value1d && mode.RefreshRate != 60)
     {
-        AppendLog(&g_RuntimeLog.buffer, kUnexpectedRefresh);
+        AppendLog(&g_RuntimeLog.buffer, g_RuntimeGraphicsUnexpectedRefresh);
         g_RuntimeWindowFlags &= ~WindowFixedStep;
     }
-    if (settings.value1d)
-    {
-        presentation.BackBufferFormat = mode.Format;
-        presentation.SwapEffect = D3DSWAPEFFECT_DISCARD;
-        presentation.PresentationInterval = ((g_RuntimeWindowFlags & WindowFixedStep) || settings.value23 == 3 ||
-            mode.RefreshRate != 60) ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
-        presentation.Windowed = TRUE;
-    }
-    else
+    if (!settings.value1d)
     {
         if (settings.flags38 & PreferReducedColor)
         {
@@ -130,21 +121,23 @@ int CreateRuntimeGraphicsDevice()
         {
             presentation.BackBufferFormat = D3DFMT_X8R8G8B8;
             settings.value1a = 0;
-            AppendLog(&g_RuntimeLog.buffer, kDefaultColorDepth);
+            AppendLog(&g_RuntimeLog.buffer, g_RuntimeGraphicsDefaultColorDepth);
         }
         else
         {
             presentation.BackBufferFormat = settings.value1a ? D3DFMT_R5G6B5 : D3DFMT_X8R8G8B8;
         }
 
-        if (g_RuntimeAlternateLaunchPath)
+        if (reinterpret_cast<RuntimeEntryPathsView &>(g_RuntimePacing).alternateLaunchPath)
             Graphics().skipRefreshChange = 1;
         if (!Graphics().skipRefreshChange)
         {
             presentation.FullScreen_RefreshRateInHz = 60;
-            presentation.PresentationInterval = ((g_RuntimeWindowFlags & WindowFixedStep) || settings.value23 == 3)
-                ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
-            AppendLog(&g_RuntimeLog.buffer, kChangeRefresh);
+            if (g_RuntimeWindowFlags & WindowFixedStep)
+                presentation.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
+            else
+                presentation.PresentationInterval = settings.value23 == 3 ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
+            AppendLog(&g_RuntimeLog.buffer, g_RuntimeGraphicsChangeRefresh);
             presentation.SwapEffect = D3DSWAPEFFECT_DISCARD;
         }
         else
@@ -152,8 +145,16 @@ int CreateRuntimeGraphicsDevice()
             presentation.FullScreen_RefreshRateInHz = 0;
             presentation.SwapEffect = D3DSWAPEFFECT_DISCARD;
             presentation.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
-            AppendLog(&g_RuntimeLog.buffer, kTryAsynchronous);
+            AppendLog(&g_RuntimeLog.buffer, g_RuntimeGraphicsTryAsynchronous);
         }
+    }
+    else
+    {
+        presentation.BackBufferFormat = mode.Format;
+        presentation.SwapEffect = D3DSWAPEFFECT_DISCARD;
+        presentation.PresentationInterval = ((g_RuntimeWindowFlags & WindowFixedStep) || settings.value23 == 3 ||
+            mode.RefreshRate != 60) ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
+        presentation.Windowed = TRUE;
     }
 
     g_MainRuntime.flags |= RuntimeD3DStarted;
@@ -167,55 +168,59 @@ int CreateRuntimeGraphicsDevice()
     IDirect3DDevice9 **deviceSlot = reinterpret_cast<IDirect3DDevice9 **>(&g_MainRuntime.d3dDevice);
     for (;;)
     {
-        if (!(settings.flags38 & ForceReferenceDevice))
+        if (settings.flags38 & ForceReferenceDevice)
+            goto referenceDevice;
+        if (FAILED(Direct3D()->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL,
+            g_RuntimePacing.window, D3DCREATE_HARDWARE_VERTEXPROCESSING, &presentation, deviceSlot)))
         {
-            if (SUCCEEDED(Direct3D()->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL,
-                g_RuntimePacing.window, D3DCREATE_HARDWARE_VERTEXPROCESSING, &presentation, deviceSlot)))
-            {
-                AppendLog(&g_RuntimeLog.buffer, kUsingHardwareVertex);
-                g_MainRuntime.flags |= RuntimeHardwareVertex;
-                break;
-            }
             if (retrying)
-                AppendLog(&g_RuntimeLog.buffer, kNoHardwareVertex);
-            if (SUCCEEDED(Direct3D()->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL,
+                AppendLog(&g_RuntimeLog.buffer, g_RuntimeGraphicsNoHardwareVertex);
+            if (FAILED(Direct3D()->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL,
                 g_RuntimePacing.window, D3DCREATE_SOFTWARE_VERTEXPROCESSING, &presentation, deviceSlot)))
             {
-                AppendLog(&g_RuntimeLog.buffer, kUsingHal);
-                g_MainRuntime.flags &= ~RuntimeHardwareVertex;
-                break;
+                if (retrying)
+                    AppendLog(&g_RuntimeLog.buffer, g_RuntimeGraphicsNoHal);
+                goto referenceDevice;
             }
-            if (retrying)
-                AppendLog(&g_RuntimeLog.buffer, kNoHal);
-        }
-        if (SUCCEEDED(Direct3D()->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_REF,
-            g_RuntimePacing.window, D3DCREATE_SOFTWARE_VERTEXPROCESSING, &presentation, deviceSlot)))
-        {
-            AppendLog(&g_RuntimeLog.buffer, kUsingReference);
+            AppendLog(&g_RuntimeLog.buffer, g_RuntimeGraphicsUsingHal);
             g_MainRuntime.flags &= ~RuntimeHardwareVertex;
-            checkTextureFormat = false;
             break;
         }
-        if (!Graphics().skipRefreshChange)
+        AppendLog(&g_RuntimeLog.buffer, g_RuntimeGraphicsUsingHardwareVertex);
+        g_MainRuntime.flags |= RuntimeHardwareVertex;
+        break;
+referenceDevice:
+        if (FAILED(Direct3D()->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_REF,
+            g_RuntimePacing.window, D3DCREATE_SOFTWARE_VERTEXPROCESSING, &presentation, deviceSlot)))
         {
-            AppendLog(&g_RuntimeLog.buffer, kRefreshChangeFailed);
-            presentation.FullScreen_RefreshRateInHz = 0;
-            Graphics().tryRefreshChange = 0;
-            retrying = TRUE;
-        }
-        else if (presentation.PresentationInterval == D3DPRESENT_INTERVAL_ONE)
-        {
-            presentation.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
+            if (!Graphics().skipRefreshChange)
+            {
+                AppendLog(&g_RuntimeLog.buffer, g_RuntimeGraphicsRefreshChangeFailed);
+                presentation.FullScreen_RefreshRateInHz = 0;
+                Graphics().tryRefreshChange = 0;
+                retrying = TRUE;
+            }
+            else if (presentation.PresentationInterval == D3DPRESENT_INTERVAL_ONE)
+            {
+                presentation.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
+            }
+            else
+            {
+                AppendErrorLog(&g_RuntimeLog, g_RuntimeGraphicsDeviceCreationFailed);
+                if (g_MainRuntime.d3dInterface)
+                {
+                    Direct3D()->Release();
+                    g_MainRuntime.d3dInterface = 0;
+                }
+                return 1;
+            }
         }
         else
         {
-            AppendErrorLog(&g_RuntimeLog, kDeviceCreationFailed);
-            if (g_MainRuntime.d3dInterface)
-            {
-                Direct3D()->Release();
-                g_MainRuntime.d3dInterface = 0;
-            }
-            return 1;
+            AppendLog(&g_RuntimeLog.buffer, g_RuntimeGraphicsUsingReference);
+            g_MainRuntime.flags &= ~RuntimeHardwareVertex;
+            checkTextureFormat = false;
+            break;
         }
     }
     CameraVector eye;
@@ -234,9 +239,9 @@ int CreateRuntimeGraphicsDevice()
     Device()->GetViewport(&Graphics().viewport);
     Device()->GetDeviceCaps(&Graphics().caps);
     if (!(Graphics().caps.TextureOpCaps & D3DTEXOPCAPS_ADD))
-        AppendLog(&g_RuntimeLog.buffer, kEmulateAdd);
+        AppendLog(&g_RuntimeLog.buffer, g_RuntimeGraphicsEmulateAdd);
     if (Graphics().caps.MaxTextureWidth <= 256)
-        AppendLog(&g_RuntimeLog.buffer, kSmallTextures);
+        AppendLog(&g_RuntimeLog.buffer, g_RuntimeGraphicsSmallTextures);
     if (!(settings.flags38 & PreferReducedColor) && checkTextureFormat)
     {
         if (Direct3D()->CheckDeviceFormat(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, presentation.BackBufferFormat,
@@ -246,7 +251,7 @@ int CreateRuntimeGraphicsDevice()
         {
             g_MainRuntime.flags &= ~RuntimeFullColorTextures;
             settings.flags38 |= PreferReducedColor;
-            AppendLog(&g_RuntimeLog.buffer, kReducedColor);
+            AppendLog(&g_RuntimeLog.buffer, g_RuntimeGraphicsReducedColor);
         }
     }
     InitializeRuntimeDeviceState();

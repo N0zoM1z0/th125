@@ -1,13 +1,12 @@
 #include "MainWindow.hpp"
 #include "BestShotData.hpp"
 #include "ReplaySettingsSnapshot.hpp"
-#include "RuntimeFramePacing.hpp"
+#include "RuntimeEntryPaths.hpp"
 #include "SceneClock.hpp"
 #include <d3d9.h>
 #include <direct.h>
 #include <string.h>
 
-extern RuntimeFramePacingView g_RuntimePacing;
 extern UINT g_RuntimeScreenSaverActive, g_RuntimeLowPowerActive, g_RuntimePowerOffActive;
 extern unsigned int g_RuntimeWindowFlags;
 extern int g_KeyboardPollingEnabled;
@@ -15,15 +14,6 @@ void __cdecl TraceRuntime(const char *format, ...);
 
 namespace
 {
-// Path buffers in the pacing state, beginning at the HWND.
-struct RuntimeEntryPathsView
-{
-    unsigned char unknown000[0x29];
-    char saveDirectory[4096], executableDirectory[4096];
-};
-typedef char RuntimeEntryPathsOffsets[(offsetof(RuntimeEntryPathsView, saveDirectory) == 0x29 &&
-    offsetof(RuntimeEntryPathsView, executableDirectory) == 0x1029) ? 1 : -1];
-
 typedef HRESULT (WINAPI *DwmEnableCompositionFn)(UINT);
 }
 

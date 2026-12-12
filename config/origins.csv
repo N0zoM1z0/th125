@@ -754,7 +754,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044F540,authored,runtime-rendering,include,target-and-source-observed,handle-runtime-screenshot-hotkey-capture-context
 0x0044F5F0,authored,scene-runtime,include,target-and-source-observed,read-scene-clock
 0x0044F7B0,authored,runtime,include,target-and-source-observed,create-runtime-window-candidate
-0x0044FA00,authored,runtime-rendering,include,target-and-source-observed,create-runtime-graphics-device-candidate
+0x0044FA00,authored,runtime-rendering,include,target-and-compiler-observed,create-runtime-graphics-device
 0x0044FF40,authored,runtime,include,target-and-source-observed,initialize-runtime-device-state
 0x004502A0,authored,runtime,include,target-and-compiler-observed,check-runtime-launch
 0x00450410,authored,runtime,include,target-and-compiler-observed,compute-runtime-executable-checksum

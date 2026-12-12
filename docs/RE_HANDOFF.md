@@ -1477,12 +1477,15 @@ proof is claimed.
 
 [`src/RuntimeGraphicsStart.cpp`](../src/RuntimeGraphicsStart.cpp) restores
 `CreateRuntimeGraphicsDevice` (`0x44FA00`): presentation setup, HAL/REF
-fallback, camera matrices, and the texture-format capability check. The
-cold candidate is 1,336 of 1,338 bytes with 1,153 differing positions in
-that full graph. All 115 candidate fields bind, versus 116 in the native
-owner, and all 14 Japanese messages match. Remaining issues include stack alignment and
-retaining separate HAL/REF success tails. The positive camera distance is
-rounded to float before negation, preserving the native x87 operation order.
+fallback, camera matrices, and the texture-format capability check. All
+1,338 bytes and 116 address fields are exact; eight Oracle controls pass
+and all 14 Japanese messages match. Separate fullscreen refresh branches
+and explicit HAL failure routing recover the native fallback layout.
+Only REF success bypasses the texture-format check. The positive camera
+distance is rounded to float before negation, retaining the native x87
+operation order. Graphics startup and launch now share the pacing path
+view rather than separate symbols for the same launch marker. The five
+existing launch, path, and viewport units all passed targeted cold replay.
 
 `InitializeRuntimeViewport` (`0x450BE0`) is exact: 99 bytes, 11 address
 fields, and eight Oracle controls. It flushes the animation batch, sets the
