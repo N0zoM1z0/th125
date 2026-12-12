@@ -1161,3 +1161,4 @@ address,span_end,state,evidence
 0x00436B40,0x00436BA9,reviewed,PlayerCameraAngleToPlayer complete 106-byte self-realigned body with both RET exits; following gap reviewed
 0x00436BB0,0x00436C19,reviewed,PlayerCameraAngleTowardPlayer complete 106-byte self-realigned body with both RET exits; following gap reviewed
 0x004206B0,0x00420728,reviewed,"Complete 121-byte body, RET, seven CC bytes to next start, direct script-dispatch caller 0x416EF3; no external interior references"
+0x00406080,0x004060F0,reviewed,"Complete 113-byte body ending RET, 15 CC bytes before separate routine at 0x406100; script-dispatch caller 0x417103. No external branch into interior; unaligned rdata hit is the byte representation of adjacent float constants."

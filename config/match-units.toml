@@ -6111,6 +6111,21 @@ linkages = [
   { offset = 294, type = "REL32", symbol = "?StopPlayerCameraSound@@YGXH@Z", target = 0x452C50 },
 ]
 
+[units.seek-stage-script-marker]
+artifact_kind = "coff"
+source = "src/StageScriptSeek.cpp"
+inputs = ["src/StageScriptCursor.hpp", "src/StageScript.hpp", "src/StageTimer.hpp", "src/CallbackTask.hpp"]
+object = "build/match/StageScriptSeek.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+functions = ["SeekStageScriptMarker"]
+symbol = "?SeekStageScriptMarker@@YIXPAXH@Z"
+target_address = 0x406080
+size = 113
+relocations = [
+  { offset = 3, type = "DIR32", symbol = "?g_StageScript@@3PAUStageScriptView@@A", target = 0x4B6778 },
+  { offset = 89, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308 },
+]
+
 [units.reset-and-transition-lasers]
 artifact_kind = "coff"
 source = "src/LaserManagerTransition.cpp"

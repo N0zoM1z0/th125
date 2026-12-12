@@ -1,4 +1,4 @@
-#include "StageScript.hpp"
+#include "StageScriptCursor.hpp"
 #include "AnimationCreation.hpp"
 
 struct StageAnimationTextView
@@ -34,7 +34,8 @@ void InitializeStageAnimations()
                 reinterpret_cast<unsigned char *>(record) + record->size);
         }
     }
-    stage->currentFrame = stage->initialFrame;
+    StageScriptCursorView *cursor = StageScriptCursor(stage);
+    cursor->instruction = cursor->scriptStart;
 }
 
 void DelayStageScene()

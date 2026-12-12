@@ -34,7 +34,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004050C0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00405160,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00405440,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00406080,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00406080,authored,stage-script,include,target-and-source-observed,seek-stage-script-marker
 0x00406190,authored,stage-script,include,target-and-source-observed,source-owner-origin-review
 0x00406290,authored,scene-runtime,include,target-and-source-observed,source-owner-origin-review
 0x00406330,authored,stage-script,include,target-and-source-observed,source-owner-origin-review
