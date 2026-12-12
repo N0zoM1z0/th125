@@ -7,8 +7,8 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **355 exact owners (314 linked LTCG, 41 normal COFF)
-and 68,025 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+The ledgers now contain **359 exact owners (317 linked LTCG, 42 normal COFF)
+and 69,448 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
 summary. The inventory now has 2,073 rows. The previous library-twin review
 classified 707 runtime-library rows (see below).
 The inventory includes provisional and library entries; it is not an
@@ -98,6 +98,52 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## Keyboard, joystick and scene teardown checkpoint
+
+Four more complete source owners passed targeted cold replay (1,423 bytes):
+
+| Owner | Address | Bytes | Resolved fields |
+| --- | --- | ---: | ---: |
+| DestroyRuntimeSceneAuxContents | `0x41E8D0` | 220 | 23 |
+| PollKeyboardInput | `0x462270` | 938 | 13 |
+| InitializeWinmmJoystickCapabilities | `0x461D60` | 105 | 6 |
+| ReleaseRuntimeFrontResources | `0x4284F0` | 160 | 12 |
+
+The auxiliary scene destructor removes both tasks with the runtime lock,
+releases animation document slot 31 and clears the published owner.
+The front-resource release uses the actual player-photo storage destructor
+between document slots 5/6 and slot 30. The three new linked units passed 24
+positive/negative Oracle controls in addition to their cold exact replay.
+
+Keyboard polling is a complete normal-COFF owner. Both Win32 virtual-key and
+DirectInput scan-code mappings have TH125-specific bit assignments, diagonals
+and the C/L/Escape inputs. It preserves reacquisition on errors, merges
+joystick input and publishes previous/current state before repeat processing.
+The InputState and MainMenuInput projections refer to the same observed
+root at 0x4D8DA0; their wider layouts have not been unified.
+
+The complete `MergeJoystickInput` candidate at 0x461E30 (806 native / 805
+compiled bytes) preserves the five configurable buttons, strict axis
+thresholds, bounded 400-attempt reacquisition and the native positive-Y
+comparison that actually reads X. Grouped axis expressions and the real
+release-build trace as normal COFF reduce normalized shape differences
+from 61 to 28. Independently rebinds all 31 candidate fields, with one
+of 32 native fields (threshold-X reread) missing; 396 positional
+differences remain. Retained recipe:
+`.analysis/gpt-web/merge-joystick-input-grouped-normal.json`.
+The one-byte trace at 0x4653C0 has its observed no-op source body but is
+not credited as an exact owner.
+
+Linking the real auxiliary teardown into the existing
+`ReleaseRuntimeSceneOwners` context improves the complete 163-byte
+candidate from 160 to 161 bytes and from 103 to 87 positional differences;
+all 18 external fields are identified. The remaining stack reservation
+and EDI lifetime differences are not resolved. Retained recipe:
+`.analysis/gpt-web/release-runtime-scene-owners-aux.json`.
+
+Only the affected units were cold-replayed; no new independent paired
+runtime test or whole-product closure is claimed.
 
 ## Runtime scene transitions and text surface transfer checkpoint
 
