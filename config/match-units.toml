@@ -7660,3 +7660,26 @@ linkages = [
   { offset = 13, type = "REL32", symbol = "??1DebugTextOwnedStorage@@QAE@XZ", target = 0x401240 },
   { offset = 19, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46B5A1 },
 ]
+
+[units.draw-default-font-surface-text]
+artifact_kind = "linked-pe"
+source = "src/TextFontSettings.cpp"
+support_sources = ["probes/text-font-settings-context.cpp", "src/OutlinedSurfaceText.cpp", "probes/text-font-string-instantiation.cpp", "src/TextSurfaceData.cpp"]
+normal_support_sources = ["probes/text-font-string-instantiation.cpp"]
+output_dir = "build/match-linked/TextFontSettings"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TextFontSettingsProbe@32"
+functions = ["DrawDefaultFontSurfaceText"]
+symbol = "?DrawDefaultFontSurfaceText@@YG_NPAUTextSurfaceView@@PBDHHHKK@Z"
+target_address = 0x44C750
+size = 222
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "___security_cookie", target = 0x4AC138 },
+  { offset = 24, type = "REL32", symbol = "??0TextFontSettings@@QAE@XZ", target = 0x44BE00 },
+  { offset = 55, type = "DIR32", symbol = "__imp__DeleteObject@4", target = 0x497030 },
+  { offset = 120, type = "DIR32", symbol = "__imp__CreateFontA@56", target = 0x497034 },
+  { offset = 152, type = "REL32", symbol = "?DrawOutlinedSurfaceText@@YG_NPAUTextSurfaceView@@PBDHHPAUHFONT__@@KK@Z", target = 0x44C830 },
+  { offset = 169, type = "DIR32", symbol = "__imp__DeleteObject@4", target = 0x497030 },
+  { offset = 194, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46B5A1 },
+  { offset = 212, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46B484 },
+]
