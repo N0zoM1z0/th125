@@ -363,3 +363,4 @@ load-runtime-front-documents,0x00428490,94,src/RuntimeFrontDocuments.cpp,exact
 update-runtime-front,0x00428A60,83,src/RuntimeFrontCallbacks.cpp,exact
 initialize-runtime-front,0x004286F0,238,src/RuntimeFrontInitialize.cpp,exact
 create-file-bgm-player,0x004656A0,698,src/BgmFilePlayer.cpp,exact
+prepare-runtime-music-archive,0x00452500,221,src/BgmArchivePrepare.cpp,exact
