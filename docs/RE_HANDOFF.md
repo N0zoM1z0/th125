@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **372 exact owners (329 linked LTCG, 43 normal COFF)
-and 71,367 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. The inventory now has 2,077 rows. The previous library-twin review
+The ledgers now contain **384 exact owners (341 linked LTCG, 43 normal COFF)
+and 73,420 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. The inventory now has 2,079 rows. The previous library-twin review
 classified 707 runtime-library rows (see below).
 The inventory includes provisional and library entries; it is not an
 authored-code denominator or a whole-EXE match percentage.
@@ -99,6 +99,56 @@ decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
 
+## Bullet pool and front/debug-text ownership closure
+
+Twelve complete linked owners passed targeted cold replay (2,053 bytes):
+
+| Owner | Address | Bytes | Resolved fields |
+| --- | --- | ---: | ---: |
+| OwnedBulletStorage constructor | `0x4073C0` | 70 | 1 |
+| OwnedBulletStorage destructor | `0x407410` | 34 | 1 |
+| InitializeBulletManager | `0x407450` | 248 | 11 |
+| ResetBulletManager | `0x407550` | 62 | 4 |
+| LoadBulletManagerResources | `0x407590` | 46 | 5 |
+| ReleaseBulletManagerResources | `0x4075C0` | 47 | 3 |
+| OwnedBulletManager destructor | `0x4075F0` | 287 | 26 |
+| CreateBulletManager | `0x407710` | 199 | 11 |
+| DeleteBulletManager | `0x407800` | 28 | 3 |
+| DebugTextOwnedStorage destructor | `0x401240` | 475 | 40 |
+| RuntimeFrontOwnedStorage destructor | `0x4287E0` | 440 | 42 |
+| CreateRuntimeFront | `0x4289A0` | 117 | 8 |
+
+The bullet owner is a real 2001-element C++ array with embedded VM and
+17 timer initialization sites per element. Pool allocation size 0x4fc0dc,
+element stride 0xa34, sentinel state 6 and callbacks with priorities 23
+and 31 are native-observed. The two document-slot helpers were missed by
+the provisional inventory and have now been reviewed. The element destructor
+inlines the real VM buffer release through VC9 /Ob2 support rather than
+duplicating cleanup or adding instructions. Full manager EH closure
+also matches: 93 auxiliary code bytes, 88 bytes of FuncInfo/unwind data,
+and nine auxiliary address fields, separately compared and not double-counted.
+
+The debug-text destructor's prior 430-byte candidate is now 475/475 exact;
+the front destructor's prior 434-byte candidate is now 440/440 exact.
+The real VM array context retains the ordinary ECX destructor receiver in
+EH actions while allowing natural VM cleanup inlining on normal paths.
+The explicit score-data null guard resolves the last six front-body bytes.
+Both destructor handlers and their two unwind actions are independently exact:
+debug text 52 code bytes/52 metadata bytes, front 49 code bytes/52 metadata
+bytes, five auxiliary fields each. The front factory now also matches its
+complete 117 bytes. The two previously exact thread destructors were
+cold-replayed after the front source edit and remain exact.
+
+Private review scripts:
+`.analysis/gpt-web/verify-bullet-manager-eh.py`,
+`.analysis/gpt-web/verify-debug-text-destroy-eh.py`,
+`.analysis/gpt-web/verify-runtime-front-destroy-eh.py`.
+All twelve new primary units passed their targeted cold replay and linked
+Oracle controls. No full cold replay or new independent paired runtime
+proof was performed. The 3636-byte UpdateBullet, 44-byte draw callback,
+1064-byte help state machine, near-exact help initialization and worker,
+and front resource loader remain open; this checkpoint does not claim them.
+
 ## Front ownership, help scene and green trail checkpoint
 
 Seven new complete linked owners passed targeted cold replay (490 bytes):
@@ -139,9 +189,9 @@ Maintained candidates (not exact):
   Both source variants were restored to their best observed form after
   unsuccessful scheduling trials.
 - `RuntimeFrontOwnedStorage::~RuntimeFrontOwnedStorage` (0x4287E0):
-  440 native / 434 candidate bytes with normal-COFF VM destructor support.
-  Both unwind-state shapes agree, but primary bytes and full EH metadata
-  are not exact. `CreateRuntimeFront` (117/119 bytes) remains a candidate.
+  historical 440 native / 434 candidate bytes; now exact together with
+  both unwind actions, EH metadata and `CreateRuntimeFront` in the newer
+  ownership closure checkpoint above.
 - `StartRuntimeFrontOverlay` (84/90 bytes) and
   `RuntimeHelpView::CreateAnimation` (29/38 bytes) remain candidates.
 
