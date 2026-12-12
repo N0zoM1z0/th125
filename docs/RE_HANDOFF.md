@@ -1445,10 +1445,12 @@ The stop command uses the verified `dummy` literal at `0x49F2F0`.
 `WinMain` (`0x44DFD0`), from singleton setup and configuration through the
 message/render loop, D3D reset and resize, restart, and final platform
 cleanup. The full 2,365-byte owner ends at `RET 16`; the adjacent delete
-wrappers are separate. `.analysis/runtime-entry/entry-reset-current.json`
-cold links the real startup, frame modes, and shutdown dependencies.
-WinMain emits all 2,365 bytes and the native 0x112C frame, with 1,305
-differing positions (down from 1,599 in the same graph). All 221 candidate
+wrappers are separate. `.analysis/runtime-entry/entry-input-graph.json`
+cold links the real dialog, DirectInput startup, frame modes and shutdown
+dependencies. WinMain still emits all 2,365 bytes with the native 0x112C
+frame and 1,305 differing positions. The reset change reduced the
+previous full-graph comparison from 1,599; adding the dialog and input
+owners did not change the caller comparison. All 221 candidate
 fields bind (215 native). Giving each reset failure its own literal trace
 call avoids the format-pointer moves, but VC9 still emits three extra
 trace calls rather than the native shared tail. All 13 affected exact
@@ -1521,12 +1523,14 @@ replay and eight Oracle controls. No new runtime proof is claimed.
 
 [`src/RuntimeTaskStartup.cpp`](../src/RuntimeTaskStartup.cpp) restores the
 738-byte WinMain dependency `RegisterRuntimeTasks` (`0x4294B0`). Native
-registration publishes one tick and eight draw tasks. The complete 712-byte
-candidate has 650 differing positions: all 32 candidate fields bind, and
-the eight missing native fields are copies of the singleton context address
-held in a register. Its caller still needs the native result and branch
-layout. `InitializeRuntimeTickTask` is exact at 226 bytes and 27 fields;
-the existing variable-camera context preserves the native camera argument.
+registration publishes one tick and eight draw tasks. In the current
+startup graph the full candidate is 713 bytes with 643 differing
+positions. All 32 candidate fields bind, against 40 native. The missing
+fields are eight stores of the same singleton address, which the candidate
+keeps in a register. Direct member context and split flag assignments did
+not recover the native layout. Its caller still needs the native result
+and branch layout. `InitializeRuntimeTickTask` is exact at 226 bytes and
+27 fields; the variable-camera context preserves the native camera argument.
 
 [`src/RuntimeDrawTasks.cpp`](../src/RuntimeDrawTasks.cpp) restores the draw
 callbacks, including target clears, batch/cache resets and overlay layers.
