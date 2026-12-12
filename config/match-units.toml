@@ -6283,3 +6283,19 @@ size = 59
 linkages = [
   { offset = 36, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308 },
 ]
+
+[units.wait-curved-laser]
+artifact_kind = "linked-pe"
+source = "src/CurvedLaserWait.cpp"
+support_sources = ["src/StageTimerAdd.cpp", "probes/curved-laser-wait-context.cpp"]
+output_dir = "build/match-linked/CurvedLaserWait"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "CurvedWaitProbe@16"
+functions = ["Wait"]
+symbol = "?Wait@CurvedLaserWaitView@@QAEHXZ"
+target_address = 0x427310
+size = 57
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "__real@bf800000", target = 0x4A2860 },
+  { offset = 21, type = "REL32", symbol = "?AddStageTimer@@YGHPAUStageTimerView@@M@Z", target = 0x463E60 },
+]

@@ -284,3 +284,4 @@ stop-runtime-sound-threads,0x00451D80,173,src/RuntimeSoundThreads.cpp,exact
 line-laser-color-script,0x00420B10,57,src/LineLaserAnimation.cpp,exact
 initialize-line-laser,0x00420800,772,src/LineLaserInitialize.cpp,exact
 set-stage-timer,0x00402CF0,59,src/StageTween.cpp,exact
+wait-curved-laser,0x00427310,57,src/CurvedLaserWait.cpp,exact
