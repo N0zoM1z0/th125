@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **294 exact owners (253 linked LTCG, 41 normal COFF)
-and 56,430 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. Of the 2,063 inventory rows, 1,162 have both a reviewed boundary and
+The ledgers now contain **296 exact owners (255 linked LTCG, 41 normal COFF)
+and 57,078 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. Of the 2,063 inventory rows, 1,167 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
@@ -99,6 +99,47 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## Straight laser transition, replay read and contact checkpoint
+
+Two new complete linked owners passed targeted cold replay and eight Oracle
+controls each: `ReadSharedReplayBytes` (`0x4635D0`, 69 bytes, four fields)
+and `LineLaserTransitionView::Transition` (`0x422FC0`, 579 bytes, 26 fields).
+The replay reader captures the shared file handle across allocation and
+closes it on allocation failure. The transition walks sixteen-unit laser
+segments, publishes their animation VMs, optionally emits rewards after the
+bounds check, and changes the retirement state. This is the whole native
+owner (159 instructions), not a partial match.
+
+The transition's candidate sizes / normalized shape differences converged
+561/25, 550/16, 579/8, then 579/0 with one remaining register-encoding
+byte at the reward call. Adding actual capture and random-number support
+sources to the LTCG context resolved that last byte without source-level
+register directives or padding. Keep the accepted manifest context. Both
+retained receipts were checked again after the candidate commits.
+
+Three other full natural C++ candidates are now maintained:
+
+| Owner | Target / candidate bytes | Bound external fields | Diagnostic recipe in `.analysis/gpt-web/` |
+| --- | ---: | ---: | --- |
+| CurvedLaserTurnView::TurnAndAccelerate `0x427190` | 137 / 142 | 5 | `curved-laser-turn-normal.json` |
+| LineLaserContactView::Contact `0x423210` | 278 / 272 | 3 | `straight-laser-contact.json` |
+| InfiniteLaserContactView::Contact `0x424EC0` | 278 / 272 | 3 | same recipe, second member |
+
+The turn owner updates angle, speed, polar velocity and timer; expiry
+clears its action bit. Both contact owners rotate a point into local laser
+coordinates and test the radius-expanded rectangle. Their separate native
+vtable entries and linked primary contributions are reviewed. All eleven
+external fields were bound independently of candidate instruction offsets;
+external target multiplicities agree. See the local diagnostic
+`review-turn-contact.py` and `turn-contact-reviewed.json`. The turn still has
+six normalized instruction differences; the contact frame alignment and
+x87 spill scheduling are not exact. Strict/fast float-profile and temporary
+expression experiments did not eliminate the differences. The better source
+variants were restored. No exact credit or new independent paired runtime
+proof is claimed for the candidates, nor new paired runtime proof for the
+two accepted owners. Existing assembly-containing support dependencies were
+not rewritten; all newly recovered owners use natural C++.
 
 ## Straight laser update, program and sound loading checkpoint
 
