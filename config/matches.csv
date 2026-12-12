@@ -296,3 +296,5 @@ decelerate-and-turn-curved-laser,0x00427070,284,src/CurvedLaserDirection.cpp,exa
 read-shared-replay-bytes,0x004635D0,69,src/SharedFileRead.cpp,exact
 transition-line-laser,0x00422FC0,579,src/LineLaserTransition.cpp,exact
 open-shared-file-for-read,0x004634B0,180,src/SharedFile.cpp,exact
+apply-laser-manager-area,0x00420730,92,src/LaserManagerArea.cpp,exact
+transition-active-lasers,0x00420790,48,src/LaserManagerArea.cpp,exact

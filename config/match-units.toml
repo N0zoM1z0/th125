@@ -6544,3 +6544,33 @@ linkages = [
   { offset = 164, type = "DIR32", symbol = "??_C@_0O@KAEMKFFA@?$CFs?5open?5?4?4?4?$AN?6?$AA@", target = 0x4A21F0 },
   { offset = 169, type = "REL32", symbol = "?InputAcquireHook@@YAXPBDZZ", target = 0x4653C0 },
 ]
+
+[units.apply-laser-manager-area]
+artifact_kind = "linked-pe"
+source = "src/LaserManagerArea.cpp"
+support_sources = ["probes/laser-manager-area-context.cpp", "src/BulletCancel.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "probes/stage-tween-context.cpp"]
+output_dir = "build/match-linked/LaserManagerArea"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "LaserManagerAreaProbe@12"
+functions = ["ApplyLaserArea"]
+symbol = "?ApplyLaserArea@@YGHPBUCameraVector@@MI@Z"
+target_address = 0x420730
+size = 92
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_PlayerCameraLaserScore@@3PAUPlayerCameraLaserScoreView@@A", target = 0x4B68A4 },
+]
+
+[units.transition-active-lasers]
+artifact_kind = "linked-pe"
+source = "src/LaserManagerArea.cpp"
+support_sources = ["probes/laser-manager-area-context.cpp", "src/BulletCancel.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "probes/stage-tween-context.cpp"]
+output_dir = "build/match-linked/LaserManagerArea"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "LaserManagerAreaProbe@12"
+functions = ["TransitionActiveLasers"]
+symbol = "?TransitionActiveLasers@@YGHH@Z"
+target_address = 0x420790
+size = 48
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_PlayerCameraLaserScore@@3PAUPlayerCameraLaserScoreView@@A", target = 0x4B68A4 },
+]
