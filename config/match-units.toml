@@ -6299,3 +6299,18 @@ linkages = [
   { offset = 2, type = "DIR32", symbol = "__real@bf800000", target = 0x4A2860 },
   { offset = 21, type = "REL32", symbol = "?AddStageTimer@@YGHPAUStageTimerView@@M@Z", target = 0x463E60 },
 ]
+
+[units.resume-session-sound-effects]
+artifact_kind = "coff"
+source = "src/SoundSessionResume.cpp"
+inputs = ["src/SoundSessionResume.hpp", "src/BulletSoundQueue.hpp", "src/SoundEffectPlayback.hpp", "src/BgmFade.hpp"]
+object = "build/match/SoundSessionResume.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["ResumeSessionSoundEffects"]
+symbol = "?ResumeSessionSoundEffects@@YAXXZ"
+target_address = 0x4300f0
+size = 50
+relocations = [
+  { offset = 2, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 0x1988 },
+  { offset = 42, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 0x2000 },
+]

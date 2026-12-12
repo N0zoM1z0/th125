@@ -464,7 +464,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0042FD00,291,0x0042FE22,FUN_0042fd00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042FE30,186,0x0042FEE9,FUN_0042fe30,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042FEF0,352,0x0043004F,FUN_0042fef0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004300F0,50,0x00430121,FUN_004300f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004300F0,50,0x00430121,FUN_004300f0,ResumeSessionSoundEffects,sound,exact,100.00,,,false,src/SoundSessionResume.cpp,Cold VC9 COFF replay: 50/50 bytes and both global address fields,,
 0x00430130,103,0x00430196,FUN_00430130,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004301B0,118,0x00430225,FUN_004301b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00430270,27,0x0043028A,FUN_00430270,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

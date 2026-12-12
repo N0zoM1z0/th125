@@ -285,3 +285,4 @@ line-laser-color-script,0x00420B10,57,src/LineLaserAnimation.cpp,exact
 initialize-line-laser,0x00420800,772,src/LineLaserInitialize.cpp,exact
 set-stage-timer,0x00402CF0,59,src/StageTween.cpp,exact
 wait-curved-laser,0x00427310,57,src/CurvedLaserWait.cpp,exact
+resume-session-sound-effects,0x004300F0,50,src/SoundSessionResume.cpp,exact
