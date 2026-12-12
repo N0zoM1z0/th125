@@ -301,3 +301,6 @@ transition-active-lasers,0x00420790,48,src/LaserManagerArea.cpp,exact
 transition-infinite-laser,0x00424BF0,718,src/InfiniteLaserTransition.cpp,exact
 transition-curved-laser,0x00427E50,435,src/CurvedLaserTransition.cpp,exact
 clear-lasers-in-photo,0x004205A0,119,src/LaserPhotoClear.cpp,exact
+read-secondary-int-reference,0x00468F40,100,src/SecondaryScriptValues.cpp,exact
+read-secondary-float-reference,0x00468FB0,145,src/SecondaryScriptValues.cpp,exact
+secondary-float-destination,0x00469080,89,src/SecondaryScriptValues.cpp,exact
