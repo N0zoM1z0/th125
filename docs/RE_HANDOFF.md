@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **341 exact owners (300 linked LTCG, 41 normal COFF)
-and 66,098 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. Of the 2,068 inventory rows, 1,242 have both a reviewed boundary and
+The ledgers now contain **345 exact owners (304 linked LTCG, 41 normal COFF)
+and 66,670 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. Of the 2,070 inventory rows, 1,253 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
@@ -99,6 +99,87 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## Photo containment, line laser scoring and debug text lifecycle checkpoint
+
+Four new complete linked owners passed targeted cold replay:
+
+| Owner | Target | Bytes | Address fields |
+| --- | --- | ---: | ---: |
+| PlayerCameraFrameContainsCircle | 0x464B40 | 228 | 3 |
+| LoadRuntimeVersionData | 0x429070 | 174 | 15 |
+| DebugTextOwnedStorage constructor | 0x401010 | 142 | 5 |
+| ReleaseDebugTextManager | 0x401490 | 28 | 3 |
+
+The containment predicate now has the exact 80-instruction inverse
+rotation and radius-reduced bounds logic. The three existing dependent
+owners (target-outside-field, target-health and camera exhaustion)
+were selectively cold-replayed and remain exact. The combined replay
+was interrupted before its final unit completed; the exhaustion unit
+subsequently passed an independent cold build. No uninitialized Z
+read was introduced.
+
+The version loader opens th125.dat through the actual PBG session
+provider, formats the version resource filename, publishes the size
+and data pointer and reports either error path. Including the real
+session implementation resolves the last parameter-register difference.
+All four data strings were independently checked including terminators.
+
+The full straight-laser photo score owner at 0x422520 is now a natural
+C++ candidate (1194 target / 1194 source bytes). The candidate retains
+the target-null gate, the two out-of-line animation registry calls,
+target sprite overlap check, rotated photo rectangle, marker writes,
+speed and width scoring and accumulated points. Both world and photo
+samples advance by sixteen units, unlike the infinite-laser score path.
+The first 1192-byte candidate had 43 of 44 native fields. The retained
+typed vector version has all 44 fields with equal multiplicities,
+23 normalized instruction-shape differences and 270 differing byte
+positions. A scalar decomposition trial increased the shape differences
+to 56 and was reverted. The retained recipe is
+.analysis/gpt-web/line-laser-photo-operand-order.json.
+
+The new debug text owned storage has size 0x1C84C, two embedded animation
+VMs and 321 constructed entry timer slots (active queue capacity 320).
+Its constructor and singleton release compare exact. The constructor's
+vtable at 0x49E45C points to the six-byte storage-size query at 0x402AD0;
+that entry and its candidate code were compared separately, without
+separate exact credit. The allocation factory and release owner were
+previously absent from the inventory. The full object view coexists
+with the existing queue projection; the original nominal type remains
+open.
+
+Six additional complete debug-text candidates are maintained:
+
+| Owner | Target / candidate bytes | Bound fields | Differing positions |
+| --- | ---: | ---: | ---: |
+| InitializeDebugTextManager 0x4010B0 | 391 / 386 | 18/18 | 382 |
+| DebugTextOwnedStorage destructor 0x401240 | 475 / 430 | 40 candidate / 40 native | 83 |
+| CreateDebugTextManager 0x401420 | 69 / 69 | 5/5 | 22 |
+| ResetDebugTextDefaults 0x402E00 | 107 / 107 | 0 | 13 |
+| UpdateDebugTextQueue 0x402950 | 356 / 335 | 5/5 | 340 |
+| DrawDebugTextOverlay 0x402650 | 101 / 80 | 9/11 | 94 |
+
+The initializer loads ascii.anm, registers the three callbacks at
+priorities 4/72/46 and resets/binds sprite VMs 0 and 98. The actual
+dynamic load graph restored the omitted filename field, but the
+private receiver and second VM binding schedule still differ. The
+destructor releases all three tasks and document slots 2 and 0, clears
+the root and destroys the two VMs. Its two out-of-line destructor
+calls correspond to native inlined frees; neither primary code nor
+EH closure is exact. The queue ages live entries, advances timers
+unless their pause gate applies, alternates colors and compacts
+survivors. The nominal identity of the pause root at 0x4B68C0 remains
+provisional. The overlay performs the two flushes and camera restore;
+two native animation-manager reloads remain absent. Callback bodies
+are also present but have no separate exact credit. Retained candidate
+recipes in .analysis/gpt-web/ end in -ordered-review.json, sharing the
+DebugTextOwnerOrdered producer.
+
+All four new exact owners have 26 resolved address fields and passed
+32 Oracle controls. The three affected camera owners were rechecked
+at the final checkpoint. No full cold replay, new assembly, artificial
+padding or independent paired runtime proof was added. Non-exact
+candidates remain outside matches.csv.
 
 ## Stage scene ownership and photo capture geometry checkpoint
 
