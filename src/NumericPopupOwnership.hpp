@@ -7,15 +7,14 @@ struct NumericPopupEntry
     unsigned char digits[12];
     CameraVector position;
     unsigned int color;
-    unsigned int unknown01c;
     CreatedAnimationTimerView time;
-    unsigned int unknown034;
+    unsigned int unknown030[2];
     unsigned char active, digitCount;
     unsigned char unknown03a[6];
 };
 typedef char NumericPopupEntrySize[(sizeof(NumericPopupEntry) == 0x40) ? 1 : -1];
 typedef char NumericPopupActiveOffset[(offsetof(NumericPopupEntry, active) == 0x38) ? 1 : -1];
-typedef char NumericPopupTimerOffset[(offsetof(NumericPopupEntry, time) == 0x20) ? 1 : -1];
+typedef char NumericPopupTimerOffset[(offsetof(NumericPopupEntry, time) == 0x1c) ? 1 : -1];
 // The active byte follows the timer and a four-byte field.
 struct NumericPopupOwner
 {

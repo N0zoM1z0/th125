@@ -28,7 +28,6 @@ int InitializeNumericPopup(NumericPopupOwner *owner)
     CreatedAnimationVmView *vm = &owner->vm;
     AnimationDocumentView *document = owner->document;
     ResetCreatedAnimationVm(vm);
-    vm->document = document;
-    SelectPlayerCameraSprite(vm, document, 196);
+    SelectPlayerCameraSprite(vm, vm->document = document, 196);
     return 0;
 }

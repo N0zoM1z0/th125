@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="176" role="img" aria-labelledby="title description">
   <title id="title">TH125 reconstruction progress</title>
-  <desc id="description">385 exact owners, 73693 compared bytes. Full authored-code denominator unknown. Origin and boundary review 62.67% of provisional candidates.</desc>
+  <desc id="description">387 exact owners, 73838 compared bytes. Full authored-code denominator unknown. Origin and boundary review 62.77% of provisional candidates.</desc>
   <rect width="560" height="176" rx="8" fill="#1f2335"/>
   <g font-family="sans-serif">
     <text x="24" y="28" fill="#f4f4f5" font-size="16" font-weight="600">TH125 reconstruction progress</text>
     <text x="24" y="52" fill="#f4f4f5" font-size="13" font-weight="600">Authored exact bytes</text>
     <text x="536" y="52" fill="#f4f4f5" text-anchor="end" font-family="monospace" font-size="13">Denominator open</text>
     <rect x="24" y="60" width="512" height="12" rx="6" fill="#3b4058"/>
-    <text x="24" y="89" fill="#c8cad2" font-size="12">385 complete exact owners · 73,693 compared bytes · full coverage unknown</text>
+    <text x="24" y="89" fill="#c8cad2" font-size="12">387 complete exact owners · 73,838 compared bytes · full coverage unknown</text>
     <text x="24" y="116" fill="#f4f4f5" font-size="13" font-weight="600">Origin/boundary reviewed</text>
-    <text x="536" y="116" fill="#f4f4f5" text-anchor="end" font-family="monospace" font-size="13">62.67%</text>
+    <text x="536" y="116" fill="#f4f4f5" text-anchor="end" font-family="monospace" font-size="13">62.77%</text>
     <rect x="24" y="124" width="512" height="12" rx="6" fill="#3b4058"/>
-    <rect x="24" y="124" width="320.89" height="12" rx="6" fill="#9b6de3"/>
-    <text x="24" y="153" fill="#c8cad2" font-size="12">1,303 / 2,079 candidates · provisional inventory</text>
+    <rect x="24" y="124" width="321.39" height="12" rx="6" fill="#9b6de3"/>
+    <text x="24" y="153" fill="#c8cad2" font-size="12">1,305 / 2,079 candidates · provisional inventory</text>
   </g>
 </svg>

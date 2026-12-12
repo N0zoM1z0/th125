@@ -23,13 +23,6 @@ __forceinline void RemovePopupTask(CallbackTaskView *task)
 }
 }
 
-inline NumericPopupOwner::NumericPopupOwner()
-{
-    memset(this, 0, sizeof(*this));
-    flags |= 2;
-    g_NumericPopupOwner = this;
-}
-
 NumericPopupOwner::~NumericPopupOwner()
 {
     RemovePopupTask(tickTask);
@@ -37,19 +30,9 @@ NumericPopupOwner::~NumericPopupOwner()
     g_NumericPopupOwner = 0;
 }
 
-NumericPopupOwner *CreateNumericPopup()
-{
-    NumericPopupOwner *owner = new NumericPopupOwner;
-    if (InitializeNumericPopup(owner))
-    {
-        delete owner;
-        return 0;
-    }
-    return owner;
-}
-
 void DeleteNumericPopup()
 {
-    if (g_NumericPopupOwner)
-        delete g_NumericPopupOwner;
+    NumericPopupOwner *owner = g_NumericPopupOwner;
+    if (owner)
+        delete owner;
 }

@@ -384,3 +384,5 @@ load-bullet-manager-resources,0x00407590,46,src/BulletManagerResources.cpp,exact
 release-bullet-manager-resources,0x004075C0,47,src/BulletManagerResources.cpp,exact
 create-runtime-front,0x004289A0,117,src/RuntimeFrontFactory.cpp,exact
 destroy-numeric-popup,0x0043ED00,273,src/NumericPopupOwnership.cpp,exact
+create-numeric-popup,0x0043EE20,117,src/NumericPopupFactory.cpp,exact
+delete-numeric-popup,0x0043EEC0,28,src/NumericPopupOwnership.cpp,exact
