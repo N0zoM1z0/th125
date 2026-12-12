@@ -1369,3 +1369,9 @@ address,span_end,state,evidence
 0x00450410,0x00450510,reviewed,Complete 257-byte executable checksum through three RET exits then fifteen INT3; one WinMain call; apparent internal branches are IAT and IID operands; no owned table/EH.
 0x00450520,0x00450631,reviewed,Complete 274-byte shortcut resolver through sole RET4 then fourteen INT3; one startup-title check caller; no interior entry or owned table/EH.
 0x00450640,0x004507DF,reviewed,Complete 400-byte body through both RET16 exits plus four in-owner switch destinations at 0x4507D0; one dialog-proc address in WinMain; apparent branch at 0x450613 is an IAT operand; no EH.
+0x0042B520,0x0042B536,reviewed,Complete 23-byte cleanup through sole RET then nine INT3; one DirectInput setup call; no interior entry or owned table/EH.
+0x004507E0,0x00450997,reviewed,Complete 440-byte DirectInput setup through four RET exits then eight INT3; two wrapper callers; no interior entry or owned table/EH.
+0x004509A0,0x004509EE,reviewed,Complete 79-byte duplicate wrapper through sole RET then one INT3; apparent branch at 0x45092D is part of the joystick-format address operand; no observed real caller or owned table/EH.
+0x004509F0,0x00450A2E,reviewed,Complete 63-byte device callback through two RET8 exits then one INT3; one EnumDevices callback address; no interior entry or owned table/EH.
+0x00450A30,0x00450A9B,reviewed,Complete 108-byte axis callback through two RET8 exits then four INT3; one EnumObjects callback address; no interior entry or owned table/EH.
+0x00450AA0,0x00450AEE,reviewed,Complete 79-byte input wrapper through sole RET then one INT3; one WinMain call; no interior entry or owned table/EH.

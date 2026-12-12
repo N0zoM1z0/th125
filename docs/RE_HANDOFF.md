@@ -1484,6 +1484,18 @@ startup checkbox, four mode radios and start button. Getting a start
 command clears the dialog outcome bits before falling through the
 close path. No independent startup runtime proof is claimed.
 
+[`src/RuntimeInputStartup.cpp`](../src/RuntimeInputStartup.cpp) recovers the
+440-byte DirectInput setup and its real 79-byte WinMain wrapper. Device
+enumeration, axis range setup and the COM release helper also match:
+713 bytes and 40 address fields across five owners. Checking the address
+of the joystick slot separately preserves the native null check and
+subsequent load. The four nonempty field maps passed eight Oracle controls
+each; release passed four. The target's keyboard and joystick format
+descriptors reference 256 and 164 object entries respectively. Final
+descriptor placement and runtime behavior are not established. The
+separate 79-byte wrapper at `0x4509A0` has no observed caller and no exact
+credit. All 14 affected existing startup units passed targeted replay.
+
 [`src/RuntimeGraphicsStart.cpp`](../src/RuntimeGraphicsStart.cpp) restores
 `CreateRuntimeGraphicsDevice` (`0x44FA00`): presentation setup, HAL/REF
 fallback, camera matrices, and the texture-format capability check. All

@@ -451,7 +451,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0042B3F0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0042B420,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0042B450,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0042B520,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0042B520,authored,runtime-input,include,target-and-compiler-observed,release-direct-input-interface
 0x0042B610,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0042B620,authored,audio,include,target-and-source-observed,bgm-fade-step-review
 0x0042B7A0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
@@ -760,8 +760,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00450410,authored,runtime,include,target-and-compiler-observed,compute-runtime-executable-checksum
 0x00450520,authored,runtime,include,target-and-compiler-observed,resolve-runtime-shortcut
 0x00450640,authored,runtime,include,target-and-compiler-observed,runtime-configuration-dialog
-0x004507E0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00450AA0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x004507E0,authored,runtime-input,include,target-and-compiler-observed,initialize-runtime-direct-input
+0x004509A0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x004509F0,authored,runtime-input,include,target-and-compiler-observed,enumerate-runtime-joystick
+0x00450A30,authored,runtime-input,include,target-and-compiler-observed,set-runtime-joystick-axis-range
+0x00450AA0,authored,runtime-input,include,target-and-compiler-observed,initialize-runtime-input
 0x00450B40,authored,runtime-rendering,include,target-and-source-observed,prime-device-back-buffers
 0x00450BE0,authored,runtime-rendering,include,target-and-compiler-observed,initialize-runtime-viewport
 0x00450C50,authored,scene-message,include,target-and-source-observed,source-owner-origin-review

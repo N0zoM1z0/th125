@@ -1,8 +1,8 @@
 # TH125 reconstruction progress
 
-- Function inventory rows: 2,092 (includes provisional and runtime/library entries).
-- Reviewed exact source owners: 420.
-- Complete compared owner bytes: 84,118.
+- Function inventory rows: 2,095 (includes provisional and runtime/library entries).
+- Reviewed exact source owners: 425.
+- Complete compared owner bytes: 84,831.
 - Authored-code denominator and whole-product closure: not established.
 
 | Unit | Target | Bytes |
@@ -427,3 +427,8 @@
 | resolve-runtime-shortcut | `0x00450520` | 274 |
 | create-runtime-graphics-device | `0x0044FA00` | 1338 |
 | runtime-configuration-dialog | `0x00450640` | 416 |
+| release-direct-input-interface | `0x0042B520` | 23 |
+| initialize-runtime-direct-input | `0x004507E0` | 440 |
+| enumerate-runtime-joystick | `0x004509F0` | 63 |
+| set-runtime-joystick-axis-range | `0x00450A30` | 108 |
+| initialize-runtime-input | `0x00450AA0` | 79 |

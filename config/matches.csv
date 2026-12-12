@@ -419,3 +419,8 @@ compute-runtime-executable-checksum,0x00450410,257,src/RuntimeLaunch.cpp,exact
 resolve-runtime-shortcut,0x00450520,274,src/RuntimeLaunch.cpp,exact
 create-runtime-graphics-device,0x0044FA00,1338,src/RuntimeGraphicsStart.cpp,exact
 runtime-configuration-dialog,0x00450640,416,src/RuntimeConfigurationDialog.cpp,exact
+release-direct-input-interface,0x0042B520,23,src/RuntimeInputStartup.cpp,exact
+initialize-runtime-direct-input,0x004507E0,440,src/RuntimeInputStartup.cpp,exact
+enumerate-runtime-joystick,0x004509F0,63,src/RuntimeInputStartup.cpp,exact
+set-runtime-joystick-axis-range,0x00450A30,108,src/RuntimeInputStartup.cpp,exact
+initialize-runtime-input,0x00450AA0,79,src/RuntimeInputStartup.cpp,exact

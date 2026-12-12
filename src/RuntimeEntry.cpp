@@ -7,6 +7,7 @@
 #include "JoystickInput.hpp"
 #include "ReplaySettingsSnapshot.hpp"
 #include "RuntimeDeviceState.hpp"
+#include "RuntimeDirectInput.hpp"
 #include "RuntimeFramePacing.hpp"
 #include <d3d9.h>
 #include "RuntimeShutdown.hpp"
@@ -29,7 +30,6 @@ INT_PTR CALLBACK RuntimeConfigurationDialog(HWND window, UINT message, WPARAM wP
 int ComputeRuntimeExecutableChecksum();
 int CreateRuntimeWindow(HINSTANCE instance);
 void ClearRuntimeKeyboardState();
-void InitializeRuntimeInput();
 int __stdcall StartRuntimeSoundLoading(HWND window);
 int CreateRuntimeGraphicsDevice();
 int RegisterRuntimeTasks();
