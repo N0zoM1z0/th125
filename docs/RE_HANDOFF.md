@@ -135,10 +135,11 @@ assignment. The initializer has no EH or owned table; all 1,336 bytes and
 
 Maintained natural C++ candidates (not exact):
 - `LoadSceneCompletionReplay` at 0x43C680: 425/425 bytes, 22 independently
-  resolved fields and 102 positional differences in the initializer's
-  linked context. The path buffer is 256 bytes; there is one cookie check.
-  Disk validation, both transforms, decompression and replay-pointer
-  publication remain in the candidate.
+  resolved fields and 47 positional differences in the initializer's
+  cold linked context. Separating the magic and version checks restores
+  the native shared failure cleanup. The remaining differences are in
+  string-copy preparation, file argument registers, allocation/transform
+  scheduling and the first replay-entry address calculation.
 - `SceneCompletionOwnedRecords::AppendScene` at 0x43CF40: full 150-byte
   native and candidate, both allocation fields resolved, 18 positional
   differences remain in construction scheduling (initially 51).
@@ -146,7 +147,7 @@ Maintained natural C++ candidates (not exact):
   and help state machine remain open.
 
 Private comparison recipes:
-`.analysis/gpt-web/initialize-scene-completion-records-load-graph.json`,
+`.analysis/gpt-web/initialize-scene-completion-records-canonical.json`,
 `.analysis/gpt-web/review-scene-record-graph-fields.py`,
 `.analysis/gpt-web/verify-scene-record-factory-eh.py`.
 No full cold replay or new independent paired runtime proof was performed.

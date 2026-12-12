@@ -27,7 +27,12 @@ int __stdcall LoadSceneCompletionReplay(SceneCompletionOwnedRecords *records, co
         if (!FileExists(path) || OpenSharedFileForRead(path))
             return -1;
         records->recordHeader = reinterpret_cast<CompletionFileHeader *>(ReadSharedReplayBytes(sizeof(CompletionFileHeader)));
-        if (records->recordHeader->magic != 0x35323174 || records->recordHeader->version != 1)
+        if (records->recordHeader->magic != 0x35323174)
+        {
+            CloseSharedFileForWrite();
+            return -1;
+        }
+        if (records->recordHeader->version != 1)
         {
             CloseSharedFileForWrite();
             return -1;
@@ -41,11 +46,18 @@ int __stdcall LoadSceneCompletionReplay(SceneCompletionOwnedRecords *records, co
         records->recordHeader = reinterpret_cast<CompletionFileHeader *>(LoadResourceFile(filename, &fileSize, 0));
         compressed = reinterpret_cast<unsigned char *>(records->recordHeader + 1);
     }
-    records->replayPayload = static_cast<unsigned char *>(malloc(records->recordHeader->unpackedSize));
-    ScatterXorBlocks(compressed, records->recordHeader->compressedSize, 0x5e, 0xe1, 0x800, records->recordHeader->compressedSize);
-    ScatterXorBlocks(compressed, records->recordHeader->compressedSize, 0x7d, 0x3a, 0x40, records->recordHeader->compressedSize);
-    DecompressArchiveData(records->recordHeader->unpackedSize, compressed,
-        records->recordHeader->compressedSize, records->replayPayload);
+    unsigned int unpackedSize = records->recordHeader->unpackedSize;
+    records->replayPayload = static_cast<unsigned char *>(malloc(unpackedSize));
+    {
+        unsigned int size = records->recordHeader->compressedSize;
+        ScatterXorBlocks(compressed, size, 0x5e, 0xe1, 0x800, size);
+    }
+    {
+        unsigned int size = records->recordHeader->compressedSize;
+        ScatterXorBlocks(compressed, size, 0x7d, 0x3a, 0x40, size);
+    }
+    CompletionFileHeader *header = records->recordHeader;
+    DecompressArchiveData(header->unpackedSize, compressed, header->compressedSize, records->replayPayload);
     records->recordBuffer = reinterpret_cast<CompletionCaptureBuffer *>(records->replayPayload);
     CompletionLiveRecord *record = reinterpret_cast<CompletionLiveRecord *>(records->recordBuffer + 1);
     records->replay[record->scene].values[4] = reinterpret_cast<unsigned int>(record);
