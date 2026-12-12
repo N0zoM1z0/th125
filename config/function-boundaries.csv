@@ -1181,3 +1181,4 @@ address,span_end,state,evidence
 0x00420B50,0x0042115B,reviewed,1512 executable bytes ending RET and five 32-bit case pointers plus 16 byte indices; vtable pointer 0x49EF0C; no foreign interior rel32 references and four following INT3 bytes
 0x00421530,0x0042164B,reviewed,"Complete 284-byte body, 68 instructions and two RET exits; four following INT3 bytes; vtable reference [('0x49ef44', '0x421530')]; no observed foreign interior branches or switch table/EH actions."
 0x00427070,0x0042718B,reviewed,"Complete 284-byte body; 68 instructions, two RET exits and four following INT3 bytes; vtable reference [('0x49efa4', '0x427070')]; no observed foreign interior branches or owned switch table/EH."
+0x004635D0,0x00463614,reviewed,Complete 69-byte body through RET; three exits and eleven following INT3 bytes; no foreign rel32 interior targets or tables.
