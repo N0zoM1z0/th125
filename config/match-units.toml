@@ -7282,3 +7282,17 @@ linkages = [
   { offset = 185, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x463660 },
   { offset = 278, type = "REL32", symbol = "_malloc", target = 0x46BB9C },
 ]
+
+[units.publish-stage-scene-mesh]
+artifact_kind = "linked-pe"
+source = "src/StageSceneMeshPublish.cpp"
+support_sources = ["src/StageSceneMeshRow.cpp", "src/StageSceneMesh.cpp", "src/AnimationIdCollection.cpp", "src/AnimationCreation.cpp", "src/AnimationVmRegistration.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmInitialize.cpp", "src/AnimationVmReset.cpp", "probes/animation-creation-context.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmInterrupt.cpp", "probes/animation-vm-lookup-context.cpp", "probes/stage-scene-mesh-context.cpp"]
+output_dir = "build/match-linked/StageSceneMeshPublish"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageSceneMeshProbe@20"
+functions = ["PublishStageSceneMesh"]
+symbol = "?PublishStageSceneMesh@@YGXPAUStageSceneMesh@@@Z"
+target_address = 0x40ECE0
+size = 123
+linkages = [
+]

@@ -1239,3 +1239,4 @@ address,span_end,state,evidence
 0x004049B0,0x00404F8E,reviewed,"Complete 1503-byte owner; 431 instructions, 2 RET exits, 1 following INT3 bytes; observed callers ['0x405211']; no foreign interior relative branch or owned table/EH."
 0x00404F90,0x004050B8,reviewed,"Complete 297-byte body, 99 instructions, two RET 4 exits and seven following INT3 bytes; calls 0x40349F and 0x404995; no observed foreign interior branch or owned table/EH."
 0x004050C0,0x00405159,reviewed,"Complete 154-byte body, 51 instructions through RET, six following INT3 bytes; direct call at 0x403AF8; no observed foreign interior branches or owned tables/EH."
+0x0040ECE0,0x0040ED5A,reviewed,"Complete 123-byte owner, 52 instructions through RET, five following INT3 bytes; calls 0x40E9F7/0x40EC48; no observed foreign interior relative branches or owned tables/EH."
