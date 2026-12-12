@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **312 exact owners (271 linked LTCG, 41 normal COFF)
-and 59,639 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. Of the 2,065 inventory rows, 1,194 have both a reviewed boundary and
+The ledgers now contain **317 exact owners (276 linked LTCG, 41 normal COFF)
+and 60,159 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. Of the 2,066 inventory rows, 1,200 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
@@ -99,6 +99,61 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## Frame timing lifecycle and infinite laser photo scoring checkpoint
+
+Five complete linked owners passed targeted cold replay:
+
+| Owner | Target | Bytes | Address fields |
+| --- | --- | ---: | ---: |
+| DrawRuntimeFrameRate | 0x41AE80 | 220 | 10 |
+| RegisterRuntimeFrameTiming | 0x41AC10 | 86 | 3 |
+| RuntimeFrameTimingOwner::~RuntimeFrameTimingOwner | 0x41AC70 | 95 | 11 |
+| CreateRuntimeFrameTiming | 0x41ACD0 | 90 | 6 |
+| ReleaseRuntimeFrameTiming | 0x41AD50 | 29 | 3 |
+
+The frame-rate draw owner uses the verified debug-text Print provider and
+its returned ID, the native 30/40 FPS color thresholds, modes 4 and 15,
+position (588, 470), format and 0.05 bias. It restores white after printing.
+The lifecycle allocates and clears the 0x8c-byte object, publishes the
+singleton, registers an active priority-65 draw task, unlinks it under
+critical section zero on destruction, and conditionally frees the singleton.
+The actual task-registration and animation-manager caller graph recovered
+the factory and registration register conventions. An explicit local
+singleton pointer and null check recovered the release owner. The latter
+was absent from the initial inventory. All 33 address fields and 40 Oracle
+controls passed. A combined regression command was interrupted during the
+last registration build; its single-unit cold replay then passed. All five
+retained canonical comparisons are current after the final source edit.
+
+The complete new infinite-laser photo scoring candidate
+(`InfiniteLaserPhotoView::ScorePhoto`, 0x424140, 1139 target bytes)
+has converged from 1161 bytes/108 normalized instruction-shape differences,
+through 1143/36 and 1129/29, to 1129/22. Separate typed 2D rotated-position
+and extent values recovered the native aligned frame. The world-space
+sample starts eight units from the origin and advances sixteen units;
+the rotated photo-space sample advances by its original eight-unit
+polar step. Preserve this distinction: the target tail adds the two
+undoubled local-step components, rather than the doubled world step.
+The owner performs boss VM overlap checks, inclusive rotated-frame
+tests, native sample marker writes, width-tier scoring and accumulation
+of points. The retained recipe is
+`.analysis/gpt-web/infinite-laser-photo-extent.json`. All 31 candidate
+address fields are independently bound; the native has 34, including
+three additional animation-manager root loads. The independent comparison
+has 1013 differing byte positions after address binding. This is a full
+candidate, not exact credit.
+
+The earlier LineLaserUpdate frontier was inspected again; its target's
+temporary Z is not initialized on the growth path, although the
+subsequent XY tests ignore it. Keep the defined C++ initialization rather
+than introducing an uninitialized read to obtain matching bytes.
+No source change was made to that owner in this checkpoint.
+
+No new independent runtime equivalence test or whole-game closure is
+claimed. All newly added/revised functions are natural C++; the existing
+polar support provider, which contains inline assembly, was not changed.
+No manual padding or machine-code patches were added.
 
 ## Secondary program, runtime timing and infinite area checkpoint
 
