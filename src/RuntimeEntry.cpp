@@ -136,7 +136,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int)
     g_MainRuntime.flags |= 0x8000;
     g_RuntimeStartupStorage = startupStorage;
     CRITICAL_SECTION *section = g_MainRuntime.criticalSections;
-    for (int remaining = 12; remaining != 0; --remaining, ++section)
+    for (int remaining = 12; remaining != 0; ++section, --remaining)
         InitializeCriticalSection(section);
     AppendLog(&g_RuntimeLog.buffer, kStartupLog);
     g_RuntimeInstanceMutex = CreateMutexA(0, TRUE, "Touhou 12 App");
@@ -298,7 +298,8 @@ restart:
                             height = GetSystemMetrics(SM_CYFIXEDFRAME) * 2 + 480;
                         }
                         height += GetSystemMetrics(SM_CYCAPTION);
-                        SetWindowLongA(g_RuntimePacing.window, GWL_STYLE, WS_VISIBLE | WS_OVERLAPPEDWINDOW);
+                        SetWindowLongA(g_RuntimePacing.window, GWL_STYLE, WS_VISIBLE | WS_CAPTION |
+                            WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX);
                         SetWindowPos(g_RuntimePacing.window, HWND_TOP, EntryGraphics().windowRect.left, EntryGraphics().windowRect.top,
                             width, height, SWP_FRAMECHANGED | SWP_SHOWWINDOW);
                         ShowWindow(g_RuntimePacing.window, SW_SHOWNORMAL);
@@ -380,12 +381,23 @@ releasePlatform:
     WriteRuntimeLog(path);
     g_MainRuntime.flags &= ~0x8000;
     section = g_MainRuntime.criticalSections;
-    for (int remaining = 12; remaining != 0; --remaining, ++section)
+    for (int remaining = 12; remaining != 0; ++section, --remaining)
         DeleteCriticalSection(section);
     SystemParametersInfoA(SPI_SETSCREENSAVEACTIVE, g_RuntimeScreenSaverActive, 0, SPIF_SENDCHANGE);
     SystemParametersInfoA(SPI_SETLOWPOWERACTIVE, g_RuntimeLowPowerActive, 0, SPIF_SENDCHANGE);
     SystemParametersInfoA(SPI_SETPOWEROFFACTIVE, g_RuntimePowerOffActive, 0, SPIF_SENDCHANGE);
     WINNLSEnableIME(0, TRUE);
-    delete g_RuntimeStartupStorage;
+    if (g_RuntimeStartupStorage)
+        delete g_RuntimeStartupStorage;
     return 0;
+}
+
+void __stdcall WriteRuntimeLog(const char *path)
+{
+    if (g_RuntimeLog.buffer.end == g_RuntimeLog.buffer.text)
+        return;
+    AppendLog(&g_RuntimeLog.buffer, "---------------------------------------------------------- \r\n");
+    if (g_RuntimeLog.hasError)
+        MessageBoxA(0, g_RuntimeLog.buffer.text, "log", MB_ICONERROR);
+    WriteWholeFile(path, g_RuntimeLog.buffer.text, strlen(g_RuntimeLog.buffer.text));
 }

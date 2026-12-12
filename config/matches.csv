@@ -400,3 +400,4 @@ skip-music-room-line,0x00448FE0,59,src/MusicRoom.cpp,exact
 read-music-room-line,0x00449020,89,src/MusicRoom.cpp,exact
 initialize-runtime-viewport,0x00450BE0,99,src/RuntimeGraphicsStart.cpp,exact
 initialize-runtime-paths,0x0044EB10,410,src/RuntimeWindowStartup.cpp,exact
+write-runtime-log,0x0044DD20,99,src/RuntimeEntry.cpp,exact
