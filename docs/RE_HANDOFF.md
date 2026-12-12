@@ -1359,8 +1359,12 @@ four-byte store fails the adjacent-byte control. The crop/ramp checkpoint
 passed 49,152 guarded native/source pairs across the frame-one copy queue,
 frame-two surface borders, indicators and bonus tail. After switching to
 the typed VM handles, 30,720 new surface-border and indicator pairs
-passed. Neither fixture covers live capture/save/flash execution.
-The complete diagnostic is `.analysis/player-photo-update/typed-handles-integrated.json`.
+passed. A separate 12,288-pair phase-two fixture now runs the source
+factory, geometry refresh, VM pool/initializer/registration and triangle
+fill. It includes both pixel widths and cyclic fractional corners; the
+script interpreter remains native. None covers live capture/save/flash
+execution. The complete diagnostic is
+`.analysis/player-photo-update/typed-handles-integrated.json`.
 
 Two direct callees pass full cold PE/MAP/PDB comparison and eight Oracle
 controls each: `RefreshPhotoAnimationGeometry` (`0x42FEF0`, 352 bytes,
