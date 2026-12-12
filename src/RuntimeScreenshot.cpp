@@ -61,8 +61,9 @@ int __stdcall CaptureRuntimeScreenshot(const char *filename)
             unsigned int destinationOffset = 0;
             do
             {
-                const unsigned char *source = static_cast<unsigned char *>(locked.pBits) + locked.Pitch * y;
+                int sourceOffset = locked.Pitch * y;
                 unsigned char *destination = capture.pixels + destinationOffset;
+                const unsigned char *source = static_cast<unsigned char *>(locked.pBits) + sourceOffset;
                 int remaining = 640;
                 do
                 {
