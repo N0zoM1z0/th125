@@ -1174,3 +1174,4 @@ address,span_end,state,evidence
 0x004300F0,0x00430121,reviewed,Full 50-byte voice traversal and return; loop end agrees with 69 voices and next owner
 0x00453870,0x004538BF,reviewed,"Full 80-byte initializer clears 0x539c bytes, traverses 69 voices and returns manager; metadata search and loop tail reviewed"
 0x0041E380,0x0041E3CC,reviewed,Complete 77-byte body ending RET; three following INT3 bytes; no observed foreign rel32 interior branch.
+0x00452A20,0x00452ADA,reviewed,"Complete 187-byte body, three RET exits, five following INT3 bytes; no observed foreign rel32 interior targets or switch/EH tables."

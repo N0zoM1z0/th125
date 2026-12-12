@@ -6349,3 +6349,24 @@ relocations = [
   { offset = 13, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 6536 },
   { offset = 68, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 8192 },
 ]
+
+[units.reset-sound-manager-effects]
+artifact_kind = "linked-pe"
+source = "src/SoundManagerEffects.cpp"
+support_sources = ["probes/sound-manager-effects-context.cpp", "src/RuntimeSoundThreads.cpp"]
+normal_support_sources = ["src/RuntimeSoundThreads.cpp"]
+output_dir = "build/match-linked/SoundManagerEffects"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SoundManagerEffectsProbe@4"
+functions = ["ResetSoundManagerEffects"]
+symbol = "?ResetSoundManagerEffects@@YGHPAUSoundEffectInitView@@@Z"
+target_address = 0x452A20
+size = 187
+linkages = [
+  { offset = 41, type = "REL32", symbol = "?StopRuntimeSoundThreads@@YAHXZ", target = 0x451D80 },
+  { offset = 64, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 488 },
+  { offset = 77, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 489 },
+  { offset = 99, type = "DIR32", symbol = "__real@4059000000000000", target = 0x4A27A8 },
+  { offset = 147, type = "DIR32", symbol = "__real@c0b3880000000000", target = 0x4A2898 },
+  { offset = 152, type = "REL32", symbol = "__ftol2_sse", target = 0x48CA30 },
+]
