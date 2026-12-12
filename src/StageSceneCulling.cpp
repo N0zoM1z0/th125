@@ -1,0 +1,68 @@
+#include "StageSceneObjects.hpp"
+
+extern "C" D3DMATRIX *WINAPI D3DXMatrixTranslation(D3DMATRIX *,float,float,float);
+extern "C" CameraVector *WINAPI D3DXVec3ProjectArray(CameraVector *,unsigned int,
+    const CameraVector *,unsigned int,const D3DVIEWPORT9 *,const D3DMATRIX *,
+    const D3DMATRIX *,const D3DMATRIX *,unsigned int);
+
+static __forceinline void ExtendStageBounds(const CameraVector &point,
+    float &smallestX,float &largestX,float &smallestY,float &largestY)
+{
+    if(point.z>=0.0f && point.z<=1.0f)
+    {
+        if(point.x<smallestX) smallestX=point.x;
+        if(point.x>largestX) largestX=point.x;
+        if(point.y<smallestY) smallestY=point.y;
+        if(point.y>largestY) largestY=point.y;
+    }
+}
+int __stdcall CullStageSceneObject(const StageSceneObjectView *object,
+    const CameraVector *offset,float maxDistanceSquared,const StageOverlayCameraView *camera)
+{
+    CameraVector worldCenter={offset->x+object->position.x,
+        object->position.y+offset->y,object->position.z+offset->z};
+    const RuntimeCameraView &vectors = camera->view;
+    CameraVector eye={vectors.eyeOffset.x+vectors.position.x,
+        vectors.eyeOffset.y+vectors.position.y,vectors.eyeOffset.z+vectors.position.z};
+    CameraVector delta={worldCenter.x-eye.x,worldCenter.y-eye.y,worldCenter.z-eye.z};
+    float distanceSquared=static_cast<float>(delta.x*delta.x+delta.y*delta.y+delta.z*delta.z);
+    if(distanceSquared>maxDistanceSquared) return 1;
+
+    const double half=0.5;
+    CameraVector halfExtents={static_cast<float>(object->extents.x*half),
+        static_cast<float>(object->extents.y*half),static_cast<float>(object->extents.z*half)};
+    float maxX=static_cast<float>(halfExtents.x+object->position.x);
+    float maxY=static_cast<float>(halfExtents.y+object->position.y);
+    float maxZ=static_cast<float>(halfExtents.z+object->position.z);
+    float minX=static_cast<float>(object->position.x-halfExtents.x);
+    float minY=static_cast<float>(object->position.y-halfExtents.y);
+    float minZ=static_cast<float>(object->position.z-halfExtents.z);
+    CameraVector corners[16]={
+        {maxX,maxY,maxZ},{maxX,maxY,minZ},{maxX,minY,maxZ},{maxX,minY,minZ},
+        {minX,maxY,maxZ},{minX,maxY,minZ},{minX,minY,maxZ},{minX,minY,minZ},
+        {object->position.x,minY,minZ},{object->position.x,maxY,minZ},
+        {object->position.x,minY,maxZ},{object->position.x,maxY,maxZ},
+        {object->position.x,minY,object->position.z},{object->position.x,maxY,object->position.z},
+        {object->position.x,minY,static_cast<float>(object->position.z-halfExtents.z*half)},
+        {object->position.x,maxY,static_cast<float>(object->position.z+halfExtents.z*half)}
+    };
+    D3DMATRIX translation;
+    translation._12=translation._13=translation._14=translation._21=
+    translation._23=translation._24=translation._31=translation._32=
+    translation._34=translation._41=translation._42=translation._43=0.0f;
+    translation._11=translation._22=translation._33=translation._44=1.0f;
+    D3DXMatrixTranslation(&translation,offset->x,offset->y,offset->z);
+    CameraVector projected[16];
+    D3DXVec3ProjectArray(projected,sizeof(CameraVector),corners,sizeof(CameraVector),
+        &camera->view.viewport,&camera->view.projection,&camera->view.view,&translation,16);
+    float smallestX=520.0f,largestX=120.0f,smallestY=472.0f,largestY=8.0f;
+    for(int group=0;group<4;++group)
+    {
+        ExtendStageBounds(projected[group*4],smallestX,largestX,smallestY,largestY);
+        ExtendStageBounds(projected[group*4+1],smallestX,largestX,smallestY,largestY);
+        ExtendStageBounds(projected[group*4+2],smallestX,largestX,smallestY,largestY);
+        ExtendStageBounds(projected[group*4+3],smallestX,largestX,smallestY,largestY);
+    }
+    if(largestX>=128.0f && smallestX<=512.0f && largestY>=16.0f && smallestY<=464.0) return 0;
+    return 1;
+}

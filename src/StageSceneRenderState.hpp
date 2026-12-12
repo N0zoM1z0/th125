@@ -7,13 +7,18 @@
 
 namespace
 {
+struct StageSceneCounters
+{
+    unsigned int acceptedObjects, rejectedObjects, drawnPrimitives;
+};
 struct StageOverlayView
 {
-    unsigned char unknown000[0x27b0];
+    unsigned char unknown000[0x27ac];
+    float distanceSquared;
     unsigned int drawCount, tint;
     int accent;
     unsigned char unknown27bc[0x3608 - 0x27bc];
-    CameraVector drawOffset;
+    StageSceneCounters counters;
     unsigned char unknown3614[0x3630 - 0x3614];
     int fadeAge;
     unsigned char unknown3634[0x3664 - 0x3634];

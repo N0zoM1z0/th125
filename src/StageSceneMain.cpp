@@ -72,7 +72,7 @@ int __stdcall DrawStageSceneStorage(StageScriptView *self)
         tint->tint = color;
         reinterpret_cast<unsigned char *>(&stage->tint)[3] = 0;
     }
-    memset(&stage->drawOffset, 0, sizeof(stage->drawOffset));
+    memset(&stage->counters, 0, sizeof(stage->counters));
     if (self->flags & 1)
     {
         if (StageScriptVms(self)[0].sprite)
