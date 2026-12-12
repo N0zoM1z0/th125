@@ -342,3 +342,5 @@ check-rotated-capture-point,0x00464740,218,src/PhotoPointCapture.cpp,exact
 check-rotated-capture-circle,0x00464920,542,src/PhotoPointCapture.cpp,exact
 player-camera-frame-contains-circle,0x00464B40,228,src/PlayerCameraFrame.cpp,exact
 load-runtime-version-data,0x00429070,174,src/RuntimeVersionData.cpp,exact
+construct-debug-text-manager,0x00401010,142,src/DebugTextOwnership.cpp,exact
+release-debug-text-manager,0x00401490,28,src/DebugTextOwnership.cpp,exact
