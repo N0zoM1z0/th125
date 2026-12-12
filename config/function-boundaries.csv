@@ -1339,3 +1339,5 @@ address,span_end,state,evidence
 0x0041E540,0x0041E5C8,reviewed,Complete 137-byte owner with seven following INT3; no interior entry or EH.
 0x0043B2F0,0x0043B827,reviewed,Complete 1336-byte native body through all returns; eight following INT3; apparent interior absolute window crosses an unrelated CALL displacement; no owned table or EH.
 0x0043C680,0x0043C828,reviewed,Complete 425-byte native body through shared return; seven following INT3; no foreign interior entry or owned EH/table.
+0x00429210,0x004293C8,reviewed,Complete 441-byte native body through RET and seven INT3 before separate code at 0x4293D0; the apparent absolute interior pointer at 0x45D539 spans a CALL opcode and relative displacement; no foreign entry or EH/table.
+0x00440F00,0x00440F84,reviewed,Complete 133-byte native body through sole RET and 11 INT3; both entry calls reviewed; no foreign interior entry or EH/table.

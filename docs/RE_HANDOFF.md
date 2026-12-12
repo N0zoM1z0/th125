@@ -7,8 +7,8 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **396 exact owners (353 linked LTCG, 43 normal COFF)
-and 76,973 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+The ledgers now contain **397 exact owners (354 linked LTCG, 43 normal COFF)
+and 77,106 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
 summary. The inventory now has 2,083 rows. The previous library-twin review
 classified 707 runtime-library rows (see below).
 The inventory includes provisional and library entries; it is not an
@@ -1431,6 +1431,21 @@ Wine fixtures, with native animation/reward dependencies and mostly null
 scripts. Future scripts are used in the snapshot cases; this is not a
 full replay of ordinary animation gameplay.
 
+## Runtime shutdown and audio drain
+
+[`src/RuntimeShutdown.cpp`](../src/RuntimeShutdown.cpp) restores the full
+441-byte shutdown owner at `0x429210`. It drains pending audio, stops the
+scene worker, releases scene owners, fonts and input devices, and deletes
+three runtime-owned VMs. All 37 fields bind in a cold linked comparison.
+The only differences are 12 byte positions at entry: VC9 puts three
+register saves after rather than before the drain loop. This owner is not
+exact. The linked diagnostic is `.analysis/audio-exact/shutdown-maintained.json`.
+The stop command uses the verified `dummy` literal at `0x49F2F0`.
+
+The shutdown document helper at `0x440F00` releases slots 24, 25 and 23 in
+that order. Its complete 133 bytes and nine fields passed targeted cold
+replay and eight Oracle controls. No new runtime proof is claimed.
+
 ## Other large owner frontiers
 
 The numbers below describe **retained diagnostic builds**, not acceptance.
@@ -1442,7 +1457,7 @@ use as a relink donor. The relink helper is for diagnostics only.
 | `AdvanceBulletTransformProgram` `0x409200` | 3,284 target / 3,288 emitted; 1,688 differences, 88 bound fields. **Historical receipt**. | `.analysis/bullet-transform/frontier/main-Maintained.json` and `next.md`; compare whole body, all three tables and the 64-byte index map. Focus on two-record child spawn (`0x80000`), packed loads/cursor publication and the tail. |
 | `SpawnSingleBullet` `0x4089B0` | 2,124 / 2,056; 1,796 differences, 55 candidate fields bound. **Historical receipt**. | `.analysis/bullet-spawn/frontier/exclusion-reviewed.json`. Keep the float-rounded squared distance, not separately rounded coordinate deltas. |
 | `UpdateMusicRoom` `0x448680` | 2,396 / 2,296; 2,275 differences, 92 candidate fields bound including the four-way switch. | `.analysis/bullet-update/frontier/music-room-tick-graph.json`. The draft covers the resource load, title entrance, input/reveal and teardown. One input-repeat field is missing. |
-| `DispatchAudioCommands` `0x452CE0` | 1,292 / 1,292; 58 differences and 90 fields, including all eight switch entries. **Stale**: its context includes the since-matched `BgmTrackPrepare.cpp`. TH12 `ProcessSoundQueue` is a same-size near twin (not exact in TH12). | `.analysis/vm-interrupt/preload-frontier/dispatch-pan-reviewed.json` and `next.md`; effect-slot allocation, fade reload, signed pan guards and phase-3 buffer temps. |
+| `DispatchAudioCommands` `0x452CE0` | 1,292 / 1,292; 58 differences and 90 fields, including all eight switch entries. Current cold baseline. Both runtime callers preserve the same differences. | `.analysis/audio-exact/baseline.json`; effect-slot allocation, fade reload, signed pan guards and phase-3 buffer temps. |
 | `PumpBgmStream` `0x4666D0` | 543 / 541; 285 differences, six fields. **Historical receipt**. Identical masked bytes to TH12/TH11 `UpdateMusicStream`, exact in neither. | `.analysis/vm-interrupt/stream-read-context/pump-lock-reviewed.json`; remaining read-loop, unlock, drain and cursor-delta layout. Two initial zero stores are lock pointers. |
 | `InitializeSoundEffects` `0x451E70` | 791 / 791; six differing register-encoding bytes, 28 fields. **Current receipt**. | `.analysis/vm-interrupt/sound-init-failure-layout-context.json`; remaining failed-filename loads near `0x45214E`. The three diagnostics were checked separately. |
 | `CurvedLaserCapture` `0x427350` | 1,189 / 1,155; 1,076 differences, 30 candidate fields bound. | `.analysis/curved-laser-capture/` and `curved-laser-capture-runtime/`; preserve split publication, native inline construction and manager reload. |
