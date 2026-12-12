@@ -8017,3 +8017,29 @@ symbol = "?InitializeInputBindingDefaults@InputBindingDefaultsView@@QAEPAU1@XZ"
 target_address = 0x4653D0
 size = 95
 relocations = []
+
+[units.load-runtime-front-documents]
+artifact_kind = "linked-pe"
+source = "src/RuntimeFrontDocuments.cpp"
+support_sources = ["src/AnimationDocumentLoad.cpp", "src/LogBuffer.cpp", "src/PlayerPhotoStorage.cpp", "src/AnimationVmConstruct.cpp", "src/AnimationVmDestroy.cpp"]
+support_profiles = { "src/AnimationDocumentLoad.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS", "/GL"], "src/PlayerPhotoStorage.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/RuntimeFrontDocuments"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "?LoadRuntimeFrontDocuments@@YAHXZ"
+functions = ["LoadRuntimeFrontDocuments"]
+symbol = "?LoadRuntimeFrontDocuments@@YAHXZ"
+target_address = 0x428490
+size = 94
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_RuntimeFrontAnimationFile@@3QBDB", target = 0x49EB34 },
+  { offset = 12, type = "REL32", symbol = "?LoadAnimationDocumentSlot@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x45EFB0 },
+  { offset = 21, type = "DIR32", symbol = "?g_RuntimeFrontAnimationError@@3QBDB", target = 0x49E7B8 },
+  { offset = 26, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x4B3300 },
+  { offset = 31, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x463660 },
+  { offset = 44, type = "DIR32", symbol = "?g_LaserAnimationFile@@3QBDB", target = 0x49E5C0 },
+  { offset = 54, type = "REL32", symbol = "?LoadAnimationDocumentSlot@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x45EFB0 },
+  { offset = 63, type = "DIR32", symbol = "?g_LaserAnimationLoadError@@3QBDB", target = 0x49E5CC },
+  { offset = 68, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x4B3300 },
+  { offset = 73, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x463660 },
+  { offset = 86, type = "REL32", symbol = "?CreatePlayerPhoto@@YAPAUOwnedPlayerPhoto@@XZ", target = 0x4307A0 },
+]

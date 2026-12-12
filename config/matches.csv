@@ -359,3 +359,4 @@ poll-keyboard-input,0x00462270,938,src/KeyboardInput.cpp,exact
 initialize-winmm-joystick-capabilities,0x00461D60,105,src/JoystickCapabilities.cpp,exact
 release-runtime-front-resources,0x004284F0,160,src/RuntimeFrontResources.cpp,exact
 initialize-input-binding-defaults,0x004653D0,95,src/JoystickDefaults.cpp,exact
+load-runtime-front-documents,0x00428490,94,src/RuntimeFrontDocuments.cpp,exact
