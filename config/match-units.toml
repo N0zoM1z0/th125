@@ -6110,3 +6110,18 @@ linkages = [
   { offset = 215, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308 },
   { offset = 294, type = "REL32", symbol = "?StopPlayerCameraSound@@YGXH@Z", target = 0x452C50 },
 ]
+
+[units.reset-and-transition-lasers]
+artifact_kind = "coff"
+source = "src/LaserManagerTransition.cpp"
+inputs = ["src/LaserManagerLifecycle.hpp", "src/CurvedLaserCapture.hpp", "src/StageTimer.hpp"]
+object = "build/match/LaserManagerTransition.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["ResetAndTransitionLasers"]
+symbol = "?ResetAndTransitionLasers@@YAHXZ"
+target_address = 0x4206B0
+size = 121
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_PlayerCameraLaserScore@@3PAUPlayerCameraLaserScoreView@@A", target = 0x4B68A4, addend = 0 },
+  { offset = 62, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308, addend = 0 },
+]

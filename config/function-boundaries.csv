@@ -1160,3 +1160,4 @@ address,span_end,state,evidence
 0x004339C0,0x00433A40,reviewed,InitializeCameraPhotoBonusVm complete 129-byte body ending RET 0xC; following INT3 gap reviewed; 29 direct callers
 0x00436B40,0x00436BA9,reviewed,PlayerCameraAngleToPlayer complete 106-byte self-realigned body with both RET exits; following gap reviewed
 0x00436BB0,0x00436C19,reviewed,PlayerCameraAngleTowardPlayer complete 106-byte self-realigned body with both RET exits; following gap reviewed
+0x004206B0,0x00420728,reviewed,"Complete 121-byte body, RET, seven CC bytes to next start, direct script-dispatch caller 0x416EF3; no external interior references"
