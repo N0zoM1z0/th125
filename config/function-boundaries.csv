@@ -1289,3 +1289,6 @@ address,span_end,state,evidence
 0x00429400,0x004294A2,reviewed,Complete 163-byte owner through RET and thirteen following INT3; no foreign interior entry or local tables/EH.
 0x0041E8D0,0x0041E9AB,reviewed,Complete 220-byte owner through RET and four INT3; no foreign interior entry or EH.
 0x00462270,0x00462619,reviewed,"Complete 938-byte normal-COFF owner, six following INT3; no foreign interior refs or local tables/EH."
+0x00461D60,0x00461DC8,reviewed,"Complete 105-byte owner, two RET paths and seven following INT3; no interior entry or EH."
+0x00461E30,0x00462155,reviewed,Complete 806-byte body with four return paths and ten following INT3; no interior refs or owned table/EH.
+0x004653C0,0x004653C0,reviewed,Actual one-byte release-build RET and fifteen following INT3; no separate match credit.

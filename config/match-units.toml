@@ -7957,3 +7957,24 @@ relocations = [
   { offset = 910, type = "REL32", symbol = "?UpdateInputRepeatState@@YIXPAUInputStateView@@@Z", target = 0x465340, addend = 0 },
   { offset = 927, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46B484, addend = 0 },
 ]
+
+[units.initialize-winmm-joystick-capabilities]
+artifact_kind = "linked-pe"
+source = "src/JoystickCapabilities.cpp"
+inputs = ["src/JoystickInput.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/LogBuffer.cpp"]
+output_dir = "build/match-linked/JoystickCapabilities"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?InitializeWinmmJoystickCapabilities@@YAHXZ"
+functions = ["InitializeWinmmJoystickCapabilities"]
+symbol = "?InitializeWinmmJoystickCapabilities@@YAHXZ"
+target_address = 0x461D60
+size = 105
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "__imp__joyGetPosEx@8", target = 0x4972A0 },
+  { offset = 53, type = "DIR32", symbol = "?g_JoystickUnavailableMessage@@3QBDB", target = 0x4A2098 },
+  { offset = 58, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x4B3300 },
+  { offset = 63, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x463660 },
+  { offset = 86, type = "DIR32", symbol = "?g_JoystickCapabilities@@3UtagJOYCAPSA@@A", target = 0x4D0928 },
+  { offset = 94, type = "DIR32", symbol = "__imp__joyGetDevCapsA@12", target = 0x497290 },
+]
