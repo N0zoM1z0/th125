@@ -1275,3 +1275,6 @@ address,span_end,state,evidence
 0x0044C750,0x0044C82D,reviewed,"Complete 222-byte owner; decoded all 74 instructions, one return and two following INT3; no shared tail or EH registration."
 0x0044BE00,0x0044BE6E,reviewed,Complete 111-byte constructor with one return and separate C++ EH handler.
 0x0044C830,0x0044CA3C,reviewed,Complete 525-byte outlined GDI renderer with two returns and no local EH or jump table.
+0x0044BEB0,0x0044BED0,reviewed,Complete 33-byte member; one return; 15 following INT3; no interior refs or EH.
+0x0044BEE0,0x0044BF2A,reviewed,Complete 75-byte member; one return; five following INT3; no interior refs or EH.
+0x0044BF30,0x0044BF43,reviewed,Complete 20-byte member; one return; 12 following INT3; no interior refs or EH.

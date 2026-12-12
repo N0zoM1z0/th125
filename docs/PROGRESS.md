@@ -1,8 +1,8 @@
 # TH125 reconstruction progress
 
-- Function inventory rows: 2,070 (includes provisional and runtime/library entries).
-- Reviewed exact source owners: 347.
-- Complete compared owner bytes: 67,003.
+- Function inventory rows: 2,073 (includes provisional and runtime/library entries).
+- Reviewed exact source owners: 350.
+- Complete compared owner bytes: 67,131.
 - Authored-code denominator and whole-product closure: not established.
 
 | Unit | Target | Bytes |
@@ -354,3 +354,6 @@
 | release-debug-text-manager | `0x00401490` | 28 |
 | draw-default-font-surface-text | `0x0044C750` | 222 |
 | construct-default-text-font-settings | `0x0044BE00` | 111 |
+| assign-text-font-face | `0x0044BEB0` | 33 |
+| create-text-font-handle | `0x0044BEE0` | 75 |
+| release-text-font-handle | `0x0044BF30` | 20 |
