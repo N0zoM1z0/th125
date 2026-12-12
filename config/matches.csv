@@ -386,3 +386,5 @@ create-runtime-front,0x004289A0,117,src/RuntimeFrontFactory.cpp,exact
 destroy-numeric-popup,0x0043ED00,273,src/NumericPopupOwnership.cpp,exact
 create-numeric-popup,0x0043EE20,117,src/NumericPopupFactory.cpp,exact
 delete-numeric-popup,0x0043EEC0,28,src/NumericPopupOwnership.cpp,exact
+clear-scene-completion-records,0x0043D060,95,src/SceneCompletionRecordLinks.cpp,exact
+detach-completion-replay-entry,0x0043D110,37,src/SceneCompletionRecordLinks.cpp,exact

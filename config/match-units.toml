@@ -8696,3 +8696,34 @@ linkages = [
   { offset = 96, type = "REL32", symbol = "??1NumericPopupOwner@@QAE@XZ", target = 0x43ED00 },
   { offset = 102, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46B5A1 },
 ]
+
+[units.clear-scene-completion-records]
+artifact_kind = "linked-pe"
+source = "src/SceneCompletionRecordLinks.cpp"
+support_sources = ["src/SceneCompletionRecordOwnership.cpp", "src/CallbackTaskRemoval.cpp", "probes/scene-completion-record-ownership-context.cpp"]
+normal_support_sources = ["src/CallbackTaskRemoval.cpp"]
+output_dir = "build/match-linked/SceneCompletionRecordLinks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneCompletionRecordOwnershipProbe@16"
+functions = ["SceneCompletionOwnedRecords::ClearScene"]
+symbol = "?ClearScene@SceneCompletionOwnedRecords@@QAEXH@Z"
+target_address = 0x43D060
+size = 95
+linkages = [
+  { offset = 79, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46B5A1 },
+]
+
+[units.detach-completion-replay-entry]
+artifact_kind = "linked-pe"
+source = "src/SceneCompletionRecordLinks.cpp"
+support_sources = ["src/SceneCompletionRecordOwnership.cpp", "src/CallbackTaskRemoval.cpp", "probes/scene-completion-record-ownership-context.cpp"]
+normal_support_sources = ["src/CallbackTaskRemoval.cpp"]
+output_dir = "build/match-linked/SceneCompletionRecordLinks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneCompletionRecordOwnershipProbe@16"
+functions = ["CompletionReplayEntry::~CompletionReplayEntry"]
+symbol = "??1CompletionReplayEntry@@QAE@XZ"
+target_address = 0x43D110
+size = 37
+linkages = [
+]

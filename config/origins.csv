@@ -546,7 +546,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043B1A0,authored,player-camera,include,target-and-source-observed,player-camera-distance
 0x0043B240,authored,player-camera,include,target-and-source-observed,player-camera-vector-angle
 0x0043B2F0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0043B830,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0043B830,authored,scene-record,include,target-and-source-observed,numeric-popup-and-record-candidate
 0x0043B9F0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0043BAE0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0043BBB0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
@@ -559,7 +559,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043C8B0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0043CCC0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0043CF40,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0043D060,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0043D060,authored,scene-record,include,target-and-source-observed,clear-scene-completion-records
+0x0043D110,authored,scene-record,include,target-and-source-observed,detach-completion-replay-entry
 0x0043D1A0,authored,photo-storage,include,target-and-compiler-observed,get-best-shot-record
 0x0043D1C0,authored,photo-storage,include,target-and-compiler-observed,construct-score-data
 0x0043D2B0,authored,photo-storage,include,target-and-compiler-observed,release-score-data-buffers
@@ -582,11 +583,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043EAA0,authored,sound-test,include,target-and-compiler-observed,draw-sound-test
 0x0043EB90,unknown,sound-test,review,target-observed,sound-test-forwarder
 0x0043EBA0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0043EC10,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0043EC10,authored,numeric-popup,include,target-and-source-observed,numeric-popup-and-record-candidate
 0x0043ED00,authored,numeric-popup,include,target-and-source-observed,destroy-numeric-popup
 0x0043EE20,authored,numeric-popup,include,target-and-source-observed,create-numeric-popup
 0x0043EEC0,authored,numeric-popup,include,target-and-source-observed,delete-numeric-popup
-0x0043EF90,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0043EEE0,authored,numeric-popup,include,target-and-source-observed,numeric-popup-and-record-candidate
+0x0043EF90,authored,numeric-popup,include,target-and-source-observed,numeric-popup-and-record-candidate
 0x0043F330,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0043F450,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0043F5F0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c

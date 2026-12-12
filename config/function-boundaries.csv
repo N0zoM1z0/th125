@@ -1325,3 +1325,9 @@ address,span_end,state,evidence
 0x0043ED00,0x0043EE10,reviewed,Complete 273-byte primary owner and fifteen following INT3; separate EH handler and unwind action verified.
 0x0043EE20,0x0043EE94,reviewed,Complete 117-byte owner with two returns and eleven following INT3; no interior entry or local EH.
 0x0043EEC0,0x0043EEDB,reviewed,Complete 28-byte owner through RET and four INT3; no interior entry or EH.
+0x0043D060,0x0043D0BE,reviewed,Complete 95-byte owner through both returns and one following INT3; no foreign interior entry or EH.
+0x0043D110,0x0043D134,reviewed,Complete 37-byte member and eleven following INT3; no interior entry or EH.
+0x0043B830,0x0043B9E9,reviewed,Complete native owner through RET; no real foreign interior reference; EH where present separately reviewed.
+0x0043EC10,0x0043ECF5,reviewed,Complete native owner through RET; no real foreign interior reference; EH where present separately reviewed.
+0x0043EEE0,0x0043EF81,reviewed,Complete native owner through RET; no real foreign interior reference; EH where present separately reviewed.
+0x0043EF90,0x0043F300,reviewed,Complete native owner through RET; no real foreign interior reference; EH where present separately reviewed.
