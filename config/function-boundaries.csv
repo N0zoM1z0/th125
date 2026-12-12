@@ -1183,3 +1183,4 @@ address,span_end,state,evidence
 0x00427070,0x0042718B,reviewed,"Complete 284-byte body; 68 instructions, two RET exits and four following INT3 bytes; vtable reference [('0x49efa4', '0x427070')]; no observed foreign interior branches or owned switch table/EH."
 0x004635D0,0x00463614,reviewed,Complete 69-byte body through RET; three exits and eleven following INT3 bytes; no foreign rel32 interior targets or tables.
 0x00422FC0,0x00423202,reviewed,"Complete 579-byte body, 159 instructions through RET 8, thirteen following INT3 bytes; native line vtable slot; no foreign rel32 interior references or owner-local tables/EH."
+0x00427190,0x00427218,reviewed,"Complete 137-byte body, 39 instructions, 2 RET exits; 7 following INT3 bytes; vtable reference [['0x49efa0', '0x427190']]; no observed foreign interior relative branches, owned tables or EH."
