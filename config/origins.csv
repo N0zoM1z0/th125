@@ -26,7 +26,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00403700,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00403960,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00403980,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00403A60,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00403A60,authored,stage-rendering,include,target-and-source-observed,update-stage-scene-storage-merged
 0x00404170,authored,stage-rendering,include,target-and-source-observed,draw-stage-scene-storage-final
 0x004045E0,authored,stage-rendering,include,target-and-source-observed,draw-stage-scene-overlay
 0x004049B0,authored,stage-rendering,include,target-and-source-observed,cull-stage-scene-object-counters
@@ -143,7 +143,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040E600,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040E6E0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040EA00,authored,stage-rendering,include,target-and-source-observed,construct-stage-scene-mesh-three-shapes
-0x0040EB10,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0040EB10,authored,stage-rendering,include,target-and-source-observed,reset-stage-scene-mesh
 0x0040EC60,authored,stage-rendering,include,target-and-source-observed,refresh-stage-scene-mesh-vertices
 0x0040ECE0,authored,stage-rendering,include,target-and-source-observed,publish-stage-scene-mesh
 0x0040ED60,authored,stage-rendering,include,target-and-source-observed,hide-stage-scene-mesh

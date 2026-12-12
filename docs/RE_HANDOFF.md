@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **329 exact owners (288 linked LTCG, 41 normal COFF)
-and 62,916 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. Of the 2,067 inventory rows, 1,220 have both a reviewed boundary and
+The ledgers now contain **333 exact owners (292 linked LTCG, 41 normal COFF)
+and 63,369 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. Of the 2,068 inventory rows, 1,228 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
@@ -99,6 +99,69 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## Stage script execution and distortion mesh checkpoint
+
+Four new exact linked owners since the 329-owner checkpoint:
+
+| Owner | Native address | Bytes | Resolved fields |
+| --- | --- | ---: | ---: |
+| PublishStageSceneMesh | 0x40ECE0 | 123 | 0 |
+| CreateStageMeshRow | 0x42B0B0 | 168 | 5 |
+| RefreshStageSceneMeshVertices | 0x40EC60 | 124 | 2 |
+| HideStageSceneMesh | 0x40ED60 | 38 | 0 |
+
+All four passed targeted cold replay and 24 total positive/negative
+Oracle controls. The missing refresh owner was added to the inventory.
+Publication copies adjacent rows into the animation-owned strip buffers.
+Row creation allocates the doubled vertex buffer and initializes depth,
+color and VM flags. The real 17x7, 17x17 and 16x16 construction contexts
+and direct ID initialization recover the row creation ABI. Refresh
+copies positions and clamps UV coordinates; hide clears the strip
+visibility bit. Duplicate reset/hide implementations were consolidated
+into StageSceneMeshGeometry.cpp, preserving the stronger reset candidate
+and refresh implementation. Both affected exact producers were rebuilt.
+
+Four complete non-exact source candidates are maintained:
+
+| Owner | Native / candidate bytes | Remaining evidence |
+| --- | ---: | --- |
+| ExecuteStageSceneScript 0x405440 | 3124 / 3092 | 45 executable shape differences; 64 external fields and 28 local fields identified |
+| StageSceneMesh constructor 0x40EA00 | 267 / 253 | Nine external fields identified; 257 differing positions |
+| UpdateStageSceneStorage 0x403A60 | 1806 / 1853 | 54 external fields identified; 1625 differing positions |
+| ResetStageSceneMesh 0x40EB10 | 325 / 325 | Six external fields identified; 11 differing positions |
+
+The interpreter extent includes 3017 executable bytes, three existing
+native alignment bytes, the 19-entry instruction dispatch table and
+the seven-entry oscillator table. The candidate has 2986 executable
+bytes. The complete source handles the observed opcodes, timed jumps,
+vector/fog tween operations, script VM bindings, distortion mesh
+replacement and oscillator modes. The independently reviewed slot
+maps cover both table references and all 26 entries. Native EH metadata
+at 0x4AA728 has two delete unwind actions, corresponding to the two
+candidate cleanup actions; stack offsets and handler bytes are not exact.
+Neither table-slot identification nor matching EH cleanup semantics
+establishes a byte match. The reviewed target extent includes existing
+alignment; no artificial padding was added to the source.
+
+The stage frame update integrates camera normalization and publication,
+object/script ticks, eight primary and three auxiliary animation VMs,
+mesh visibility gating, wave/radial deformation and phase/RNG advancement.
+The one unequal external data binding is the unsigned 32-bit random
+conversion correction: native float 4294967296.0 at 0x4A28B8 versus
+candidate double of the same value. All nine anonymous constants were
+checked by decoded operand width and literal content, not positional
+substitution. The reset candidate retains the stronger geometry
+implementation; the operand-spelling experiment did not improve its
+11-byte x87 scheduling difference. Preserve the reviewed candidate,
+rather than adding artificial rounding or assembly.
+
+Reproduction and independent diagnostic recipes are in
+.analysis/gpt-web/execute-stage-scene-script-order.json,
+construct-stage-scene-mesh-three-shapes.json,
+update-stage-scene-storage-merged.json and reset-stage-scene-mesh.json.
+All candidates remain outside matches.csv. No independent runtime
+equivalence proof or whole-game build was added.
 
 ## Stage scene rendering, culling and resource loading checkpoint
 
