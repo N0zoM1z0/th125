@@ -362,7 +362,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00423950,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00423960,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00424140,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x004245C0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x004245C0,authored,laser-capture,include,target-and-source-observed,infinite-laser-area-nested
 0x00424BF0,authored,laser-manager,include,target-and-source-observed,transition-infinite-laser
 0x00424EC0,authored,laser-manager,include,target-and-source-observed,straight-laser-contact
 0x00424FE0,authored,laser-motion,include,target-and-source-observed,infinite-laser-program-increment
@@ -1020,7 +1020,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00469590,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00469610,authored,secondary-script,include,target-and-source-observed,initialize-secondary-context
 0x00469630,authored,secondary-script,include,target-and-source-observed,select-secondary-script
-0x00469660,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00469660,authored,secondary-script,include,target-and-source-observed,push-secondary-value
 0x004696B0,authored,secondary-script,include,target-and-source-observed,pop-secondary-value
 0x00469710,authored,secondary-script,include,target-and-source-observed,begin-secondary-stack-frame
 0x00469750,authored,secondary-script,include,target-and-source-observed,end-secondary-stack-frame
