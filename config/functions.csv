@@ -287,7 +287,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0041E680,21,0x0041E694,FUN_0041e680,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041E6A0,21,0x0041E6B4,FUN_0041e6a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041E7C0,261,0x0041E8C4,FUN_0041e7c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0041E8D0,220,0x0041E9AB,FUN_0041e8d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0041E8D0,220,0x0041E9AB,FUN_0041e8d0,DestroyRuntimeSceneAuxContents,runtime-scene,exact,100.00,,,false,src/RuntimeSceneAuxOwner.cpp,"Complete linked comparison, all 23 address fields resolved.",,"Remove two callbacks under the runtime lock, release document slot 31, clear root."
 0x0041E9B0,135,0x0041EA36,FUN_0041e9b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041EA60,29,0x0041EA7C,FUN_0041ea60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041EA80,1042,0x0041EE91,FUN_0041ea80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

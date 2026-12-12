@@ -1287,3 +1287,4 @@ address,span_end,state,evidence
 0x0042B360,0x0042B393,reviewed,Complete 52-byte owner through RET and twelve following INT3; no interior code entry or local tables/EH.
 0x0041D9B0,0x0041D9D5,reviewed,Complete 38-byte owner through RET and ten following INT3; no interior code entry or local tables/EH.
 0x00429400,0x004294A2,reviewed,Complete 163-byte owner through RET and thirteen following INT3; no foreign interior entry or local tables/EH.
+0x0041E8D0,0x0041E9AB,reviewed,Complete 220-byte owner through RET and four INT3; no foreign interior entry or EH.

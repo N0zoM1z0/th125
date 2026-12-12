@@ -354,3 +354,4 @@ restore-runtime-scene-selection,0x0042B330,39,src/RuntimeSceneSelection.cpp,exac
 advance-runtime-scene-selection,0x0042B360,52,src/RuntimeSceneSelection.cpp,exact
 delete-runtime-scene,0x0041D9B0,38,src/RuntimeSceneOwners.cpp,exact
 update-runtime-scene,0x0042AE50,596,src/RuntimeSceneUpdate.cpp,exact
+destroy-runtime-scene-aux,0x0041E8D0,220,src/RuntimeSceneAuxOwner.cpp,exact
