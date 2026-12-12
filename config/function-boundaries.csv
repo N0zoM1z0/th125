@@ -1320,3 +1320,5 @@ address,span_end,state,evidence
 0x004075F0,0x0040770E,reviewed,"Complete 287-byte primary owner plus one following INT3; separately reviewed complete EH handler, unwind action and metadata."
 0x00407710,0x004077D6,reviewed,"Complete 199-byte owner, two returns; nine following INT3; full EH handler, unwind action and metadata reviewed separately."
 0x00407800,0x0040781B,reviewed,Complete 28-byte owner with four following INT3; no foreign interior entry or EH.
+0x00407590,0x004075BD,reviewed,Complete 46-byte owner with two returns and two following INT3; no foreign interior entry or EH.
+0x004075C0,0x004075EE,reviewed,Complete 47-byte owner and one following INT3; no foreign interior entry or EH.

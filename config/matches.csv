@@ -380,3 +380,6 @@ create-bullet-manager,0x00407710,199,src/BulletManagerOwnership.cpp,exact
 delete-bullet-manager,0x00407800,28,src/BulletManagerOwnership.cpp,exact
 destroy-debug-text-manager,0x00401240,475,src/DebugTextOwnership.cpp,exact
 destroy-runtime-front,0x004287E0,440,src/RuntimeFrontOwnership.cpp,exact
+load-bullet-manager-resources,0x00407590,46,src/BulletManagerResources.cpp,exact
+release-bullet-manager-resources,0x004075C0,47,src/BulletManagerResources.cpp,exact
+create-runtime-front,0x004289A0,117,src/RuntimeFrontFactory.cpp,exact

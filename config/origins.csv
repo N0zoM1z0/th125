@@ -61,6 +61,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00407410,authored,bullet,include,target-and-source-observed,destroy-owned-bullet-storage
 0x00407450,authored,bullet,include,target-and-source-observed,initialize-bullet-manager
 0x00407550,authored,bullet,include,target-and-source-observed,reset-bullet-manager
+0x00407590,authored,bullet,include,target-and-source-observed,load-bullet-manager-resources
+0x004075C0,authored,bullet,include,target-and-source-observed,release-bullet-manager-resources
 0x004075F0,authored,bullet,include,target-and-source-observed,destroy-bullet-manager
 0x00407710,authored,bullet,include,target-and-source-observed,create-bullet-manager
 0x00407800,authored,bullet,include,target-and-source-observed,delete-bullet-manager
@@ -404,7 +406,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00428590,authored,runtime-scene,include,target-and-source-observed,load-runtime-front-resources-focused
 0x004286F0,authored,runtime-scene,include,target-and-source-observed,initialize-runtime-front
 0x004287E0,authored,runtime-scene,include,target-and-source-observed,destroy-runtime-front
-0x004289A0,authored,runtime-scene,include,target-and-source-observed,runtime-front-ownership
+0x004289A0,authored,runtime-scene,include,target-and-source-observed,create-runtime-front
 0x00428A60,authored,runtime-scene,include,target-and-source-observed,update-runtime-front
 0x00428AC0,authored,runtime-scene,include,target-and-source-observed,draw-runtime-front-small
 0x00428B30,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
