@@ -1168,3 +1168,4 @@ address,span_end,state,evidence
 0x00452250,0x00452362,reviewed,"Complete 275-byte body through RET, thirteen following INT3 bytes; direct entry call 0x44E66E; no foreign rel32 interior candidates, indirect jumps or EH actions."
 0x00451D80,0x00451E2C,reviewed,Complete 173-byte body ending RET; three following INT3 bytes; no owner-local tables/EH or foreign rel32 interior targets.
 0x00420B10,0x00420B48,reviewed,"Complete 57-byte callback through RET, seven trailing INT3 bytes; function pointer explicitly published by 0x42086D instruction; no foreign interior branches."
+0x00420800,0x00420B03,reviewed,"Complete 772-byte, 193-instruction body through RET 4; twelve following INT3 bytes, vtable entry at 0x49EF10; no observed foreign rel32 interior targets, switch tables or EH actions."

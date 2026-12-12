@@ -282,3 +282,4 @@ player-camera-input-held-duration,0x0043B0F0,20,src/PlayerCameraInput.cpp,exact
 release-sound-manager,0x00452250,275,src/SoundManagerRelease.cpp,exact
 stop-runtime-sound-threads,0x00451D80,173,src/RuntimeSoundThreads.cpp,exact
 line-laser-color-script,0x00420B10,57,src/LineLaserAnimation.cpp,exact
+initialize-line-laser,0x00420800,772,src/LineLaserInitialize.cpp,exact
