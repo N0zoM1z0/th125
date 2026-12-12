@@ -25,17 +25,23 @@ struct CompletionReplayEntry
     unsigned int values[6];
     CompletionReplayLink link;
 
+    CompletionReplayEntry();
     ~CompletionReplayEntry();
 };
 typedef char CompletionReplayEntrySize[(sizeof(CompletionReplayEntry) == 0x24) ? 1 : -1];
+
+struct CompletionFileHeader { unsigned char data[0x24]; };
+struct CompletionCaptureBuffer { unsigned char data[0x68]; };
+struct CompletionLiveRecord { unsigned char data[0xa0]; };
 
 struct SceneCompletionOwnedRecords
 {
     unsigned char unknown000[8];
     CallbackTaskView *tickTask, *drawTask;
     unsigned char unknown010[8];
-    void *recordHeader, *recordBuffer;
-    CompletionRecordStorage *live[140];
+    CompletionFileHeader *recordHeader;
+    CompletionCaptureBuffer *recordBuffer;
+    CompletionLiveRecord *live[140];
     CompletionRecordLink lists[140];
     unsigned char unknown8e0[8];
     CompletionReplayEntry replay[140];
@@ -44,6 +50,7 @@ struct SceneCompletionOwnedRecords
     unsigned char unknown1ca8[0x1db0 - 0x1ca8];
 
     void ClearScene(int scene);
+    SceneCompletionOwnedRecords();
     ~SceneCompletionOwnedRecords();
 };
 typedef char CompletionRecordListsOffset[(offsetof(SceneCompletionOwnedRecords, lists) == 0x250) ? 1 : -1];
@@ -53,3 +60,5 @@ typedef char CompletionOwnerSize[(sizeof(SceneCompletionOwnedRecords) == 0x1db0)
 
 struct SceneCompletionRecordTables;
 extern SceneCompletionRecordTables *g_SceneCompletionRecords;
+
+SceneCompletionOwnedRecords *__stdcall CreateSceneCompletionRecords(int mode);

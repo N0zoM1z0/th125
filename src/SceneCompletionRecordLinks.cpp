@@ -1,6 +1,18 @@
 #include "SceneCompletionRecordOwnership.hpp"
 #include <new>
 
+CompletionReplayEntry::CompletionReplayEntry()
+{
+    for (int i = 0; i < 6; ++i) values[i] = 0;
+    link.element = 0;
+    link.next = link.previous = 0;
+    values[1] = values[0];
+    values[3] = values[2];
+    link.element = this;
+    link.next = 0;
+    link.previous = 0;
+}
+
 CompletionReplayEntry::~CompletionReplayEntry()
 {
     if (link.next) link.next->previous = link.previous;

@@ -2,6 +2,7 @@
 #include "CallbackTaskRuntime.hpp"
 #include "MainRuntime.hpp"
 #include <new>
+#include <string.h>
 
 namespace
 {
@@ -25,14 +26,14 @@ __forceinline void RemoveRecordTask(CallbackTaskView *task)
 
 SceneCompletionOwnedRecords::~SceneCompletionOwnedRecords()
 {
-    ::operator delete(recordHeader);
+    delete recordHeader;
     for (int i = 0; i < 140; ++i)
         ClearScene(i);
-    ::operator delete(recordBuffer);
+    delete recordBuffer;
     recordBuffer = 0;
     for (int i = 0; i < 140; ++i)
     {
-        ::operator delete(live[i]);
+        delete live[i];
         live[i] = 0;
     }
     RemoveRecordTask(tickTask);
@@ -40,4 +41,28 @@ SceneCompletionOwnedRecords::~SceneCompletionOwnedRecords()
     RemoveRecordTask(drawTask);
     if (reinterpret_cast<SceneCompletionRecordTables *>(this) == g_SceneCompletionRecords)
         g_SceneCompletionRecords = 0;
+}
+
+
+inline SceneCompletionOwnedRecords::SceneCompletionOwnedRecords()
+{
+    memset(this, 0, sizeof(*this));
+}
+
+// The second parameter refers to the static replay/session context; its
+// nominal layout has not yet been recovered.
+struct SceneRecordSessionContext;
+extern SceneRecordSessionContext g_SceneRecordSessionContext;
+int __stdcall InitializeSceneCompletionRecords(SceneCompletionOwnedRecords *records,
+    int mode, SceneRecordSessionContext *context);
+
+SceneCompletionOwnedRecords *__stdcall CreateSceneCompletionRecords(int mode)
+{
+    SceneCompletionOwnedRecords *records = new SceneCompletionOwnedRecords;
+    if (InitializeSceneCompletionRecords(records, mode, &g_SceneRecordSessionContext))
+    {
+        delete records;
+        return 0;
+    }
+    return records;
 }

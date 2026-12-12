@@ -1331,3 +1331,5 @@ address,span_end,state,evidence
 0x0043EC10,0x0043ECF5,reviewed,Complete native owner through RET; no real foreign interior reference; EH where present separately reviewed.
 0x0043EEE0,0x0043EF81,reviewed,Complete native owner through RET; no real foreign interior reference; EH where present separately reviewed.
 0x0043EF90,0x0043F300,reviewed,Complete native owner through RET; no real foreign interior reference; EH where present separately reviewed.
+0x0043B9F0,0x0043BAB9,reviewed,Complete native primary body through all returns; EH where present remains separate.
+0x0043D0D0,0x0043D102,reviewed,Complete native primary body through all returns; EH where present remains separate.
