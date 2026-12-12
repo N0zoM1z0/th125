@@ -8246,3 +8246,27 @@ size = 21
 linkages = [
   { offset = 15, type = "REL32", symbol = "?RunAnimationInterruptById@@YGXUAnimationVmId@@F@Z", target = 0x460C10 },
 ]
+
+[units.initialize-secondary-green-trail-effect]
+artifact_kind = "linked-pe"
+source = "src/SecondaryGreenTrailEffect.cpp"
+inputs = ["src/SecondaryGreenTrailEffect.hpp"]
+support_sources = ["src/Random.cpp", "src/StageTween.cpp", "probes/secondary-green-trail-context.cpp"]
+output_dir = "build/match-linked/SecondaryGreenTrailEffect"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryGreenTrailProbe@28"
+functions = ["InitializeSecondaryGreenTrailEffect"]
+symbol = "?InitializeSecondaryGreenTrailEffect@@YIHPAUCreatedAnimationVmView@@PBUCameraVector@@@Z"
+target_address = 0x40F130
+size = 308
+linkages = [
+  { offset = 21, type = "REL32", symbol = "_malloc", target = 0x46BB9C },
+  { offset = 43, type = "REL32", symbol = "_memset", target = 0x475B00 },
+  { offset = 59, type = "DIR32", symbol = "?g_TextRandomState@@3UTextRandomStateView@@A", target = 0x4D091C },
+  { offset = 67, type = "REL32", symbol = "?NextRandom32@@YGIPAUTextRandomStateView@@@Z", target = 0x463880 },
+  { offset = 85, type = "DIR32", symbol = "__real@4f800000", target = 0x4A28B8 },
+  { offset = 91, type = "DIR32", symbol = "__real@3e00000000000000", target = 0x4A2950 },
+  { offset = 97, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x4A27A0 },
+  { offset = 111, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x4A2798 },
+  { offset = 164, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308 },
+]

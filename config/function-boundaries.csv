@@ -1312,3 +1312,4 @@ address,span_end,state,evidence
 0x0041E680,0x0041E694,reviewed,Complete native owner through all returns; no exterior interior reference or EH.
 0x0041E6A0,0x0041E6B4,reviewed,Complete native owner through all returns; no exterior interior reference or EH.
 0x0041EA80,0x0041EEA7,reviewed,Complete 1042 instruction bytes plus two compiler alignment bytes and five owned switch cells; all entries internal; no exterior interior reference or EH.
+0x0040F130,0x0040F263,reviewed,"Complete 308-byte owner, 85 instructions through RET, twelve following INT3; no foreign interior entry, table or EH."

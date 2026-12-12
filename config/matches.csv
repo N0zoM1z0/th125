@@ -370,3 +370,4 @@ load-runtime-help-image,0x0041E770,67,src/RuntimeHelpImage.cpp,exact
 hide-help-animation,0x0041E660,21,src/RuntimeHelpAnimations.cpp,exact
 select-help-animation,0x0041E680,21,src/RuntimeHelpAnimations.cpp,exact
 deselect-help-animation,0x0041E6A0,21,src/RuntimeHelpAnimations.cpp,exact
+initialize-secondary-green-trail-effect,0x0040F130,308,src/SecondaryGreenTrailEffect.cpp,exact
