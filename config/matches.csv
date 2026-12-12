@@ -371,3 +371,5 @@ hide-help-animation,0x0041E660,21,src/RuntimeHelpAnimations.cpp,exact
 select-help-animation,0x0041E680,21,src/RuntimeHelpAnimations.cpp,exact
 deselect-help-animation,0x0041E6A0,21,src/RuntimeHelpAnimations.cpp,exact
 initialize-secondary-green-trail-effect,0x0040F130,308,src/SecondaryGreenTrailEffect.cpp,exact
+initialize-bullet-manager,0x00407450,248,src/BulletManagerInitialize.cpp,exact
+reset-bullet-manager,0x00407550,62,src/BulletManagerInitialize.cpp,exact
