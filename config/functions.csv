@@ -1019,8 +1019,9 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00469510,126,0x0046958D,FUN_00469510,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00469590,127,0x0046960E,FUN_00469590,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00469660,71,0x004696A6,FUN_00469660,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00469710,64,0x0046974F,FUN_00469710,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00469750,41,0x00469778,FUN_00469750,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004696B0,83,0x00469702,FUN_004696b0,PopSecondaryValue,secondary-script,exact,100.00,,,false,src/SecondaryStackOperations.cpp,Cold complete linked owner 83/83 bytes and sole address field exact; eight Oracle checks pass.,,Previously omitted owner; typed value pop with integer/float conversion and native underflow behavior. No independent runtime proof.
+0x00469710,64,0x0046974F,FUN_00469710,BeginSecondaryStackFrame,secondary-script,exact,100.00,,,false,src/SecondaryStackOperations.cpp,"Cold complete linked owner 64/64 bytes, no address fields; eight Oracle checks pass.",,"Reserve frame bytes, save previous frame index through raw push, publish new frame; no independent runtime proof."
+0x00469750,41,0x00469778,FUN_00469750,EndSecondaryStackFrame,secondary-script,exact,100.00,,,false,src/SecondaryStackOperations.cpp,"Cold complete linked owner 41/41 bytes, no address fields; eight Oracle checks pass.",,Restore frame and stack indices; no independent runtime proof.
 0x0046979C,6,0x004697A1,DINPUT8.DLL::DirectInput8Create,,,unclassified,0.00,,,true,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0046B1F0,6,0x0046B1F5,DSOUND.DLL::Ordinal_11,,,unclassified,0.00,,,true,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0046B1F6,6,0x0046B1FB,D3D9.DLL::Direct3DCreate9,,,unclassified,0.00,,,true,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

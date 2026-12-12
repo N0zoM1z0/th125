@@ -6723,3 +6723,49 @@ linkages = [
   { offset = 41, type = "REL32", symbol = "__ftol2_sse", target = 0x48CA30 },
   { offset = 69, type = "REL32", symbol = "__ftol2_sse", target = 0x48CA30 },
 ]
+
+[units.pop-secondary-value]
+artifact_kind = "linked-pe"
+source = "src/SecondaryStackOperations.cpp"
+inputs = ["src/SecondaryScriptCore.hpp", "src/SecondaryStackOperations.hpp"]
+support_sources = ["probes/secondary-stack-operations-context.cpp"]
+output_dir = "build/match-linked/SecondaryStackOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryStackOperationsProbe@20"
+functions = ["PopSecondaryValue"]
+symbol = "?PopSecondaryValue@@YGHPAUSecondaryStack@@DPAX@Z"
+target_address = 0x4696B0
+size = 83
+linkages = [
+  { offset = 74, type = "REL32", symbol = "__ftol2_sse", target = 0x48CA30 },
+]
+
+[units.begin-secondary-stack-frame]
+artifact_kind = "linked-pe"
+source = "src/SecondaryStackOperations.cpp"
+inputs = ["src/SecondaryScriptCore.hpp", "src/SecondaryStackOperations.hpp"]
+support_sources = ["probes/secondary-stack-operations-context.cpp"]
+output_dir = "build/match-linked/SecondaryStackOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryStackOperationsProbe@20"
+functions = ["BeginSecondaryStackFrame"]
+symbol = "?BeginSecondaryStackFrame@@YGHPAUSecondaryStack@@H@Z"
+target_address = 0x469710
+size = 64
+linkages = [
+]
+
+[units.end-secondary-stack-frame]
+artifact_kind = "linked-pe"
+source = "src/SecondaryStackOperations.cpp"
+inputs = ["src/SecondaryScriptCore.hpp", "src/SecondaryStackOperations.hpp"]
+support_sources = ["probes/secondary-stack-operations-context.cpp"]
+output_dir = "build/match-linked/SecondaryStackOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryStackOperationsProbe@20"
+functions = ["EndSecondaryStackFrame"]
+symbol = "?EndSecondaryStackFrame@@YGHPAUSecondaryStack@@@Z"
+target_address = 0x469750
+size = 41
+linkages = [
+]

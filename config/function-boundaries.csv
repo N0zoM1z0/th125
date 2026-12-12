@@ -1203,3 +1203,6 @@ address,span_end,state,evidence
 0x00468DF0,0x00468E81,reviewed,"Complete 146-byte body, 54 instructions, 4 RET exits; 14 following INT3 bytes; observed direct calls (65); no foreign interior relative branch or owner-local table/EH."
 0x00468E90,0x00468F3E,reviewed,"Complete 175-byte body, 66 instructions, 4 RET exits; 1 following INT3 bytes; observed direct calls (93); no foreign interior relative branch or owner-local table/EH."
 0x00469050,0x0046907F,reviewed,"Complete 48-byte body, 19 instructions, 3 RET exits; next reviewed owner starts immediately; observed direct calls (2); no foreign interior relative branch or owner-local table/EH."
+0x004696B0,0x00469702,reviewed,"Complete 83-byte body, 30 decoded instructions, 3 RET exits; next owner or INT3 boundary, no foreign interior relative references or owned tables/EH."
+0x00469710,0x0046974F,reviewed,"Complete 64-byte body, 18 decoded instructions, 2 RET exits; next owner or INT3 boundary, no foreign interior relative references or owned tables/EH."
+0x00469750,0x00469778,reviewed,"Complete 41-byte body, 10 decoded instructions, 1 RET exits; next owner or INT3 boundary, no foreign interior relative references or owned tables/EH."

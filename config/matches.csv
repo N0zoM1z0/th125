@@ -304,3 +304,6 @@ clear-lasers-in-photo,0x004205A0,119,src/LaserPhotoClear.cpp,exact
 read-secondary-int-reference,0x00468F40,100,src/SecondaryScriptValues.cpp,exact
 read-secondary-float-reference,0x00468FB0,145,src/SecondaryScriptValues.cpp,exact
 secondary-float-destination,0x00469080,89,src/SecondaryScriptValues.cpp,exact
+pop-secondary-value,0x004696B0,83,src/SecondaryStackOperations.cpp,exact
+begin-secondary-stack-frame,0x00469710,64,src/SecondaryStackOperations.cpp,exact
+end-secondary-stack-frame,0x00469750,41,src/SecondaryStackOperations.cpp,exact
