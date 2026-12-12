@@ -120,7 +120,7 @@ Two substantial non-exact owners are now maintained in C++:
 | Owner | Target / candidate bytes | Evidence | Diagnostic recipe in `.analysis/gpt-web/` |
 | --- | ---: | --- | --- |
 | LineLaserUpdateView::Update `0x421740` | 1179 / 1166 | 29/29 candidate external fields; 13 normalized instruction differences | `line-laser-update-second.json` |
-| LineLaserProgramView::AdvanceProgram `0x420B50` | 1548 / 1540 | 24 external fields and seven local fields identified; exact 16-byte index map; 39 normalized instruction differences | `line-laser-program-fourth.json` |
+| LineLaserProgramView::AdvanceProgram `0x420B50` | 1548 / 1540 | 24 external fields and seven local fields identified; exact 16-byte index map; 31 normalized executable instruction differences | `line-laser-program-fourth.json` |
 
 The straight laser update includes action rescans, wait/protection counters,
 length and travel limits, boundary and player contact, and VM advancement.
@@ -133,7 +133,9 @@ redundant storage or padding. See `line-laser-update-reviewed.json`.
 The program extent includes 1512 executable bytes, five 32-bit switch
 addresses, and sixteen byte indices; the old 1512-byte inventory extent
 excluded the tables. The four trial contexts converged from 1588 to 1540
-bytes, with normalized instruction differences falling from 84 to 39.
+bytes, with the full-contribution diagnostic difference count falling from
+84 to 39. Restricting the comparison to executable instructions gives 31
+normalized shape differences (excluding the tables).
 The index map and corresponding five case paths agree. The indexed
 `g_BulletSprites` global at 0x420E63 must not be confused with the manager's
 0x4fc0d8 member displacement. See `line-laser-program-reviewed-fourth.json`.
