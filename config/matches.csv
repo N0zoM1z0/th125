@@ -373,3 +373,8 @@ deselect-help-animation,0x0041E6A0,21,src/RuntimeHelpAnimations.cpp,exact
 initialize-secondary-green-trail-effect,0x0040F130,308,src/SecondaryGreenTrailEffect.cpp,exact
 initialize-bullet-manager,0x00407450,248,src/BulletManagerInitialize.cpp,exact
 reset-bullet-manager,0x00407550,62,src/BulletManagerInitialize.cpp,exact
+construct-owned-bullet-storage,0x004073C0,70,src/BulletManagerOwnership.cpp,exact
+destroy-owned-bullet-storage,0x00407410,34,src/BulletManagerOwnership.cpp,exact
+destroy-bullet-manager,0x004075F0,287,src/BulletManagerOwnership.cpp,exact
+create-bullet-manager,0x00407710,199,src/BulletManagerOwnership.cpp,exact
+delete-bullet-manager,0x00407800,28,src/BulletManagerOwnership.cpp,exact

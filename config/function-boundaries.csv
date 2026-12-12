@@ -1315,3 +1315,8 @@ address,span_end,state,evidence
 0x0040F130,0x0040F263,reviewed,"Complete 308-byte owner, 85 instructions through RET, twelve following INT3; no foreign interior entry, table or EH."
 0x00407450,0x00407547,reviewed,"Complete 248-byte owner, two returns and eight following INT3, no foreign interior entry or EH."
 0x00407550,0x0040758D,reviewed,"Complete 62-byte owner, two following INT3, no foreign interior entry or EH."
+0x004073C0,0x00407405,reviewed,"Complete 70-byte array-element constructor and ten following INT3; apparent interior absolute window is unaligned within double data, no foreign entry."
+0x00407410,0x00407431,reviewed,"Complete 34-byte array-element destructor, fourteen following INT3, no foreign interior entry or EH."
+0x004075F0,0x0040770E,reviewed,"Complete 287-byte primary owner plus one following INT3; separately reviewed complete EH handler, unwind action and metadata."
+0x00407710,0x004077D6,reviewed,"Complete 199-byte owner, two returns; nine following INT3; full EH handler, unwind action and metadata reviewed separately."
+0x00407800,0x0040781B,reviewed,Complete 28-byte owner with four following INT3; no foreign interior entry or EH.
