@@ -1,9 +1,12 @@
 #include "PlayerPhotoUpdate.hpp"
 #include "PlayerPhotoEffects.hpp"
 #include "PhotoCaptureRecords.hpp"
+#include "AnimationVmPlacement.hpp"
+#include "AnimationVmVisibility.hpp"
+#include "SceneMessage.hpp"
 #include "LaserPhotoClear.hpp"
 #include "PlayerCameraShotResult.hpp"
-#include "AnimationVmRetire.hpp"
+#include "AnimationVmActions.hpp"
 #include "PhotoGeometry.hpp"
 #include "DebugText.hpp"
 #include "GameState.hpp"
@@ -16,10 +19,8 @@
 // assignments are private. These declarations do not assert native ABIs.
 int __stdcall IntersectPhotoSegments(float ax, float ay, float bx, float by,
     float cx, float cy, float dx, float dy, float *x, float *y);
-void __stdcall ResumePhotoAnimation(unsigned int *id);
 void __stdcall ClearEnemiesInPhoto(const CameraVector *center, const CameraVector *size, float angle);
 void __stdcall FinishEnemyPhotoCapture(PlayerCameraEnemyManagerView *manager);
-void __stdcall CreatePhotoFlash(int kind, int duration, int mode, unsigned int color, int layer);
 extern RuntimeFramePacingView g_RuntimePacing;
 
 namespace
@@ -58,7 +59,7 @@ struct PhotoUpdateHud
     float angle;
     int slot;
     PhotoUpdateRecord records[11];
-    unsigned int photoIds[11];
+    AnimationVmId photoIds[11];
     unsigned char bonusVms[30][0x4bc];
     unsigned int bonusAnimationIds[30];
     DebugTextId bonusTextIds[30];
@@ -73,7 +74,7 @@ struct PhotoUpdateHud
 struct PhotoMenuView
 {
     unsigned char unknown000[0x14];
-    unsigned int animationIds[2];
+    AnimationVmId animationIds[2];
     unsigned char unknown01c[0x78 - 0x1c];
     char comment[0x50];
 };
@@ -378,18 +379,18 @@ int __stdcall UpdatePlayerPhoto(PhotoCameraView *camera)
             }
             g_SceneController->flags=(g_SceneController->flags&~1u)|2;
             PhotoMenuView *menu=PhotoMenu();
-            HidePhotoAnimation(menu->animationIds[0]);
-            HidePhotoAnimation(menu->animationIds[1]);
+            HidePhotoAnimation(menu->animationIds[0].value);
+            HidePhotoAnimation(menu->animationIds[1].value);
         }
         else if (phase==2)
         {
             CameraVector screen={static_cast<float>(hud->center.x+128.0+192.0),
                 static_cast<float>(hud->center.y+16.0),hud->center.z};
-            unsigned int *old=&hud->photoIds[hud->slot];
-            if (!g_AnimationManager->FindVm(*old)) *old=0;
-            else RetireAnimationVm(*old);
-            hud->photoIds[hud->slot]=CreatePhotoAnimation(hud->document,hud->slot*2).value;
-            AnimationVmView *vm=g_AnimationManager->FindVm(hud->photoIds[hud->slot]);
+            AnimationVmId *old=&hud->photoIds[hud->slot];
+            if (!FindAnimationVm(g_AnimationManager, *old)) old->value=0;
+            else RetireAnimationVmById(*old);
+            hud->photoIds[hud->slot]=CreatePhotoAnimation(hud->document,hud->slot*2);
+            AnimationVmView *vm=FindAnimationVm(g_AnimationManager,hud->photoIds[hud->slot]);
             vm->sprite->u1=static_cast<float>(hud->textureWidth*0.001953125);
             vm->sprite->v1=static_cast<float>(hud->textureHeight*0.001953125);
             PhotoVmView *photoVm=reinterpret_cast<PhotoVmView *>(vm);
@@ -398,17 +399,17 @@ int __stdcall UpdatePlayerPhoto(PhotoCameraView *camera)
             photoVm->flags|=8;
             photoVm->height=static_cast<float>(hud->textureHeight);
             RefreshPhotoAnimationGeometry(vm);
-            PositionPlayerCameraAnimation(hud->photoIds[hud->slot],&screen);
+            SetAnimationVmPositionById(hud->photoIds[hud->slot],screen);
             PhotoMenuView *menu=PhotoMenu();
-            ResumePhotoAnimation(&menu->animationIds[0]);
-            ResumePhotoAnimation(&menu->animationIds[1]);
+            ShowAnimationVm(menu->animationIds[0]);
+            ShowAnimationVm(menu->animationIds[1]);
             if (!(hud->flags&2))
             {
                 CameraVector size={static_cast<float>(hud->width),static_cast<float>(hud->height),0};
                 ClearLasersInPhoto(&hud->center,&size,hud->angle);
                 ClearEnemiesInPhoto(&hud->center,&size,hud->angle);
                 FinishEnemyPhotoCapture(g_PlayerCameraEnemies);
-                CreatePhotoFlash(4,15,1,0xc0ffafcf,0x49);
+                StartSceneMessage(4,15,1,static_cast<int>(0xc0ffafcfu),0x49);
                 if (hud->records[hud->slot].summary.flags&1) AddPhotoScore(hud->records[hud->slot].score);
                 if (!g_SceneController->mode74)
                 {
@@ -482,8 +483,26 @@ int __stdcall UpdatePlayerPhoto(PhotoCameraView *camera)
             surface->GetDesc(&description);
             float deltaX=hud->inner[1].x-hud->inner[0].x;
             float absoluteX=static_cast<float>(fabs(deltaX));
-            if (absoluteX<0.5f || static_cast<float>(fabs(static_cast<float>(
-                hud->inner[1].y-hud->inner[0].y)))<0.5f)
+            if (!(absoluteX<0.5f || static_cast<float>(fabs(static_cast<float>(
+                hud->inner[1].y-hud->inner[0].y)))<0.5f))
+            {
+                FillPhotoTriangle(camera,&hud->inner[0],&hud->inner[1],&hud->inner[2],0xfe,&locked);
+                FillPhotoTriangle(camera,&hud->inner[0],&hud->inner[3],&hud->inner[2],0xfe,&locked);
+                if (hud->clippedTop && hud->document->textures[hud->slot].bytesPerPixel==4)
+                    FadePhotoRows(hud,&locked,false);
+                if (hud->clippedBottom && hud->document->textures[hud->slot].bytesPerPixel==4)
+                    FadePhotoRows(hud,&locked,true);
+                for (int y=hud->crop.top; y<hud->crop.bottom; ++y)
+                {
+                    if (hud->clippedLeft && hud->document->textures[hud->slot].bytesPerPixel==4)
+                        FadePhotoColumns<1>(&locked,y,hud->crop.left);
+                    if (hud->clippedRight && hud->document->textures[hud->slot].bytesPerPixel==4)
+                        FadePhotoColumns<-1>(&locked,y,hud->crop.right-1);
+                }
+                FillPhotoTriangle(camera,&hud->outer[0],&hud->outer[1],&hud->outer[2],0,&locked);
+                FillPhotoTriangle(camera,&hud->outer[0],&hud->outer[3],&hud->outer[2],0,&locked);
+            }
+            else
             {
                 if (!hud->clippedTop || hud->document->textures[hud->slot].bytesPerPixel!=4)
                     for (int y=0; y<hud->crop.top+3; ++y)
@@ -511,24 +530,6 @@ int __stdcall UpdatePlayerPhoto(PhotoCameraView *camera)
                     }
                     else FadePhotoColumns<-1>(&locked,y,hud->crop.right-1);
                 }
-            }
-            else
-            {
-                FillPhotoTriangle(camera,&hud->inner[0],&hud->inner[1],&hud->inner[2],0xfe,&locked);
-                FillPhotoTriangle(camera,&hud->inner[0],&hud->inner[3],&hud->inner[2],0xfe,&locked);
-                if (hud->clippedTop && hud->document->textures[hud->slot].bytesPerPixel==4)
-                    FadePhotoRows(hud,&locked,false);
-                if (hud->clippedBottom && hud->document->textures[hud->slot].bytesPerPixel==4)
-                    FadePhotoRows(hud,&locked,true);
-                for (int y=hud->crop.top; y<hud->crop.bottom; ++y)
-                {
-                    if (hud->clippedLeft && hud->document->textures[hud->slot].bytesPerPixel==4)
-                        FadePhotoColumns<1>(&locked,y,hud->crop.left);
-                    if (hud->clippedRight && hud->document->textures[hud->slot].bytesPerPixel==4)
-                        FadePhotoColumns<-1>(&locked,y,hud->crop.right-1);
-                }
-                FillPhotoTriangle(camera,&hud->outer[0],&hud->outer[1],&hud->outer[2],0,&locked);
-                FillPhotoTriangle(camera,&hud->outer[0],&hud->outer[3],&hud->outer[2],0,&locked);
             }
             surface->UnlockRect();
             surface->Release();
@@ -563,7 +564,8 @@ int __stdcall UpdatePlayerPhoto(PhotoCameraView *camera)
             {
                 int previous=PhotoPlayer()->shotIndex-1;
                 SetAnimationInterrupt(hud->indicatorIds[PhotoPlayer()->shotIndex],1);
-                AnimationVmView *vm=g_AnimationManager->FindVm(hud->photoIds[hud->slot]);
+                AnimationVmId id=hud->photoIds[hud->slot];
+                AnimationVmView *vm=FindAnimationVm(g_AnimationManager,id);
                 PhotoVmView *photoVm=reinterpret_cast<PhotoVmView *>(vm);
                 float height=photoVm->height*photoVm->scaleY;
                 CameraVector position={0,static_cast<float>(-height*static_cast<double>(0.6f)*0.5),0};
@@ -574,7 +576,7 @@ int __stdcall UpdatePlayerPhoto(PhotoCameraView *camera)
                 position.y=base->y+position.y;
                 position.z=base->z+position.z;
                 PhotoRefreshView *refresh=reinterpret_cast<PhotoRefreshView *>(g_SceneRefresh);
-                AnimationVmId id=CreatePhotoMarker(refresh->document,&position,11);
+                id=CreatePhotoMarker(refresh->document,&position,11);
                 position.y=static_cast<float>(position.y-6.0);
                 hud->indicatorIds[previous+1]=id.value;
                 refresh=reinterpret_cast<PhotoRefreshView *>(g_SceneRefresh);

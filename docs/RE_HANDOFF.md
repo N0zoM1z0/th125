@@ -1347,14 +1347,20 @@ the function ledger for their historical paired-fixture evidence.
 
 The cold `UpdatePlayerPhoto` graph emits 7,771 of the native 8,051 bytes,
 up from 6,627 after recovering the unrolled crop tests and six-pixel ramp
-groups. All 113 emitted fields bind (123 native). Call multiplicities now
-agree; ten native global loads and 7,697 positional differences remain.
-The native photo path writes only the byte-wide pacing counter, not its
-neighbors. The old four-byte store fails the adjacent-byte control.
-The current source passed 49,152 guarded native/source pairs across the
-frame-one copy queue, frame-two surface borders, indicators and bonus
-tail. These do not cover the live capture/save graph.
-See `.analysis/player-photo-update/` for the graph and complete comparison.
+groups. All 116 emitted fields bind (123 native). Call multiplicities agree;
+two animation-manager loads, five player loads and 7,670 positional
+differences remain. The typed VM lookup and real varying-manager context
+restore three of the missing loads. The root now calls the existing VM
+position/visibility and scene-message owners, and emits the angled
+border path before the axis-aligned fallback as in the target.
+
+The native photo path writes only the byte-wide pacing counter. The old
+four-byte store fails the adjacent-byte control. The crop/ramp checkpoint
+passed 49,152 guarded native/source pairs across the frame-one copy queue,
+frame-two surface borders, indicators and bonus tail. After switching to
+the typed VM handles, 30,720 new surface-border and indicator pairs
+passed. Neither fixture covers live capture/save/flash execution.
+The complete diagnostic is `.analysis/player-photo-update/typed-handles-integrated.json`.
 
 Two direct callees pass full cold PE/MAP/PDB comparison and eight Oracle
 controls each: `RefreshPhotoAnimationGeometry` (`0x42FEF0`, 352 bytes,
@@ -1368,7 +1374,7 @@ the two animation callees does not establish runtime or whole-product closure.
 Four success-path record owners also compare exactly: `AddPhotoScore`,
 `CurrentPhotoSceneScore`, `CurrentBestShot` and `CurrentPhotoQuality`
 (141 total bytes, 11 resolved fields). Linking them into the full photo
-graph preserves the owner length and resolves the same 113 address fields.
+graph preserved the owner length and field count in the pre-handle context.
 The actual scene timer ratio is rounded to float before conversion to a
 percentage. All seven affected units cold-replayed.
 
