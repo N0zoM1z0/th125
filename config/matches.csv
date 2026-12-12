@@ -394,3 +394,4 @@ detach-scene-completion-record,0x0043CFE0,55,src/SceneCompletionRecordAppend.cpp
 initialize-replay-settings-snapshot,0x0041E540,137,src/ReplaySettingsSnapshot.cpp,exact
 create-scene-completion-records,0x0043B9F0,202,src/SceneCompletionRecordOwnership.cpp,exact
 initialize-scene-completion-records,0x0043B2F0,1336,src/SceneCompletionRecordInitialize.cpp,exact
+set-bullet-effect-tween,0x0040C540,228,src/BulletEffectTween.cpp,exact

@@ -72,7 +72,7 @@ static __forceinline void FadeBulletDeathEffect(BulletTransformView *bullet, int
     BulletVectorView target = {displacement.x * 10.0, displacement.y * 10.0,
         10.0 * displacement.z};
     AnimationVmView *vm = ResolveAnimationVmId(id);
-    SetBulletEffectTween(vm, &target, &g_BulletTweenZero, 30, 6);
+    SetBulletEffectTween(vm, &g_BulletTweenZero, &target, 30, 6);
 }
 
 static __forceinline void RestoreCapturedBullet(BulletTransformView *bullet)

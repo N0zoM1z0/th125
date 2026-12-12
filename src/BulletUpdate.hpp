@@ -19,8 +19,8 @@ float __stdcall NextBulletRandomFloat(TextRandomStateView *state);
 float NextBulletRandomAngle();
 int __stdcall SpawnBulletReward(const BulletVectorView *position, int color);
 AnimationVmView *__stdcall ResolveBulletEffect(AnimationVmId *id);
-void __stdcall SetBulletEffectTween(AnimationVmView *vm, const BulletVectorView *target,
-    const BulletVectorView *initial, int duration, unsigned char mode);
+void __stdcall SetBulletEffectTween(AnimationVmView *vm, const BulletVectorView *initial,
+    const BulletVectorView *target, int duration, unsigned char mode);
 
 int __stdcall StepBulletDeceleration(BulletTransformView *bullet);
 int __stdcall StepBulletVectorAcceleration(BulletTransformView *bullet);

@@ -8991,3 +8991,24 @@ linkages = [
   { offset = 1282, type = "REL32", symbol = "?RegisterDrawTask@@YGHPAUCallbackTaskView@@H@Z", target = 0x4617D0 },
   { offset = 1315, type = "REL32", symbol = "?LoadSceneCompletionReplay@@YGHPAUSceneCompletionOwnedRecords@@PBD@Z", target = 0x43C680 },
 ]
+
+[units.set-bullet-effect-tween]
+artifact_kind = "linked-pe"
+source = "src/BulletEffectTween.cpp"
+support_sources = ["probes/bullet-effect-tween-context.cpp"]
+output_dir = "build/match-linked/BulletEffectTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletEffectTweenProbe@16"
+functions = ["SetBulletEffectTween"]
+symbol = "?SetBulletEffectTween@@YGXPAUAnimationVmView@@PBUBulletVectorView@@1HE@Z"
+target_address = 0x40C540
+size = 228
+linkages = [
+  { offset = 15, type = "DIR32", symbol = "?g_BulletTweenZero@@3UBulletVectorView@@A", target = 0x4D0CB8 },
+  { offset = 27, type = "DIR32", symbol = "?g_BulletTweenZero@@3UBulletVectorView@@A", target = 0x4D0CB8, addend = 4 },
+  { offset = 39, type = "DIR32", symbol = "?g_BulletTweenZero@@3UBulletVectorView@@A", target = 0x4D0CB8, addend = 8 },
+  { offset = 51, type = "DIR32", symbol = "?g_BulletTweenZero@@3UBulletVectorView@@A", target = 0x4D0CB8 },
+  { offset = 63, type = "DIR32", symbol = "?g_BulletTweenZero@@3UBulletVectorView@@A", target = 0x4D0CB8, addend = 4 },
+  { offset = 75, type = "DIR32", symbol = "?g_BulletTweenZero@@3UBulletVectorView@@A", target = 0x4D0CB8, addend = 8 },
+  { offset = 193, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308 },
+]

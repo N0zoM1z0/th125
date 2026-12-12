@@ -59,7 +59,7 @@ int __stdcall BeginBulletDespawn(BulletTransformView *bullet)
         BulletVectorView target = {static_cast<float>(displacement.x * 10.0),
             static_cast<float>(displacement.y * 10.0), static_cast<float>(10.0 * displacement.z)};
         AnimationVmView *vm = g_AnimationManager->FindVm(id.value);
-        SetBulletEffectTween(vm, &target, &g_BulletTweenZero, 30, 6);
+        SetBulletEffectTween(vm, &g_BulletTweenZero, &target, 30, 6);
     }
     SetStageTimer(&bullet->despawnTime, 0);
     return 1;

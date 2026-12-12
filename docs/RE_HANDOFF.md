@@ -7,8 +7,8 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **395 exact owners (352 linked LTCG, 43 normal COFF)
-and 76,745 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+The ledgers now contain **396 exact owners (353 linked LTCG, 43 normal COFF)
+and 76,973 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
 summary. The inventory now has 2,083 rows. The previous library-twin review
 classified 707 runtime-library rows (see below).
 The inventory includes provisional and library entries; it is not an
@@ -1390,27 +1390,21 @@ measurement recipes, blockers and what was tried) and
 
 [`src/BulletUpdate.cpp`](../src/BulletUpdate.cpp) at `0x407900` owns **3,636
 bytes**, including both switch tables. The current-source cold
-`BulletUpdateEffectReviewed` build emits 3,640 bytes, with 3,313 positional
-differences and all 159 address fields bound (14 local; matching
-multiplicities). Do not use the older anchor-only baseline as evidence of
-working private ABIs. The local cold recipe is
-`.analysis/bullet-update/frontier/effect-reviewed.json`; use
-`.analysis/vm-interrupt/dispatch-build.py` with this recipe, then
-`.analysis/bullet-update/compare.py BulletUpdateEffectReviewed`.
+`BulletUpdateOriginTweenCurrent` build emits 3,656 bytes, with 3,341
+positional differences and all 159 address fields bound (14 local; matching
+multiplicities). The actual motion, removal and tween callees are linked.
+Build `.analysis/bullet-update/frontier/current-origin-tween.json` with
+`.analysis/vm-interrupt/dispatch-build.py`, then run
+`.analysis/bullet-update/compare.py BulletUpdateOriginTweenCurrent`.
 
-The next actionable work is to preserve the ordinary 0x28-byte frame and
-EBP bullet pointer through the active transform loop, recover the native
-case/tail order and shared early removal, and finish the private effect
-call setup. The real `CreatedAnimationVmView::Advance` declaration returns
-`int`; the older `AnimationVmView::Advance` declaration returns `void`.
-The unintegrated `BulletUpdateHitGuard` diagnostic uses the `int` member
-and reorders the hit guard: 3,632 bytes, 3,307 differences, all 159 fields.
-It repairs the VM input convention but still realigns ESP. Reduced compiler
-experiments locate realignment in the active case, not the frozen scatter
-path; reduced builds are not comparisons for acceptance. The unrun
-`ActiveMotionWithTransform.json` recipe links the motion helpers and the
-existing normal-COFF transform caller to test the active loop's native
-register assignments. See `.analysis/bullet-update/frontier/next.md`.
+The current full graph still realigns ESP and reserves 0x34 bytes
+instead of the native 0x28-byte frame with EBP as the bullet pointer.
+The shared early removal and case/tail order are open. The historical
+`BulletUpdateHitGuard` diagnostic restored the interpreter's ECX input
+with `int CreatedAnimationVmView::Advance()` but did not fix realignment.
+The isolated active-loop, collision and effect trials are listed in
+`.analysis/bullet-update/frontier/next-origin-tween.md`; reduced builds
+are not comparisons for acceptance.
 
 The maintained update snapshots the despawn script before effect allocation
 and uses the existing VM-ID resolver. A controlled mutation during allocation
@@ -1419,13 +1413,16 @@ owners include variable/fixed interrupts, rectangle/circle contact, three
 bounds checks, vector/angle conversion, the scalar factor and now the scalar
 step `0x40C170` (TH12 twin form). **Player hit reaction** (`0x436C20`, 548 /
 510, 522 differences) is not exact.
-For `SetBulletEffectTween` (`0x40C540`), the bullet-only graph specializes
-away the initial vector. Two real callers in credits state `0x448680`
-pass the VM's origin dynamically; preserve this evidence rather than
-forcing EDX. The 13,288-byte animation interpreter at `0x454430` remains
-unreconstructed and is used natively by fixtures.
+`SetBulletEffectTween` (`0x40C540`) is exact: 228 bytes, seven resolved
+fields and eight Oracle controls. The music-room caller at `0x448680` uses
+the live VM origin; bullet fades use zero. With both start sources, VC9
+reproduces the native call assignments naturally. The current paired
+fixture passes 5,120 guarded VM comparisons, including both timer
+initialization paths (`build/probes/BulletEffectTweenRuntime/paired-proof.json`).
+The 39 affected exact units, including the new tween, passed targeted cold
+replay. The 13,288-byte animation interpreter at `0x454430` remains open.
 
-`.analysis/bullet-spawn/run-runtime.py` covers 37,278 full update pairs,
+The historical `.analysis/bullet-spawn/run-runtime.py` proof covers 37,278 full update pairs,
 18,720 scalar-tween pairs, 7,920 bounds pairs, 10,800 contact and 384
 hit-reaction pairs, all 65,536 angle seeds in 12 x87 modes, 216 active
 reward-pool scatter pairs, and 48 effect-snapshot pairs. It also covers
@@ -1444,6 +1441,7 @@ use as a relink donor. The relink helper is for diagnostics only.
 | --- | --- | --- |
 | `AdvanceBulletTransformProgram` `0x409200` | 3,284 target / 3,288 emitted; 1,688 differences, 88 bound fields. **Historical receipt**. | `.analysis/bullet-transform/frontier/main-Maintained.json` and `next.md`; compare whole body, all three tables and the 64-byte index map. Focus on two-record child spawn (`0x80000`), packed loads/cursor publication and the tail. |
 | `SpawnSingleBullet` `0x4089B0` | 2,124 / 2,056; 1,796 differences, 55 candidate fields bound. **Historical receipt**. | `.analysis/bullet-spawn/frontier/exclusion-reviewed.json`. Keep the float-rounded squared distance, not separately rounded coordinate deltas. |
+| `UpdateMusicRoom` `0x448680` | 2,396 / 2,296; 2,275 differences, 92 candidate fields bound including the four-way switch. | `.analysis/bullet-update/frontier/music-room-tick-graph.json`. The draft covers the resource load, title entrance, input/reveal and teardown. One input-repeat field is missing. |
 | `DispatchAudioCommands` `0x452CE0` | 1,292 / 1,292; 58 differences and 90 fields, including all eight switch entries. **Stale**: its context includes the since-matched `BgmTrackPrepare.cpp`. TH12 `ProcessSoundQueue` is a same-size near twin (not exact in TH12). | `.analysis/vm-interrupt/preload-frontier/dispatch-pan-reviewed.json` and `next.md`; effect-slot allocation, fade reload, signed pan guards and phase-3 buffer temps. |
 | `PumpBgmStream` `0x4666D0` | 543 / 541; 285 differences, six fields. **Historical receipt**. Identical masked bytes to TH12/TH11 `UpdateMusicStream`, exact in neither. | `.analysis/vm-interrupt/stream-read-context/pump-lock-reviewed.json`; remaining read-loop, unlock, drain and cursor-delta layout. Two initial zero stores are lock pointers. |
 | `InitializeSoundEffects` `0x451E70` | 791 / 791; six differing register-encoding bytes, 28 fields. **Current receipt**. | `.analysis/vm-interrupt/sound-init-failure-layout-context.json`; remaining failed-filename loads near `0x45214E`. The three diagnostics were checked separately. |
