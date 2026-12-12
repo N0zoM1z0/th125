@@ -41,10 +41,13 @@ int __stdcall UpdateRuntimeScene(MainRuntimeView *self)
             LeaveRuntimeCriticalSection(self, 5);
             return 4;
         case 4:
-            if (scene.current > 0 && scene.current <= 2)
-                StartRuntimeTitleMenu(0);
-            else if (scene.current == 7)
+            switch (scene.current)
             {
+            case 1:
+            case 2:
+                StartRuntimeTitleMenu(0);
+                break;
+            case 7:
                 scene.restarting = 1;
                 if (g_SceneController->mode74)
                 {
@@ -56,6 +59,7 @@ int __stdcall UpdateRuntimeScene(MainRuntimeView *self)
                     DeleteRuntimeScene();
                     StartRuntimeTitleMenu(1);
                 }
+                break;
             }
             break;
         case 16:

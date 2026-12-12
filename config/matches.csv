@@ -350,3 +350,7 @@ assign-text-font-face,0x0044BEB0,33,src/TextFontOperations.cpp,exact
 create-text-font-handle,0x0044BEE0,75,src/TextFontOperations.cpp,exact
 release-text-font-handle,0x0044BF30,20,src/TextFontOperations.cpp,exact
 update-runtime-frame,0x00428BC0,169,src/RuntimeFrameUpdate.cpp,exact
+restore-runtime-scene-selection,0x0042B330,39,src/RuntimeSceneSelection.cpp,exact
+advance-runtime-scene-selection,0x0042B360,52,src/RuntimeSceneSelection.cpp,exact
+delete-runtime-scene,0x0041D9B0,38,src/RuntimeSceneOwners.cpp,exact
+update-runtime-scene,0x0042AE50,596,src/RuntimeSceneUpdate.cpp,exact

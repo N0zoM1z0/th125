@@ -7,11 +7,10 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **347 exact owners (306 linked LTCG, 41 normal COFF)
-and 67,003 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. Of the 2,070 inventory rows, 1,253 have both a reviewed boundary and
-a classified origin; 707 of them are runtime-library rows classified by
-reviewed TH12/TH11 library twins (see below).
+The ledgers now contain **355 exact owners (314 linked LTCG, 41 normal COFF)
+and 68,025 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. The inventory now has 2,073 rows. The previous library-twin review
+classified 707 runtime-library rows (see below).
 The inventory includes provisional and library entries; it is not an
 authored-code denominator or a whole-EXE match percentage.
 
@@ -99,6 +98,46 @@ equals a reviewed TH12/TH11 `library` owner of the same size (address-masked),
 decode completely and are padded to the next start are now `library` with a
 reviewed boundary. 119 further library twins with unexplained trailing bytes
 remain `unknown`.
+
+## Runtime scene transitions and text surface transfer checkpoint
+
+Eight more owners passed targeted cold linked replay (1,022 bytes):
+
+| Owner | Address | Bytes | Resolved fields |
+| --- | --- | ---: | ---: |
+| AssignFace | `0x44BEB0` | 33 | 1 |
+| CreateHandle | `0x44BEE0` | 75 | 2 |
+| ReleaseHandle | `0x44BF30` | 20 | 1 |
+| UpdateRuntimeFrame | `0x428BC0` | 169 | 11 |
+| UpdateRuntimeScene | `0x42AE50` | 596 | 45 |
+| RestoreRuntimeSceneSelection | `0x42B330` | 39 | 6 |
+| AdvanceRuntimeSceneSelection | `0x42B360` | 52 | 7 |
+| DeleteRuntimeScene | `0x41D9B0` | 38 | 4 |
+
+The complete scene-switch owner includes 521 instruction bytes, three
+compiler-emitted alignment bytes and all 18 jump-table entries. The initial
+592-byte candidate was not accepted. Bringing the real selection and scene
+ownership callers into the LTCG context and correcting the nested switch
+produced a 596-byte candidate with zero differences, including the 26 external
+and 19 local address fields. The canonical frame-update unit now includes the
+same real context and still compares exactly. The five runtime units passed
+41 positive/negative linked oracle controls.
+
+Maintained candidates, not exact owners:
+
+- `ReadFromSurface` (`0x44CA40`): 201 target / 202 candidate bytes.
+- `WriteToSurface` (`0x44CB10`): 217 target / 205 candidate bytes.
+- `BlendToSurface` (`0x44CBF0`): 657 target / 663 candidate bytes (initially
+  686). Includes A8/A1/A4 pixel paths and the observed lock/unlock behavior;
+  550 positional byte differences remain.
+- `ReleaseRuntimeSceneOwners` (`0x429400`): 163 target / 160 candidate bytes;
+  18 identified address fields and 103 positional differences remain.
+  Auxiliary destructor ABI and lifetime scheduling still need work.
+
+No candidate receives exact credit. The prior four stack-slot differences in
+`DrawOutlinedSurfaceText` remain; unsuccessful debug-text default reorder
+trials were reverted to the original maintained source. Only affected units
+were cold-replayed; no new paired runtime proof or whole-executable claim.
 
 ## GDI font and outlined text checkpoint
 

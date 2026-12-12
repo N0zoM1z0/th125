@@ -1283,3 +1283,7 @@ address,span_end,state,evidence
 0x0044CBF0,0x0044CE80,reviewed,Complete 657-byte owner decoded through all returns; 15 following INT3; no real external interior entry or owner-local tables/EH.
 0x00428BC0,0x00428C68,reviewed,"Complete 169-byte owner; three return paths, seven following INT3; no foreign interior references or local table/EH."
 0x0042AE50,0x0042B0A3,reviewed,521 decoded instruction bytes and three alignment bytes plus 18 owned switch cells; all entries internal; 12 following INT3; no real foreign interior entry or EH.
+0x0042B330,0x0042B356,reviewed,Complete 39-byte owner through RET and nine following INT3; no interior code entry or local tables/EH.
+0x0042B360,0x0042B393,reviewed,Complete 52-byte owner through RET and twelve following INT3; no interior code entry or local tables/EH.
+0x0041D9B0,0x0041D9D5,reviewed,Complete 38-byte owner through RET and ten following INT3; no interior code entry or local tables/EH.
+0x00429400,0x004294A2,reviewed,Complete 163-byte owner through RET and thirteen following INT3; no foreign interior entry or local tables/EH.
