@@ -6,22 +6,35 @@
 
 struct SceneCompletionRecord
 {
-    unsigned char unknown000[0x4c];
-    int codes[1];
+    __forceinline int &Code(int slot)
+    {
+        return reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(this) + 0x4c)[slot];
+    }
 };
 
-// Only the two independently observed table projections are used.
+// These are accessors for observed tables, not a claim about the complete
+// allocation or the total number of entries.
 struct SceneCompletionRecordTables
 {
-    unsigned char unknown000[0x20];
-    SceneCompletionRecord *live[566];
+    __forceinline SceneCompletionRecord *LiveRecord(int scene)
+    {
+        return reinterpret_cast<SceneCompletionRecord **>(
+            reinterpret_cast<unsigned char *>(this) + 0x20)[scene];
+    }
+
     struct ReplayEntry
     {
         SceneCompletionRecord *record;
         unsigned char unknown004[0x20];
-    } replay[1];
+    };
+
+    __forceinline SceneCompletionRecord *ReplayRecord(int scene)
+    {
+        return reinterpret_cast<ReplayEntry *>(
+            reinterpret_cast<unsigned char *>(this) + 0x8f8)[scene].record;
+    }
 };
-typedef char CompletionReplayOffset[(offsetof(SceneCompletionRecordTables, replay) == 0x8f8) ? 1 : -1];
+typedef char CompletionReplayStride[(sizeof(SceneCompletionRecordTables::ReplayEntry) == 0x24) ? 1 : -1];
 
 extern SceneCompletionRecordTables *g_SceneCompletionRecords;
 
@@ -71,10 +84,10 @@ void SettleSceneCompletionTiming()
     stage->recordCode = CompletionCode(seconds, hundredths);
     const int slot = stage->recordIndex;
     if (g_SceneController->mode74 == 0)
-        g_SceneCompletionRecords->live[g_GameState.currentSceneIndex]->codes[slot] = stage->recordCode;
+        g_SceneCompletionRecords->LiveRecord(g_GameState.currentSceneIndex)->Code(slot) = stage->recordCode;
     else
     {
-        stage->recordCode = g_SceneCompletionRecords->replay[g_GameState.currentSceneIndex].record->codes[slot];
+        stage->recordCode = g_SceneCompletionRecords->ReplayRecord(g_GameState.currentSceneIndex)->Code(slot);
         if (CheckSceneCompletionCode(stage))
             SetSceneCompletionCode(stage, 999, 99);
     }
