@@ -6195,3 +6195,30 @@ linkages = [
   { offset = 250, type = "REL32", symbol = "_free", target = 0x46B493 },
   { offset = 264, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0, addend = 6400 },
 ]
+
+[units.stop-runtime-sound-threads]
+artifact_kind = "linked-pe"
+source = "src/RuntimeSoundThreads.cpp"
+support_sources = []
+output_dir = "build/match-linked/RuntimeSoundThreads"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?StopRuntimeSoundThreads@@YAHXZ"
+functions = ["StopRuntimeSoundThreads"]
+symbol = "?StopRuntimeSoundThreads@@YAHXZ"
+target_address = 0x451D80
+size = 173
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SoundEffectThread@@3PAXA", target = 0x4D8C48 },
+  { offset = 15, type = "DIR32", symbol = "?g_SoundEffectLoadState@@3HA", target = 0x4D8C54 },
+  { offset = 24, type = "DIR32", symbol = "?g_SoundEffectLoadState@@3HA", target = 0x4D8C54 },
+  { offset = 35, type = "DIR32", symbol = "__imp__WaitForSingleObject@8", target = 0x497100 },
+  { offset = 47, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x497084 },
+  { offset = 69, type = "DIR32", symbol = "?g_SoundEffectThread@@3PAXA", target = 0x4D8C48 },
+  { offset = 87, type = "DIR32", symbol = "?g_SoundEffectWorker@@3PAXA", target = 0x4D8C4C },
+  { offset = 109, type = "DIR32", symbol = "?g_SoundEffectWorker@@3PAXA", target = 0x4D8C4C },
+  { offset = 126, type = "DIR32", symbol = "?g_SoundEffectThread@@3PAXA", target = 0x4D8C48 },
+  { offset = 132, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x4970A4 },
+  { offset = 141, type = "DIR32", symbol = "?g_SoundEffectWorker@@3PAXA", target = 0x4D8C4C },
+  { offset = 151, type = "DIR32", symbol = "?g_SoundEffectThread@@3PAXA", target = 0x4D8C48 },
+  { offset = 161, type = "DIR32", symbol = "?g_SoundEffectWorker@@3PAXA", target = 0x4D8C4C },
+]
