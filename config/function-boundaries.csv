@@ -1172,3 +1172,4 @@ address,span_end,state,evidence
 0x00402CF0,0x00402D2A,reviewed,Complete 59-byte body ending RET 4 and five following INT3 bytes; caller uses EAX receiver and one stack frame argument; no local tables or EH.
 0x00427310,0x00427348,reviewed,"Complete 19-instruction countdown owner, two return paths, one timer call, padding to next function; same-family wait control"
 0x004300F0,0x00430121,reviewed,Full 50-byte voice traversal and return; loop end agrees with 69 voices and next owner
+0x00453870,0x004538BF,reviewed,"Full 80-byte initializer clears 0x539c bytes, traverses 69 voices and returns manager; metadata search and loop tail reviewed"
