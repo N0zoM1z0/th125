@@ -1229,3 +1229,4 @@ address,span_end,state,evidence
 0x0040CAF0,0x0040CB4D,reviewed,"Complete 94-byte body; 36 instructions, 2 RET exits, 2 following INT3 bytes; no observed foreign interior relative branch or owned tables/EH."
 0x0040CA10,0x0040CAE6,reviewed,"Complete 215-byte body; 61 instructions, 1 RET exits, 9 following INT3 bytes; no observed foreign interior relative branch or owned tables/EH."
 0x0040CB70,0x0040CB8C,reviewed,"Complete 29-byte body; 11 instructions, 1 RET exits, 3 following INT3 bytes; no observed foreign interior relative branch or owned tables/EH."
+0x0040C8D0,0x0040C9B4,reviewed,"Complete 229-byte body, 76 instructions through RET, eleven following INT3 bytes; factory call at 0x40CB28; no observed foreign interior relative branch or owned table/EH."

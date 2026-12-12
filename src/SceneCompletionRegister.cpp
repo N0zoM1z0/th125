@@ -27,14 +27,16 @@ int __stdcall RegisterSceneCompletion(SceneCompletionOwner *stage)
     stage->tickTask = tick;
     CallbackTaskView *draw = MakeCompletionTask(stage, SceneCompletionDrawCallback);
     RegisterDrawTask(draw, 10);
-    stage->drawTask = draw;
-    if (!(stage->time.flags & 1))
+    // Publish the registered task before inspecting the timer state.
+    static_cast<CallbackTaskView * volatile &>(stage->drawTask) = draw;
+    unsigned int timerFlags = static_cast<const volatile unsigned int &>(stage->time.flags);
+    if (!(timerFlags & 1))
     {
         stage->time.fraction = 0.0f;
         stage->time.current = 0;
         stage->time.previous = -999999;
         stage->time.scale = &g_AnimationTimeScale;
-        stage->time.flags |= 1;
+        stage->time.flags = timerFlags | 1;
     }
     stage->time.fraction = 0.0f;
     stage->time.current = 0;

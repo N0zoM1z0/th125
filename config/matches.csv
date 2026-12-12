@@ -324,3 +324,4 @@ update-scene-completion-state,0x0040CB90,437,src/SceneCompletionUpdate.cpp,exact
 create-scene-completion,0x0040CAF0,94,src/SceneCompletionLifecycle.cpp,exact
 destroy-scene-completion,0x0040CA10,215,src/SceneCompletionLifecycle.cpp,exact
 release-scene-completion,0x0040CB70,29,src/SceneCompletionLifecycle.cpp,exact
+register-scene-completion,0x0040C8D0,229,src/SceneCompletionRegister.cpp,exact
