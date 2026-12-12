@@ -355,7 +355,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00421BE0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00421CA0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00421CB0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00422520,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00422520,authored,laser-capture,include,target-and-source-observed,line-laser-photo-operand-order
 0x004229D0,authored,laser-capture,include,target-and-source-observed,line-laser-area-second
 0x00422FC0,authored,laser-manager,include,target-and-source-observed,transition-line-laser
 0x00423210,authored,laser-manager,include,target-and-source-observed,straight-laser-contact
