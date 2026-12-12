@@ -165,8 +165,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0040F7F0,5,0x0040F7F4,FUN_0040f7f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040F800,5,0x0040F804,FUN_0040f800,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040F810,5,0x0040F814,FUN_0040f810,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0040F830,45,0x0040F85C,FUN_0040f830,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0040F8B0,112,0x0040F91F,FUN_0040f8b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0040F830,45,0x0040F85C,FUN_0040f830,PhotoEnemy::FreeScriptAllocations,enemy-script,exact,100.00,,,false,src/PhotoEnemyCapture.cpp,Cold complete 45-byte owner; both free fields bound; eight Oracle controls,,The next allocation link is read before releasing either block
+0x0040F8B0,112,0x0040F91F,FUN_0040f8b0,PhotoEnemy::ResetScriptState,enemy-script,candidate,0.00,,,false,src/PhotoEnemyCapture.cpp,Complete 112 native / 112 linked bytes; 23 differences; no address fields,,Reset the root context and nine call records before restarting a capture script
 0x0040F920,47,0x0040F94E,FUN_0040f920,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040F950,71,0x0040F996,FUN_0040f950,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040F9A0,5,0x0040F9A4,FUN_0040f9a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -192,7 +192,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00410850,365,0x004109BC,FUN_00410850,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00410A20,106,0x00410A89,FUN_00410a20,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00410AB0,29,0x00410ACC,FUN_00410ab0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00410AD0,108,0x00410B3B,FUN_00410ad0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00410AD0,108,0x00410B3B,FUN_00410ad0,FinishEnemyPhotoCapture,photo-capture,candidate,0.00,,,false,src/PhotoEnemyCapture.cpp,Complete 108 native / 108 linked bytes; two fields bound; 19 differences,,Actor tick or virtual removal followed by the manager timer; actor tick body remains open
+0x00410B50,58,0x00410B89,LAB_00410b50,TickPhotoEnemyManager,enemy-script,candidate,0.00,,,false,src/PhotoEnemyCapture.cpp,Complete 58 native / 48 linked bytes; two fields bound; 57 differences,,Registered at tick priority 20; checks scene flags before traversing actors
 0x00410BA0,946,0x00410F51,FUN_00410ba0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00410F60,351,0x004110BE,FUN_00410f60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004110D0,309,0x00411204,FUN_004110d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -200,7 +201,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00412210,347,0x0041236A,FUN_00412210,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00412370,356,0x004124D3,FUN_00412370,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004124E0,374,0x00412655,FUN_004124e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00412660,852,0x004129B3,FUN_00412660,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00412660,852,0x004129B3,FUN_00412660,ClearEnemiesInPhoto,photo-capture,candidate,0.00,,,false,src/PhotoEnemyCapture.cpp,Complete 852 native / 825 linked bytes; 39 fields bound; 708 differences,,"Capture animation, restart or removal and RNG-driven drops; 6144 guarded pairs with native circle and polar helpers and full reward pool; live drops/locks/script heap are not proven."
 0x004129C0,641,0x00412C40,FUN_004129c0,CapturePlayerCameraEnemies,player-camera,candidate,0.00,,,false,src/PlayerCameraEnemyCapture.cpp,Complete cold primary owner 641 target / 623 source bytes; all 14 fields bound; 560 differences,,"51648 family pairs: 27648 direct selection, 3072 live and 15360 existing release, 960 state-one callers, 3840 laser callbacks and 768 guaranteed-overlap aliases; all 256 flag combinations, up to 64 linked enemies; full count/points/blocked/VM/world/CRT storage; excluded-points negative control; nonexact"
 0x00413100,11,0x0041310A,FUN_00413100,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00413110,17800,0x00417697,FUN_00413110,DispatchEnemyScriptHigh,enemy-script,reviewed,0.00,,,false,,Target instruction/call/data review; docs/KNOWLEDGE_BASE.md origin and TH095 reuse review,,Source-family lead only; no source or exact credit

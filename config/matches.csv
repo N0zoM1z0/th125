@@ -430,3 +430,4 @@ add-photo-score,0x0041A760,34,src/PhotoCaptureRecords.cpp,exact
 current-photo-scene-score,0x0041D000,34,src/PhotoCaptureRecords.cpp,exact
 current-best-shot,0x0042B7A0,37,src/PhotoCaptureRecords.cpp,exact
 current-photo-quality,0x00430340,36,src/PhotoCaptureRecords.cpp,exact
+free-enemy-script-allocations,0x0040F830,45,src/PhotoEnemyCapture.cpp,exact

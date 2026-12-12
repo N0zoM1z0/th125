@@ -1,6 +1,7 @@
 #include "PlayerPhotoUpdate.hpp"
 #include "PlayerPhotoEffects.hpp"
 #include "PhotoCaptureRecords.hpp"
+#include "PhotoEnemyCapture.hpp"
 #include "AnimationVmPlacement.hpp"
 #include "AnimationVmVisibility.hpp"
 #include "SceneMessage.hpp"
@@ -19,8 +20,6 @@
 // assignments are private. These declarations do not assert native ABIs.
 int __stdcall IntersectPhotoSegments(float ax, float ay, float bx, float by,
     float cx, float cy, float dx, float dy, float *x, float *y);
-void __stdcall ClearEnemiesInPhoto(const CameraVector *center, const CameraVector *size, float angle);
-void __stdcall FinishEnemyPhotoCapture(PlayerCameraEnemyManagerView *manager);
 extern RuntimeFramePacingView g_RuntimePacing;
 
 namespace

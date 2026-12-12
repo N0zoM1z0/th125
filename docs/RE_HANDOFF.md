@@ -1382,11 +1382,20 @@ graph preserved the owner length and field count in the pre-handle context.
 The actual scene timer ratio is rounded to float before conversion to a
 percentage. All seven affected units cold-replayed.
 
-The larger enemy-clearing dependency (`0x412660`) is still diagnostic:
-807 of 852 bytes, 763 differences and all 39 emitted fields resolved.
+The larger `ClearEnemiesInPhoto` dependency (`0x412660`) is maintained in
+`src/PhotoEnemyCapture.cpp`: 825 of 852 bytes, 708 differences, all 39
+fields bound. Separate early guards restore the native eligibility branch
+layout. A 6,144-pair fixture covers capture animation, marker/removal flags,
+script restart and RNG with the pinned circle and polar helpers and a full
+reward pool; it does not cover live drops or script heap freeing.
+Linking this graph preserves the primary photo owner's 7,670 differences.
+
 The real enemy tick callback at `0x410B50` restores the 108-byte cleanup
-owner's input ABI; 19 positional differences remain in saved-register and
-timer-call scheduling. Scratch recipes: `.analysis/player-photo-update/success/`.
+owner's input ABI; 19 differences remain around the timer call. The
+112-byte script reset has 23 differences. Its allocation-list release
+helper at `0x40F830` passed a cold 45-byte comparison with both free calls
+resolved and eight Oracle controls. All eight affected selectors replayed.
+Scratch recipes and scoped evidence: `.analysis/player-photo-update/enemy-frontier/`.
 
 New candidate `InitializePlayerCamera` (`0x436E50`, 1031 target / 1040
 emitted bytes, 223 decoded instructions each) reconstructs camera reset,

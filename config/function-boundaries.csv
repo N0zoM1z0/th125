@@ -1381,3 +1381,8 @@ address,span_end,state,evidence
 0x0041D000,0x0041D021,reviewed,"Complete 34-byte scene score lookup, seven instructions through RET and fourteen INT3; six direct callers, no interior entry or owned table/EH."
 0x0042B7A0,0x0042B7C4,reviewed,"Complete 37-byte active best shot lookup, seven instructions through RET and eleven INT3; fourteen direct callers, no interior entry or owned table/EH."
 0x00430340,0x00430363,reviewed,"Complete 36-byte timing ratio, thirteen instructions through RET and twelve INT3; one direct caller, no interior entry or owned table/EH."
+0x0040F830,0x0040F85C,reviewed,"Complete 45-byte list destructor, 19 instructions through RET; three following INT3, callers 0x411634 and 0x412837, no observed interior entry or local table/EH."
+0x0040F8B0,0x0040F91F,reviewed,"Complete 112-byte script state reset, 22 instructions through RET; the separate next entry starts immediately. No observed interior entry or local table/EH."
+0x00410AD0,0x00410B3B,reviewed,"Complete 108-byte actor traversal, 35 instructions through RET 4; four following INT3, direct callers 0x410B83 and 0x4316B2, no observed interior entry or local table/EH."
+0x00410B50,0x00410B89,reviewed,"Complete 58-byte tick callback, 23 instructions through two RET exits and six following INT3; address stored at 0x41061C, no observed interior entry or local table/EH."
+0x00412660,0x004129B3,reviewed,"Complete 852-byte photo clear owner, 217 instructions through two RET 12 exits and twelve following INT3; sole observed caller 0x4316A7, no observed interior entry or local table/EH."
