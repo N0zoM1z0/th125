@@ -1,4 +1,5 @@
 #include "PlayerPhotoUpdate.hpp"
+#include "LaserPhotoClear.hpp"
 #include "PlayerCameraShotResult.hpp"
 #include "AnimationVmRetire.hpp"
 #include "PhotoGeometry.hpp"
@@ -17,7 +18,6 @@ AnimationVmId __stdcall CreatePhotoMarker(AnimationDocumentView *document,
     const CameraVector *position, int script);
 void __stdcall RefreshPhotoAnimationGeometry(AnimationVmView *vm);
 void __stdcall ResumePhotoAnimation(unsigned int *id);
-void __stdcall ClearLasersInPhoto(const CameraVector *center, const CameraVector *size, float angle);
 void __stdcall ClearEnemiesInPhoto(const CameraVector *center, const CameraVector *size, float angle);
 void __stdcall FinishEnemyPhotoCapture(PlayerCameraEnemyManagerView *manager);
 void __stdcall CreatePhotoFlash(int kind, int duration, int mode, unsigned int color, int layer);
