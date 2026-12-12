@@ -7,9 +7,9 @@ establish the original TU partition, linker layout, or a working full game.
 
 ## Verified handoff checkpoint
 
-The ledgers now contain **292 exact owners (251 linked LTCG, 41 normal COFF)
-and 55,862 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
-summary. Of the 2,063 inventory rows, 1,160 have both a reviewed boundary and
+The ledgers now contain **294 exact owners (253 linked LTCG, 41 normal COFF)
+and 56,430 fully compared bytes**; [PROGRESS.md](PROGRESS.md) is the generated
+summary. Of the 2,063 inventory rows, 1,162 have both a reviewed boundary and
 a classified origin; 707 of them are runtime-library rows classified by
 reviewed TH12/TH11 library twins (see below).
 The inventory includes provisional and library entries; it is not an
@@ -114,6 +114,13 @@ not specialize away the manager argument in the actual thread call. The
 startup clears the full 0x539c-byte manager. The worker's original cdecl
 entry is cast to the Win32 thread callback type, as in the observed target
 and TH11 reference. No new runtime fixture proof is claimed for these owners.
+
+The line and curved repeated-turn controls (`0x421530` and `0x427070`,
+284 bytes each) now use one natural C++ implementation in
+`src/LaserDirectionControl.hpp`, with their distinct sound member offsets
+0x638 and 0x630. Both complete owners passed selective cold replay after
+sharing the implementation; six address fields and eight Oracle controls
+per owner passed. No new paired runtime evidence is claimed.
 
 Two substantial non-exact owners are now maintained in C++:
 
