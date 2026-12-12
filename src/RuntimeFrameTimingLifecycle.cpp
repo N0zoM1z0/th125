@@ -56,5 +56,6 @@ RuntimeFrameTimingOwner *CreateRuntimeFrameTiming()
 
 void ReleaseRuntimeFrameTiming()
 {
-    delete static_cast<RuntimeFrameTimingOwner *>(g_RuntimeFrameTiming);
+    RuntimeFrameTimingOwner *time = static_cast<RuntimeFrameTimingOwner *>(g_RuntimeFrameTiming);
+    if (time) delete time;
 }

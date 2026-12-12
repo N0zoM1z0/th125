@@ -1218,3 +1218,4 @@ address,span_end,state,evidence
 0x0041AC70,0x0041ACCE,reviewed,"Complete 95-byte body; 23 instructions, 1 RET exits, 1 following INT3 bytes; observed calls ['0x41ad14', '0x41ad32', '0x41ad5d', '0x429265']; no foreign interior relative branch or local table/EH."
 0x0041AC10,0x0041AC65,reviewed,"Complete 86-byte body; 31 instructions, 1 RET exits, 10 following INT3 bytes; observed calls ['0x41ad04']; no foreign interior relative branch or local table/EH."
 0x00424140,0x004245B2,reviewed,"Complete 1139-byte body, 335 instructions, two RET 24 exits and thirteen following INT3 bytes; vtable entry 0x49EFEC; no observed foreign interior relative branches or owned tables/EH."
+0x0041AD50,0x0041AD6C,reviewed,"Complete 29-byte body, 11 instructions, three following INT3 bytes; direct calls []; no foreign interior relative branch or owned table/EH."

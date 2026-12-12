@@ -315,3 +315,4 @@ draw-runtime-frame-rate,0x0041AE80,220,src/RuntimeFrameRate.cpp,exact
 create-runtime-frame-timing,0x0041ACD0,90,src/RuntimeFrameTimingLifecycle.cpp,exact
 destroy-runtime-frame-timing,0x0041AC70,95,src/RuntimeFrameTimingLifecycle.cpp,exact
 register-runtime-frame-timing,0x0041AC10,86,src/RuntimeFrameTimingRegister.cpp,exact
+release-runtime-frame-timing,0x0041AD50,29,src/RuntimeFrameTimingLifecycle.cpp,exact
