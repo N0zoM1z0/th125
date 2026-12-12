@@ -316,3 +316,4 @@ create-runtime-frame-timing,0x0041ACD0,90,src/RuntimeFrameTimingLifecycle.cpp,ex
 destroy-runtime-frame-timing,0x0041AC70,95,src/RuntimeFrameTimingLifecycle.cpp,exact
 register-runtime-frame-timing,0x0041AC10,86,src/RuntimeFrameTimingRegister.cpp,exact
 release-runtime-frame-timing,0x0041AD50,29,src/RuntimeFrameTimingLifecycle.cpp,exact
+release-runtime-surfaces,0x0042B2E0,80,src/RuntimeSurfaces.cpp,exact
