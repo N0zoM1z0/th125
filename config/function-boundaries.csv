@@ -1361,3 +1361,4 @@ address,span_end,state,evidence
 0x00429120,0x00429201,reviewed,Complete 226-byte tick initialization callback through sole RET then 14 INT3; one registration address; no interior entry or EH/table.
 0x004294B0,0x00429791,reviewed,Complete 738-byte runtime task registration through sole RET then 14 INT3; one WinMain call; apparent pointer at 0x499ED3 crosses data fields; no interior entry or EH/table.
 0x004521B0,0x0045221A,reviewed,Complete 107-byte sample loader through both RET exits then five INT3; two CreateThread callback addresses; no interior entry or EH; the separate 58-pointer data table is not part of the code extent.
+0x00429AE0,0x00429D62,reviewed,Complete 643-byte startup configuration through sole RET4 then 13 INT3; one WinMain call; stack probe and cookie checked; no interior entry or owned table/EH.

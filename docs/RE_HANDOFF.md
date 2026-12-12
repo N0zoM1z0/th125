@@ -1467,6 +1467,15 @@ eight Oracle controls in the real WinMain context. `CreateRuntimeWindow`
 (`0x44F7B0`) is still 570 of 577 bytes with 542 differing positions and
 all 43 fields bound. No native startup runtime proof is claimed.
 
+[`src/RuntimeConfiguration.cpp`](../src/RuntimeConfiguration.cpp) restores
+`LoadRuntimeConfiguration` (`0x429AE0`), exact at all 643 bytes and 68
+address fields with eight Oracle controls. The real config writer and
+both disk and archive loader callers preserve the private file-call
+conventions. Separate missing-file and invalid-file log calls share one
+compiler-generated tail, preserving the native stack-probe and cookie
+frame. All 13 filename/diagnostic strings match. No independent runtime
+proof is claimed.
+
 [`src/RuntimeGraphicsStart.cpp`](../src/RuntimeGraphicsStart.cpp) restores
 `CreateRuntimeGraphicsDevice` (`0x44FA00`): presentation setup, HAL/REF
 fallback, camera matrices, and the texture-format capability check. The
