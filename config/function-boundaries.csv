@@ -1375,3 +1375,5 @@ address,span_end,state,evidence
 0x004509F0,0x00450A2E,reviewed,Complete 63-byte device callback through two RET8 exits then one INT3; one EnumDevices callback address; no interior entry or owned table/EH.
 0x00450A30,0x00450A9B,reviewed,Complete 108-byte axis callback through two RET8 exits then four INT3; one EnumObjects callback address; no interior entry or owned table/EH.
 0x00450AA0,0x00450AEE,reviewed,Complete 79-byte input wrapper through sole RET then one INT3; one WinMain call; no interior entry or owned table/EH.
+0x0042FEF0,0x0043004F,reviewed,"Complete 352-byte body, 89 instructions through RET; distinct next entry starts at 0x430050. Direct callers 0x42FC18, 0x431622 and 0x4431D8; no observed interior entry or owned table/EH."
+0x004358A0,0x00435963,reviewed,"Complete 196-byte body, 49 instructions through RET 8 and twelve following INT3; direct caller 0x43158B. The marker factory is separate; no observed interior entry or owned table/EH."

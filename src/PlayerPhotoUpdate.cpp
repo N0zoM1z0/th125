@@ -1,4 +1,5 @@
 #include "PlayerPhotoUpdate.hpp"
+#include "PlayerPhotoEffects.hpp"
 #include "LaserPhotoClear.hpp"
 #include "PlayerCameraShotResult.hpp"
 #include "AnimationVmRetire.hpp"
@@ -13,10 +14,6 @@
 // assignments are private. These declarations do not assert native ABIs.
 int __stdcall IntersectPhotoSegments(float ax, float ay, float bx, float by,
     float cx, float cy, float dx, float dy, float *x, float *y);
-AnimationVmId __stdcall CreatePhotoAnimation(AnimationDocumentView *document, int script);
-AnimationVmId __stdcall CreatePhotoMarker(AnimationDocumentView *document,
-    const CameraVector *position, int script);
-void __stdcall RefreshPhotoAnimationGeometry(AnimationVmView *vm);
 void __stdcall ResumePhotoAnimation(unsigned int *id);
 void __stdcall ClearEnemiesInPhoto(const CameraVector *center, const CameraVector *size, float angle);
 void __stdcall FinishEnemyPhotoCapture(PlayerCameraEnemyManagerView *manager);
@@ -25,10 +22,6 @@ void __stdcall AddPhotoScore(int score);
 SceneScoreRecordView *CurrentPhotoSceneScore();
 BestShotRecordView *CurrentBestShot();
 float CurrentPhotoQuality();
-void __stdcall RotatePhotoVector(CameraVector *out, const CameraVector *in, float angle);
-CameraVector *__stdcall PhotoAnimationPosition(CameraVector *out, AnimationVmView *vm);
-void __stdcall FillPhotoTriangle(PhotoCameraView *camera, const CameraVector *a,
-    const CameraVector *b, const CameraVector *c, int value, D3DLOCKED_RECT *locked);
 extern int g_PhotoCaptureDelay;
 
 namespace

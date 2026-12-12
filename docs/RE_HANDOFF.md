@@ -1345,6 +1345,22 @@ diffs in their best contexts): `ReleasePlayerCamera` 4, `CapturePlayerCameraEnem
 in `src/PlayerCameraPhotoBonuses.cpp` and `src/PlayerPhotoUpdate.cpp`; see
 the function ledger for their historical paired-fixture evidence.
 
+The cold `UpdatePlayerPhoto` graph with real animation, raster, laser and
+allocation dependencies emits 6,627 of the native 8,051 bytes. All 112
+emitted fields bind (123 native); 7,650 positional differences remain.
+The native crop tests and edge ramps are more heavily unrolled, and VM
+visibility, shared globals and capture-branch scheduling still differ.
+The graph and complete comparisons are in `.analysis/player-photo-update/`.
+
+Two direct callees pass full cold PE/MAP/PDB comparison and eight Oracle
+controls each: `RefreshPhotoAnimationGeometry` (`0x42FEF0`, 352 bytes,
+one field) and `CreatePhotoAnimation` (`0x4358A0`, 196 bytes, 11 fields).
+Publishing layer zero before copying position preserves the factory's
+native scheduling. The distinct marker factory, VM position sum, planar
+rotation and directed triangle fill are maintained candidates, not exact.
+`ClearLasersInPhoto` also passed its targeted replay; there is no new paired
+runtime result or whole-product claim.
+
 New candidate `InitializePlayerCamera` (`0x436E50`, 1031 target / 1040
 emitted bytes, 223 decoded instructions each) reconstructs camera reset,
 three timers, four gauge VMs and the two character-specific frame presets.

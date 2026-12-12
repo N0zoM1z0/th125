@@ -424,3 +424,5 @@ initialize-runtime-direct-input,0x004507E0,440,src/RuntimeInputStartup.cpp,exact
 enumerate-runtime-joystick,0x004509F0,63,src/RuntimeInputStartup.cpp,exact
 set-runtime-joystick-axis-range,0x00450A30,108,src/RuntimeInputStartup.cpp,exact
 initialize-runtime-input,0x00450AA0,79,src/RuntimeInputStartup.cpp,exact
+refresh-photo-animation-geometry,0x0042FEF0,352,src/PlayerPhotoAnimation.cpp,exact
+create-photo-animation,0x004358A0,196,src/PlayerPhotoAnimation.cpp,exact

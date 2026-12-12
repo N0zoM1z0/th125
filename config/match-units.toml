@@ -10037,3 +10037,89 @@ target_address = 0x42B520
 size = 23
 linkages = [
 ]
+
+[units.refresh-photo-animation-geometry]
+artifact_kind = "linked-pe"
+source = "src/PlayerPhotoAnimation.cpp"
+support_sources = [
+  "src/PlayerPhotoUpdate.cpp",
+  "src/LaserPhotoClear.cpp",
+  "src/AnimationVmLookup.cpp",
+  "src/AnimationVmRetire.cpp",
+  "src/AnimationCreation.cpp",
+  "src/PhotoPixelReadback.cpp",
+  "probes/player-photo-update-context.cpp",
+  "src/PlayerPhotoRaster.cpp",
+  "src/PhotoIntersection.cpp",
+  "src/LineLaserBounce.cpp",
+  "src/PhotoGeometry.cpp",
+  "src/AnimationVmConstruct.cpp",
+  "src/AnimationVmRegistration.cpp",
+  "src/AnimationVmPool.cpp",
+  "src/AnimationVmReset.cpp",
+  "src/AnimationVmInitialize.cpp",
+  "src/SceneAnimation.cpp",
+  "src/AnimationVmDestroy.cpp",
+  "src/AnimationVmArrayOwner.cpp",
+  "probes/animation-vm-array-context.cpp",
+  "probes/animation-creation-context.cpp",
+  "probes/animation-secondary-creation-context.cpp",
+]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PlayerPhotoUpdateProbe@4"
+output_dir = "build/match-linked/PlayerPhotoAnimation"
+functions = ["RefreshPhotoAnimationGeometry"]
+symbol = "?RefreshPhotoAnimationGeometry@@YGXPAUAnimationVmView@@@Z"
+target_address = 0x42FEF0
+size = 352
+linkages = [
+  { offset = 292, type = "DIR32", symbol = "__real@3f70000000000000", target = 0x4A2890 },
+]
+
+[units.create-photo-animation]
+artifact_kind = "linked-pe"
+source = "src/PlayerPhotoAnimation.cpp"
+support_sources = [
+  "src/PlayerPhotoUpdate.cpp",
+  "src/LaserPhotoClear.cpp",
+  "src/AnimationVmLookup.cpp",
+  "src/AnimationVmRetire.cpp",
+  "src/AnimationCreation.cpp",
+  "src/PhotoPixelReadback.cpp",
+  "probes/player-photo-update-context.cpp",
+  "src/PlayerPhotoRaster.cpp",
+  "src/PhotoIntersection.cpp",
+  "src/LineLaserBounce.cpp",
+  "src/PhotoGeometry.cpp",
+  "src/AnimationVmConstruct.cpp",
+  "src/AnimationVmRegistration.cpp",
+  "src/AnimationVmPool.cpp",
+  "src/AnimationVmReset.cpp",
+  "src/AnimationVmInitialize.cpp",
+  "src/SceneAnimation.cpp",
+  "src/AnimationVmDestroy.cpp",
+  "src/AnimationVmArrayOwner.cpp",
+  "probes/animation-vm-array-context.cpp",
+  "probes/animation-creation-context.cpp",
+  "probes/animation-secondary-creation-context.cpp",
+]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PlayerPhotoUpdateProbe@4"
+output_dir = "build/match-linked/PlayerPhotoAnimation"
+functions = ["CreatePhotoAnimation"]
+symbol = "?CreatePhotoAnimation@@YG?AUAnimationVmId@@PAUAnimationDocumentView@@H@Z"
+target_address = 0x4358A0
+size = 196
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1424 },
+  { offset = 31, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2280 },
+  { offset = 37, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x497088 },
+  { offset = 43, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2361 },
+  { offset = 54, type = "REL32", symbol = "?AllocateAnimationVm@@YAPAUCreatedAnimationVmView@@XZ", target = 0x461570 },
+  { offset = 125, type = "REL32", symbol = "?InitializeDocumentAnimation@@YGXPAUCreatedAnimationVmView@@PAUAnimationDocumentView@@H@Z", target = 0x453A50 },
+  { offset = 136, type = "REL32", symbol = "?AppendSecondaryAnimation@@YG?AUAnimationVmId@@PAUCreatedAnimationVmView@@@Z", target = 0x460550 },
+  { offset = 154, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1424 },
+  { offset = 168, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2280 },
+  { offset = 174, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49708C },
+  { offset = 180, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2361 },
+]
