@@ -1394,9 +1394,10 @@ The 112-byte script reset has 23 differences. Its allocation-list release
 helper at `0x40F830` passed a cold 45-byte comparison with both free calls
 resolved and eight Oracle controls. All eight affected selectors replayed.
 
-The maintained `TickPhotoEnemyMotion` (`0x411210`) emits 4,081 bytes
-against 4,094 native, with 3,796 positional differences and all 130
-address fields bound. The typed pair tween restores a shared return slot at
+The maintained `TickPhotoEnemyMotion` (`0x411210`) emits 4,109 bytes
+against 4,094 native, with 3,823 positional differences and all 130
+address fields bound. Before the lens precision correction below it
+emitted 4,081 bytes with 3,796 differences. The typed pair tween restores a shared return slot at
 all four call sites. The real scheduler (`0x468D60`, 143/140 bytes, 134
 differences, three fields) and interrupt selector (`0x4189F0`, 528/528
 bytes, 71 differences, six fields) improve the tick. The selector's
@@ -1409,9 +1410,17 @@ pairs, including a deferred root instruction, active/secondary VM list
 lookup, parent offsets, and status timer expiry. A direct selector fixture
 passed 6,144 pairs covering shot priority, timer thresholds, and the
 `BossEscape` path. The interpreter and planar/rotation primitives are shared;
-child-context release, live contacts, animation recreation, and lens mesh
-are not validated. Flooring the wide product instead of rounding to float
-first fails the earlier negative control.
+child-context release, live contacts, and animation recreation are not
+validated. Flooring the wide product instead of rounding to float first
+fails the earlier negative control.
+
+A further 12,288 guarded lens ticks compare undeformed samples, live
+vertices and published rows across 2/4 row and column counts, radius
+growth, scene 111, and both CRT math modes. Both sides import the same D3DX
+normalize implementation. The time-scaled phase increments narrow before
+addition; the wide-product control differs at actor offset `0x3A6C` on
+phase cancellation. All four affected exact units still replay. This fixes
+a state difference despite increasing the positional difference count.
 
 The real actor body removes the last 19 differences in
 `FinishEnemyPhotoCapture` (108 bytes, two fields). `ActorPose::AdvanceVelocity`
@@ -1424,7 +1433,7 @@ unchanged. `ActorPairTween::Step` is 673/663 bytes with four fields and
 incremental, Hermite and easing paths. Its factor at `0x41A290`
 passed cold comparison (39 bytes, one field) and eight Oracle controls;
 only four affected units replayed. Scratch:
-`.analysis/player-photo-update/enemy-frontier/actor-script-integrated.json`.
+`.analysis/player-photo-update/enemy-frontier/actor-lens-integrated.json`.
 
 New candidate `InitializePlayerCamera` (`0x436E50`, 1031 target / 1040
 emitted bytes, 223 decoded instructions each) reconstructs camera reset,

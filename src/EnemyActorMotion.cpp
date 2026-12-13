@@ -353,8 +353,11 @@ static __forceinline void UpdateActorLens(PhotoEnemyMovement *move)
             if (vertex->u < 0.0f) vertex->u = 0.0f;
             if (vertex->v < 0.0f) vertex->v = 0.0f;
         }
-    move->lensPhaseX = NormalizeAngle(static_cast<float>(g_AnimationTimeScale * static_cast<double>(0.19634955f) + move->lensPhaseX));
-    move->lensPhaseY = NormalizeAngle(static_cast<float>(g_AnimationTimeScale * static_cast<double>(0.09817477f) + move->lensPhaseY));
+    // Round each time-scaled increment before adding it to the phase.
+    const float phaseStepX = static_cast<float>(g_AnimationTimeScale * static_cast<double>(0.19634955f));
+    move->lensPhaseX = NormalizeAngle(phaseStepX + move->lensPhaseX);
+    const float phaseStepY = static_cast<float>(g_AnimationTimeScale * static_cast<double>(0.09817477f));
+    move->lensPhaseY = NormalizeAngle(phaseStepY + move->lensPhaseY);
 }
 
 static __forceinline void AdvanceActorTimers(StageTimerView &age, StageTimerView &script)
