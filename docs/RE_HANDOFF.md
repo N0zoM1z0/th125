@@ -1519,17 +1519,31 @@ stack fixture compares the complete manager; a nonzero seed exposes the
 mismatch at manager `+0x58`. The maintained candidate initializes Z to zero
 provisionally, not as a fidelity claim for arbitrary call frames.
 
-`high-dispatch/dispatcher-linked.json` builds the complete candidate with
-the actor-to-motion forwarding context (`0x413100` tail-jumps to `0x413110`).
-The diagnostic emits 13,845 bytes, 12,990 executable vs. 16,789 native,
-with 124 versus 152 main pointer entries and no secondary five-entry
-tables. The raw default sets agree for all 185 defaults. Its GS/EH frame
-reservation is `0x300` versus `0x308`; the unwind action, handler and
-FuncInfo are not matched. There are 608 candidate fields (126 local;
-152 externally associated in the diagnostic, 330 unresolved). The similar
-`/Ob2` trial emits 13,889 bytes. Separating the direct VM reads from the
-native actor operand wrappers and reproducing the target's shared case
-bodies is next. All six affected exact units cold-replayed successfully.
+`high-dispatch/dispatcher-split-spawn-maintained.json` builds the complete
+candidate with the actor-to-motion forwarding context (`0x413100` tail-
+jumps to `0x413110`). Direct VM reads now use their observed entry points;
+actor reads and packed spawn operands have separate entries. The guarded
+and unguarded spawn variants share their actual tails, and the effect
+commands allocate and register directly on the observed paths. The spawn
+record and decoded name share a work buffer. All 31,872 pairs passed again,
+including 5,184 in the spawn/attachment block; the cached-script and fixed-
+width-name controls still fail at actor `+0x1010` and child `+0x11F4`.
+
+The diagnostic grew from 13,845 to 14,760 bytes (13,813 executable vs.
+16,789 native), with 136/152 main pointers and both secondary five-entry
+tables restored. All 185 raw default entries still agree. There are 736
+candidate fields (150 local, 510 externally associated, 76 unresolved).
+The GS/EH frame is `0x2F8` vs. `0x308`; the separate EH action, handler and
+FuncInfo are not matched. Eleven remaining merged case groups and the
+four nonexact actor read/destination methods are codegen frontiers.
+
+The actual dispatcher test context matches `ReadPackedScriptInt` at
+`0x418C70` (49 bytes) and `ReadPackedScriptFloat` at `0x418CB0` (57 bytes),
+one resolved field each and all eight Oracle checks per owner. The float
+reader's explicit two result assignments restore the common narrow return
+for reference and immediate operands. The full diagnostic has the native
+nine integer and thirteen float packed call sites. Only these two units
+and the six units affected by the shared layout header were cold-replayed.
 
 The `0x1F5` emission cases include live and excluded bullets, relative and
 absolute origins, and reset of the manager's temporary exclusion distance.

@@ -73,6 +73,10 @@ struct PhotoEnemyMovement
     SecondaryVm *CurrentScript() const { return actor->current; }
     int ReadScriptInt(int slot) const;
     float ReadScriptFloat(int slot) const;
+    int *ScriptIntDestination() const;
+    float *ScriptFloatDestination(int slot) const;
+    int ReadPackedScriptInt(int slot, int value) const;
+    float ReadPackedScriptFloat(int slot, float value) const;
     void ComposePosition();
     int DispatchHighScript();
 };

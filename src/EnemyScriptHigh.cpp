@@ -10,6 +10,7 @@
 #include "AnimationVmActions.hpp"
 #include "EnemyAttachmentAnimation.hpp"
 #include "MainMenuTick.hpp"
+#include "MainRuntime.hpp"
 #include "RuntimeCamera.hpp"
 #include "PlayerCameraUpdate.hpp"
 #include "PlayerLifecycle.hpp"
@@ -169,6 +170,43 @@ static void FinishEnemyAttachment(EnemyPhoto::PhotoEnemyMovement &move, int slot
     if (move.flags & 0x20) HideAnimationVm(id);
 }
 
+// The three effect commands allocate at layer nine. Screen-space effects
+// offset X and Y prior to script initialization and list insertion.
+static __forceinline AnimationVmId CreatePositionedEnemyEffect(const PhotoEnemyMovement &move,
+    bool worldSpace, bool prepend)
+{
+    SecondaryVm *vmContext = move.CurrentScript();
+    const int script = ReadSecondaryIntArgument(vmContext, 1);
+    const int documentSlot = ReadSecondaryIntArgument(move.CurrentScript(), 0);
+    AnimationDocumentView *document = EnemyStage().animationDocuments[documentSlot];
+    if (g_MainRuntime.flags & 0x8000)
+    {
+        EnterCriticalSection(&g_MainRuntime.criticalSections[9]);
+        ++g_MainRuntime.criticalDepth[9];
+    }
+    ++reinterpret_cast<AnimationCreationDocumentView *>(document)->creationCount;
+    CreatedAnimationVmView *vm = AllocateAnimationVm();
+    vm->flags2 |= 2;
+    vm->layer = 9;
+    if (worldSpace) vm->position = move.world.position;
+    else
+    {
+        vm->position.x = static_cast<float>(move.world.position.x + 128.0 + 192.0);
+        vm->position.y = static_cast<float>(move.world.position.y + 16.0);
+        vm->position.z = move.world.position.z;
+    }
+    InitializeDocumentAnimation(vm, document, script);
+    AnimationVmId id;
+    if (prepend) id = PrependActiveAnimation(vm);
+    else id = AppendActiveAnimation(vm);
+    if (g_MainRuntime.flags & 0x8000)
+    {
+        LeaveCriticalSection(&g_MainRuntime.criticalSections[9]);
+        --g_MainRuntime.criticalDepth[9];
+    }
+    return id;
+}
+
 static void RetireEnemyAttachment(AnimationVmId &id)
 {
     RetireAnimationVmById(id);
@@ -220,20 +258,6 @@ static void StartActorPairTween(EnemyPhoto::ActorPairTween &tween, int frames, i
     tween.initial = initial;
     tween.target = target;
     SetStageTimer(&tween.time, 0);
-}
-
-static float SpawnFloat(SecondaryVm *vm, int argument, float value)
-{
-    if (vm->instruction->references & (1u << argument))
-        return ReadSecondaryFloatReference(vm, value);
-    return value;
-}
-
-static int SpawnInt(SecondaryVm *vm, int argument, int value)
-{
-    if (vm->instruction->references & (1u << argument))
-        return ReadSecondaryIntReference(vm, value);
-    return value;
 }
 
 static inline HighEnemyInterrupt &Interrupt(PhotoEnemyMovement *move, int slot)
@@ -316,90 +340,136 @@ static inline short BlendPatternCount(int minimum, int maximum, int rank)
     return static_cast<short>(static_cast<unsigned int>(minimum) + scaled / 2048);
 }
 
-inline int PhotoEnemyMovement::ReadScriptInt(int slot) const
-{
-    return ReadSecondaryIntArgument(CurrentScript(), slot);
-}
-
-inline float PhotoEnemyMovement::ReadScriptFloat(int slot) const
-{
-    return ReadSecondaryFloatArgument(CurrentScript(), slot);
-}
-
 int PhotoEnemyMovement::DispatchHighScript()
 {
     const SecondaryInstruction *instruction = CurrentScript()->instruction;
     const double unchanged = -999999.0;
     const double pi = static_cast<double>(3.1415927f);
     const double quarterTurn = static_cast<double>(1.5707964f);
+    union
+    {
+        MainMenuSpawnView spawn;
+        char completionName[0x50];
+    };
+    const SecondaryValue *spawnValues;
     switch (instruction->opcode)
     {
-    case 0x100: case 0x101: case 0x104: case 0x105:
-    case 0x109: case 0x10a: case 0x10b: case 0x10c:
-    case 0x10e: case 0x10f: case 0x118:
-    {
-        const int opcode = instruction->opcode;
-        if (((opcode >= 0x109 && opcode <= 0x10c) || opcode == 0x10f) && EnemyStage().bosses[0])
-            break;
-        const SecondaryValue *words = reinterpret_cast<const SecondaryValue *>(instruction + 1);
-        const SecondaryValue *values = words + (words[0].integer + 4) / 4;
-        MainMenuSpawnView parameters = {};
-        const bool cameraRelative = opcode == 0x10e || opcode == 0x10f;
-        const bool actorRelative = opcode == 0x100 || opcode == 0x109 || opcode == 0x118;
-        const bool mirrored = opcode == 0x104 || opcode == 0x105 || opcode == 0x10b || opcode == 0x10c;
-        if (cameraRelative)
+    case 0x109:
+        if (EnemyStage().bosses[0]) break;
+        // Fall through to relative spawn when no boss occupies the slot.
+    case 0x100:
+    case 0x118:
         {
-            parameters.position.x = SpawnFloat(CurrentScript(), 1, values[0].real) + g_RuntimeCamera3D.position.x;
-            parameters.position.y = SpawnFloat(CurrentScript(), 2, values[1].real) + g_RuntimeCamera3D.position.y;
-            parameters.position.z = SpawnFloat(CurrentScript(), 3, values[2].real);
+            const SecondaryValue *words = reinterpret_cast<const SecondaryValue *>(instruction + 1);
+            spawnValues = words + (words[0].integer + 4) / 4;
         }
-        else if (actorRelative || opcode == 0x104 || opcode == 0x10b)
+        memset(&spawn, 0, sizeof(spawn));
+        if (flags & 0x4000000)
         {
             const float x = world.position.x;
-            parameters.position.x = SpawnFloat(CurrentScript(), 1, values[0].real) + x;
+            CameraVector worldPosition;
+            worldPosition.x = ReadPackedScriptFloat(1, spawnValues[0].real) + x;
             const float y = world.position.y;
-            parameters.position.y = SpawnFloat(CurrentScript(), 2, values[1].real) + y;
-            if (actorRelative && (flags & 0x4000000))
-            {
-                const CameraVector worldPosition = {parameters.position.x, parameters.position.y, world.position.z};
-                SelectEnemySpawnCamera();
-                D3DXVec3Project(&parameters.position, &worldPosition, &g_RuntimeCamera3D.viewport,
-                    &g_RuntimeCamera3D.projection, &g_RuntimeCamera3D.view, &g_EnemySpawnWorldTransform);
-                parameters.position.x = static_cast<float>(parameters.position.x - 224.0);
-                parameters.position.y = static_cast<float>(parameters.position.y - 16.0);
-                parameters.position.z = 0.0f;
-            }
+            worldPosition.y = ReadPackedScriptFloat(2, spawnValues[1].real) + y;
+            worldPosition.z = world.position.z;
+            SelectEnemySpawnCamera();
+            D3DXVec3Project(&spawn.position, &worldPosition, &g_RuntimeCamera3D.viewport,
+                &g_RuntimeCamera3D.projection, &g_RuntimeCamera3D.view, &g_EnemySpawnWorldTransform);
+            spawn.position.x = static_cast<float>(spawn.position.x - 224.0);
+            spawn.position.y = static_cast<float>(spawn.position.y - 16.0);
+            spawn.position.z = 0.0f;
         }
         else
+            {
+                const float x = world.position.x;
+                spawn.position.x = ReadPackedScriptFloat(1, spawnValues[0].real) + x;
+                const float y = world.position.y;
+                spawn.position.y = ReadPackedScriptFloat(2, spawnValues[1].real) + y;
+            }
+        goto spawnScreen;
+    case 0x10a:
+        if (EnemyStage().bosses[0]) break;
+    case 0x101:
         {
-            parameters.position.x = SpawnFloat(CurrentScript(), 1, values[0].real);
-            parameters.position.y = SpawnFloat(CurrentScript(), 2, values[1].real);
+            const SecondaryValue *words = reinterpret_cast<const SecondaryValue *>(instruction + 1);
+            spawnValues = words + (words[0].integer + 4) / 4;
         }
-        const int next = cameraRelative ? 3 : 2;
-        parameters.initialValue = SpawnInt(CurrentScript(), next + 1, values[next].integer);
-        parameters.value0c = SpawnInt(CurrentScript(), next + 2, values[next + 1].integer);
-        parameters.value10 = SpawnInt(CurrentScript(), next + 3, values[next + 2].integer);
-        parameters.flag18 = mirrored ? 1 : 0;
-        parameters.flag1c = cameraRelative ? 1 : 0;
-        memcpy(parameters.scriptArguments, spawnArguments, sizeof(spawnArguments));
-        StartMainMenuScript(words + 1, &parameters);
+        memset(&spawn, 0, sizeof(spawn));
+        spawn.position.x = ReadPackedScriptFloat(1, spawnValues[0].real);
+        spawn.position.y = ReadPackedScriptFloat(2, spawnValues[1].real);
+    spawnScreen:
+        spawn.initialValue = ReadPackedScriptInt(3, spawnValues[2].integer);
+        spawn.value0c = ReadPackedScriptInt(4, spawnValues[3].integer);
+        spawn.value10 = ReadPackedScriptInt(5, spawnValues[4].integer);
+        memcpy(spawn.scriptArguments, spawnArguments, sizeof(spawnArguments));
+        StartMainMenuScript(InlineString(instruction, 0x14), &spawn);
         break;
-    }
+    case 0x10f:
+        if (EnemyStage().bosses[0]) break;
+    case 0x10e:
+        {
+            const SecondaryValue *words = reinterpret_cast<const SecondaryValue *>(instruction + 1);
+            spawnValues = words + (words[0].integer + 4) / 4;
+        }
+        memset(&spawn, 0, sizeof(spawn));
+        spawn.position.x = ReadPackedScriptFloat(1, spawnValues[0].real) + g_RuntimeCamera3D.position.x;
+        spawn.position.y = ReadPackedScriptFloat(2, spawnValues[1].real) + g_RuntimeCamera3D.position.y;
+        spawn.position.z = ReadPackedScriptFloat(3, spawnValues[2].real);
+        spawn.initialValue = ReadPackedScriptInt(4, spawnValues[3].integer);
+        spawn.value0c = ReadPackedScriptInt(5, spawnValues[4].integer);
+        spawn.value10 = ReadPackedScriptInt(6, spawnValues[5].integer);
+        memcpy(spawn.scriptArguments, spawnArguments, sizeof(spawnArguments));
+        spawn.flag1c |= 1;
+        StartMainMenuScript(InlineString(instruction, 0x14), &spawn);
+        break;
+    case 0x10b:
+        if (EnemyStage().bosses[0]) break;
+    case 0x104:
+        {
+            const SecondaryValue *words = reinterpret_cast<const SecondaryValue *>(instruction + 1);
+            spawnValues = words + (words[0].integer + 4) / 4;
+        }
+        memset(&spawn, 0, sizeof(spawn));
+        {
+            const float x = world.position.x;
+            spawn.position.x = ReadPackedScriptFloat(1, spawnValues[0].real) + x;
+            const float y = world.position.y;
+            spawn.position.y = ReadPackedScriptFloat(2, spawnValues[1].real) + y;
+        }
+        goto spawnMirrored;
+    case 0x10c:
+        if (EnemyStage().bosses[0]) break;
+    case 0x105:
+        {
+            const SecondaryValue *words = reinterpret_cast<const SecondaryValue *>(instruction + 1);
+            spawnValues = words + (words[0].integer + 4) / 4;
+        }
+        memset(&spawn, 0, sizeof(spawn));
+        spawn.position.x = ReadPackedScriptFloat(1, spawnValues[0].real);
+        spawn.position.y = ReadPackedScriptFloat(2, spawnValues[1].real);
+    spawnMirrored:
+        spawn.initialValue = ReadPackedScriptInt(3, spawnValues[2].integer);
+        spawn.value0c = ReadPackedScriptInt(4, spawnValues[3].integer);
+        spawn.value10 = ReadPackedScriptInt(5, spawnValues[4].integer);
+        memcpy(spawn.scriptArguments, spawnArguments, sizeof(spawnArguments));
+        spawn.flag18 = 1;
+        StartMainMenuScript(InlineString(instruction, 0x14), &spawn);
+        break;
     case 0x102:
-        attachmentDocument = ReadScriptInt(0);
+        attachmentDocument = ReadSecondaryIntArgument(CurrentScript(), 0);
         break;
     case 0x103:
     {
-        const int slot = ReadScriptInt(0);
-        const int request = ReadScriptInt(1);
+        const int slot = ReadSecondaryIntArgument(CurrentScript(), 0);
+        const int request = ReadSecondaryIntArgument(CurrentScript(), 1);
         RetireEnemyAttachment(attachments[slot]);
         if (request >= 0)
         {
-            const int script = ReadScriptInt(1);
+            const int script = ReadSecondaryIntArgument(CurrentScript(), 1);
             attachments[slot] = CreateEnemyAttachmentAnimation(EnemyStage().animationDocuments[attachmentDocument], script, scriptValue238 + 7);
             if (slot == 0)
             {
-                mainAnimationScript = ReadScriptInt(1);
+                mainAnimationScript = ReadSecondaryIntArgument(CurrentScript(), 1);
                 mainAnimationDocument = attachmentDocument;
             }
             FinishEnemyAttachment(*this, slot);
@@ -408,7 +478,7 @@ int PhotoEnemyMovement::DispatchHighScript()
     }
     case 0x106:
     {
-        const int slot = ReadScriptInt(0), script = ReadScriptInt(1);
+        const int slot = ReadSecondaryIntArgument(CurrentScript(), 0), script = ReadSecondaryIntArgument(CurrentScript(), 1);
         RetireEnemyAttachment(attachments[slot]);
         attachments[slot] = CreateEnemyAttachmentAnimation(EnemyStage().animationDocuments[attachmentDocument], script, 8);
         FinishEnemyAttachment(*this, slot);
@@ -422,42 +492,50 @@ int PhotoEnemyMovement::DispatchHighScript()
         break;
     }
     case 0x107:
+        if (flags & 0x4000000) CreatePositionedEnemyEffect(*this, true, true);
+        else CreatePositionedEnemyEffect(*this, false, true);
+        break;
     case 0x110:
+        if (!(flags & 0x4000000)) CreatePositionedEnemyEffect(*this, false, false);
+        else
+        {
+            const int script = ReadSecondaryIntArgument(CurrentScript(), 1);
+            const int document = ReadSecondaryIntArgument(CurrentScript(), 0);
+            CreateDocumentAnimation(EnemyStage().animationDocuments[document], script, 9, 0, &world.position);
+        }
+        break;
     case 0x111:
     {
         const bool worldSpace = (flags & 0x4000000) != 0;
-        const int script = ReadScriptInt(1), document = ReadScriptInt(0);
-        const unsigned int options = (worldSpace ? 0 : 1) | (instruction->opcode == 0x110 ? 0 : 2);
-        AnimationVmId id = CreateDocumentAnimation(EnemyStage().animationDocuments[document], script, 9, options, &world.position);
-        if (instruction->opcode == 0x111)
-        {
-            CreatedAnimationVmView *vm = reinterpret_cast<CreatedAnimationVmView *>(ResolveAnimationVmId(id));
-            vm->position = worldSpace ? world.position : EnemyAnimationOrigin(world.position);
-            reinterpret_cast<EnemyVmGeometry *>(vm)->angle = ReadScriptFloat(2);
-            vm->flags |= 4;
-        }
+        AnimationVmId id;
+        if (worldSpace) id = CreatePositionedEnemyEffect(*this, true, true);
+        else id = CreatePositionedEnemyEffect(*this, false, true);
+        CreatedAnimationVmView *vm = reinterpret_cast<CreatedAnimationVmView *>(ResolveAnimationVmId(id));
+        vm->position = (flags & 0x4000000) ? world.position : EnemyAnimationOrigin(world.position);
+        reinterpret_cast<EnemyVmGeometry *>(vm)->angle = ReadSecondaryFloatArgument(CurrentScript(), 2);
+        vm->flags |= 4;
         break;
     }
     case 0x108:
     {
-        const int document = ReadScriptInt(0), script = ReadScriptInt(1);
+        const int document = ReadSecondaryIntArgument(CurrentScript(), 0), script = ReadSecondaryIntArgument(CurrentScript(), 1);
         CreateEnemyAttachmentAnimation(EnemyStage().animationDocuments[document], script, 9);
         break;
     }
     case 0x10d:
     case 0x112:
     {
-        const int slot = ReadScriptInt(0);
+        const int slot = ReadSecondaryIntArgument(CurrentScript(), 0);
         RetireEnemyAttachment(attachments[slot]);
-        const int relative = instruction->opcode == 0x112 ? ReadScriptInt(1) : 0;
+        const int relative = instruction->opcode == 0x112 ? ReadSecondaryIntArgument(CurrentScript(), 1) : 0;
         attachments[slot] = CreateEnemyAttachmentAnimation(EnemyStage().animationDocuments[attachmentDocument], motionScriptBase + relative + 5, 8);
         FinishEnemyAttachment(*this, slot);
         break;
     }
     case 0x113:
     {
-        const int slot = ReadScriptInt(0);
-        const short interrupt = static_cast<short>(ReadScriptInt(1));
+        const int slot = ReadSecondaryIntArgument(CurrentScript(), 0);
+        const short interrupt = static_cast<short>(ReadSecondaryIntArgument(CurrentScript(), 1));
         SetAnimationInterruptById(attachments[slot], interrupt);
         break;
     }
@@ -472,9 +550,9 @@ int PhotoEnemyMovement::DispatchHighScript()
     case 0x115:
     case 0x116:
     {
-        const int slot = ReadScriptInt(0);
+        const int slot = ReadSecondaryIntArgument(CurrentScript(), 0);
         CreatedAnimationVmView *vm = reinterpret_cast<CreatedAnimationVmView *>(ResolveAnimationVmId(attachments[slot]));
-        const float first = ReadScriptFloat(1);
+        const float first = ReadSecondaryFloatArgument(CurrentScript(), 1);
         if (instruction->opcode == 0x115)
         {
             if (vm)
@@ -485,7 +563,7 @@ int PhotoEnemyMovement::DispatchHighScript()
         }
         else
         {
-            const float second = ReadScriptFloat(2);
+            const float second = ReadSecondaryFloatArgument(CurrentScript(), 2);
             if (vm)
             {
                 vm->flags |= 8;
@@ -497,27 +575,27 @@ int PhotoEnemyMovement::DispatchHighScript()
     }
     case 0x117:
     {
-        CameraVector &position = attachmentOffsets[ReadScriptInt(0)];
-        position.x = ReadScriptFloat(1);
-        position.y = ReadScriptFloat(2);
+        CameraVector &position = attachmentOffsets[ReadSecondaryIntArgument(CurrentScript(), 0)];
+        position.x = ReadSecondaryFloatArgument(CurrentScript(), 1);
+        position.y = ReadSecondaryFloatArgument(CurrentScript(), 2);
         position.z = 0.0f;
         break;
     }
     case 0x119:
     {
-        const int parent = ReadScriptInt(1);
-        attachmentParents[ReadScriptInt(0)] = parent;
+        const int parent = ReadSecondaryIntArgument(CurrentScript(), 1);
+        attachmentParents[ReadSecondaryIntArgument(CurrentScript(), 0)] = parent;
         break;
     }
     case 0x11a:
-        captureDocument = ReadScriptInt(0);
-        captureAnimation = ReadScriptInt(1);
+        captureDocument = ReadSecondaryIntArgument(CurrentScript(), 0);
+        captureAnimation = ReadSecondaryIntArgument(CurrentScript(), 1);
         break;
     case 0x12c:
     case 0x12e:
     {
         EnemyPhoto::ActorPose &pose = instruction->opcode == 0x12c ? base : offset;
-        const float x = ReadScriptFloat(0), y = ReadScriptFloat(1);
+        const float x = ReadSecondaryFloatArgument(CurrentScript(), 0), y = ReadSecondaryFloatArgument(CurrentScript(), 1);
         if (x > unchanged) pose.position.x = x;
         if (y > unchanged) pose.position.y = y;
         pose.flags &= ~3u;
@@ -533,15 +611,15 @@ int PhotoEnemyMovement::DispatchHighScript()
         const bool useBase = instruction->opcode == 0x12d;
         EnemyPhoto::ActorPose &pose = useBase ? base : offset;
         StageVectorTween &tween = useBase ? basePosition : offsetPosition;
-        const float x = ReadScriptFloat(2), y = ReadScriptFloat(3);
-        if (ReadScriptInt(0) < 1)
+        const float x = ReadSecondaryFloatArgument(CurrentScript(), 2), y = ReadSecondaryFloatArgument(CurrentScript(), 3);
+        if (ReadSecondaryIntArgument(CurrentScript(), 0) < 1)
             tween.duration = 0;
         else
         {
-            tween.duration = ReadScriptInt(0);
+            tween.duration = ReadSecondaryIntArgument(CurrentScript(), 0);
             tween.control1 = g_ActorZeroVector;
             tween.control2 = g_ActorZeroVector;
-            tween.mode = ReadScriptInt(1);
+            tween.mode = ReadSecondaryIntArgument(CurrentScript(), 1);
             tween.initial = pose.position;
             tween.target.x = (x > unchanged) ? x : pose.position.x;
             tween.target.y = (y > unchanged) ? y : pose.position.y;
@@ -557,8 +635,8 @@ int PhotoEnemyMovement::DispatchHighScript()
     case 0x14a:
     {
         EnemyPhoto::ActorPose &pose = (instruction->opcode == 0x130 || instruction->opcode == 0x148) ? base : offset;
-        float angle = ReadScriptFloat(0);
-        const float speed = ReadScriptFloat(1);
+        float angle = ReadSecondaryFloatArgument(CurrentScript(), 0);
+        const float speed = ReadSecondaryFloatArgument(CurrentScript(), 1);
         if (angle > unchanged)
         {
             if ((flags & 0x80000) && (instruction->opcode == 0x130 || instruction->opcode == 0x132))
@@ -577,12 +655,12 @@ int PhotoEnemyMovement::DispatchHighScript()
         const bool useBase = instruction->opcode == 0x131 || instruction->opcode == 0x149;
         EnemyPhoto::ActorPose &pose = useBase ? base : offset;
         EnemyPhoto::ActorPairTween &tween = useBase ? baseAngleSpeed : offsetAngleSpeed;
-        float angle = ReadScriptFloat(2), speed = ReadScriptFloat(3);
-        if (ReadScriptInt(0) < 1)
+        float angle = ReadSecondaryFloatArgument(CurrentScript(), 2), speed = ReadSecondaryFloatArgument(CurrentScript(), 3);
+        if (ReadSecondaryIntArgument(CurrentScript(), 0) < 1)
             tween.duration = 0;
         else
         {
-            tween.mode = ReadScriptInt(1);
+            tween.mode = ReadSecondaryIntArgument(CurrentScript(), 1);
             if (tween.mode == 7)
             {
                 if (angle <= unchanged) angle = 0.0f;
@@ -602,7 +680,7 @@ int PhotoEnemyMovement::DispatchHighScript()
                 if (angle <= initial) angle = static_cast<float>(angle + 2.0*pi);
                 else initial = static_cast<float>(initial + 2.0*pi);
             }
-            tween.duration = ReadScriptInt(0);
+            tween.duration = ReadSecondaryIntArgument(CurrentScript(), 0);
             tween.firstControl = g_ActorZeroPair;
             tween.secondControl = g_ActorZeroPair;
             tween.initial = EnemyPhoto::ActorPair(initial, pose.speed);
@@ -616,7 +694,7 @@ int PhotoEnemyMovement::DispatchHighScript()
     case 0x136:
     {
         EnemyPhoto::ActorPose &pose = instruction->opcode == 0x134 ? base : offset;
-        const float angle = ReadScriptFloat(0), speed = ReadScriptFloat(1), radius = ReadScriptFloat(2), radialSpeed = ReadScriptFloat(3);
+        const float angle = ReadSecondaryFloatArgument(CurrentScript(), 0), speed = ReadSecondaryFloatArgument(CurrentScript(), 1), radius = ReadSecondaryFloatArgument(CurrentScript(), 2), radialSpeed = ReadSecondaryFloatArgument(CurrentScript(), 3);
         if (!(pose.flags & 1)) pose.velocity = pose.position;
         if (angle > unchanged) pose.angle = NormalizeAngle(NormalizeAngle(angle));
         if (speed > unchanged) pose.speed = speed;
@@ -639,11 +717,11 @@ int PhotoEnemyMovement::DispatchHighScript()
         ActorPairTween &speed = useBase ? baseAngleSpeed : offsetAngleSpeed;
         ActorPairTween &radius = useBase ? baseDistance : offsetDistance;
         ActorPairTween &axis = useBase ? baseAxisStretch : offsetAxisStretch;
-        const float targetSpeed = ReadScriptFloat(2), targetRadius = ReadScriptFloat(3), targetRadialSpeed = ReadScriptFloat(4);
+        const float targetSpeed = ReadSecondaryFloatArgument(CurrentScript(), 2), targetRadius = ReadSecondaryFloatArgument(CurrentScript(), 3), targetRadialSpeed = ReadSecondaryFloatArgument(CurrentScript(), 4);
         ActorPair ellipseTarget;
         if (ellipse)
         {
-            const float tilt = ReadScriptFloat(5), stretch = ReadScriptFloat(6);
+            const float tilt = ReadSecondaryFloatArgument(CurrentScript(), 5), stretch = ReadSecondaryFloatArgument(CurrentScript(), 6);
             ellipseTarget = ActorPair(tilt > unchanged ? tilt : pose.tilt, stretch > unchanged ? stretch : pose.stretch);
         }
         const ActorPair speedEnd(0.0f, targetSpeed > unchanged ? targetSpeed : pose.speed);
@@ -699,7 +777,7 @@ int PhotoEnemyMovement::DispatchHighScript()
         else if (fabs(static_cast<float>(angle - quarterTurn)) < 0.05)
             angle = angle < quarterTurn ? 1.5207964f : 1.6207963f;
         const int mode = ReadScriptInt(1);
-        const float speed = ReadScriptFloat(2);
+        const float speed = ReadSecondaryFloatArgument(CurrentScript(), 2);
         const int frames = ReadScriptInt(0);
         StartActorPairTween(tween, frames, mode, ActorPair(angle, speed), ActorPair(angle, 0.0f));
         pose.flags &= ~3u;
@@ -715,7 +793,7 @@ int PhotoEnemyMovement::DispatchHighScript()
     case 0x13d:
     {
         CameraVector &position = (instruction->opcode == 0x13c ? base : offset).position;
-        const float x = ReadScriptFloat(0), y = ReadScriptFloat(1), z = ReadScriptFloat(2);
+        const float x = ReadSecondaryFloatArgument(CurrentScript(), 0), y = ReadSecondaryFloatArgument(CurrentScript(), 1), z = ReadSecondaryFloatArgument(CurrentScript(), 2);
         position.x += x;
         position.y += y;
         position.z += z;
@@ -726,7 +804,7 @@ int PhotoEnemyMovement::DispatchHighScript()
     case 0x13f:
     {
         EnemyPhoto::ActorPose &pose = instruction->opcode == 0x13e ? base : offset;
-        const float x = ReadScriptFloat(0), y = ReadScriptFloat(1);
+        const float x = ReadSecondaryFloatArgument(CurrentScript(), 0), y = ReadSecondaryFloatArgument(CurrentScript(), 1);
         if (x > unchanged) pose.velocity.x = x;
         if (y > unchanged) pose.velocity.y = y;
         RefreshPolarPosition(&pose);
@@ -737,8 +815,8 @@ int PhotoEnemyMovement::DispatchHighScript()
     case 0x142:
     {
         EnemyPhoto::ActorPose &pose = instruction->opcode == 0x140 ? base : offset;
-        const float angle = ReadScriptFloat(0), speed = ReadScriptFloat(1), radius = ReadScriptFloat(2), radialSpeed = ReadScriptFloat(3);
-        const float tilt = ReadScriptFloat(4), stretch = ReadScriptFloat(5);
+        const float angle = ReadSecondaryFloatArgument(CurrentScript(), 0), speed = ReadSecondaryFloatArgument(CurrentScript(), 1), radius = ReadSecondaryFloatArgument(CurrentScript(), 2), radialSpeed = ReadSecondaryFloatArgument(CurrentScript(), 3);
+        const float tilt = ReadSecondaryFloatArgument(CurrentScript(), 4), stretch = ReadSecondaryFloatArgument(CurrentScript(), 5);
         if (!(pose.flags & 1)) pose.velocity = pose.position;
         if (angle > unchanged) pose.angle = NormalizeAngle(NormalizeAngle(angle));
         if (speed > unchanged) pose.speed = speed;
@@ -752,7 +830,7 @@ int PhotoEnemyMovement::DispatchHighScript()
         break;
     }
     case 0x144:
-        flags = (flags & ~0x80000u) | ((static_cast<unsigned int>(ReadScriptInt(0)) & 1) << 19);
+        flags = (flags & ~0x80000u) | ((static_cast<unsigned int>(ReadSecondaryIntArgument(CurrentScript(), 0)) & 1) << 19);
         break;
     case 0x145:
     case 0x146:
@@ -760,10 +838,10 @@ int PhotoEnemyMovement::DispatchHighScript()
         const bool useBase = instruction->opcode == 0x145;
         EnemyPhoto::ActorPose &pose = useBase ? base : offset;
         StageVectorTween &tween = useBase ? basePosition : offsetPosition;
-        const float x = ReadScriptFloat(3), y = ReadScriptFloat(4);
-        const CameraVector control1 = {ReadScriptFloat(1), ReadScriptFloat(2), 0.0f};
-        const CameraVector control2 = {ReadScriptFloat(5), ReadScriptFloat(6), 0.0f};
-        tween.duration = ReadScriptInt(0);
+        const float x = ReadSecondaryFloatArgument(CurrentScript(), 3), y = ReadSecondaryFloatArgument(CurrentScript(), 4);
+        const CameraVector control1 = {ReadSecondaryFloatArgument(CurrentScript(), 1), ReadSecondaryFloatArgument(CurrentScript(), 2), 0.0f};
+        const CameraVector control2 = {ReadSecondaryFloatArgument(CurrentScript(), 5), ReadSecondaryFloatArgument(CurrentScript(), 6), 0.0f};
+        tween.duration = ReadSecondaryIntArgument(CurrentScript(), 0);
         tween.control1 = control1;
         tween.control2 = control2;
         tween.mode = 8;
@@ -796,12 +874,12 @@ int PhotoEnemyMovement::DispatchHighScript()
         offset.position = FindActorByScriptId(ReadScriptInt(0))->position;
         break;
     case 0x190:
-        photoWidth = ReadScriptFloat(0);
-        photoHeight = ReadScriptFloat(1);
+        photoWidth = ReadSecondaryFloatArgument(CurrentScript(), 0);
+        photoHeight = ReadSecondaryFloatArgument(CurrentScript(), 1);
         break;
     case 0x191:
-        contactWidth = ReadScriptFloat(0);
-        contactHeight = ReadScriptFloat(1);
+        contactWidth = ReadSecondaryFloatArgument(CurrentScript(), 0);
+        contactHeight = ReadSecondaryFloatArgument(CurrentScript(), 1);
         break;
     case 0x192:
         flags |= static_cast<unsigned int>(ReadScriptInt(0));
@@ -815,10 +893,10 @@ int PhotoEnemyMovement::DispatchHighScript()
         break;
     case 0x194:
         flags |= 0x20000;
-        clampX = ReadScriptFloat(0);
-        clampY = ReadScriptFloat(1);
-        clampWidth = ReadScriptFloat(2);
-        clampHeight = ReadScriptFloat(3);
+        clampX = ReadSecondaryFloatArgument(CurrentScript(), 0);
+        clampY = ReadSecondaryFloatArgument(CurrentScript(), 1);
+        clampWidth = ReadSecondaryFloatArgument(CurrentScript(), 2);
+        clampHeight = ReadSecondaryFloatArgument(CurrentScript(), 3);
         break;
     case 0x195:
         flags &= ~0x20000u;
@@ -835,8 +913,8 @@ int PhotoEnemyMovement::DispatchHighScript()
     }
     case 0x198:
     {
-        const float y = ReadScriptFloat(1);
-        shotRewards.radiusX = ReadScriptFloat(0);
+        const float y = ReadSecondaryFloatArgument(CurrentScript(), 1);
+        shotRewards.radiusX = ReadSecondaryFloatArgument(CurrentScript(), 0);
         shotRewards.radiusY = y;
         break;
     }
@@ -922,23 +1000,22 @@ int PhotoEnemyMovement::DispatchHighScript()
         break;
     case 0x1a6: case 0x1ac: case 0x1b5: case 0x1b6: case 0x1b7:
     {
-        char name[0x50];
         const SecondaryValue *packed = reinterpret_cast<const SecondaryValue *>(instruction + 1);
         const int length = packed[3].integer;
         const unsigned char *encrypted = reinterpret_cast<const unsigned char *>(packed + 4);
         unsigned char mask = 0x77, step = 7;
         for (int i = 0; i < length; ++i)
         {
-            name[i] = encrypted[i] ^ mask;
+            completionName[i] = encrypted[i] ^ mask;
             mask += step;
             step += 0x10;
         }
-        int index = ReadScriptInt(0);
+        int index = ReadSecondaryIntArgument(CurrentScript(), 0);
         if (instruction->opcode >= 0x1b5 && instruction->opcode <= 0x1b7)
             index += g_ScriptDifficulty - (instruction->opcode - 0x1b5);
-        ReadScriptInt(2);
-        const int parameter = ReadScriptInt(1);
-        InitializeSceneCompletion(name, index, parameter);
+        ReadSecondaryIntArgument(CurrentScript(), 2);
+        const int parameter = ReadSecondaryIntArgument(CurrentScript(), 1);
+        InitializeSceneCompletion(completionName, index, parameter);
         secondaryFlags |= 1;
         shotFrameLimit = static_cast<int>(static_cast<unsigned int>(shotLimit) * 7);
         SetStageTimer(&scriptTime, 0);
@@ -962,7 +1039,7 @@ int PhotoEnemyMovement::DispatchHighScript()
         break;
     case 0x1aa:
     {
-        const float radius = ReadScriptFloat(0);
+        const float radius = ReadSecondaryFloatArgument(CurrentScript(), 0);
         spawnExclusionDistanceSquared = radius * radius;
         break;
     }
@@ -970,7 +1047,7 @@ int PhotoEnemyMovement::DispatchHighScript()
     case 0x1ae:
     {
         const int slot = instruction->opcode == 0x1ad ? (g_ScriptRank < 512 ? 0 : 2) : RankBand(g_ScriptRank);
-        float *output = SecondaryFloatDestination(CurrentScript(), 0);
+        float *output = ScriptFloatDestination(0);
         *output = ReadScriptFloat(slot);
         break;
     }
@@ -979,14 +1056,14 @@ int PhotoEnemyMovement::DispatchHighScript()
         const float low = ReadScriptFloat(1);
         const float high = ReadScriptFloat(2);
         const float value = static_cast<float>((g_ScriptRank + 1024.0) * (high - low) * (1.0 / 2048.0) + low);
-        *SecondaryFloatDestination(CurrentScript(), 0) = value;
+        *ScriptFloatDestination(0) = value;
         break;
     }
     case 0x1b0:
     case 0x1b1:
     {
         const int slot = instruction->opcode == 0x1b0 ? (g_ScriptRank < 512 ? 0 : 2) : RankBand(g_ScriptRank);
-        int *output = SecondaryIntDestination(CurrentScript());
+        int *output = ScriptIntDestination();
         *output = ReadScriptInt(slot);
         break;
     }
@@ -995,24 +1072,54 @@ int PhotoEnemyMovement::DispatchHighScript()
         const int low = ReadScriptInt(1);
         const int high = ReadScriptInt(2);
         const int product = static_cast<int>((static_cast<unsigned int>(high) - low) * (static_cast<unsigned int>(g_ScriptRank) + 1024));
-        int *output = SecondaryIntDestination(CurrentScript());
+        int *output = ScriptIntDestination();
         *output = static_cast<int>(static_cast<unsigned int>(product / 2048) + low);
         break;
     }
     case 0x1b3:
-        if (static_cast<unsigned int>(g_ScriptDifficulty) <= 4)
+        switch (g_ScriptDifficulty)
         {
-            int *output = SecondaryIntDestination(CurrentScript());
-            *output = ReadScriptInt(g_ScriptDifficulty < 3 ? g_ScriptDifficulty + 1 : 4);
+        case 0:
+        {
+            int *output = ScriptIntDestination();
+            *output = ReadScriptInt(1);
+            break;
+        }
+        case 1:
+        {
+            int *output = ScriptIntDestination();
+            *output = ReadScriptInt(2);
+            break;
+        }
+        case 2:
+        {
+            int *output = ScriptIntDestination();
+            *output = ReadScriptInt(3);
+            break;
+        }
+        case 3: case 4:
+        {
+            int *output = ScriptIntDestination();
+            *output = ReadScriptInt(4);
+            break;
+        }
         }
         break;
     case 0x1b4:
-        if (static_cast<unsigned int>(g_ScriptDifficulty) <= 4)
+    {
+        int operand;
+        switch (g_ScriptDifficulty)
         {
-            const float value = ReadScriptFloat(g_ScriptDifficulty < 3 ? g_ScriptDifficulty + 1 : 4);
-            *SecondaryFloatDestination(CurrentScript(), 0) = value;
+        case 0: operand = 1; break;
+        case 1: operand = 2; break;
+        case 2: operand = 3; break;
+        case 3: case 4: operand = 4; break;
+        default: return 0;
         }
+        const float value = ReadSecondaryFloatArgument(CurrentScript(), operand);
+        *SecondaryFloatDestination(CurrentScript(), 0) = value;
         break;
+    }
     case 0x1b9:
         SetStageTimer(&contactCooldown, ReadScriptInt(0));
         break;
@@ -1062,22 +1169,22 @@ int PhotoEnemyMovement::DispatchHighScript()
         RemoveEnemyGroup(ReadScriptInt(0));
         break;
     case 0x1c4:
-        scriptValue238 = ReadScriptInt(0);
+        scriptValue238 = ReadSecondaryIntArgument(CurrentScript(), 0);
         break;
     case 0x1c5:
-        scriptValue27bc = ReadScriptInt(0);
+        scriptValue27bc = ReadSecondaryIntArgument(CurrentScript(), 0);
         break;
     case 0x1c7:
     {
         const bool exists = FindActorByScriptId(ReadScriptInt(1)) != 0;
-        *SecondaryIntDestination(CurrentScript()) = exists;
+        *ScriptIntDestination() = exists;
         break;
     }
     case 0x1c8:
     {
         const CameraVector &position = FindActorByScriptId(ReadScriptInt(2))->position;
-        *SecondaryFloatDestination(CurrentScript(), 0) = position.x;
-        *SecondaryFloatDestination(CurrentScript(), 1) = position.y;
+        *ScriptFloatDestination(0) = position.x;
+        *ScriptFloatDestination(1) = position.y;
         break;
     }
     case 0x1c9:
@@ -1160,23 +1267,29 @@ int PhotoEnemyMovement::DispatchHighScript()
     case 0x1f7:
     {
         BulletVectorView &offset = bulletOffsets[ReadScriptInt(0)];
-        offset.x = ReadScriptFloat(1);
-        offset.y = ReadScriptFloat(2);
+        offset.x = ReadSecondaryFloatArgument(CurrentScript(), 1);
+        offset.y = ReadSecondaryFloatArgument(CurrentScript(), 2);
         break;
     }
     case 0x1f8:
     {
         BulletSpawnPattern &pattern = bulletPatterns[ReadScriptInt(0)];
-        pattern.angle = ReadScriptFloat(1);
-        pattern.angleStep = ReadScriptFloat(2);
+        pattern.angle = ReadSecondaryFloatArgument(CurrentScript(), 1);
+        pattern.angleStep = ReadSecondaryFloatArgument(CurrentScript(), 2);
         break;
     }
     case 0x1f9:
+    {
+        BulletSpawnPattern &pattern = bulletPatterns[ReadScriptInt(0)];
+        pattern.speed1 = ReadSecondaryFloatArgument(CurrentScript(), 1);
+        pattern.speed2 = ReadSecondaryFloatArgument(CurrentScript(), 2);
+        break;
+    }
     case 0x202:
     case 0x203:
     {
         BulletSpawnPattern &pattern = bulletPatterns[ReadScriptInt(0)];
-        const int pair = instruction->opcode == 0x1f9 ? 1 : PatternArgumentPair(g_ScriptRank, instruction->opcode == 0x203);
+        const int pair = PatternArgumentPair(g_ScriptRank, instruction->opcode == 0x203);
         pattern.speed1 = ReadScriptFloat(pair);
         pattern.speed2 = ReadScriptFloat(pair + 1);
         break;
@@ -1262,15 +1375,22 @@ int PhotoEnemyMovement::DispatchHighScript()
         const float x = static_cast<float>(playerX - ReadScriptFloat(1));
         const float y = static_cast<float>(playerY - ReadScriptFloat(2));
         const float angle = ScriptDirectionFromDelta(y, x);
-        *SecondaryFloatDestination(CurrentScript(), 0) = angle;
+        *ScriptFloatDestination(0) = angle;
         break;
     }
     case 0x209:
     {
         BulletSpawnPattern &pattern = bulletPatterns[ReadScriptInt(0)];
-        const int lane = static_cast<unsigned int>(g_ScriptDifficulty) < 3 ? g_ScriptDifficulty : 3;
-        pattern.speed1 = ReadScriptFloat(lane + 1);
-        pattern.speed2 = ReadScriptFloat(lane + 5);
+        if (g_ScriptDifficulty == 0)
+            pattern.speed1 = ReadSecondaryFloatArgument(CurrentScript(), 1);
+        else if (g_ScriptDifficulty == 1)
+            pattern.speed1 = ReadSecondaryFloatArgument(CurrentScript(), 2);
+        else if (g_ScriptDifficulty == 2)
+            pattern.speed1 = ReadSecondaryFloatArgument(CurrentScript(), 3);
+        else
+            pattern.speed1 = ReadScriptFloat(4);
+        const int secondLane = static_cast<unsigned int>(g_ScriptDifficulty) < 3 ? g_ScriptDifficulty : 3;
+        pattern.speed2 = ReadScriptFloat(secondLane + 5);
         break;
     }
     case 0x20a:
@@ -1284,8 +1404,8 @@ int PhotoEnemyMovement::DispatchHighScript()
     case 0x20b:
     {
         BulletVectorView &offset = bulletOffsets[ReadScriptInt(0)];
-        const float angle = ReadScriptFloat(1);
-        const float magnitude = ReadScriptFloat(2);
+        const float angle = ReadSecondaryFloatArgument(CurrentScript(), 1);
+        const float magnitude = ReadSecondaryFloatArgument(CurrentScript(), 2);
         PhotoRewardOffset vector;
         vector.FromAngleMagnitude(angle, magnitude);
         offset.x = vector.x;
@@ -1295,14 +1415,14 @@ int PhotoEnemyMovement::DispatchHighScript()
     case 0x20c:
     {
         BulletSpawnPattern &pattern = bulletPatterns[ReadScriptInt(0)];
-        pattern.spawnRadius = ReadScriptFloat(1);
+        pattern.spawnRadius = ReadSecondaryFloatArgument(CurrentScript(), 1);
         break;
     }
     case 0x20d:
     {
         BulletVectorView &position = bulletOrigins[ReadScriptInt(0)];
-        position.x = ReadScriptFloat(1);
-        position.y = ReadScriptFloat(2);
+        position.x = ReadSecondaryFloatArgument(CurrentScript(), 1);
+        position.y = ReadSecondaryFloatArgument(CurrentScript(), 2);
         position.z = position.x >= -990.0 ? 1.0f : 0.0f;
         break;
     }
@@ -1322,7 +1442,7 @@ int PhotoEnemyMovement::DispatchHighScript()
         break;
     case 0x210:
     {
-        const unsigned int value = static_cast<unsigned int>(ReadScriptInt(0));
+        const unsigned int value = static_cast<unsigned int>(ReadSecondaryIntArgument(CurrentScript(), 0));
         EnemyStage().mode = (EnemyStage().mode & ~1u) | (value & 1);
         break;
     }
@@ -1342,7 +1462,7 @@ int PhotoEnemyMovement::DispatchHighScript()
         break;
     case 0x217:
     {
-        const int points = ReadScriptInt(0);
+        const int points = ReadSecondaryIntArgument(CurrentScript(), 0);
         AddPhotoScore(points);
         QueueEnemyScorePopup(points, &world.position);
         break;

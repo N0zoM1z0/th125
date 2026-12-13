@@ -1402,3 +1402,5 @@ address,span_end,state,evidence
 0x0043F330,0x0043F40B,reviewed,"Complete 220-byte popup queue, 70 instructions including negative-value tail back to common initialization; four following INT3 before 0x43F410; caller 0x413670, no observed interior entry or local table/EH."
 0x00412370,0x004124D3,reviewed,"Complete 356-byte enemy removal owner, 85 instructions through RET and twelve following INT3. Direct calls at 0x416363 and 0x41C1CD, no observed interior entry or local table/EH."
 0x0041A6A0,0x0041A756,reviewed,"Complete 183-byte enemy VM creator, 50 instructions through RET 8 and nine following INT3; six direct calls from the high dispatcher, no observed interior entry or local table/EH."
+0x00418C70,0x00418CA0,reviewed,"Complete 49-byte packed integer reader, 17 instructions with RET 4 and tail jump to 0x468F40; 15 following INT3 and nine calls in the high dispatcher; no observed interior entry or local table/EH."
+0x00418CB0,0x00418CE8,reviewed,"Complete 57-byte packed float reader, 18 instructions through RET 8 and seven following INT3; thirteen calls in the high dispatcher; no observed interior entry or local table/EH."
