@@ -81,7 +81,6 @@ struct ActorPlanarVector : CameraVector
 float __stdcall EnemyAngleDifference(float angle, float axis);
 void __stdcall QuantizeEnemyPosition(CameraVector *position);
 int __stdcall RunEnemyScriptContexts(PhotoEnemy *self, float frame);
-int __stdcall FinishShotEnemy(PhotoEnemy *self);
 const char *__stdcall SelectEnemyInterrupt(PhotoEnemy *self);
 float __stdcall GetEnemyVelocityAngle(const CameraVector *velocity);
 extern "C" CameraVector *__stdcall D3DXVec3Normalize(CameraVector *out, const CameraVector *in);

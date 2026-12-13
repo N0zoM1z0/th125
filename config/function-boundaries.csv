@@ -1396,3 +1396,5 @@ address,span_end,state,evidence
 0x004110D0,0x00411204,reviewed,"Complete 309-byte pose composition, 93 instructions through RET and eleven following INT3; eight direct callers, no observed interior entry or local table/EH."
 0x00464270,0x00464362,reviewed,"Complete 243-byte pose integration, 80 instructions through two RET exits and thirteen following INT3; five direct callers, no observed interior entry or local table/EH."
 0x00465220,0x00465282,reviewed,"Complete 99-byte position quantizer, 30 instructions through RET and thirteen following INT3; three direct call sites, no observed interior entry or local table/EH."
+0x00412210,0x0041236A,reviewed,"Complete 347-byte post-shot owner, 85 instructions through RET 4 and ten following INT3; sole direct caller 0x4115AD, no observed interior entry or local table/EH."
+0x0040FBA0,0x0040FD0C,reviewed,"Complete 365-byte shot reward scatter, 97 instructions through RET and three following INT3; calls at 0x40FB84 and 0x412343, no observed interior entry or local table/EH."

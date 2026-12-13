@@ -171,7 +171,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040F950,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040F9A0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040FB70,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x0040FBA0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0040FBA0,authored,enemy-motion,include,target-and-source-observed,enemy-shot-completion-owner-review
 0x0040FDB0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040FDD0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0040FE70,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
@@ -198,7 +198,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00410F60,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x004110D0,authored,enemy-motion,include,target-and-source-observed,enemy-actor-position-owner-review
 0x00411210,authored,enemy-motion,include,target-and-source-observed,enemy-actor-motion-owner-review
-0x00412210,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00412210,authored,enemy-motion,include,target-and-source-observed,enemy-shot-completion-owner-review
 0x00412370,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x004124E0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00412660,authored,photo-capture,include,target-and-source-observed,photo-enemy-capture-owner-review

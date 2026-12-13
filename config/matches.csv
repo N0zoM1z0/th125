@@ -435,3 +435,4 @@ finish-enemy-photo-capture,0x00410AD0,108,src/PhotoEnemyCapture.cpp,exact
 advance-enemy-actor-velocity,0x00464200,110,src/EnemyActorMotion.cpp,exact
 enemy-angle-difference,0x0043B010,101,src/EnemyActorMotion.cpp,exact
 enemy-actor-pair-tween-factor,0x0041A290,39,src/EnemyActorMotion.cpp,exact
+finish-shot-enemy,0x00412210,347,src/PhotoEnemyCapture.cpp,exact

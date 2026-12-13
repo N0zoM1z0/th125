@@ -171,7 +171,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0040F950,71,0x0040F996,FUN_0040f950,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040F9A0,5,0x0040F9A4,FUN_0040f9a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040FB70,34,0x0040FB91,FUN_0040fb70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0040FBA0,365,0x0040FD0C,FUN_0040fba0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0040FBA0,365,0x0040FD0C,FUN_0040fba0,ShotRewardBurst::Scatter,enemy-motion,candidate,0.00,,,false,src/EnemyActorRewards.cpp,Complete award burst with RNG and elliptical positioning; 365 native / 377 linked bytes,,Float-width unsigned RNG bias and loop-tail scheduling remain open
 0x0040FDB0,31,0x0040FDCE,FUN_0040fdb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040FDD0,141,0x0040FE5C,FUN_0040fdd0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040FE70,95,0x0040FECE,FUN_0040fe70,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -198,7 +198,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00410F60,351,0x004110BE,FUN_00410f60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004110D0,309,0x00411204,FUN_004110d0,PhotoEnemyMovement::ComposePosition,enemy-motion,candidate,0.00,,,false,src/EnemyActorMotion.cpp,309 native / 309 linked bytes; 14 differences; both fields bound,,The target keeps bounds comparisons in wide x87 precision until clamping
 0x00411210,4094,0x0041220D,FUN_00411210,TickPhotoEnemyMotion,enemy-motion,candidate,0.00,,,false,src/EnemyActorMotion.cpp,Complete 4094 native / 4109 linked bytes; 3823 differences; all 130 fields bound with equal native multiplicities,,"Guarded early exits and successful ticks with a deferred root, VM/status updates and normal/special lens grids. Live contacts and animation recreation remain open."
-0x00412210,347,0x0041236A,FUN_00412210,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00412210,347,0x0041236A,FUN_00412210,FinishShotEnemy,enemy-motion,exact,100.00,,,false,src/PhotoEnemyCapture.cpp,Cold complete 347-byte owner with 18 resolved fields and eight Oracle controls,,1536 guarded pairs include sound queue and callback plus live rewards and both protected and unprotected animation creation
 0x00412370,356,0x004124D3,FUN_00412370,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004124E0,374,0x00412655,FUN_004124e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00412660,852,0x004129B3,FUN_00412660,ClearEnemiesInPhoto,photo-capture,candidate,0.00,,,false,src/PhotoEnemyCapture.cpp,Complete 852 native / 825 linked bytes; 39 fields bound; 708 differences,,"Capture animation, restart or removal and RNG-driven drops; 6144 guarded pairs with native circle and polar helpers and full reward pool; live drops/locks/script heap are not proven."

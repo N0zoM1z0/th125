@@ -4,6 +4,7 @@
 #include "MainRuntime.hpp"
 #include "BulletCancel.hpp"
 #include "BulletReward.hpp"
+#include "BulletSoundQueue.hpp"
 #include "Random.hpp"
 #include "SecondaryProgram.hpp"
 #include "StageTween.hpp"
@@ -92,6 +93,27 @@ static __forceinline void SpawnPhotoCaptureAnimation(AnimationDocumentView *docu
         LeaveCriticalSection(&g_MainRuntime.criticalSections[9]);
         --g_MainRuntime.criticalDepth[9];
     }
+}
+
+int __stdcall FinishShotEnemy(PhotoEnemy *enemy)
+{
+    if (enemy->captureSound >= 0)
+        PlayPositionedBulletSound(enemy->captureSound, enemy->position.x);
+    const int script = enemy->captureAnimation;
+    if (script >= 0)
+    {
+        PhotoEnemyManager *manager = reinterpret_cast<PhotoEnemyManager *>(g_PlayerCameraEnemies);
+        SpawnPhotoCaptureAnimation(manager->captureDocuments[enemy->captureDocument], script, &enemy->position);
+    }
+    ShotRewardBurst &rewards = enemy->shotRewards;
+    const CameraVector &position = enemy->position;
+    if (rewards.centerDrop)
+        SpawnBulletReward(reinterpret_cast<const BulletVectorView *>(&position), -1);
+    rewards.Scatter(position);
+    rewards.centerDrop = 0;
+    if (enemy->onShotFinished)
+        enemy->onShotFinished(enemy);
+    return 1;
 }
 }
 
