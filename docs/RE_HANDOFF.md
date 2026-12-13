@@ -1447,9 +1447,14 @@ and eight Oracle controls; only six affected units were replayed.
 A 1,536-pair fixture covers live and full reward pools, positioned sound,
 the optional callback, and VM allocation with and without the lock. The
 reward allocator, ellipse primitive and VM interpreter are shared native
-dependencies in that fixture. `ShotRewardBurst::Scatter` has a maintained
-365/377-byte candidate; the RNG bias width and loop-exit scheduling remain
-non-exact. Its other native caller is at `0x40FB84`.
+dependencies in that fixture. `ShotRewardBurst::Scatter` at `0x40FBA0`
+also passed cold comparison (365 bytes, 23 fields, eight Oracle controls).
+Converting the unsigned random draws to float before scaling restores
+the native bias width. Resetting the two counters together restores the
+single exit, and separate X/Y origin snapshots preserve the x87 loads.
+Only the finish and scatter units replayed for this change. The other
+scatter caller, the release helper at `0x40FB70`, is used by the high enemy
+script dispatcher at `0x41557B`. The ellipse primitive remains native.
 
 New candidate `InitializePlayerCamera` (`0x436E50`, 1031 target / 1040
 emitted bytes, 223 decoded instructions each) reconstructs camera reset,
