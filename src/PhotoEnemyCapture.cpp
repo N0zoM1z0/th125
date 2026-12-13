@@ -95,6 +95,31 @@ static __forceinline void SpawnPhotoCaptureAnimation(AnimationDocumentView *docu
     }
 }
 
+void MarkPhotoEnemiesRemoved()
+{
+    PhotoEnemyManager *manager = reinterpret_cast<PhotoEnemyManager *>(g_PlayerCameraEnemies);
+    StageTimerView &timer = manager->time;
+    PhotoEnemyLink *link = manager->head;
+    if (link) do
+    {
+        PhotoEnemyLink *next = link->next;
+        PhotoEnemy *enemy = link->enemy;
+        const unsigned int flags = enemy->flags;
+        if ((!(flags & 0xa0) && !(flags & 0xc00400)) || (flags & 0x100))
+        {
+            const int script = enemy->captureAnimation;
+            if (script >= 0)
+            {
+                PhotoEnemyManager *live = reinterpret_cast<PhotoEnemyManager *>(g_PlayerCameraEnemies);
+                SpawnPhotoCaptureAnimation(live->captureDocuments[enemy->captureDocument], script, &enemy->position);
+            }
+            enemy->flags |= 0x2000000u;
+        }
+        link = next;
+    } while (link);
+    AdvanceStageTimer(&timer);
+}
+
 int __stdcall FinishShotEnemy(PhotoEnemy *enemy)
 {
     if (enemy->captureSound >= 0)

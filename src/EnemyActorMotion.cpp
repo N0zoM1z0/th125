@@ -1,5 +1,4 @@
-#include "PhotoEnemyState.hpp"
-#include "EnemyActorTween.hpp"
+#include "EnemyActorMotion.hpp"
 #include "PlayerCameraUpdate.hpp"
 #include "MainRuntime.hpp"
 #include "AngleMath.hpp"
@@ -15,65 +14,6 @@
 
 namespace EnemyPhoto
 {
-struct ActorPose
-{
-    CameraVector position, velocity;
-    float speed, angle, distance, radialSpeed, tilt, stretch;
-    unsigned int flags;
-
-    void AdvanceVelocity();
-    void Integrate();
-};
-typedef int (__fastcall *ActorCallback)(PhotoEnemyMovement *);
-
-struct PhotoEnemyMovement
-{
-    ActorPose previous, world, base, offset;
-    unsigned char unknown0d0[8];
-    float contactWidth, contactHeight;
-    AnimationVmId attachments[14];
-    unsigned char unknown118[8];
-    CameraVector attachmentOffsets[14];
-    unsigned char unknown1c8[0x1e0 - 0x1c8];
-    int attachmentParents[14];
-    unsigned char unknown218[0x22c - 0x218];
-    int motionScriptBase, motionDirection;
-    unsigned char unknown234[0x26c - 0x234];
-    StageTimerView scriptTime, localTime;
-    unsigned char unknown294[0x2a0 - 0x294];
-    StageVectorTween basePosition, offsetPosition;
-    ActorPairTween baseAngleSpeed, offsetAngleSpeed, baseDistance, offsetDistance;
-    unsigned char unknown428[0x2760 - 0x428];
-    float visibleWidth, visibleHeight;
-    float clampX, clampY, clampWidth, clampHeight;
-    unsigned char unknown2778[0x2790 - 0x2778];
-    unsigned int secondaryFlags;
-    unsigned char unknown2794[0x27c0 - 0x2794];
-    StageTimerView contactTimer, contactCooldown;
-    AnimationVmId statusEffect;
-    StageTimerView statusTime;
-    int statusDuration;
-    unsigned int flags;
-    unsigned char unknown2808[0x2898 - 0x2808];
-    PhotoEnemy *actor;
-    StageSceneMesh *lensMesh;
-    float lensRadiusTarget, lensRadius;
-    unsigned int lensColor;
-    float lensPhaseX, lensPhaseY;
-    unsigned char unknown28b4[8];
-    ActorCallback update;
-    unsigned char unknown28c0[8];
-    ActorCallback contact;
-
-    void ComposePosition();
-};
-
-typedef char ActorPoseLayout[(sizeof(ActorPose) == 0x34 && offsetof(ActorPose, flags) == 0x30) ? 1 : -1];
-typedef char ActorMotionLayout[(offsetof(PhotoEnemyMovement, world) == 0x34 &&
-    offsetof(PhotoEnemyMovement, attachments) == 0xe0 && offsetof(PhotoEnemyMovement, basePosition) == 0x2a0 &&
-    offsetof(PhotoEnemyMovement, visibleWidth) == 0x2760 && offsetof(PhotoEnemyMovement, flags) == 0x2804 &&
-    offsetof(PhotoEnemyMovement, actor) == 0x2898 && offsetof(PhotoEnemyMovement, contact) == 0x28c8) ? 1 : -1];
-
 struct ActorPlanarVector : CameraVector
 {
     void FromPolar(float angle, float magnitude);

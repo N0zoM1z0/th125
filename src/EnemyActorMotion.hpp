@@ -1,0 +1,81 @@
+#pragma once
+#include "PhotoEnemyState.hpp"
+#include "EnemyActorTween.hpp"
+#include "StageTween.hpp"
+#include "AnimationCreation.hpp"
+#include "BulletTransform.hpp"
+
+struct StageSceneMesh;
+
+namespace EnemyPhoto
+{
+struct ActorPose
+{
+    CameraVector position, velocity;
+    float speed, angle, distance, radialSpeed, tilt, stretch;
+    unsigned int flags;
+
+    void AdvanceVelocity();
+    void Integrate();
+};
+typedef int (__fastcall *ActorCallback)(PhotoEnemyMovement *);
+
+struct PhotoEnemyMovement
+{
+    ActorPose previous, world, base, offset;
+    float photoWidth, photoHeight;
+    float contactWidth, contactHeight;
+    AnimationVmId attachments[16];
+    CameraVector attachmentOffsets[14];
+    unsigned char unknown1c8[0x1e0 - 0x1c8];
+    int attachmentParents[14];
+    unsigned char unknown218[0x22c - 0x218];
+    int motionScriptBase, motionDirection;
+    int scriptValue234, scriptValue238;
+    unsigned char unknown23c[0x26c - 0x23c];
+    StageTimerView scriptTime, localTime;
+    unsigned char unknown294[0x2a0 - 0x294];
+    StageVectorTween basePosition, offsetPosition;
+    ActorPairTween baseAngleSpeed, offsetAngleSpeed, baseDistance, offsetDistance;
+    unsigned char unknown428[0x4a0 - 0x428];
+    BulletSpawnPattern bulletPatterns[16];
+    BulletVectorView bulletOffsets[16], bulletOrigins[16];
+    float visibleWidth, visibleHeight;
+    float clampX, clampY, clampWidth, clampHeight;
+    unsigned char unknown2778[4];
+    int shotLimit, shotCounter, shotsRemaining, shotFrameLimit;
+    unsigned char unknown278c[4];
+    unsigned int secondaryFlags;
+    ShotRewardBurst shotRewards;
+    unsigned char unknown27a8[0x27bc - 0x27a8];
+    int scriptValue27bc;
+    StageTimerView contactTimer, contactCooldown;
+    AnimationVmId statusEffect;
+    StageTimerView statusTime;
+    int statusDuration;
+    unsigned int flags;
+    int motionLimit, savedMotionScript, bossSlot;
+    float spawnExclusionDistanceSquared;
+    unsigned char unknown2818[0x2898 - 0x2818];
+    PhotoEnemy *actor;
+    StageSceneMesh *lensMesh;
+    float lensRadiusTarget, lensRadius;
+    unsigned int lensColor;
+    float lensPhaseX, lensPhaseY;
+    const char *namedCallback;
+    int callbackParameter;
+    ActorCallback update;
+    unsigned char unknown28c0[8];
+    ActorCallback contact;
+
+    void ComposePosition();
+};
+
+typedef char ActorPoseLayout[(sizeof(ActorPose) == 0x34 && offsetof(ActorPose, flags) == 0x30) ? 1 : -1];
+typedef char ActorMotionLayout[(offsetof(PhotoEnemyMovement, world) == 0x34 &&
+    offsetof(PhotoEnemyMovement, attachments) == 0xe0 && offsetof(PhotoEnemyMovement, basePosition) == 0x2a0 &&
+    offsetof(PhotoEnemyMovement, bulletPatterns) == 0x4a0 && offsetof(PhotoEnemyMovement, bulletOffsets) == 0x25e0 &&
+    offsetof(PhotoEnemyMovement, bulletOrigins) == 0x26a0 && offsetof(PhotoEnemyMovement, visibleWidth) == 0x2760 &&
+    offsetof(PhotoEnemyMovement, shotRewards) == 0x2794 && offsetof(PhotoEnemyMovement, flags) == 0x2804 &&
+    offsetof(PhotoEnemyMovement, actor) == 0x2898 && offsetof(PhotoEnemyMovement, contact) == 0x28c8) ? 1 : -1];
+}

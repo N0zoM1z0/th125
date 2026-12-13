@@ -1466,7 +1466,24 @@ world position at `+0x34`. The verified 357-byte index at `0x417508` maps
 raw opcodes `0x100..0x264` to 152 destinations in the pointer table at
 `0x4172A8`; Ghidra's case labels name the slots, not the raw opcodes.
 Scratch: `enemy-dispatch-high-opcodes.json` in the same frontier directory.
-The ellipse primitive and the full high dispatcher remain unreconstructed.
+
+The private `high-dispatch/` candidate now implements 75 raw opcodes
+covering 66 non-default destinations: position and angle tweens, clamp
+and timer controls, reward bursts, rank/difficulty results, VM visibility,
+and bullet-pattern configuration. The shared actor layout at
+`src/EnemyActorMotion.hpp` includes the sixteen 0x214-byte patterns and
+their offset and origin arrays. 14,400 guarded pairs passed against the
+native opcode table using immediate, frame-relative and stack operands
+over twelve x87 profiles. The fixture shares the native pose composition,
+reward allocator, ellipse and animation interpreter. This is only a
+subset; the full high dispatcher, EH and switch comparison are still open.
+
+Opcode `0x1A9` exercises the maintained `MarkPhotoEnemiesRemoved` owner
+at `0x412370`: 356/356 bytes, 142 differences, 17/17 bound address fields.
+The native caller at `0x41C1CD` and the script caller both discard its
+return. All seven affected exact units cold-replayed after sharing the
+actor layout. Neither the high dispatcher nor its removal helper enters
+the exact ledger.
 
 New candidate `InitializePlayerCamera` (`0x436E50`, 1031 target / 1040
 emitted bytes, 223 decoded instructions each) reconstructs camera reset,
