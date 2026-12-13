@@ -1391,3 +1391,5 @@ address,span_end,state,evidence
 0x0043B010,0x0043B074,reviewed,"Complete 101-byte angle difference, 34 instructions through three RET 8 exits and eleven following INT3; six direct callers, no observed interior entry or local table/EH."
 0x00419F00,0x0041A1A0,reviewed,"Complete 673-byte pair tween, 221 instructions through six RET exits and fifteen following INT3; four direct actor-tick calls, no observed interior entry or local table/EH."
 0x0041A290,0x0041A2B6,reviewed,"Complete 39-byte factor owner, 16 instructions through RET and nine following INT3; sole observed caller 0x41A142, no observed interior entry or local table/EH."
+0x004189F0,0x00418BFF,reviewed,"Complete 528-byte selector, 124 instructions through four RET exits. Sole observed caller 0x411612; next owner begins at 0x418C00, no observed interior entry or local table/EH."
+0x00468D60,0x00468DEE,reviewed,"Complete 143-byte scheduler, 61 instructions through two RET 4 exits and one following INT3. Callers 0x411582 and 0x43F9E6, no observed interior entry or local table/EH."

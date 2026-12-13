@@ -1394,16 +1394,24 @@ The 112-byte script reset has 23 differences. Its allocation-list release
 helper at `0x40F830` passed a cold 45-byte comparison with both free calls
 resolved and eight Oracle controls. All eight affected selectors replayed.
 
-The maintained `TickPhotoEnemyMotion` (`0x411210`) now emits 4,083 bytes
-against 4,094 native, with 3,874 positional differences and the same 130
-resolved address identities and multiplicities. The typed pair tween
-restores the shared return slot at all four call sites. The actor tick
-includes movement, script and contact dispatch, attachment updates and
-lens mesh; the script scheduler and successful tick are still open.
-A 6,144-pair fixture checks re-entry and outside-field exits through
-linear/polar motion and clamps. Flooring the wide product instead of
-rounding it to float first fails the negative control. The pinned planar
-and rotation helpers are shared by both sides.
+The maintained `TickPhotoEnemyMotion` (`0x411210`) emits 4,081 bytes
+against 4,094 native, with 3,796 positional differences and all 130
+address fields bound. The typed pair tween restores a shared return slot at
+all four call sites. The real scheduler (`0x468D60`, 143/140 bytes, 134
+differences, three fields) and interrupt selector (`0x4189F0`, 528/528
+bytes, 71 differences, six fields) improve the tick. The selector's
+remaining differences are timer/flag scheduling and register restores.
+The scheduler has another native call at `0x43F9E6` outside this link graph.
+Four affected exact units cold-replayed; the primary photo result is unchanged.
+
+The actor fixture passed 6,144 early-exit pairs and 6,144 successful tick
+pairs, including a deferred root instruction, active/secondary VM list
+lookup, parent offsets, and status timer expiry. A direct selector fixture
+passed 6,144 pairs covering shot priority, timer thresholds, and the
+`BossEscape` path. The interpreter and planar/rotation primitives are shared;
+child-context release, live contacts, animation recreation, and lens mesh
+are not validated. Flooring the wide product instead of rounding to float
+first fails the earlier negative control.
 
 The real actor body removes the last 19 differences in
 `FinishEnemyPhotoCapture` (108 bytes, two fields). `ActorPose::AdvanceVelocity`
@@ -1416,7 +1424,7 @@ unchanged. `ActorPairTween::Step` is 673/663 bytes with four fields and
 incremental, Hermite and easing paths. Its factor at `0x41A290`
 passed cold comparison (39 bytes, one field) and eight Oracle controls;
 only four affected units replayed. Scratch:
-`.analysis/player-photo-update/enemy-frontier/actor-tween.json`.
+`.analysis/player-photo-update/enemy-frontier/actor-script-integrated.json`.
 
 New candidate `InitializePlayerCamera` (`0x436E50`, 1031 target / 1040
 emitted bytes, 223 decoded instructions each) reconstructs camera reset,

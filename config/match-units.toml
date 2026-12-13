@@ -10210,7 +10210,7 @@ linkages = [
 [units.finish-enemy-photo-capture]
 artifact_kind = "linked-pe"
 source = "src/PhotoEnemyCapture.cpp"
-support_sources = ["src/EnemyActorMotion.cpp", "src/PlayerPhotoUpdate.cpp", "probes/player-photo-update-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/AngleMath.cpp"]
+support_sources = ["src/EnemyActorMotion.cpp", "src/EnemyActorScript.cpp", "src/PlayerPhotoUpdate.cpp", "probes/player-photo-update-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/AngleMath.cpp"]
 normal_support_sources = ["src/AngleMath.cpp"]
 support_profiles = { "src/StageTween.cpp" = ["/TP", "/O2", "/Ob0", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
@@ -10228,7 +10228,7 @@ linkages = [
 [units.advance-enemy-actor-velocity]
 artifact_kind = "linked-pe"
 source = "src/EnemyActorMotion.cpp"
-support_sources = ["src/PhotoEnemyCapture.cpp", "src/PlayerPhotoUpdate.cpp", "probes/player-photo-update-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/AngleMath.cpp"]
+support_sources = ["src/PhotoEnemyCapture.cpp", "src/EnemyActorScript.cpp", "src/PlayerPhotoUpdate.cpp", "probes/player-photo-update-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/AngleMath.cpp"]
 normal_support_sources = ["src/AngleMath.cpp"]
 support_profiles = { "src/StageTween.cpp" = ["/TP", "/O2", "/Ob0", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
@@ -10250,7 +10250,7 @@ linkages = [
 [units.enemy-angle-difference]
 artifact_kind = "linked-pe"
 source = "src/EnemyActorMotion.cpp"
-support_sources = ["src/PhotoEnemyCapture.cpp", "src/PlayerPhotoUpdate.cpp", "probes/player-photo-update-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/AngleMath.cpp"]
+support_sources = ["src/PhotoEnemyCapture.cpp", "src/EnemyActorScript.cpp", "src/PlayerPhotoUpdate.cpp", "probes/player-photo-update-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/AngleMath.cpp"]
 normal_support_sources = ["src/AngleMath.cpp"]
 support_profiles = { "src/StageTween.cpp" = ["/TP", "/O2", "/Ob0", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
@@ -10269,7 +10269,7 @@ linkages = [
 [units.enemy-actor-pair-tween-factor]
 artifact_kind = "linked-pe"
 source = "src/EnemyActorMotion.cpp"
-support_sources = ["src/PhotoEnemyCapture.cpp", "src/PlayerPhotoUpdate.cpp", "probes/player-photo-update-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/AngleMath.cpp"]
+support_sources = ["src/PhotoEnemyCapture.cpp", "src/EnemyActorScript.cpp", "src/PlayerPhotoUpdate.cpp", "probes/player-photo-update-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/AngleMath.cpp"]
 normal_support_sources = ["src/AngleMath.cpp"]
 support_profiles = { "src/StageTween.cpp" = ["/TP", "/O2", "/Ob0", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
