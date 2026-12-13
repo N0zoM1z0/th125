@@ -1389,3 +1389,5 @@ address,span_end,state,evidence
 0x00411210,0x0041220D,reviewed,"Complete 4094-byte actor tick, 1088 instructions and 100 local branches, five RET 4 exits and two following INT3; three direct callers, no observed interior entry or local table/EH."
 0x00464200,0x0046426D,reviewed,"Complete 110-byte pose velocity owner, 35 instructions through two RET exits and two following INT3; four direct callers, no observed interior entry or local table/EH."
 0x0043B010,0x0043B074,reviewed,"Complete 101-byte angle difference, 34 instructions through three RET 8 exits and eleven following INT3; six direct callers, no observed interior entry or local table/EH."
+0x00419F00,0x0041A1A0,reviewed,"Complete 673-byte pair tween, 221 instructions through six RET exits and fifteen following INT3; four direct actor-tick calls, no observed interior entry or local table/EH."
+0x0041A290,0x0041A2B6,reviewed,"Complete 39-byte factor owner, 16 instructions through RET and nine following INT3; sole observed caller 0x41A142, no observed interior entry or local table/EH."

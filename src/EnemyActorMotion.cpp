@@ -1,4 +1,5 @@
 #include "PhotoEnemyState.hpp"
+#include "EnemyActorTween.hpp"
 #include "PlayerCameraUpdate.hpp"
 #include "MainRuntime.hpp"
 #include "AngleMath.hpp"
@@ -22,13 +23,6 @@ struct ActorPose
 
     void AdvanceVelocity();
     void Integrate();
-};
-struct ActorPairTween
-{
-    float initial[2], target[2], firstControl[2], secondControl[2];
-    StageTimerView time;
-    int duration, mode;
-    void Step(float *out);
 };
 typedef int (__fastcall *ActorCallback)(PhotoEnemyMovement *);
 
@@ -75,7 +69,6 @@ struct PhotoEnemyMovement
 };
 
 typedef char ActorPoseLayout[(sizeof(ActorPose) == 0x34 && offsetof(ActorPose, flags) == 0x30) ? 1 : -1];
-typedef char ActorPairTweenSize[(sizeof(ActorPairTween) == 0x3c) ? 1 : -1];
 typedef char ActorMotionLayout[(offsetof(PhotoEnemyMovement, world) == 0x34 &&
     offsetof(PhotoEnemyMovement, attachments) == 0xe0 && offsetof(PhotoEnemyMovement, basePosition) == 0x2a0 &&
     offsetof(PhotoEnemyMovement, visibleWidth) == 0x2760 && offsetof(PhotoEnemyMovement, flags) == 0x2804 &&
@@ -102,6 +95,101 @@ static inline CameraVector Difference(const CameraVector &a, const CameraVector 
 {
     CameraVector out = {a.x - b.x, a.y - b.y, a.z - b.z};
     return out;
+}
+
+static __forceinline ActorPair AddPair(const ActorPair &lhs, const ActorPair &rhs)
+{
+    ActorPair result;
+    result.x = lhs.x + rhs.x;
+    result.y = lhs.y + rhs.y;
+    return result;
+}
+static __forceinline ActorPair SubtractPair(const ActorPair &lhs, const ActorPair &rhs)
+{
+    ActorPair result;
+    result.x = lhs.x - rhs.x;
+    result.y = lhs.y - rhs.y;
+    return result;
+}
+static __forceinline ActorPair ScalePair(const ActorPair &value, float scale)
+{
+    ActorPair result;
+    result.x = scale * value.x;
+    result.y = scale * value.y;
+    return result;
+}
+float ActorPairTween::Factor()
+{
+    float progress = time.fraction / duration;
+    unsigned int curve = static_cast<unsigned int>(mode) - 1;
+    return curve <= 15 ? EvaluateStageEasing(curve, progress) : progress;
+}
+
+inline void SetPairTweenTime(StageTimerView *clock, int frame)
+{
+    if (!(clock->flags & 1))
+    {
+        clock->fraction = 0.0f;
+        clock->current = 0;
+        clock->previous = -999999;
+        clock->scale = &g_AnimationTimeScale;
+        clock->flags |= 1;
+    }
+    clock->current = frame;
+    clock->previous = static_cast<int>(static_cast<unsigned int>(frame) - 1);
+    clock->fraction = static_cast<float>(frame);
+}
+
+ActorPair ActorPairTween::Step()
+{
+    int end = duration;
+    if (end > 0)
+    {
+        AdvanceStageTimer(&time);
+        end = duration;
+        if (time.current >= end)
+        {
+            SetPairTweenTime(&time, duration);
+            duration = 0;
+            if (mode != 7)
+                return target;
+            return initial;
+        }
+    }
+    if (mode == 7)
+    {
+        ActorPair previous = initial;
+        ActorPair next = AddPair(target, previous);
+        initial = next;
+        return next;
+    }
+    if (mode == 17)
+    {
+        ActorPair previous = initial;
+        ActorPair next;
+        next.x = secondControl.x + previous.x;
+        next.y = previous.y + secondControl.y;
+        initial = next;
+        secondControl = AddPair(secondControl, target);
+        return next;
+    }
+    if (mode == 8)
+    {
+        float progress = time.fraction / end;
+        float a = static_cast<float>((2.0 * progress + 1.0) * ((progress - 1.0) * (progress - 1.0)));
+        float b = static_cast<float>((3.0 - 2.0 * progress) * (progress * progress));
+        float c = static_cast<float>((1.0 - progress) * (1.0 - progress) * progress);
+        float d = static_cast<float>((progress - 1.0) * progress * progress);
+        return AddPair(AddPair(AddPair(ScalePair(initial, a), ScalePair(target, b)),
+            ScalePair(firstControl, c)), ScalePair(secondControl, d));
+    }
+    const float factor = Factor();
+    const ActorPair delta = SubtractPair(target, initial);
+    const ActorPair scaled = ScalePair(delta, factor);
+    ActorPair result;
+    result.x = scaled.x + initial.x;
+    result.y = initial.y + scaled.y;
+    return result;
 }
 
 float __stdcall EnemyAngleDifference(float angle, float axis)
@@ -303,30 +391,29 @@ int __stdcall TickPhotoEnemyMotion(EnemyPhoto::PhotoEnemyMovement *move)
     move->flags |= 0x40000;
     move->previous = move->world;
 
-    float pair[2];
     if (move->baseAngleSpeed.duration)
     {
-        move->baseAngleSpeed.Step(pair);
-        if (!(move->base.flags & 3)) move->base.angle = NormalizeAngle(NormalizeAngle(pair[0]));
-        move->base.speed = pair[1];
+        const ActorPair pair = move->baseAngleSpeed.Step();
+        if (!(move->base.flags & 3)) move->base.angle = NormalizeAngle(NormalizeAngle(pair.x));
+        move->base.speed = pair.y;
     }
     if (move->baseDistance.duration)
     {
-        move->baseDistance.Step(pair);
-        move->base.distance = pair[0];
-        move->base.radialSpeed = pair[1];
+        const ActorPair pair = move->baseDistance.Step();
+        move->base.distance = pair.x;
+        move->base.radialSpeed = pair.y;
     }
     if (move->offsetAngleSpeed.duration)
     {
-        move->offsetAngleSpeed.Step(pair);
-        if (!(move->offset.flags & 1)) move->offset.angle = NormalizeAngle(NormalizeAngle(pair[0]));
-        move->offset.speed = pair[1];
+        const ActorPair pair = move->offsetAngleSpeed.Step();
+        if (!(move->offset.flags & 1)) move->offset.angle = NormalizeAngle(NormalizeAngle(pair.x));
+        move->offset.speed = pair.y;
     }
     if (move->offsetDistance.duration)
     {
-        move->offsetDistance.Step(pair);
-        move->offset.distance = pair[0];
-        move->offset.radialSpeed = pair[1];
+        const ActorPair pair = move->offsetDistance.Step();
+        move->offset.distance = pair.x;
+        move->offset.radialSpeed = pair.y;
     }
     if (move->basePosition.duration)
         move->base.velocity = Difference(StepStageVectorTween(&move->basePosition), move->base.position);

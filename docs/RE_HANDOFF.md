@@ -1394,11 +1394,12 @@ The 112-byte script reset has 23 differences. Its allocation-list release
 helper at `0x40F830` passed a cold 45-byte comparison with both free calls
 resolved and eight Oracle controls. All eight affected selectors replayed.
 
-The maintained `TickPhotoEnemyMotion` (`0x411210`) compares 4,189 of
-4,094 native bytes, with 3,971 positional differences and the same 130
-resolved address identities and multiplicities. It includes movement,
-script and contact dispatch, attachment updates and lens mesh; the
-script scheduler, pair tween and successful tick are still open.
+The maintained `TickPhotoEnemyMotion` (`0x411210`) now emits 4,083 bytes
+against 4,094 native, with 3,874 positional differences and the same 130
+resolved address identities and multiplicities. The typed pair tween
+restores the shared return slot at all four call sites. The actor tick
+includes movement, script and contact dispatch, attachment updates and
+lens mesh; the script scheduler and successful tick are still open.
 A 6,144-pair fixture checks re-entry and outside-field exits through
 linear/polar motion and clamps. Flooring the wide product instead of
 rounding it to float first fails the negative control. The pinned planar
@@ -1410,7 +1411,12 @@ The real actor body removes the last 19 differences in
 all with eight Oracle controls. Only the four affected units were
 replayed. `ComposePosition` is 309/309 with 14 stack-slot differences
 after preserving wide clamp comparisons. The primary photo comparison is
-unchanged. Scratch: `.analysis/player-photo-update/enemy-frontier/actor-current.json`.
+unchanged. `ActorPairTween::Step` is 673/663 bytes with four fields and
+566 differences. All 6,144 guarded pair cases passed, covering endpoint,
+incremental, Hermite and easing paths. Its factor at `0x41A290`
+passed cold comparison (39 bytes, one field) and eight Oracle controls;
+only four affected units replayed. Scratch:
+`.analysis/player-photo-update/enemy-frontier/actor-tween.json`.
 
 New candidate `InitializePlayerCamera` (`0x436E50`, 1031 target / 1040
 emitted bytes, 223 decoded instructions each) reconstructs camera reset,

@@ -434,3 +434,4 @@ free-enemy-script-allocations,0x0040F830,45,src/PhotoEnemyCapture.cpp,exact
 finish-enemy-photo-capture,0x00410AD0,108,src/PhotoEnemyCapture.cpp,exact
 advance-enemy-actor-velocity,0x00464200,110,src/EnemyActorMotion.cpp,exact
 enemy-angle-difference,0x0043B010,101,src/EnemyActorMotion.cpp,exact
+enemy-actor-pair-tween-factor,0x0041A290,39,src/EnemyActorMotion.cpp,exact

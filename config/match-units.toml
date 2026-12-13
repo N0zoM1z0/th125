@@ -10265,3 +10265,20 @@ linkages = [
   { offset = 35, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x4A2790 },
   { offset = 69, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x4A2790 },
 ]
+
+[units.enemy-actor-pair-tween-factor]
+artifact_kind = "linked-pe"
+source = "src/EnemyActorMotion.cpp"
+support_sources = ["src/PhotoEnemyCapture.cpp", "src/PlayerPhotoUpdate.cpp", "probes/player-photo-update-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+support_profiles = { "src/StageTween.cpp" = ["/TP", "/O2", "/Ob0", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "PlayerPhotoUpdateProbe@4"
+output_dir = "build/match-linked/EnemyActorMotion"
+functions = ["ActorPairTween::Factor"]
+symbol = "?Factor@ActorPairTween@EnemyPhoto@@QAEMXZ"
+target_address = 0x41A290
+size = 39
+linkages = [
+  { offset = 27, type = "REL32", symbol = "?EvaluateStageEasing@@YGMHM@Z", target = 0x464440 },
+]
