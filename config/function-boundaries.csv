@@ -1386,3 +1386,6 @@ address,span_end,state,evidence
 0x00410AD0,0x00410B3B,reviewed,"Complete 108-byte actor traversal, 35 instructions through RET 4; four following INT3, direct callers 0x410B83 and 0x4316B2, no observed interior entry or local table/EH."
 0x00410B50,0x00410B89,reviewed,"Complete 58-byte tick callback, 23 instructions through two RET exits and six following INT3; address stored at 0x41061C, no observed interior entry or local table/EH."
 0x00412660,0x004129B3,reviewed,"Complete 852-byte photo clear owner, 217 instructions through two RET 12 exits and twelve following INT3; sole observed caller 0x4316A7, no observed interior entry or local table/EH."
+0x00411210,0x0041220D,reviewed,"Complete 4094-byte actor tick, 1088 instructions and 100 local branches, five RET 4 exits and two following INT3; three direct callers, no observed interior entry or local table/EH."
+0x00464200,0x0046426D,reviewed,"Complete 110-byte pose velocity owner, 35 instructions through two RET exits and two following INT3; four direct callers, no observed interior entry or local table/EH."
+0x0043B010,0x0043B074,reviewed,"Complete 101-byte angle difference, 34 instructions through three RET 8 exits and eleven following INT3; six direct callers, no observed interior entry or local table/EH."

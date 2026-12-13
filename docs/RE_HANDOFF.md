@@ -1390,12 +1390,27 @@ script restart and RNG with the pinned circle and polar helpers and a full
 reward pool; it does not cover live drops or script heap freeing.
 Linking this graph preserves the primary photo owner's 7,670 differences.
 
-The real enemy tick callback at `0x410B50` restores the 108-byte cleanup
-owner's input ABI; 19 differences remain around the timer call. The
-112-byte script reset has 23 differences. Its allocation-list release
+The 112-byte script reset has 23 differences. Its allocation-list release
 helper at `0x40F830` passed a cold 45-byte comparison with both free calls
 resolved and eight Oracle controls. All eight affected selectors replayed.
-Scratch recipes and scoped evidence: `.analysis/player-photo-update/enemy-frontier/`.
+
+The maintained `TickPhotoEnemyMotion` (`0x411210`) compares 4,189 of
+4,094 native bytes, with 3,971 positional differences and the same 130
+resolved address identities and multiplicities. It includes movement,
+script and contact dispatch, attachment updates and lens mesh; the
+script scheduler, pair tween and successful tick are still open.
+A 6,144-pair fixture checks re-entry and outside-field exits through
+linear/polar motion and clamps. Flooring the wide product instead of
+rounding it to float first fails the negative control. The pinned planar
+and rotation helpers are shared by both sides.
+
+The real actor body removes the last 19 differences in
+`FinishEnemyPhotoCapture` (108 bytes, two fields). `ActorPose::AdvanceVelocity`
+(110/6) and `EnemyAngleDifference` (101/3) also passed cold comparison,
+all with eight Oracle controls. Only the four affected units were
+replayed. `ComposePosition` is 309/309 with 14 stack-slot differences
+after preserving wide clamp comparisons. The primary photo comparison is
+unchanged. Scratch: `.analysis/player-photo-update/enemy-frontier/actor-current.json`.
 
 New candidate `InitializePlayerCamera` (`0x436E50`, 1031 target / 1040
 emitted bytes, 223 decoded instructions each) reconstructs camera reset,
