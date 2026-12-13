@@ -1467,9 +1467,12 @@ raw opcodes `0x100..0x264` to 152 destinations in the pointer table at
 `0x4172A8`; Ghidra's case labels name the slots, not the raw opcodes.
 Scratch: `enemy-dispatch-high-opcodes.json` in the same frontier directory.
 
-The private `high-dispatch/` candidate now covers 143 raw opcodes at 126 of
-151 non-default destinations. 27,456 guarded pairs passed over twelve
-x87 profiles. The lens/laser and score cases cover lens mesh creation and
+[`src/EnemyScriptHigh.cpp`](../src/EnemyScriptHigh.cpp) now reconstructs
+all 172 non-default raw opcode cases. The private `high-dispatch/` fixture
+passed 31,872 guarded pairs over twelve x87 profiles: 166 raw opcodes at
+149 of 151 non-default destinations. The encrypted scene-completion name
+cases (`0x1A6/0x1AC/0x1B5..0x1B7`) and result dispatch (`0x1C9`) are
+implemented but not paired. The lens/laser and score cases cover lens mesh creation and
 replacement, stage marker seeking, callback slots and invocation, numeric
 popup queuing and line/infinite/curved laser construction and ID control. Laser
 factory execution, CRT heap and animation interpretation are shared native
@@ -1504,6 +1507,29 @@ registered ID to an existing result slot rather than initializing it
 restores the native temporary and pre-unlock copy. The six other affected
 units stayed exact. Neither the spawned actor constructor nor the
 17,800-byte dispatcher receives exact credit from these fixtures.
+
+The remaining paired cases cover scene waits (`0x1A3/0x1A4` return `-1`),
+message allocation, scene-script replacement, filtered enemy retirement,
+actor lookup, the two game timers, HUD effects, and live bullet/laser
+cancellation. Message creation, scene-script allocation and the atan2
+primitive are shared native providers; laser virtual calls use recording
+callbacks. The `0x264` rectangle writes two defined size components but
+also publishes an untouched dispatch-frame word as Z. The zero-seeded
+stack fixture compares the complete manager; a nonzero seed exposes the
+mismatch at manager `+0x58`. The maintained candidate initializes Z to zero
+provisionally, not as a fidelity claim for arbitrary call frames.
+
+`high-dispatch/dispatcher-linked.json` builds the complete candidate with
+the actor-to-motion forwarding context (`0x413100` tail-jumps to `0x413110`).
+The diagnostic emits 13,845 bytes, 12,990 executable vs. 16,789 native,
+with 124 versus 152 main pointer entries and no secondary five-entry
+tables. The raw default sets agree for all 185 defaults. Its GS/EH frame
+reservation is `0x300` versus `0x308`; the unwind action, handler and
+FuncInfo are not matched. There are 608 candidate fields (126 local;
+152 externally associated in the diagnostic, 330 unresolved). The similar
+`/Ob2` trial emits 13,889 bytes. Separating the direct VM reads from the
+native actor operand wrappers and reproducing the target's shared case
+bodies is next. All six affected exact units cold-replayed successfully.
 
 The `0x1F5` emission cases include live and excluded bullets, relative and
 absolute origins, and reset of the manager's temporary exclusion distance.

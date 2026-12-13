@@ -70,7 +70,11 @@ struct PhotoEnemyMovement
     unsigned char unknown28c0[8];
     ActorCallback contact;
 
+    SecondaryVm *CurrentScript() const { return actor->current; }
+    int ReadScriptInt(int slot) const;
+    float ReadScriptFloat(int slot) const;
     void ComposePosition();
+    int DispatchHighScript();
 };
 
 typedef char ActorPoseLayout[(sizeof(ActorPose) == 0x34 && offsetof(ActorPose, flags) == 0x30) ? 1 : -1];
