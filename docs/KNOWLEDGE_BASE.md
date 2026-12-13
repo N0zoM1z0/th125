@@ -7,10 +7,11 @@ index, not a chronological list of changing totals.
 
 Full previous research is preserved with
 `git show 60ad237:docs/KNOWLEDGE_BASE.md`. Search that snapshot by the section
-names below for detailed branch experiments. Its runtime/cold measurements are
-checkpoint observations; confirm freshness in the live audit before reuse.
-Retired diagnostic builds are indexed in the [handoff storage notes](RE_HANDOFF.md#private-storage-and-history).
-Their recorded sizes are not current-source comparison results.
+names below for detailed branch experiments. The full checkpoint history
+through `2b80600` is in `git show 2b80600:docs/RE_HANDOFF.md`. Historical
+runtime/cold measurements are not current-source comparisons; check their
+recorded inputs before reuse. See the [handoff storage notes](RE_HANDOFF.md#private-storage-and-history)
+for retired diagnostics.
 
 ## Target, compiler and comparison
 
@@ -53,8 +54,8 @@ Partial views establish observed offsets, not complete allocation sizes.
 The stage timer is 0x14 bytes: previous/current/fraction/scale/flags at
 0/4/8/C/10. `AdvanceStageTimer @ 0x463EC0` and addition `0x463E60` remain
 nonexact; their exact callers do not grant them credit. Timer addition rounds
-the scaled delta to float before adding it. Setter `0x402CF0` matches only as
-uncredited support.
+the scaled delta to float before adding it. `SetStageTimer` (`0x402CF0`) is
+an accepted 59-byte owner (`set-stage-timer`).
 
 ## Interpolation, geometry and input
 
@@ -125,6 +126,7 @@ Matching recorded runtime hashes and a current cold producer are separate facts.
 | Camera update/animations/charge/movement | `player-camera`, `player-camera-animations`, `player-camera-charge`, `player-camera-move`; corresponding history sections |
 | Camera start/release/scoring/HUD photo/bonuses | `player-camera-start`, `player-camera-release*`, `player-camera-score*`, `player-camera-photo*`, `player-camera-bonuses*` |
 | Camera target and enemy capture | `player-camera-target*`, `player-camera-enemy-capture*` |
+| Photo update, actor tick and high enemy script | `player-photo-update/next.md`, `player-photo-update/enemy-frontier/` and its `high-dispatch/` recipes; see the current [handoff](RE_HANDOFF.md#primary-frontier-enemy-high-script) |
 | Laser capture/nearby dispatch / `PlayerCameraLaser*.cpp` | `player-camera-laser-capture*`, `player-camera-laser-nearby*` |
 | Bullet update, spawn, contact, bounds and scatter | `bullet-spawn/runtime-proof.json`, `bullet-update/frontier/next.md`, `bullet-transform/frontier/next.md` |
 | Bullet reward pipeline | `reward-draw/runtime-proof.json`; native and authored dependency scope is recorded there |
@@ -238,11 +240,11 @@ Preserve these established behaviors:
   double 128 then 192; Y adds 16. Head writes VM origin +0x42C, not position +0x438.
   Reload point/count/manager state after submission. Replaced pages can be retired.
 
-Current native fixtures compare full allocated test buffers and API payloads
-without masks. “Full view” means the seeded extent, not an inferred full native
-class. Masked FP status/control and raw nonfinite fields are covered where each
-proof says so. GPU output, arbitrary callbacks/programs, unmasked exceptions,
-Windows parity and whole-product/link closure remain separate open questions.
+The rendering fixtures compare their stated allocated test buffers and API
+payloads without masks. “Full view” means the seeded extent, not an inferred
+full native class. Masked FP status/control and raw nonfinite fields are covered
+where each proof says so. GPU output, arbitrary callbacks/programs, unmasked
+exceptions, Windows parity and whole-product/link closure remain open.
 
 ## LaserCurveInf layout and capture
 

@@ -73,12 +73,11 @@ The transparent-pixel owner at `0x45E050` is now an accepted complete
 1866-byte TH125 owner, including both local tables and seven bound fields.
 Its earlier source mismatch is superseded by maintained chained RGB clearing
 and typed packed neighbor reads. Cross-game resemblance alone did not accept
-it. Outstanding leads include window handling, text drawing and audio.
-Text surface release/create/initialization are exact; text drawing remains
-unaccepted. Resource loading, archived-file reading, decompression, both
-block-XOR
-directions and archive lookup have subsequently passed six independent
-primary-source comparisons, adding 1,859 bytes with 59 bound address fields.
+it. The window callback in the table is now exact as `main-window-proc`.
+For text drawing and audio, check the current ledgers rather than treating
+that bootstrap lead set as open. Resource loading, archived-file reading,
+decompression, both block-XOR directions and archive lookup have passed
+six primary-source comparisons, adding 1,859 bytes with 59 bound fields.
 
 Compression search, four tree operations and reset now add another 810 exact
 bytes and 56 bound fields in six complete owners. The actual 795-byte encoder
