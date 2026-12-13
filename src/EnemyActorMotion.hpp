@@ -29,10 +29,11 @@ struct PhotoEnemyMovement
     CameraVector attachmentOffsets[14];
     unsigned char unknown1c8[0x1e0 - 0x1c8];
     int attachmentParents[14];
-    unsigned char unknown218[0x22c - 0x218];
+    unsigned char unknown218[8];
+    int attachmentDocument, mainAnimationDocument, mainAnimationScript;
     int motionScriptBase, motionDirection;
     int scriptValue234, scriptValue238;
-    unsigned char unknown23c[0x26c - 0x23c];
+    unsigned int spawnArguments[12];
     StageTimerView scriptTime, localTime;
     unsigned char unknown294[0x2a0 - 0x294];
     StageVectorTween basePosition, offsetPosition;
@@ -47,7 +48,8 @@ struct PhotoEnemyMovement
     unsigned char unknown278c[4];
     unsigned int secondaryFlags;
     ShotRewardBurst shotRewards;
-    unsigned char unknown27a8[0x27bc - 0x27a8];
+    int captureSound, captureAnimation, captureDocument;
+    unsigned char unknown27b4[8];
     int scriptValue27bc;
     StageTimerView contactTimer, contactCooldown;
     AnimationVmId statusEffect;
@@ -73,10 +75,12 @@ struct PhotoEnemyMovement
 
 typedef char ActorPoseLayout[(sizeof(ActorPose) == 0x34 && offsetof(ActorPose, flags) == 0x30) ? 1 : -1];
 typedef char ActorMotionLayout[(offsetof(PhotoEnemyMovement, world) == 0x34 &&
-    offsetof(PhotoEnemyMovement, attachments) == 0xe0 && offsetof(PhotoEnemyMovement, basePosition) == 0x2a0 &&
+    offsetof(PhotoEnemyMovement, attachments) == 0xe0 && offsetof(PhotoEnemyMovement, attachmentDocument) == 0x220 &&
+    offsetof(PhotoEnemyMovement, spawnArguments) == 0x23c && offsetof(PhotoEnemyMovement, basePosition) == 0x2a0 &&
     offsetof(PhotoEnemyMovement, baseAxisStretch) == 0x428 && offsetof(PhotoEnemyMovement, offsetAxisStretch) == 0x464 &&
     offsetof(PhotoEnemyMovement, bulletPatterns) == 0x4a0 && offsetof(PhotoEnemyMovement, bulletOffsets) == 0x25e0 &&
     offsetof(PhotoEnemyMovement, bulletOrigins) == 0x26a0 && offsetof(PhotoEnemyMovement, visibleWidth) == 0x2760 &&
-    offsetof(PhotoEnemyMovement, shotRewards) == 0x2794 && offsetof(PhotoEnemyMovement, flags) == 0x2804 &&
+    offsetof(PhotoEnemyMovement, shotRewards) == 0x2794 && offsetof(PhotoEnemyMovement, captureAnimation) == 0x27ac &&
+    offsetof(PhotoEnemyMovement, flags) == 0x2804 &&
     offsetof(PhotoEnemyMovement, actor) == 0x2898 && offsetof(PhotoEnemyMovement, contact) == 0x28c8) ? 1 : -1];
 }

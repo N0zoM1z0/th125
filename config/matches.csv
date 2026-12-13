@@ -438,3 +438,4 @@ enemy-actor-pair-tween-factor,0x0041A290,39,src/EnemyActorMotion.cpp,exact
 finish-shot-enemy,0x00412210,347,src/PhotoEnemyCapture.cpp,exact
 scatter-shot-rewards,0x0040FBA0,365,src/EnemyActorRewards.cpp,exact
 find-script-laser,0x00410210,38,src/LaserScriptLookup.cpp,exact
+create-enemy-attachment-animation,0x0041A6A0,183,src/EnemyAttachmentAnimation.cpp,exact

@@ -237,7 +237,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0041A540,16,0x0041A54F,FUN_0041a540,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041A5A0,23,0x0041A5B6,FUN_0041a5a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041A640,27,0x0041A65A,FUN_0041a640,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0041A6A0,183,0x0041A756,FUN_0041a6a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0041A6A0,183,0x0041A756,FUN_0041a6a0,CreateEnemyAttachmentAnimation,enemy-script,exact,100.00,,,false,src/EnemyAttachmentAnimation.cpp,Cold complete 183-byte linked owner with 11 resolved fields and eight Oracle controls,,Allocates at the origin and prepends the registered animation
 0x0041A760,34,0x0041A781,FUN_0041a760,AddPhotoScore,photo-capture,exact,100.00,,,false,src/PhotoCaptureRecords.cpp,Cold complete 34-byte owner; 3 resolved fields and eight Oracle controls,,Saturates the shared score at 999999999
 0x0041A810,152,0x0041A8A7,FUN_0041a810,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0041A8B0,30,0x0041A8CD,FUN_0041a8b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

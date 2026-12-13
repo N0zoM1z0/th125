@@ -10370,3 +10370,28 @@ size = 38
 linkages = [
   { offset = 5, type = "DIR32", symbol = "?g_PlayerCameraLaserScore@@3PAUPlayerCameraLaserScoreView@@A", target = 0x4B68A4 },
 ]
+
+[units.create-enemy-attachment-animation]
+artifact_kind = "linked-pe"
+source = "src/EnemyAttachmentAnimation.cpp"
+support_sources = ["probes/enemy-attachment-animation-context.cpp", "probes/animation-creation-context.cpp", "src/AnimationCreation.cpp", "src/AnimationVmRegistration.cpp", "src/AnimationVmInitialize.cpp", "src/AnimationVmReset.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmConstruct.cpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "EnemyAttachmentAnimationProbe@16"
+output_dir = "build/match-linked/EnemyAttachmentAnimation"
+functions = ["CreateEnemyAttachmentAnimation"]
+symbol = "?CreateEnemyAttachmentAnimation@@YG?AUAnimationVmId@@PAUAnimationDocumentView@@HH@Z"
+target_address = 0x41A6A0
+size = 183
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 0x590 },
+  { offset = 28, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 0x8E8 },
+  { offset = 34, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x497088 },
+  { offset = 40, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 0x939 },
+  { offset = 51, type = "REL32", symbol = "?AllocateAnimationVm@@YAPAUCreatedAnimationVmView@@XZ", target = 0x461570 },
+  { offset = 122, type = "REL32", symbol = "?InitializeDocumentAnimation@@YGXPAUCreatedAnimationVmView@@PAUAnimationDocumentView@@H@Z", target = 0x453A50 },
+  { offset = 133, type = "REL32", symbol = "?PrependActiveAnimation@@YG?AUAnimationVmId@@PAUCreatedAnimationVmView@@@Z", target = 0x4604D0 },
+  { offset = 139, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 0x590 },
+  { offset = 155, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 0x8E8 },
+  { offset = 161, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49708C },
+  { offset = 167, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 0x939 },
+]

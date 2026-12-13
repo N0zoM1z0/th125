@@ -1467,8 +1467,8 @@ raw opcodes `0x100..0x264` to 152 destinations in the pointer table at
 `0x4172A8`; Ghidra's case labels name the slots, not the raw opcodes.
 Scratch: `enemy-dispatch-high-opcodes.json` in the same frontier directory.
 
-The private `high-dispatch/` candidate now covers 116 raw opcodes at 100 of
-151 non-default destinations. 22,272 guarded pairs passed over twelve
+The private `high-dispatch/` candidate now covers 143 raw opcodes at 126 of
+151 non-default destinations. 27,456 guarded pairs passed over twelve
 x87 profiles. The lens/laser and score cases cover lens mesh creation and
 replacement, stage marker seeking, callback slots and invocation, numeric
 popup queuing and line/infinite/curved laser construction and ID control. Laser
@@ -1490,6 +1490,20 @@ including a second read of a popped float. A break there fails at actor
 `+0x11F4`. Pose projection (`0x464370`) and composition are shared native
 helpers; their codegen and the axis-tween tick behavior are not proven by
 these cases. The layout change kept all six affected linked units exact.
+
+The complete `0x100..0x11A` block passed 5,184 pairs. This includes live
+attachment retirement and recreation, effect VM insertion order, stale-ID
+clearing, child interrupts, variable-length inline spawn names, camera
+projection and boss-gated spawning. Native spawn construction and first
+tick, camera selection and D3DX, and VM interpretation remain shared.
+Caching the script operand in `0x103` fails at the script stack top
+(actor `+0x1010`); assuming a fixed-width spawn name fails at spawned actor
+`+0x11F4`. The six-call attachment creator at `0x41A6A0` passed targeted
+cold replay (183 bytes, 11 fields) and eight Oracle checks. Assigning the
+registered ID to an existing result slot rather than initializing it
+restores the native temporary and pre-unlock copy. The six other affected
+units stayed exact. Neither the spawned actor constructor nor the
+17,800-byte dispatcher receives exact credit from these fixtures.
 
 The `0x1F5` emission cases include live and excluded bullets, relative and
 absolute origins, and reset of the manager's temporary exclusion distance.
