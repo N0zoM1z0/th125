@@ -1467,11 +1467,11 @@ raw opcodes `0x100..0x264` to 152 destinations in the pointer table at
 `0x4172A8`; Ghidra's case labels name the slots, not the raw opcodes.
 Scratch: `enemy-dispatch-high-opcodes.json` in the same frontier directory.
 
-The private `high-dispatch/` candidate now covers 96 raw opcodes at 87 of
-151 non-default destinations. 18,432 guarded pairs passed over twelve
-x87 profiles. The new cases cover lens mesh creation and replacement, stage
-marker seeking, callback slots and invocation, score plus numeric popup
-queuing, and line/infinite/curved laser construction and ID control. Laser
+The private `high-dispatch/` candidate now covers 116 raw opcodes at 100 of
+151 non-default destinations. 22,272 guarded pairs passed over twelve
+x87 profiles. The lens/laser and score cases cover lens mesh creation and
+replacement, stage marker seeking, callback slots and invocation, numeric
+popup queuing and line/infinite/curved laser construction and ID control. Laser
 factory execution, CRT heap and animation interpretation are shared native
 providers; the laser transition slot uses the same recording callback on
 both sides. The fixture compares live laser state, allocation traces and
@@ -1480,6 +1480,16 @@ coverage includes negative markers, zero, multi-digit values, timer flags
 and cursor wrap; `QueueEnemyScorePopup` (`0x43F330`, 220 native bytes) is
 not exact. `FindScriptLaser` (`0x410210`, 38 bytes) passed a dedicated cold
 replay with its one address field resolved and eight Oracle checks.
+
+The whole `0x134..0x14D` motion block ran 4,992 pairs as part of that suite.
+It covers polar and ellipse setup, the two axis/stretch tweens at actor
+motion `+0x428/+0x464`, random direction selection around the movement
+clamp, cubic path controls, and position copies from the boss/actor list.
+`0x13E/0x13F` fall through into offset ellipse setup and read operands again,
+including a second read of a popped float. A break there fails at actor
+`+0x11F4`. Pose projection (`0x464370`) and composition are shared native
+helpers; their codegen and the axis-tween tick behavior are not proven by
+these cases. The layout change kept all six affected linked units exact.
 
 The `0x1F5` emission cases include live and excluded bullets, relative and
 absolute origins, and reset of the manager's temporary exclusion distance.

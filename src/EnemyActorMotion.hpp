@@ -37,7 +37,7 @@ struct PhotoEnemyMovement
     unsigned char unknown294[0x2a0 - 0x294];
     StageVectorTween basePosition, offsetPosition;
     ActorPairTween baseAngleSpeed, offsetAngleSpeed, baseDistance, offsetDistance;
-    unsigned char unknown428[0x4a0 - 0x428];
+    ActorPairTween baseAxisStretch, offsetAxisStretch;
     BulletSpawnPattern bulletPatterns[16];
     BulletVectorView bulletOffsets[16], bulletOrigins[16];
     float visibleWidth, visibleHeight;
@@ -74,6 +74,7 @@ struct PhotoEnemyMovement
 typedef char ActorPoseLayout[(sizeof(ActorPose) == 0x34 && offsetof(ActorPose, flags) == 0x30) ? 1 : -1];
 typedef char ActorMotionLayout[(offsetof(PhotoEnemyMovement, world) == 0x34 &&
     offsetof(PhotoEnemyMovement, attachments) == 0xe0 && offsetof(PhotoEnemyMovement, basePosition) == 0x2a0 &&
+    offsetof(PhotoEnemyMovement, baseAxisStretch) == 0x428 && offsetof(PhotoEnemyMovement, offsetAxisStretch) == 0x464 &&
     offsetof(PhotoEnemyMovement, bulletPatterns) == 0x4a0 && offsetof(PhotoEnemyMovement, bulletOffsets) == 0x25e0 &&
     offsetof(PhotoEnemyMovement, bulletOrigins) == 0x26a0 && offsetof(PhotoEnemyMovement, visibleWidth) == 0x2760 &&
     offsetof(PhotoEnemyMovement, shotRewards) == 0x2794 && offsetof(PhotoEnemyMovement, flags) == 0x2804 &&
