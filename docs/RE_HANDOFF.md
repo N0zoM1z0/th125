@@ -1467,16 +1467,22 @@ raw opcodes `0x100..0x264` to 152 destinations in the pointer table at
 `0x4172A8`; Ghidra's case labels name the slots, not the raw opcodes.
 Scratch: `enemy-dispatch-high-opcodes.json` in the same frontier directory.
 
-The private `high-dispatch/` candidate now implements 75 raw opcodes
-covering 66 non-default destinations: position and angle tweens, clamp
-and timer controls, reward bursts, rank/difficulty results, VM visibility,
-and bullet-pattern configuration. The shared actor layout at
-`src/EnemyActorMotion.hpp` includes the sixteen 0x214-byte patterns and
-their offset and origin arrays. 14,400 guarded pairs passed against the
-native opcode table using immediate, frame-relative and stack operands
-over twelve x87 profiles. The fixture shares the native pose composition,
-reward allocator, ellipse and animation interpreter. This is only a
-subset; the full high dispatcher, EH and switch comparison are still open.
+The private `high-dispatch/` candidate now implements 76 raw opcodes
+covering 67 of 151 non-default destinations: position and angle tweens,
+clamp and timer controls, reward bursts, rank/difficulty results, VM
+visibility, and bullet-pattern configuration and emission. The shared
+actor layout at `src/EnemyActorMotion.hpp` includes the sixteen 0x214-byte
+patterns and their offset and origin arrays. 14,592 guarded pairs passed
+against the native table with immediate, frame-relative and stack operands
+over twelve x87 profiles.
+
+The `0x1F5` emission cases include live and excluded bullets, relative and
+absolute origins, and reset of the manager's temporary exclusion distance.
+The inclusive `origin.z >= 0.9f` control fails at actor offset `0x1665`;
+the target switches only above the float-rounded threshold. The fixture
+shares native bullet emission, pose composition, reward allocation, ellipse
+and animation interpretation. This is only a subset; the full dispatcher,
+EH and switch comparison are still open.
 
 Opcode `0x1A9` exercises the maintained `MarkPhotoEnemiesRemoved` owner
 at `0x412370`: 356/356 bytes, 142 differences, 17/17 bound address fields.
