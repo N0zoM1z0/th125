@@ -1452,9 +1452,21 @@ also passed cold comparison (365 bytes, 23 fields, eight Oracle controls).
 Converting the unsigned random draws to float before scaling restores
 the native bias width. Resetting the two counters together restores the
 single exit, and separate X/Y origin snapshots preserve the x87 loads.
-Only the finish and scatter units replayed for this change. The other
-scatter caller, the release helper at `0x40FB70`, is used by the high enemy
-script dispatcher at `0x41557B`. The ellipse primitive remains native.
+Only the finish and scatter units replayed for this change. Another
+6,144 paired actor ticks exercise the post-shot return, RNG and callback
+with no drops, and verify that the script timer does not advance on this
+exit. The receipt-verified full graph still emits 4,109 actor bytes and
+7,771 photo bytes with the same differences. Scratch:
+`.analysis/player-photo-update/enemy-frontier/actor-shot-integrated.json`.
+
+The scatter's other caller, the release helper at `0x40FB70`, is used by
+opcode `0x199` in the 17,800-byte `DispatchEnemyScriptHigh` at `0x413110`.
+The opcode uses the embedded reward burst at actor-motion `+0x2794` and
+world position at `+0x34`. The verified 357-byte index at `0x417508` maps
+raw opcodes `0x100..0x264` to 152 destinations in the pointer table at
+`0x4172A8`; Ghidra's case labels name the slots, not the raw opcodes.
+Scratch: `enemy-dispatch-high-opcodes.json` in the same frontier directory.
+The ellipse primitive and the full high dispatcher remain unreconstructed.
 
 New candidate `InitializePlayerCamera` (`0x436E50`, 1031 target / 1040
 emitted bytes, 223 decoded instructions each) reconstructs camera reset,
