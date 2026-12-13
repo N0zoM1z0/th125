@@ -1393,3 +1393,6 @@ address,span_end,state,evidence
 0x0041A290,0x0041A2B6,reviewed,"Complete 39-byte factor owner, 16 instructions through RET and nine following INT3; sole observed caller 0x41A142, no observed interior entry or local table/EH."
 0x004189F0,0x00418BFF,reviewed,"Complete 528-byte selector, 124 instructions through four RET exits. Sole observed caller 0x411612; next owner begins at 0x418C00, no observed interior entry or local table/EH."
 0x00468D60,0x00468DEE,reviewed,"Complete 143-byte scheduler, 61 instructions through two RET 4 exits and one following INT3. Callers 0x411582 and 0x43F9E6, no observed interior entry or local table/EH."
+0x004110D0,0x00411204,reviewed,"Complete 309-byte pose composition, 93 instructions through RET and eleven following INT3; eight direct callers, no observed interior entry or local table/EH."
+0x00464270,0x00464362,reviewed,"Complete 243-byte pose integration, 80 instructions through two RET exits and thirteen following INT3; five direct callers, no observed interior entry or local table/EH."
+0x00465220,0x00465282,reviewed,"Complete 99-byte position quantizer, 30 instructions through RET and thirteen following INT3; three direct call sites, no observed interior entry or local table/EH."

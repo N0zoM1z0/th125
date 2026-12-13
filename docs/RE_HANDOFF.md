@@ -1427,13 +1427,16 @@ The real actor body removes the last 19 differences in
 (110/6) and `EnemyAngleDifference` (101/3) also passed cold comparison,
 all with eight Oracle controls. Only the four affected units were
 replayed. `ComposePosition` is 309/309 with 14 stack-slot differences
-after preserving wide clamp comparisons. The primary photo comparison is
-unchanged. `ActorPairTween::Step` is 673/663 bytes with four fields and
+after preserving wide clamp comparisons. Component-wise linear updates in
+`ActorPose::Integrate` restore the two distinct quantizer calls. Capturing
+the polar radius once restores the 243-byte length (101 differences, nine
+fields); radius spills and the polar sum are still non-exact. The primary
+photo comparison is unchanged. `ActorPairTween::Step` is 673/663 bytes with four fields and
 566 differences. All 6,144 guarded pair cases passed, covering endpoint,
 incremental, Hermite and easing paths. Its factor at `0x41A290`
 passed cold comparison (39 bytes, one field) and eight Oracle controls;
 only four affected units replayed. Scratch:
-`.analysis/player-photo-update/enemy-frontier/actor-lens-integrated.json`.
+`.analysis/player-photo-update/enemy-frontier/actor-integrate.json`.
 
 New candidate `InitializePlayerCamera` (`0x436E50`, 1031 target / 1040
 emitted bytes, 223 decoded instructions each) reconstructs camera reset,

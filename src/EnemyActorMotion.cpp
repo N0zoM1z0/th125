@@ -227,16 +227,19 @@ void ActorPose::Integrate()
 {
     if (!(flags & 1))
     {
-        position = Add(velocity, position);
+        position.x += velocity.x;
+        position.y += velocity.y;
+        position.z += velocity.z;
         QuantizeEnemyPosition(&position);
         return;
     }
     ActorPlanarVector displacement;
-    if (!(flags & 2)) displacement.FromPolar(angle, distance);
+    const float radius = distance;
+    if (!(flags & 2)) displacement.FromPolar(angle, radius);
     else
     {
         ActorPlanarVector axisOffset;
-        axisOffset.FromPolar(NormalizeAngle(NormalizeAngle(EnemyAngleDifference(angle, tilt))), distance);
+        axisOffset.FromPolar(NormalizeAngle(NormalizeAngle(EnemyAngleDifference(angle, tilt))), radius);
         axisOffset.x = stretch * axisOffset.x;
         RotatePhotoVector(&displacement, &axisOffset, tilt);
     }
