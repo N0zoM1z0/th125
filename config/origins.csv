@@ -182,7 +182,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00410080,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00410190,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x004101B0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
-0x00410210,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00410210,authored,enemy-script,include,target-and-source-observed,high-enemy-laser-command-review
 0x00410240,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x004104E0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00410580,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
@@ -599,7 +599,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043EEC0,authored,numeric-popup,include,target-and-source-observed,delete-numeric-popup
 0x0043EEE0,authored,numeric-popup,include,target-and-source-observed,numeric-popup-and-record-candidate
 0x0043EF90,authored,numeric-popup,include,target-and-source-observed,numeric-popup-and-record-candidate
-0x0043F330,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x0043F330,authored,enemy-script,include,target-and-source-observed,high-enemy-score-command-review
 0x0043F450,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0043F5F0,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x0043F7E0,authored,menu-load,include,target-and-compiler-observed,menu-load-entry-candidate

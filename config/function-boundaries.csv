@@ -1398,4 +1398,6 @@ address,span_end,state,evidence
 0x00465220,0x00465282,reviewed,"Complete 99-byte position quantizer, 30 instructions through RET and thirteen following INT3; three direct call sites, no observed interior entry or local table/EH."
 0x00412210,0x0041236A,reviewed,"Complete 347-byte post-shot owner, 85 instructions through RET 4 and ten following INT3; sole direct caller 0x4115AD, no observed interior entry or local table/EH."
 0x0040FBA0,0x0040FD0C,reviewed,"Complete 365-byte shot reward scatter, 97 instructions through RET and three following INT3; calls at 0x40FB84 and 0x412343, no observed interior entry or local table/EH."
+0x00410210,0x00410235,reviewed,"Complete 38-byte laser ID lookup, 15 instructions with two RET exits and ten following INT3; eight calls in high opcodes 0x25C..0x262, no observed interior entry or local table/EH."
+0x0043F330,0x0043F40B,reviewed,"Complete 220-byte popup queue, 70 instructions including negative-value tail back to common initialization; four following INT3 before 0x43F410; caller 0x413670, no observed interior entry or local table/EH."
 0x00412370,0x004124D3,reviewed,"Complete 356-byte enemy removal owner, 85 instructions through RET and twelve following INT3. Direct calls at 0x416363 and 0x41C1CD, no observed interior entry or local table/EH."

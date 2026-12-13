@@ -182,7 +182,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00410080,29,0x0041009C,FUN_00410080,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00410190,28,0x004101AB,FUN_00410190,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004101B0,27,0x004101CA,FUN_004101b0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00410210,38,0x00410235,FUN_00410210,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00410210,38,0x00410235,FUN_00410210,FindScriptLaser,enemy-script,exact,100.00,,,false,src/LaserScriptLookup.cpp,Cold complete 38-byte lookup with one resolved field and eight Oracle controls,,Null start selects the list head; zero ID never matches
 0x00410240,657,0x004104D0,FUN_00410240,StartMainMenuScript,,unclassified,0.00,,,false,,Local complete dispatch review: 581 code bytes; three internal alignment bytes; five jump entries at 0x410488; 53-byte map at 0x41049C,,15 following INT3 bytes; source declaration only; 80-byte spawn parameters read as words; no exact credit
 0x004104E0,97,0x00410540,FUN_004104e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00410580,348,0x004106DB,FUN_00410580,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -599,7 +599,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0043EEC0,28,0x0043EEDB,FUN_0043eec0,DeleteNumericPopup,numeric-popup,exact,100.00,,,false,src/NumericPopupOwnership.cpp,Cold complete linked comparison with three resolved fields.,,
 0x0043EEE0,162,0x0043EF81,FUN_0043eee0,UpdateNumericPopups,numeric-popup,candidate,0.00,,,false,src/NumericPopupUpdate.cpp,Complete 162-byte native owner / 166-byte candidate; nine instruction shape differences after correcting timer offset.,,"Advance active popup positions and clocks, expire after frame 60; no exact claim. No independent runtime proof."
 0x0043EF90,881,0x0043F300,FUN_0043ef90,DrawNumericPopups,numeric-popup,candidate,0.00,,,false,src/NumericPopupDraw.cpp,"Complete 881-byte native owner / 867-byte candidate; 105 normalized instruction shape differences, full address rebinding not yet established.",,"Draw active popup digits, distance alpha, late-life sprite variants, original fog transition and quad submission. No independent runtime proof."
-0x0043F330,220,0x0043F40B,FUN_0043f330,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0043F330,220,0x0043F40B,FUN_0043f330,QueueEnemyScorePopup,enemy-script,candidate,0.00,,,false,src/NumericPopupQueue.cpp,Complete 220-byte native owner and two address fields reviewed,,Opcode 0x217 paired tests cover digit encoding and popup queue wrap
 0x0043F450,83,0x0043F4A2,FUN_0043f450,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043F5F0,439,0x0043F7A6,FUN_0043f5f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0043F7E0,8,0x0043F7E7,manual_0043f7e0,MenuLoadThreadEntry,menu-load,candidate,0.00,,,false,src/MenuLoadWorker.cpp,Complete primary body and sole call field match in menu worker context,,Thin no-argument entry wrapper; no separate exact credit

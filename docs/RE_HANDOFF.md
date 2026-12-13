@@ -1467,22 +1467,27 @@ raw opcodes `0x100..0x264` to 152 destinations in the pointer table at
 `0x4172A8`; Ghidra's case labels name the slots, not the raw opcodes.
 Scratch: `enemy-dispatch-high-opcodes.json` in the same frontier directory.
 
-The private `high-dispatch/` candidate now implements 76 raw opcodes
-covering 67 of 151 non-default destinations: position and angle tweens,
-clamp and timer controls, reward bursts, rank/difficulty results, VM
-visibility, and bullet-pattern configuration and emission. The shared
-actor layout at `src/EnemyActorMotion.hpp` includes the sixteen 0x214-byte
-patterns and their offset and origin arrays. 14,592 guarded pairs passed
-against the native table with immediate, frame-relative and stack operands
-over twelve x87 profiles.
+The private `high-dispatch/` candidate now covers 96 raw opcodes at 87 of
+151 non-default destinations. 18,432 guarded pairs passed over twelve
+x87 profiles. The new cases cover lens mesh creation and replacement, stage
+marker seeking, callback slots and invocation, score plus numeric popup
+queuing, and line/infinite/curved laser construction and ID control. Laser
+factory execution, CRT heap and animation interpretation are shared native
+providers; the laser transition slot uses the same recording callback on
+both sides. The fixture compares live laser state, allocation traces and
+transition order, not the native transition implementation. Score popup
+coverage includes negative markers, zero, multi-digit values, timer flags
+and cursor wrap; `QueueEnemyScorePopup` (`0x43F330`, 220 native bytes) is
+not exact. `FindScriptLaser` (`0x410210`, 38 bytes) passed a dedicated cold
+replay with its one address field resolved and eight Oracle checks.
 
 The `0x1F5` emission cases include live and excluded bullets, relative and
 absolute origins, and reset of the manager's temporary exclusion distance.
 The inclusive `origin.z >= 0.9f` control fails at actor offset `0x1665`;
-the target switches only above the float-rounded threshold. The fixture
-shares native bullet emission, pose composition, reward allocation, ellipse
-and animation interpretation. This is only a subset; the full dispatcher,
-EH and switch comparison are still open.
+the target switches only above the float-rounded threshold. The other
+shared providers include native bullet emission, pose composition, reward
+allocation and ellipse. The full dispatcher, EH and switch comparison
+remain open.
 
 Opcode `0x1A9` exercises the maintained `MarkPhotoEnemiesRemoved` owner
 at `0x412370`: 356/356 bytes, 142 differences, 17/17 bound address fields.
