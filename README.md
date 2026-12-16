@@ -25,15 +25,16 @@ The full game has not been rebuilt, and 100% exactness is not established.
 git status --short
 python3 scripts/verify-target.py
 python3 scripts/progress.py --check
-scripts/repo-python scripts/compare-linked-function.py --unit play-bgm-looped
+taskset -c 5 timeout 300s scripts/repo-python scripts/replay-exact-units.py --unit play-bgm-looped
 ```
 
 `scripts/repo-python` selects an interpreter with the hash-pinned Capstone
 decoder; a system Python may otherwise import the wrong version. The last
-command compares a retained cold producer without recompiling. If its
-artifacts are missing, cold-build that unit first. After source changes,
-derive affected linked units from the recursive input closures in
-`scripts/linked_receipt.py` and check the normal COFF manifest inputs separately.
+command cold-builds and compares the example unit (choose an available CPU).
+Use `scripts/compare-linked-function.py` instead if you already have a current
+linked producer. After source changes, derive affected linked units from the
+recursive input closures in `scripts/linked_receipt.py` and check normal COFF
+manifest inputs separately.
 Run `scripts/replay-exact-units.py` with explicit `--unit` selectors rather than
 replaying everything. Compiler work uses TH125's own Wine prefix/lock and
 bounded single-CPU jobs.
@@ -76,7 +77,7 @@ to an ordinary linked owner; it is separate from target exactness acceptance.
 Private inputs, tools, `.analysis/`, `build/` and `ghidra-project/` are ignored.
 A fresh clone does not include comparison artifacts or local runtime proofs.
 The [handoff](docs/RE_HANDOFF.md) records what was verified in the operator's
-workspace, where to resume and how to inspect archived diagnostics.
+workspace, where to resume and which local diagnostics were retained.
 [TH12_REUSE.md](docs/TH12_REUSE.md) contains historical cross-game leads,
 which do not establish TH125 layouts or exactness.
 

@@ -117,8 +117,8 @@ normal-reset support and forced-inline delete trials did not close it.
 ## Source and evidence index
 
 Paths below refer to local `.analysis/` evidence, which is not in Git.
-Consult `handoff-evidence-status.json` after refreshing the local audit.
-Matching recorded runtime hashes and a current cold producer are separate facts.
+Some names in old notes are retired outputs. Matching recorded runtime input
+hashes and a current cold producer are separate facts.
 
 | Area / maintained source | Evidence directory or history section |
 | --- | --- |
@@ -273,12 +273,10 @@ These accesses are observed; do not infer a complete manager class from them.
 
 ## Evidence and storage rules
 
-`handoff-evidence-status.json` audits canonical receipts and explicitly recorded
-runtime input hashes. It does not infer unlisted dependencies. Historical proofs
-remain useful records but are not current-source passes. See the
-[handoff storage notes](RE_HANDOFF.md#private-storage-and-history) for archive
-locations, the inventory and restore instructions. A new comparison requires
-a fresh build from the relevant recipe, not merely an extracted artifact.
+Historical proofs record prior fixture scope and results, not current-source
+passes. See the [handoff storage notes](RE_HANDOFF.md#private-storage-and-history)
+for the retained local snapshots. A new comparison requires a fresh build
+from the relevant recipe.
 
 Keep register/pixel-order experiments parked unless new genuine caller/type
 or compiler evidence justifies reopening them. Do not introduce fictional ABIs,

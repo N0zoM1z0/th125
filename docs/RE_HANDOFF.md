@@ -17,20 +17,11 @@ original TU partitioning and whole-image/link closure are separate facts.
 | --- | --- |
 | What has exact credit? | [`matches.csv`](../config/matches.csv), [`match-units.toml`](../config/match-units.toml), generated [PROGRESS.md](PROGRESS.md) |
 | What extent, identity and origin were reviewed? | [`functions.csv`](../config/functions.csv), [`function-boundaries.csv`](../config/function-boundaries.csv), [`origins.csv`](../config/origins.csv) |
-| Is the local producer usable without rebuilding? | Compare the selected unit against its current receipt; see local audit below |
 | What behavior was observed? | [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md), candidate evidence in the function inventory, and the scoped local fixture records |
 
-The post-cleanup local audit found 238 of 275 canonical linked producers with
-current receipts. The other 37 have stale source hashes involving
-`src/CameraVector.hpp` (all 37) and `src/AnimationCreation.hpp` (27). This is
-not evidence of a code-byte regression or grounds to change the match ledger;
-cold-replay the affected selector when working on it. The audit now includes
-`.analysis/` and `build/probes/` runtime records with explicit input hashes:
-16 are current for their recorded inputs and 152 are historical, none with
-missing recorded inputs. Receipt/hash checks do not rerun builds or fixtures
-and do not cover dependencies omitted by a fixture. Refresh locally with
-`scripts/repo-python .analysis/handoff-audit-current.py`; the result is
-`.analysis/handoff-evidence-status.json`. Neither file ships with a clone.
+The workspace was parked with `build/` emptied. Accepted credits are unchanged;
+local producers and probe executables must be rebuilt before use. Saved fixture
+records report earlier runs, not fresh verification.
 
 ## Resume workflow
 
@@ -38,16 +29,14 @@ and do not cover dependencies omitted by a fixture. Refresh locally with
 git status --short
 python3 scripts/verify-target.py
 python3 scripts/progress.py --check
-scripts/repo-python scripts/compare-linked-function.py --unit read-packed-enemy-script-float
+taskset -c 5 timeout 300s scripts/repo-python scripts/replay-exact-units.py --unit read-packed-enemy-script-float
 ```
 
-The final command checks retained artifacts without compiling. On a fresh
-workspace follow [README setup](../README.md#fresh-setup), including toolchain
-verification. If the selected artifacts are absent/stale, use
-`scripts/repo-python scripts/replay-exact-units.py --unit NAME`. Keep compiler
-jobs serial and bounded under TH125's own lock/Wine prefix; the local examples
-use `taskset -c 5 timeout …`. Do not touch other projects' tool payloads,
-prefixes or Wine servers.
+The final command is an example cold replay; select the unit needed for your
+work. On a fresh workspace follow [README setup](../README.md#fresh-setup),
+including toolchain verification. Keep compiler jobs serial and bounded under
+TH125's own lock/Wine prefix; use an available CPU if CPU 5 is unavailable.
+Do not touch other projects' tool payloads, prefixes or Wine servers.
 
 For a source edit, derive affected linked selectors from the recursive
 `linked_receipt.contract(unit)['inputs']` closure and check normal COFF
@@ -85,8 +74,9 @@ The maintained GS/EH frame reservation is `0x2F8` vs native `0x308`. Compare
 with `scripts/repo-python "$D/compare-dispatcher.py" BUILD_NAME`; for a cold
 trial use `.analysis/vm-interrupt/dispatch-build.py` with the recipe, on one
 CPU. `operand-map.json` associates observed operand calls with raw opcodes;
-`compare-operands.py` rechecks the complete support functions. Both retained
-whole-owner comparison reports were regenerated at handoff, not accepted.
+`compare-operands.py` rechecks the complete support functions. The saved
+whole-owner reports under `.analysis/paused-checkpoints/linked/` are diagnostic,
+not acceptance evidence.
 
 Next useful comparisons: validate the restored slot partition by raw opcode,
 settle actor operand read/destination ABIs in their actual caller graph
@@ -98,10 +88,10 @@ real high-script context; maintain the nine integer and thirteen float call
 sites. The attachment creator at `0x41A6A0` and laser lookup at `0x410210`
 are also exact. Do not promote the caller because a support owner matches.
 
-`build/probes/EnemyHighOpcodes/paired-proof.json` records 31,872 guarded
-pairs over 166 raw opcodes and twelve x87 profiles. Recorded hashes still
-match the maintained source at this checkpoint; the fixture was not rerun
-for cleanup. It uses shared native dependencies (e.g. nested spawn and
+`.analysis/paused-checkpoints/probes/EnemyHighOpcodes/paired-proof.json`
+records 31,872 guarded pairs over 166 raw opcodes and twelve x87 profiles.
+The fixture was not rerun for cleanup; rebuild it with `$D/run-high.py`.
+It uses shared native dependencies (e.g. nested spawn and
 first tick, pose primitives, camera/D3DX, CRT heap, bullet/laser creation,
 VM interpretation) and a recording laser transition callback. Not paired:
 scene-completion names (`0x1A6/0x1AC/0x1B5..0x1B7`) and result dispatch
@@ -130,7 +120,7 @@ builds, not blanket claims for the current tree. Recipes below are relative to
 | --- | ---: | --- |
 | `UpdatePlayerPhoto` `0x430AD0` | 8,051 / 7,771 | `typed-handles-integrated.json`, `compare.py PhotoTypedHandlesIntegrated`; 116/116 emitted fields bound vs 123 native, 7,670 positional differences |
 | `TickPhotoEnemyMotion` `0x411210` | 4,094 / 4,109 | `enemy-frontier/actor-shot-integrated.json`; all 130 fields bound, 3,823 differences |
-| `ClearEnemiesInPhoto` `0x412660` | 852 / 825 | `enemy-frontier/integrated.json` and `next.md`; 39 fields bound, 708 differences in the integrated checkpoint |
+| `ClearEnemiesInPhoto` `0x412660` | 852 / 825 | `enemy-frontier/integrated.json` and `next.md` in the photo update folder; 39 fields bound, 708 differences in the integrated checkpoint |
 
 The photo pacing counter is one byte. The angled border comes before the
 axis-aligned fallback. Reuse the typed VM ID/link context; the remaining
@@ -149,9 +139,9 @@ and angle-toward-player helpers instead use ordinary COFF.
 
 ## Other large-owner entry points
 
-These are retained **diagnostic checkpoints** (some historical); verify the
-recipe receipt before reuse, or rebuild the selected context. Positional
-counts across different code lengths are not a measure of behavior.
+These are **diagnostic checkpoints** (some historical). Rebuild the selected
+context before running its comparator. Positional counts across different
+code lengths are not a measure of behavior.
 
 | Owner | Target / candidate bytes | Where to resume in `.analysis/` |
 | --- | ---: | --- |
@@ -188,25 +178,12 @@ experiments, some superseded) remain searchable with
 `git show 2b80600:docs/RE_HANDOFF.md`. Earlier history is at `4f5075b` and
 `db908e1`. Start with the current ledgers before relying on an old statement.
 
-The cleanup moved **623 retired noncanonical linked build directories**
-(31,583 files) into `.analysis/archives/retired-linked-variants-2b80600.tar.zst`
-and verified each archived file against its live SHA-256 before removing
-the expanded copies. Net savings including the manifest:
-**2.32 GiB**. Its `.json` sibling indexes members and hashes. Canonical
-builds (including stale receipts), documented active donors, recipes,
-runtime probes, private target files, tools and analyzer state were kept.
-Existing archives (`4f5075b`, `db908e1` and the older camera snapshot) remain
-in the same directory.
+Retired linked-build archives, compiler outputs and old cleanup inventories
+were removed. Selected comparison reports and probe records are under
+`.analysis/paused-checkpoints/`; resume recipes and fixture source are still
+in their original scratch directories. Older local notes can name deleted
+outputs or archives. The target, tools and analyzer state were left intact.
 
-```sh
-archive=.analysis/archives/retired-linked-variants-2b80600.tar.zst
-tar --zstd -tf "$archive" | less
-mkdir -p .analysis/restored-variants
-tar --zstd --keep-old-files -xf "$archive" -C .analysis/restored-variants build/match-linked/BUILD_NAME
-```
-
-Extract into scratch to inspect, not over a live producer. Build the relevant
-recipe cold for a new acceptance comparison. Ignored artifacts, archives and
-local fixture proofs are only on this workspace; Git transfers the maintained
-source, canonical recipes, ledgers and documentation. Do not publish private
-artifacts with the handoff.
+Build the relevant recipe cold for a new acceptance comparison. Git carries
+maintained source, canonical recipes, ledgers and documentation, not private
+scratch or fixture records. Do not publish private artifacts with the handoff.
