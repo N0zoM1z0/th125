@@ -167,18 +167,24 @@ int AnimationVmView::Advance()
             vm->cursor = vm->returnCursor;
             continue;
 
-        case 28: if (INT_VALUE(0) == INT_VALUE(1)) JUMP(3, 2) break;
-        case 29: if (FLOAT_VALUE(0) == FLOAT_VALUE(1)) JUMP(3, 2) break;
-        case 30: if (INT_VALUE(0) != INT_VALUE(1)) JUMP(3, 2) break;
-        case 31: if (FLOAT_VALUE(0) != FLOAT_VALUE(1)) JUMP(3, 2) break;
-        case 32: if (INT_VALUE(0) < INT_VALUE(1)) JUMP(3, 2) break;
-        case 33: if (FLOAT_VALUE(0) < FLOAT_VALUE(1)) JUMP(3, 2) break;
-        case 34: if (INT_VALUE(0) <= INT_VALUE(1)) JUMP(3, 2) break;
-        case 35: if (FLOAT_VALUE(0) <= FLOAT_VALUE(1)) JUMP(3, 2) break;
-        case 36: if (INT_VALUE(0) > INT_VALUE(1)) JUMP(3, 2) break;
-        case 37: if (FLOAT_VALUE(0) > FLOAT_VALUE(1)) JUMP(3, 2) break;
-        case 38: if (INT_VALUE(0) >= INT_VALUE(1)) JUMP(3, 2) break;
-        case 39: if (FLOAT_VALUE(0) >= FLOAT_VALUE(1)) JUMP(3, 2) break;
+        case 28: if (INT_VALUE(0) == INT_VALUE(1)) goto takeJump; break;
+        case 29: if (FLOAT_VALUE(0) == FLOAT_VALUE(1)) goto takeJump; break;
+        case 30: if (INT_VALUE(0) != INT_VALUE(1)) goto takeJump; break;
+        case 31: if (FLOAT_VALUE(0) != FLOAT_VALUE(1)) goto takeJump; break;
+        case 32: if (INT_VALUE(0) < INT_VALUE(1)) goto takeJump; break;
+        case 33: if (FLOAT_VALUE(0) < FLOAT_VALUE(1)) goto takeJump; break;
+        case 34: if (INT_VALUE(0) <= INT_VALUE(1)) goto takeJump; break;
+        case 35: if (FLOAT_VALUE(0) <= FLOAT_VALUE(1)) goto takeJump; break;
+        case 36: if (INT_VALUE(0) > INT_VALUE(1)) goto takeJump; break;
+        case 37: if (FLOAT_VALUE(0) > FLOAT_VALUE(1)) goto takeJump; break;
+        case 38: if (INT_VALUE(0) >= INT_VALUE(1)) goto takeJump; break;
+        case 39:
+            if (FLOAT_VALUE(0) >= FLOAT_VALUE(1))
+            {
+            takeJump:
+                JUMP(3, 2)
+            }
+            break;
 
         case -1:
         case 1:
