@@ -10603,3 +10603,80 @@ linkages = [
   { offset = 61, type = "REL32", symbol = "_memcpy", target = 0x4762D0 },
   { offset = 792, type = "REL32", symbol = "_free", target = 0x46B493 },
 ]
+
+[units.copy-stage-timer]
+artifact_kind = "linked-pe"
+source = "src/AnimationTween.cpp"
+support_sources = ["src/AnimationScriptExecute.cpp", "src/AnimationScriptRandom.cpp", "src/Random.cpp", "src/StageTimerAdd.cpp", "src/StageTween.cpp", "probes/animation-script-execute-context.cpp"]
+output_dir = "build/match-linked/AnimationScriptHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationScriptExecuteProbe@0"
+functions = ["CopyStageTimer"]
+symbol = "?CopyStageTimer@@YGXPAUStageTimerView@@U1@@Z"
+target_address = 0x458640
+size = 59
+linkages = [
+  { offset = 32, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308 },
+]
+
+[units.subtract-stage-timer]
+artifact_kind = "linked-pe"
+source = "src/AnimationTween.cpp"
+support_sources = ["src/AnimationScriptExecute.cpp", "src/AnimationScriptRandom.cpp", "src/Random.cpp", "src/StageTimerAdd.cpp", "src/StageTween.cpp", "probes/animation-script-execute-context.cpp"]
+output_dir = "build/match-linked/AnimationScriptHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationScriptExecuteProbe@0"
+functions = ["SubtractStageTimer"]
+symbol = "?SubtractStageTimer@@YGXPAUStageTimerView@@H@Z"
+target_address = 0x428150
+size = 20
+linkages = [
+  { offset = 14, type = "REL32", symbol = "?AddStageTimer@@YGHPAUStageTimerView@@M@Z", target = 0x463E60 },
+]
+
+[units.reset-stage-vector-tween-time]
+artifact_kind = "linked-pe"
+source = "src/AnimationTween.cpp"
+support_sources = ["src/AnimationScriptExecute.cpp", "src/AnimationScriptRandom.cpp", "src/Random.cpp", "src/StageTimerAdd.cpp", "src/StageTween.cpp", "probes/animation-script-execute-context.cpp"]
+output_dir = "build/match-linked/AnimationScriptHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationScriptExecuteProbe@0"
+functions = ["ResetStageVectorTweenTime"]
+symbol = "?ResetStageVectorTweenTime@@YGXPAUStageVectorTween@@@Z"
+target_address = 0x406DB0
+size = 52
+linkages = [
+  { offset = 31, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308 },
+]
+
+[units.reset-stage-scalar-tween-time]
+artifact_kind = "linked-pe"
+source = "src/AnimationTween.cpp"
+support_sources = ["src/AnimationScriptExecute.cpp", "src/AnimationScriptRandom.cpp", "src/Random.cpp", "src/StageTimerAdd.cpp", "src/StageTween.cpp", "probes/animation-script-execute-context.cpp"]
+output_dir = "build/match-linked/AnimationScriptHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationScriptExecuteProbe@0"
+functions = ["ResetStageScalarTweenTime"]
+symbol = "?ResetStageScalarTweenTime@@YGXPAU?$AnimationTween@M@@@Z"
+target_address = 0x40C320
+size = 52
+linkages = [
+  { offset = 31, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308 },
+]
+
+[units.next-scaled-random-float]
+artifact_kind = "linked-pe"
+source = "src/AnimationScriptRandom.cpp"
+support_sources = ["src/AnimationScriptExecute.cpp", "src/AnimationTween.cpp", "src/Random.cpp", "src/StageTimerAdd.cpp", "src/StageTween.cpp", "probes/animation-script-execute-context.cpp"]
+output_dir = "build/match-linked/AnimationScriptHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationScriptExecuteProbe@0"
+functions = ["NextScaledRandomFloat"]
+symbol = "?NextScaledRandomFloat@@YGMPAUTextRandomStateView@@M@Z"
+target_address = 0x40C4F0
+size = 50
+linkages = [
+  { offset = 2, type = "REL32", symbol = "?NextRandom32@@YGIPAUTextRandomStateView@@@Z", target = 0x463880 },
+  { offset = 18, type = "DIR32", symbol = "__real@4f800000", target = 0x4A28B8 },
+  { offset = 24, type = "DIR32", symbol = "__real@3df0000000000000", target = 0x4A2958 },
+]

@@ -51,7 +51,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00406C30,20,0x00406C43,FUN_00406c30,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00406C60,30,0x00406C7D,FUN_00406c60,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00406CC0,171,0x00406D6A,FUN_00406cc0,PackStageFog,stage-tween,exact,100.00,,,false,src/StageTween.cpp,Cold complete PE/MAP/PDB owner; 0 exhaustively bound fields; replay-exact-units.py --unit pack-stage-fog,,Reviewed complete target owner and natural VC9 LTCG caller context
-0x00406DB0,52,0x00406DE3,FUN_00406db0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00406DB0,52,0x00406DE3,FUN_00406db0,ResetStageVectorTweenTime,animation-script,exact,100.00,,,false,src/AnimationTween.cpp,Cold linked 52/52 bytes with every field resolved,,
 0x00406EB0,15,0x00406EBE,FUN_00406eb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00406FF0,62,0x0040702D,FUN_00406ff0,SelectStageRuntimeCamera,stage-rendering,candidate,0.00,,,false,src/StageSceneCamera.cpp,Complete 62-byte native owner / 70-byte linked candidate; 1/1 independent address fields; 67 differing byte positions.,,"Select runtime camera by index, apply flat projection and viewport. Private index convention remains different; no exact or runtime proof."
 0x00407120,31,0x0040713E,FUN_00407120,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -103,12 +103,12 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0040BFD0,55,0x0040C006,FUN_0040bfd0,DespawnAllBullets,bullet-capture,candidate,0.00,,void DespawnAllBullets(),false,src/BulletDespawnAll.cpp,"Complete 55-byte native owner, 53-byte linked source; both external fields independently bound, equal multiplicities; native stack save/restore absent.",,Visits all 2000 bullet pool entries; skips states 0 and 3; calls BeginBulletDespawn. No exact credit or new runtime proof.
 0x0040C010,287,0x0040C12E,FUN_0040c010,CountNearbyBulletPoints,bullet-capture,exact,100.00,,,false,src/BulletCancel.cpp,"Cold complete primary PE/MAP/PDB owner; all 7 fields bound; position in ESI, near-miss points by sprite width and distance band",,
 0x0040C170,331,0x0040C2BA,FUN_0040c170,StepBulletScale,bullet-motion,exact,100.00,,,false,src/BulletScale.cpp,Cold complete PE/MAP/PDB owner; four resolved fields; source form follows the exact TH12 twin at 0x459100 (identical bytes after address masking),,18720 direct scalar tween pairs and the full bullet fixture pass with this source
-0x0040C320,52,0x0040C353,FUN_0040c320,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0040C320,52,0x0040C353,FUN_0040c320,ResetStageScalarTweenTime,animation-script,exact,100.00,,,false,src/AnimationTween.cpp,Cold linked 52/52 bytes with every field resolved,,
 0x0040C370,39,0x0040C396,FUN_0040c370,BulletScaleTweenFactor,bullet-motion,exact,100.00,,,false,src/BulletScale.cpp,Complete cold owner with one resolved easing call; eight Oracle checks,,Scalar tween fixture covers easing and out-of-range mode fallthrough
 0x0040C410,30,0x0040C42D,FUN_0040c410,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040C430,28,0x0040C44B,FUN_0040c430,PlayerCameraAbsolute,player-camera,exact,100.00,,,false,src/PlayerCameraMath.cpp,"Cold complete primary PE/MAP/PDB owner; register-only double fabs, own 8-byte frame",,
 0x0040C480,45,0x0040C4AC,FUN_0040c480,InterruptBulletAnimation,animation-vm,exact,100.00,,,false,src/BulletAnimationInterrupt.cpp,Complete cold PE/MAP/PDB owner with no address fields; four Oracle controls pass,,128 paired direct cases with optional callback and marker order
-0x0040C4F0,50,0x0040C521,FUN_0040c4f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0040C4F0,50,0x0040C521,FUN_0040c4f0,NextScaledRandomFloat,animation-script,exact,100.00,,,false,src/AnimationScriptRandom.cpp,Cold linked 50/50 bytes with every field resolved,,
 0x0040C540,228,0x0040C623,FUN_0040c540,SetBulletEffectTween,bullet-motion,exact,100.00,,,false,src/BulletEffectTween.cpp,Cold complete 228-byte linked owner with seven resolved fields and eight passing Oracle controls.,,5120 paired guarded VM cases with zero or live-origin starts and both timer initialization paths.
 0x0040C660,25,0x0040C678,FUN_0040c660,SignalBulletAnimation,animation-vm,exact,100.00,,,false,src/BulletAnimationInterrupt.cpp,Complete cold PE/MAP/PDB owner with no address fields; live bullet and camera callers; four Oracle controls pass,,37278 paired update cases with source interrupt
 0x0040C680,25,0x0040C698,FUN_0040c680,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
@@ -395,7 +395,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00427E50,435,0x00428002,FUN_00427e50,CurvedLaserTransitionView::Transition,laser-manager,exact,100.00,__thiscall,"int Transition(int emitRewards, int respectProtection)",false,src/CurvedLaserTransition.cpp,Cold complete linked VC9 owner 435/435 bytes and 22 fields exact; eight Oracle checks passed.,,Every third node emits retirement effect and optional playfield-clipped reward; typed vector copy and natural loop ordering. No independent runtime proof.
 0x00428010,278,0x00428125,FUN_00428010,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00428130,19,0x00428142,LAB_00428130,CurvedLaserColorScript,laser-capture,exact,100.00,,,false,src/CurvedLaserInitialize.cpp,Cold complete explicit VM color callback; no address fields; signed palette from the owning laser,,curved-laser-color-script
-0x00428150,20,0x00428163,FUN_00428150,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00428150,20,0x00428163,FUN_00428150,SubtractStageTimer,animation-script,exact,100.00,,,false,src/AnimationTween.cpp,Cold linked 20/20 bytes with every field resolved,,
 0x00428220,40,0x00428247,FUN_00428220,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00428250,47,0x0042827E,FUN_00428250,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00428300,101,0x00428364,FUN_00428300,PlayerCameraShotAngleDifference,player-camera,exact,100.00,,,false,src/PlayerCameraMath.cpp,Cold complete primary PE/MAP/PDB owner; all 3 constants bound; TH12 SecondaryScriptAngleDifference twin,,
@@ -835,7 +835,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004583F0,118,0x00458465,FUN_004583f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00458470,216,0x00458547,FUN_00458470,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00458550,216,0x00458627,FUN_00458550,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00458640,59,0x0045867A,FUN_00458640,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00458640,59,0x0045867A,FUN_00458640,CopyStageTimer,animation-script,exact,100.00,,,false,src/AnimationTween.cpp,Cold linked 59/59 bytes with every field resolved,,
 0x00458680,25,0x00458698,FUN_00458680,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004586A0,416,0x0045883F,FUN_004586a0,ApplyAnimationQuadState,animation-render,exact,100.00,,,false,src/AnimationQuadSubmission.cpp,Cold complete 416-byte primary owner; 21 resolved fields; nine linked Oracle controls pass,,387 instruction bytes plus NOP and seven-entry table; all local destinations included; 31104 guarded state/Flush/COM cases; separate five-byte forwarder at 0x458840 excluded
 0x00458840,5,0x00458844,FUN_00458840,ForwardAnimationQuadState,animation-render,reviewed,0.00,,,true,,Separate five-byte direct jump to state owner 0x4586a0 with eleven following INT3; not part of state owner,,Origin remains unknown; separate forwarder with no source or exact credit
