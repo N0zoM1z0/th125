@@ -81,15 +81,13 @@ int __stdcall SpawnSingleBullet(BulletManagerTransformView *manager,
         break;
     case 6:
         {
-            float range = pattern->angle - pattern->angleStep;
-            float offset = SpawnRandomScaled(range);
+            float offset = SpawnRandomScaled(pattern->angle - pattern->angleStep);
             angle = pattern->angleStep + offset;
         }
         break;
     case 7:
         {
-            float range = pattern->speed1 - pattern->speed2;
-            float offset = SpawnRandomScaled(range);
+            float offset = SpawnRandomScaled(pattern->speed1 - pattern->speed2);
             speed = offset + pattern->speed2;
             angle = static_cast<float>(index1 * static_cast<double>(6.2831855f) / pattern->count1 + 0.0);
             angle += index2 * pattern->angleStep + pattern->angle;
@@ -97,11 +95,9 @@ int __stdcall SpawnSingleBullet(BulletManagerTransformView *manager,
         break;
     case 8:
         {
-            float range = pattern->angle - pattern->angleStep;
-            float offset = SpawnRandomScaled(range);
+            float offset = SpawnRandomScaled(pattern->angle - pattern->angleStep);
             angle = pattern->angleStep + offset;
-            range = pattern->speed1 - pattern->speed2;
-            offset = SpawnRandomScaled(range);
+            offset = SpawnRandomScaled(pattern->speed1 - pattern->speed2);
             speed = offset + pattern->speed2;
         }
         break;
@@ -165,11 +161,12 @@ int __stdcall SpawnSingleBullet(BulletManagerTransformView *manager,
     bullet->radius = bullet->radiusCopy = g_BulletSprites[static_cast<short>(pattern->type)].radius;
     bullet->initialTransformFlags = pattern->flags;
     bullet->activeFlags = 0;
-    bullet->transformIndex = pattern->transformStartIndex;
+    const int start = pattern->transformStartIndex;
+    bullet->transformIndex = start;
     memcpy(bullet->transforms, pattern->transforms, sizeof(bullet->transforms));
-    if (pattern->transforms[pattern->transformStartIndex].kind == 2)
+    if (pattern->transforms[start].kind == 2)
     {
-        SignalSpawnAnimation(vm, static_cast<short>(static_cast<short>(pattern->transforms[pattern->transformStartIndex].argument0) + 7));
+        SignalSpawnAnimation(vm, static_cast<short>(static_cast<short>(pattern->transforms[start].argument0) + 7));
         bullet->state = 2;
         BulletVectorView offset = {static_cast<float>(bullet->velocity.x * 4.0),
             static_cast<float>(bullet->velocity.y * 4.0),
