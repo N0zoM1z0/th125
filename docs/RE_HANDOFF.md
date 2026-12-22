@@ -176,6 +176,7 @@ complete unit comparison. Several also have older notes in their
 | Owner | Target / candidate bytes | Where to resume in `.analysis/` |
 | --- | ---: | --- |
 | `ExecuteAnimationScript` `0x454430` | 13,288 / no maintained full source | Reviewed target extent; existing VM and value-accessor supports, `vm-interrupt/` |
+| `DisplayPlayerCameraPhotoBonuses` `0x433C20` | 6,340 / 6,335 | `bonus/full.json` + `bonus/entry.cpp`; `0x8C` frame and EBP row count match; hud/animated/layer registers are rotated, tied to the create/initialize helper conventions |
 | `UpdateBullet` `0x407900` | 3,636 / 3,656 | `bullet-update/frontier/spawn-first.json`; about 185 instructions differ once stack offsets are ignored; candidate frame is `0x18`, native `0x28` (native keeps one more 12-byte vector and one dword) |
 | `SpawnSingleBullet` `0x4089B0` | 2,124 / 2,128 | `bullet-spawn/frontier/spawn-first.json`; only the tail after the transform copy differs (register choice, `transformIndex` increment order, cursor reload) |
 | `ExecuteStageSceneScript` `0x405440` | 3,124 / 3,052 | `gpt-web/execute-stage-scene-script-order.json`; both switch tables and two EH delete actions remain in scope |
@@ -204,6 +205,15 @@ shutdown and runtime task registration remain candidates.
   only passes the descriptor in ESI when `BulletSpawn.cpp` is linked first.
   With `BulletUpdate.cpp` first, `UpdateBullet` also gets an aligned stack the
   native owner does not have.
+- Inside a call cycle the root that reaches it first matters too. A diagnostic
+  entry that calls `Advance` before anything creates an animation
+  (`.analysis/bonus/entry.cpp`) gives `InitializeDocumentAnimation` its native
+  EAX/EDI/EBX arguments and reproduces `CreateSecondaryDocumentAnimation`.
+  The initializer's `and esp,-8` still does not propagate from the stand-in
+  executor in the same link; native has both.
+- A probe caller shape can realign its callee. A single-call probe gave
+  `DisplayPlayerCameraPhotoBonuses` an `and esp,-64` prologue the game does not
+  have; a looping probe caller does not.
 - A direct call from an ordinary COFF object keeps a `/GL` function on its
   declared convention (`probes/bullet-pattern-ctor-context.cpp` restores the
   ECX constructor), but callers then lose the information used to reserve one
