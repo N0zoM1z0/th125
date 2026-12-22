@@ -147,7 +147,7 @@ code lengths are not a measure of behavior.
 | --- | ---: | --- |
 | `ExecuteAnimationScript` `0x454430` | 13,288 / no maintained full source | Reviewed target extent; existing VM and value-accessor supports, `vm-interrupt/` |
 | `UpdateBullet` `0x407900` | 3,636 / 3,656 | `bullet-update/frontier/current-origin-tween.json`, `bullet-update/compare.py BulletUpdateOriginTweenCurrent`; native `0x28` frame vs aligned `0x34`, both tables included |
-| `AdvanceBulletTransformProgram` `0x409200` | 3,284 / 3,288 | `bullet-transform/frontier/main-Maintained.json` and `next.md`; child spawn, cursor publication, three tables and 64-byte map |
+| `AdvanceBulletTransformProgram` `0x409200` | 3,284 / 3,280 | `bullet-transform/frontier/main-Maintained.json`; instruction diff with `twin-port/tools/port.py bullet-transform/frontier/spec.json`. Left: only the `AddAngles` argument block (`sub esp,8` natively) |
 | `SpawnSingleBullet` `0x4089B0` | 2,124 / 2,056 | `bullet-spawn/frontier/exclusion-reviewed.json`; round squared exclusion distance, not coordinate deltas |
 | `ExecuteStageSceneScript` `0x405440` | 3,124 / 3,092 | `gpt-web/execute-stage-scene-script-order.json`; both switch tables and two EH delete actions remain in scope |
 | `UpdateMusicRoom` `0x448680` | 2,396 / 2,312 | `audio-exact/music/current.json`; four states and their switch entries |
@@ -162,6 +162,16 @@ shutdown (441/441, 12 entry differences) and runtime task registration
 (738/713) remain candidates. `EnsureRuntimeSurfaces` is exact; the 361-byte
 `RuntimeCameraView::Apply` at `0x42A6E0` still differs in four x87 operand
 bytes, distinct from exact `ApplyFlatCamera` at `0x42A580`.
+
+Two LTCG context facts found on the bullet transform apply to other owners:
+
+- Code generation order decides private register parameters inside a call
+  cycle. `Advance` -> `SpawnBulletPattern` -> `SpawnSingleBullet` -> `Advance`
+  only passes the descriptor in ESI when `BulletSpawn.cpp` is linked first.
+- A direct call from an ordinary COFF object keeps a `/GL` function on its
+  declared convention (`probes/bullet-pattern-ctor-context.cpp` restores the
+  ECX constructor), but callers then lose the information used to reserve one
+  argument block. `AimBulletAtPlayer` appears to be visible to LTCG natively.
 
 Use TH12/TH11 twins as source/ABI leads (`scripts/scan-twins.py`), not as an
 acceptance oracle. 707 reviewed runtime-library rows were classified using

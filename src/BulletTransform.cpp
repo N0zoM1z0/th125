@@ -156,16 +156,18 @@ nextRecord:
         break;
     case 0x80000:
         {
+            // The high argument byte is the aim mode; bytes two and one are the
+            // child type and color. The fade bit is kept across the call.
             BulletSpawnPattern pattern;
             pattern.speed1 = record->value0;
             pattern.position = position;
             pattern.speed2 = record->value1;
-            pattern.aimMode = static_cast<unsigned short>((static_cast<unsigned int>(record->argument0) >> 24) & 0x7f);
-            pattern.type = static_cast<unsigned char>(record->argument0 >> 16);
-            pattern.color = static_cast<signed char>(record->argument0 >> 8);
+            pattern.aimMode = static_cast<unsigned short>(static_cast<unsigned int>(record->argument0 & 0x7f000000) >> 24);
+            pattern.type = reinterpret_cast<const unsigned char *>(&record->argument0)[2];
+            pattern.color = reinterpret_cast<const signed char *>(&record->argument0)[1];
             pattern.count1 = static_cast<short>(record->argument1);
-            pattern.transformStartIndex = record->argument0 & 0xff;
             int fade = record->argument0 & 0x80000000;
+            pattern.transformStartIndex = record->argument0 & 0xff;
             ++record;
             ++transformIndex;
             pattern.angle = record->value0;
@@ -226,7 +228,7 @@ nextRecord:
         velocity.FromAngleMagnitude(angle, speed);
         break;
     case 0x8000000:
-        activeFlags |= record->kind;
+        activeFlags |= 0x8000000;
         angleSpeedVector.FromAngleMagnitude(record->value0, record->value1);
         angleSpeedVector.z = 0.0f;
         angleSpeedAngle = record->value0;
@@ -248,7 +250,7 @@ nextRecord:
         if (transformIndex && transformSound >= 0) g_BulletSoundPlayer.Play(transformSound);
         break;
     case 0x40000000:
-        activeFlags |= record->kind;
+        activeFlags |= 0x40000000;
         scalarTween.initial = record->value0;
         scalarTween.target = record->value1;
         scalarTween.control1 = 0.0f;
