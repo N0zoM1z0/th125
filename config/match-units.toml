@@ -10680,3 +10680,33 @@ linkages = [
   { offset = 18, type = "DIR32", symbol = "__real@4f800000", target = 0x4A28B8 },
   { offset = 24, type = "DIR32", symbol = "__real@3df0000000000000", target = 0x4A2958 },
 ]
+
+[units.start-animation-scale-tween]
+artifact_kind = "linked-pe"
+source = "src/AnimationTween.cpp"
+support_sources = ["src/AnimationScriptExecute.cpp", "src/AnimationScriptRandom.cpp", "src/Random.cpp", "src/StageTimerAdd.cpp", "src/StageTween.cpp", "src/AnimationCreation.cpp", "src/AnimationWarpEffect.cpp", "src/PlayerCameraGeometry.cpp", "src/AnimationVmPlacement.cpp", "src/BulletScale.cpp", "probes/animation-script-execute-context.cpp"]
+output_dir = "build/match-linked/AnimationScriptHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationScriptExecuteProbe@0"
+functions = ["StartAnimationScaleTween"]
+symbol = "?StartAnimationScaleTween@@YGXPAUAnimationScriptVm@@HEPBUAnimationFloatPair@@1@Z"
+target_address = 0x458350
+size = 138
+linkages = [
+  { offset = 103, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308 },
+]
+
+[units.start-animation-scale2-tween]
+artifact_kind = "linked-pe"
+source = "src/AnimationTween.cpp"
+support_sources = ["src/AnimationScriptExecute.cpp", "src/AnimationScriptRandom.cpp", "src/Random.cpp", "src/StageTimerAdd.cpp", "src/StageTween.cpp", "src/AnimationCreation.cpp", "src/AnimationWarpEffect.cpp", "src/PlayerCameraGeometry.cpp", "src/AnimationVmPlacement.cpp", "src/BulletScale.cpp", "probes/animation-script-execute-context.cpp"]
+output_dir = "build/match-linked/AnimationScriptHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationScriptExecuteProbe@0"
+functions = ["StartAnimationScale2Tween"]
+symbol = "?StartAnimationScale2Tween@@YGXPAUAnimationScriptVm@@HEPBUAnimationFloatPair@@1@Z"
+target_address = 0x458240
+size = 138
+linkages = [
+  { offset = 103, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308 },
+]

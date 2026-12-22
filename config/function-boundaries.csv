@@ -1411,3 +1411,5 @@ address,span_end,state,evidence
 0x00406DB0,0x00406DE3,reviewed,"Target disassembly reviewed: contiguous entry to the single return, no interior data"
 0x0040C320,0x0040C353,reviewed,"Target disassembly reviewed: contiguous entry to the single return, no interior data"
 0x0040C4F0,0x0040C521,reviewed,"Target disassembly reviewed: contiguous entry to the single return, no interior data"
+0x00458350,0x004583D9,reviewed,"Target disassembly reviewed: contiguous entry to the single return, no interior data"
+0x00458240,0x004582C9,reviewed,"Target disassembly reviewed: contiguous entry to the single return, no interior data"

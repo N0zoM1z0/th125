@@ -57,6 +57,13 @@ template<class Value> __forceinline float TweenFactor(const AnimationTween<Value
     return curve <= 15 ? EvaluateStageEasing(curve, progress) : progress;
 }
 
+template<class Value> __forceinline void SetTweenRange(AnimationTween<Value> &tween,
+    const Value &initial, const Value &target)
+{
+    tween.initial = initial;
+    tween.target = target;
+}
+
 __forceinline void HermiteWeights(float progress, float &a, float &b, float &c, float &d)
 {
     a = static_cast<float>((2.0 * progress + 1.0) * ((progress - 1.0) * (progress - 1.0)));
@@ -175,7 +182,7 @@ AnimationFloatPair __stdcall StepAnimationScaleTween(AnimationTween<AnimationFlo
     return (self->target - self->initial) * factor + self->initial;
 }
 
-void __stdcall StartAnimationAlphaTween(AnimationScriptVm *vm, int duration, int mode,
+void __stdcall StartAnimationAlphaTween(AnimationScriptVm *vm, int duration, unsigned char mode,
     unsigned char initial, unsigned char target)
 {
     AnimationTween<int> &tween = vm->alphaTween;
@@ -188,43 +195,39 @@ void __stdcall StartAnimationAlphaTween(AnimationScriptVm *vm, int duration, int
     ResetTweenTime(tween.time);
 }
 
-void __stdcall StartAnimationColorTween(AnimationScriptVm *vm, int duration, int mode,
+void __stdcall StartAnimationColorTween(AnimationScriptVm *vm, int duration, unsigned char mode,
     const AnimationColorBytes *initial, const AnimationColorBytes *target)
 {
     AnimationTween<AnimationColorValue> &tween = vm->colorTween;
     const unsigned char *from = reinterpret_cast<const unsigned char *>(initial);
     const unsigned char *to = reinterpret_cast<const unsigned char *>(target);
-    const AnimationColorValue zero(0, 0, 0);
     tween.duration = duration;
+    const AnimationColorValue zero(0, 0, 0);
     tween.control1 = zero;
     tween.control2 = zero;
     tween.mode = mode;
-    const AnimationColorValue first(from[0], from[1], from[2]);
-    const AnimationColorValue last(to[0], to[1], to[2]);
-    tween.initial = first;
-    tween.target = last;
+    SetTweenRange(tween, AnimationColorValue(from[0], from[1], from[2]),
+        AnimationColorValue(to[0], to[1], to[2]));
     ResetTweenTime(tween.time);
 }
 
-void __stdcall StartAnimationColor2Tween(AnimationScriptVm *vm, int duration, int mode,
+void __stdcall StartAnimationColor2Tween(AnimationScriptVm *vm, int duration, unsigned char mode,
     const AnimationColorBytes *initial, const AnimationColorBytes *target)
 {
     AnimationTween<AnimationColorValue> &tween = vm->color2Tween;
     const unsigned char *from = reinterpret_cast<const unsigned char *>(initial);
     const unsigned char *to = reinterpret_cast<const unsigned char *>(target);
-    const AnimationColorValue zero(0, 0, 0);
     tween.duration = duration;
+    const AnimationColorValue zero(0, 0, 0);
     tween.control1 = zero;
     tween.control2 = zero;
     tween.mode = mode;
-    const AnimationColorValue first(from[0], from[1], from[2]);
-    const AnimationColorValue last(to[0], to[1], to[2]);
-    tween.initial = first;
-    tween.target = last;
+    SetTweenRange(tween, AnimationColorValue(from[0], from[1], from[2]),
+        AnimationColorValue(to[0], to[1], to[2]));
     ResetTweenTime(tween.time);
 }
 
-void __stdcall StartAnimationAlpha2Tween(AnimationScriptVm *vm, int duration, int mode,
+void __stdcall StartAnimationAlpha2Tween(AnimationScriptVm *vm, int duration, unsigned char mode,
     unsigned char initial, unsigned char target)
 {
     AnimationTween<int> &tween = vm->alpha2Tween;
@@ -235,7 +238,7 @@ void __stdcall StartAnimationAlpha2Tween(AnimationScriptVm *vm, int duration, in
     ResetTweenTime(tween.time);
 }
 
-void __stdcall StartAnimationScaleTween(AnimationScriptVm *vm, int duration, int mode,
+void __stdcall StartAnimationScaleTween(AnimationScriptVm *vm, int duration, unsigned char mode,
     const AnimationFloatPair *initial, const AnimationFloatPair *target)
 {
     AnimationTween<AnimationFloatPair> &tween = vm->scaleTween;
@@ -246,7 +249,7 @@ void __stdcall StartAnimationScaleTween(AnimationScriptVm *vm, int duration, int
     ResetTweenTime(tween.time);
 }
 
-void __stdcall StartAnimationScale2Tween(AnimationScriptVm *vm, int duration, int mode,
+void __stdcall StartAnimationScale2Tween(AnimationScriptVm *vm, int duration, unsigned char mode,
     const AnimationFloatPair *initial, const AnimationFloatPair *target)
 {
     AnimationTween<AnimationFloatPair> &tween = vm->scale2Tween;

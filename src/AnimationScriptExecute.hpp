@@ -198,17 +198,17 @@ typedef char AnimationScriptCallbackOffset[(offsetof(AnimationScriptVm, tickCall
 AnimationColorValue __stdcall StepAnimationColorTween(AnimationTween<AnimationColorValue> *self);
 int __stdcall StepAnimationAlphaTween(AnimationTween<int> *self);
 AnimationFloatPair __stdcall StepAnimationScaleTween(AnimationTween<AnimationFloatPair> *self);
-void __stdcall StartAnimationAlphaTween(AnimationScriptVm *vm, int duration, int mode,
+void __stdcall StartAnimationAlphaTween(AnimationScriptVm *vm, int duration, unsigned char mode,
     unsigned char initial, unsigned char target);
-void __stdcall StartAnimationColorTween(AnimationScriptVm *vm, int duration, int mode,
+void __stdcall StartAnimationColorTween(AnimationScriptVm *vm, int duration, unsigned char mode,
     const AnimationColorBytes *initial, const AnimationColorBytes *target);
-void __stdcall StartAnimationColor2Tween(AnimationScriptVm *vm, int duration, int mode,
+void __stdcall StartAnimationColor2Tween(AnimationScriptVm *vm, int duration, unsigned char mode,
     const AnimationColorBytes *initial, const AnimationColorBytes *target);
-void __stdcall StartAnimationAlpha2Tween(AnimationScriptVm *vm, int duration, int mode,
+void __stdcall StartAnimationAlpha2Tween(AnimationScriptVm *vm, int duration, unsigned char mode,
     unsigned char initial, unsigned char target);
-void __stdcall StartAnimationScaleTween(AnimationScriptVm *vm, int duration, int mode,
+void __stdcall StartAnimationScaleTween(AnimationScriptVm *vm, int duration, unsigned char mode,
     const AnimationFloatPair *initial, const AnimationFloatPair *target);
-void __stdcall StartAnimationScale2Tween(AnimationScriptVm *vm, int duration, int mode,
+void __stdcall StartAnimationScale2Tween(AnimationScriptVm *vm, int duration, unsigned char mode,
     const AnimationFloatPair *initial, const AnimationFloatPair *target);
 void __stdcall ResetStageVectorTweenTime(StageVectorTween *self);
 void __stdcall ResetStageScalarTweenTime(AnimationTween<float> *self);
