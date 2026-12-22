@@ -146,8 +146,8 @@ code lengths are not a measure of behavior.
 | Owner | Target / candidate bytes | Where to resume in `.analysis/` |
 | --- | ---: | --- |
 | `ExecuteAnimationScript` `0x454430` | 13,288 / no maintained full source | Reviewed target extent; existing VM and value-accessor supports, `vm-interrupt/` |
-| `UpdateBullet` `0x407900` | 3,636 / 3,656 | `bullet-update/frontier/current-origin-tween.json`, `bullet-update/compare.py BulletUpdateOriginTweenCurrent`; native `0x28` frame vs aligned `0x34`, both tables included |
-| `SpawnSingleBullet` `0x4089B0` | 2,124 / 2,056 | `bullet-spawn/frontier/exclusion-reviewed.json`; round squared exclusion distance, not coordinate deltas |
+| `UpdateBullet` `0x407900` | 3,636 / 3,656 | `bullet-update/frontier/spawn-first.json`; unaligned `0x18` frame vs native `0x28`, so slot assignment dominates the positional differences; both tables remain in scope |
+| `SpawnSingleBullet` `0x4089B0` | 2,124 / 2,128 | `bullet-spawn/frontier/full.json` with `BulletSpawn.cpp` first; only the tail after the transform copy differs (register choice, `transformIndex` increment order, cursor reload) |
 | `ExecuteStageSceneScript` `0x405440` | 3,124 / 3,092 | `gpt-web/execute-stage-scene-script-order.json`; both switch tables and two EH delete actions remain in scope |
 | `UpdateMusicRoom` `0x448680` | 2,396 / 2,312 | `audio-exact/music/current.json`; four states and their switch entries |
 | `WinMain` `0x44DFD0` | 2,365 / 2,365 | `runtime-entry/entry-input-graph.json`; 1,305 differences; three trace calls should share native tail |
@@ -177,6 +177,12 @@ Two LTCG context facts found on the bullet transform apply to other owners:
   to the ordinary COFF helper. `AdvanceBulletTransformProgram` (3,284 bytes)
   is exact with these three conditions; try them on `UpdateBullet`,
   `SpawnSingleBullet` and the direction/bounce steps.
+
+Replace anchor stubs with real callee sources before judging an owner: check
+the MAP for `link-anchors.obj` rows. A stubbed callee hides which registers it
+preserves. This took `SpawnSingleBullet` from 179 to 52 differing instructions.
+Put `BulletSpawn.cpp` first for `UpdateBullet` too; with `BulletUpdate.cpp`
+first the linker aligns its stack and the native owner does not.
 
 Use TH12/TH11 twins as source/ABI leads (`scripts/scan-twins.py`), not as an
 acceptance oracle. 707 reviewed runtime-library rows were classified using
