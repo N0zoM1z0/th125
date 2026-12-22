@@ -48,7 +48,10 @@ static __forceinline AnimationVmId CreateBulletDeathEffect(AnimationDocumentView
     vm->flags2 |= 2;
     vm->layer = 23;
     if (!position)
-        vm->position.x = vm->position.y = vm->position.z = 0.0f;
+    {
+        CameraVector origin = {0.0f, 0.0f, 0.0f};
+        vm->position = origin;
+    }
     else
     {
         vm->position.x = position->x + 128.0 + 192.0;
@@ -119,7 +122,8 @@ static __forceinline void ScatterCapturedBullet(BulletTransformView *bullet,
         BulletVectorView position;
         position.FromAngleMagnitude(NextBulletRandomAngle(), magnitude);
         position.x = localXFirst ? position.x + bullet->position.x : bullet->position.x + position.x;
-        position.y += bullet->position.y;
+        const BulletVectorView *origin = &bullet->position;
+        position.y += origin->y;
         position.z = 0.0f;
         SpawnBulletReward(&position, -1);
     }
@@ -133,7 +137,11 @@ static __forceinline CreatedAnimationVmView *BulletAnimation(BulletTransformView
 int __stdcall UpdateBullet(BulletTransformView *bullet)
 {
     AdvanceStageTimer(&bullet->lifetime);
-    if (bullet->flags & 8) goto remove;
+    if (bullet->flags & 8)
+    {
+        RemoveBullet(bullet);
+        return -1;
+    }
     if (g_SceneController->flags & 2)
     {
         if (bullet->state != 5 || bullet->despawnTime.current < 3) goto animate;
@@ -178,16 +186,17 @@ int __stdcall UpdateBullet(BulletTransformView *bullet)
             if (scale == 1.0f) bullet->flags &= ~0x40u;
         }
     }
-    switch (bullet->state)
+    switch (static_cast<unsigned short>(bullet->state))
     {
     case 2:
         {
             BulletVectorView displacement = BulletDisplacement(bullet);
             BulletVectorView half = {displacement.x * 0.5, displacement.y * 0.5,
                 0.5 * displacement.z};
-            bullet->position.x += half.x;
-            bullet->position.y += half.y;
-            bullet->position.z = half.z + bullet->position.z;
+            BulletVectorView *position = &bullet->position;
+            position->x += half.x;
+            position->y += half.y;
+            position->z = half.z + position->z;
         }
         if (bullet->despawnTime.current >= 8 && (bullet->flags & 2))
         {
@@ -287,7 +296,7 @@ int __stdcall UpdateBullet(BulletTransformView *bullet)
     {
         if (bullet->activeFlags & 0x20000) StepBulletWrap0(bullet);
         if (bullet->activeFlags & 0x40000) StepBulletWrap1(bullet);
-        if (!(bullet->activeFlags & 0x400) && bullet->collisionDelay <= 0 &&
+        if (!(bullet->activeFlags & 0x400) && bullet->collisionDelay < 1 &&
             IsBulletOutside(&bullet->position, bullet->sprite->width, bullet->sprite->height))
             goto remove;
     }
