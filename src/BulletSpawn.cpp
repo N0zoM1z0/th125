@@ -7,7 +7,12 @@
 
 static __forceinline float SpawnRandomFraction()
 {
-    return static_cast<float>(NextRandom32(&g_TextRandomState) * 2.3283064365386963e-10);
+    return static_cast<float>(static_cast<float>(NextRandom32(&g_TextRandomState)) * 2.3283064365386963e-10);
+}
+
+static __forceinline float SpawnRandomScaled(float range)
+{
+    return SpawnRandomFraction() * range;
 }
 
 static __forceinline void ResetSpawnTimer(StageTimerView *time)
@@ -77,14 +82,14 @@ int __stdcall SpawnSingleBullet(BulletManagerTransformView *manager,
     case 6:
         {
             float range = pattern->angle - pattern->angleStep;
-            float offset = SpawnRandomFraction() * range;
+            float offset = SpawnRandomScaled(range);
             angle = pattern->angleStep + offset;
         }
         break;
     case 7:
         {
             float range = pattern->speed1 - pattern->speed2;
-            float offset = SpawnRandomFraction() * range;
+            float offset = SpawnRandomScaled(range);
             speed = offset + pattern->speed2;
             angle = static_cast<float>(index1 * static_cast<double>(6.2831855f) / pattern->count1 + 0.0);
             angle += index2 * pattern->angleStep + pattern->angle;
@@ -93,10 +98,10 @@ int __stdcall SpawnSingleBullet(BulletManagerTransformView *manager,
     case 8:
         {
             float range = pattern->angle - pattern->angleStep;
-            float offset = SpawnRandomFraction() * range;
+            float offset = SpawnRandomScaled(range);
             angle = pattern->angleStep + offset;
             range = pattern->speed1 - pattern->speed2;
-            offset = SpawnRandomFraction() * range;
+            offset = SpawnRandomScaled(range);
             speed = offset + pattern->speed2;
         }
         break;
@@ -117,8 +122,7 @@ int __stdcall SpawnSingleBullet(BulletManagerTransformView *manager,
         // Round the squared distance, not the individual coordinate differences.
         const double y = static_cast<double>(bullet->position.y) - g_PlayerSystem->position.y;
         const double x = static_cast<double>(bullet->position.x) - g_PlayerSystem->position.x;
-        const float distance = static_cast<float>(x * x + y * y);
-        if (distance < manager->spawnExclusionDistanceSquared) return -1;
+        if (manager->spawnExclusionDistanceSquared > static_cast<float>(x * x + y * y)) return -1;
     }
     bullet->flags |= 1;
     bullet->state = 1;
@@ -140,34 +144,35 @@ int __stdcall SpawnSingleBullet(BulletManagerTransformView *manager,
     InitializeBulletAnimation(vm, manager->document,
         g_BulletSprites[static_cast<short>(pattern->type)].script);
     bullet->flags |= 0x10;
-    BulletSpriteMetadata *sprite = &g_BulletSprites[static_cast<short>(pattern->type)];
-    bullet->spriteMetadata = sprite;
-    switch (sprite->despawnMode)
+    bullet->spriteMetadata = &g_BulletSprites[static_cast<short>(pattern->type)];
+    switch (g_BulletSprites[static_cast<short>(pattern->type)].despawnMode)
     {
     case 0: bullet->despawnScript = pattern->color * 2 + 4; break;
     case 1: bullet->despawnScript = g_BulletDespawnScripts[pattern->color]; break;
-    case 2: bullet->despawnScript = -1; bullet->flags |= 0x10; break;
+    case 2: bullet->flags |= 0x10; bullet->despawnScript = -1; break;
     case 3: bullet->despawnScript = 16; break;
     case 4: bullet->despawnScript = 6; break;
     case 6:
-        bullet->despawnScript = *reinterpret_cast<int *>(
-            reinterpret_cast<unsigned char *>(sprite) + 0x10 + pattern->color * 0x10);
-        bullet->flags |= 0x10;
+        {
+            const int script = *reinterpret_cast<const int *>(
+            reinterpret_cast<const unsigned char *>(&g_BulletSprites[static_cast<short>(pattern->type)]) + 0x10 + pattern->color * 0x10);
+            bullet->flags |= 0x10;
+            bullet->despawnScript = script;
+        }
         break;
     }
-    bullet->drawBucketIndex = *reinterpret_cast<unsigned int *>(
-        reinterpret_cast<unsigned char *>(sprite) + 0x108);
+    bullet->drawBucketIndex = *reinterpret_cast<const unsigned int *>(
+        reinterpret_cast<const unsigned char *>(&g_BulletSprites[static_cast<short>(pattern->type)]) + 0x108);
     bullet->transformSound = pattern->transformSound;
     bullet->collisionDelay = 5;
-    bullet->radius = bullet->radiusCopy = sprite->radius;
+    bullet->radius = bullet->radiusCopy = g_BulletSprites[static_cast<short>(pattern->type)].radius;
     bullet->initialTransformFlags = pattern->flags;
     bullet->activeFlags = 0;
     bullet->transformIndex = pattern->transformStartIndex;
     memcpy(bullet->transforms, pattern->transforms, sizeof(bullet->transforms));
-    const BulletTransformRecord *record = &pattern->transforms[pattern->transformStartIndex];
-    if (record->kind == 2)
+    if (pattern->transforms[pattern->transformStartIndex].kind == 2)
     {
-        SignalSpawnAnimation(vm, static_cast<short>(static_cast<short>(record->argument0) + 7));
+        SignalSpawnAnimation(vm, static_cast<short>(static_cast<short>(pattern->transforms[pattern->transformStartIndex].argument0) + 7));
         bullet->state = 2;
         BulletVectorView offset = {static_cast<float>(bullet->velocity.x * 4.0),
             static_cast<float>(bullet->velocity.y * 4.0),
@@ -181,7 +186,8 @@ int __stdcall SpawnSingleBullet(BulletManagerTransformView *manager,
     bullet->AdvanceTransformProgram();
     ExecuteBulletAnimation(vm);
     ++bullet;
-    manager->bulletCursor = bullet->state == 6 ? manager->bullets : bullet;
+    if (bullet->state == 6) manager->bulletCursor = manager->bullets;
+    else manager->bulletCursor = bullet;
     return 0;
 }
 

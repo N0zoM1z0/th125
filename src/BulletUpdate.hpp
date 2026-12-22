@@ -9,7 +9,7 @@ int __stdcall UpdateBullet(BulletTransformView *bullet);
 void __stdcall RemoveBullet(BulletTransformView *bullet);
 float __stdcall StepBulletScale(BulletScalarTween *tween);
 void __stdcall SignalBulletAnimation(CreatedAnimationVmView *vm, short interrupt);
-int __stdcall ExecuteBulletAnimation(CreatedAnimationVmView *vm);
+int __fastcall ExecuteBulletAnimation(CreatedAnimationVmView *vm);
 int __stdcall CheckBulletRectangle(const BulletVectorView *position,
     const BulletCollisionSize *size);
 int __stdcall CheckBulletCircle(const BulletVectorView *position, float radius);
