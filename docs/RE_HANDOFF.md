@@ -147,7 +147,6 @@ code lengths are not a measure of behavior.
 | --- | ---: | --- |
 | `ExecuteAnimationScript` `0x454430` | 13,288 / no maintained full source | Reviewed target extent; existing VM and value-accessor supports, `vm-interrupt/` |
 | `UpdateBullet` `0x407900` | 3,636 / 3,656 | `bullet-update/frontier/current-origin-tween.json`, `bullet-update/compare.py BulletUpdateOriginTweenCurrent`; native `0x28` frame vs aligned `0x34`, both tables included |
-| `AdvanceBulletTransformProgram` `0x409200` | 3,284 / 3,280 | `bullet-transform/frontier/main-Maintained.json`; instruction diff with `twin-port/tools/port.py bullet-transform/frontier/spec.json`. Left: only the `AddAngles` argument block (`sub esp,8` natively) |
 | `SpawnSingleBullet` `0x4089B0` | 2,124 / 2,056 | `bullet-spawn/frontier/exclusion-reviewed.json`; round squared exclusion distance, not coordinate deltas |
 | `ExecuteStageSceneScript` `0x405440` | 3,124 / 3,092 | `gpt-web/execute-stage-scene-script-order.json`; both switch tables and two EH delete actions remain in scope |
 | `UpdateMusicRoom` `0x448680` | 2,396 / 2,312 | `audio-exact/music/current.json`; four states and their switch entries |
@@ -171,7 +170,13 @@ Two LTCG context facts found on the bullet transform apply to other owners:
 - A direct call from an ordinary COFF object keeps a `/GL` function on its
   declared convention (`probes/bullet-pattern-ctor-context.cpp` restores the
   ECX constructor), but callers then lose the information used to reserve one
-  argument block. `AimBulletAtPlayer` appears to be visible to LTCG natively.
+  argument block.
+- `AimBulletAtPlayer` callers reserve one argument block only when link-time
+  code generation sees its body. `probes/bullet-aim-context.cpp` built `/O1`
+  gives that and keeps ECX; it is context only, and `0x436BB0` stays credited
+  to the ordinary COFF helper. `AdvanceBulletTransformProgram` (3,284 bytes)
+  is exact with these three conditions; try them on `UpdateBullet`,
+  `SpawnSingleBullet` and the direction/bounce steps.
 
 Use TH12/TH11 twins as source/ABI leads (`scripts/scan-twins.py`), not as an
 acceptance oracle. 707 reviewed runtime-library rows were classified using
