@@ -149,16 +149,13 @@ int __stdcall SpawnSingleBullet(BulletManagerTransformView *manager,
     {
     case 0: bullet->despawnScript = pattern->color * 2 + 4; break;
     case 1: bullet->despawnScript = g_BulletDespawnScripts[pattern->color]; break;
-    case 2: bullet->flags |= 0x10; bullet->despawnScript = -1; break;
+    case 2: bullet->despawnScript = -1; bullet->flags |= 0x10; break;
     case 3: bullet->despawnScript = 16; break;
     case 4: bullet->despawnScript = 6; break;
     case 6:
-        {
-            const int script = *reinterpret_cast<const int *>(
+        bullet->despawnScript = *reinterpret_cast<const int *>(
             reinterpret_cast<const unsigned char *>(&g_BulletSprites[static_cast<short>(pattern->type)]) + 0x10 + pattern->color * 0x10);
-            bullet->flags |= 0x10;
-            bullet->despawnScript = script;
-        }
+        bullet->flags |= 0x10;
         break;
     }
     bullet->drawBucketIndex = *reinterpret_cast<const unsigned int *>(
