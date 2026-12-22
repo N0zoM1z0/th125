@@ -33,6 +33,11 @@ static __forceinline float SelectBulletAngle(const float &value, BulletTransform
     return value;
 }
 
+static __forceinline float OffsetBulletAim(float offset, BulletTransformView *bullet)
+{
+    return AddAngles(AimBulletAtPlayer(&bullet->position), offset);
+}
+
 // Kept inline so the two real sprite-reset paths retain their own dispatches.
 static __forceinline void ChangeBulletSprite(BulletTransformView *bullet,
     const BulletTransformRecord *record)
@@ -155,22 +160,22 @@ nextRecord:
             pattern.speed1 = record->value0;
             pattern.position = position;
             pattern.speed2 = record->value1;
-            unsigned int packed = static_cast<unsigned int>(record->argument0);
-            pattern.type = static_cast<unsigned char>(packed >> 16);
-            pattern.color = static_cast<signed char>(packed >> 8);
-            pattern.aimMode = static_cast<unsigned short>((packed >> 24) & 0x7f);
+            pattern.aimMode = static_cast<unsigned short>((static_cast<unsigned int>(record->argument0) >> 24) & 0x7f);
+            pattern.type = static_cast<unsigned char>(record->argument0 >> 16);
+            pattern.color = static_cast<signed char>(record->argument0 >> 8);
             pattern.count1 = static_cast<short>(record->argument1);
+            pattern.transformStartIndex = record->argument0 & 0xff;
+            int fade = record->argument0 & 0x80000000;
             ++record;
             ++transformIndex;
             pattern.angle = record->value0;
             pattern.angleStep = record->value1;
             pattern.count2 = static_cast<short>(record->argument0);
             pattern.flags = record->argument1;
-            pattern.transformStartIndex = packed & 0xff;
             memcpy(pattern.transforms, transforms, sizeof(pattern.transforms));
             SpawnBulletPattern(&pattern);
             ++transformIndex;
-            if (!(packed & 0x80000000)) goto nextRecord;
+            if (!fade) goto nextRecord;
             BeginBulletDespawn(this);
         }
         break;
@@ -189,7 +194,7 @@ nextRecord:
         InterruptBulletAnimation(reinterpret_cast<CreatedAnimationVmView *>(vmPrefix));
         break;
     case 0x2000000:
-        activeFlags |= record->kind;
+        activeFlags |= 0x2000000;
         moveTarget.x = record->value0;
         moveTarget.y = record->value1;
         if (record->argument1 & 0x100)
@@ -214,8 +219,7 @@ nextRecord:
     case 0x4000000:
         if (record->value0 >= 990.0)
         {
-            float offset = static_cast<float>(record->value0 - 999.0);
-            angle = AddAngles(AimBulletAtPlayer(&position), offset);
+            angle = OffsetBulletAim(static_cast<float>(record->value0 - 999.0), this);
         }
         else if (record->value0 >= -990.0) angle = record->value0;
         if (record->value1 >= -990.0) speed = record->value1;
@@ -235,7 +239,7 @@ nextRecord:
         else vmFlags &= ~0xe0u;
         break;
     case 0x20000000:
-        activeFlags |= record->kind;
+        activeFlags |= 0x20000000;
         changeMagnitude = (record->value0 - speed) / record->argument0;
         changeAngle = SelectBulletAngle(record->value1, this);
         ResetBulletTime(&changeTime);
@@ -247,7 +251,8 @@ nextRecord:
         activeFlags |= record->kind;
         scalarTween.initial = record->value0;
         scalarTween.target = record->value1;
-        scalarTween.control1 = scalarTween.control2 = 0.0f;
+        scalarTween.control1 = 0.0f;
+        scalarTween.control2 = 0.0f;
         scalarTween.duration = record->argument0;
         scalarTween.mode = record->argument1;
         scalarTween.ResetTime();
