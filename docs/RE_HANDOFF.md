@@ -7,11 +7,12 @@ if connected to the pinned image. Do not push without an explicit request.
 
 ## Checkpoint
 
-At source checkpoint `2b80600`: **442 accepted exact owners, 86,962 complete
-compared bytes**. The 2,096 inventory rows include provisional entries and
-runtime/library code; they are not an authored-code denominator. The whole
-executable has not been rebuilt. Owner matches, runtime fixture coverage,
-original TU partitioning and whole-image/link closure are separate facts.
+Handoff of 2026-12-22: **446 accepted exact owners, 91,224 complete compared
+bytes** (regenerate [PROGRESS.md](PROGRESS.md) for the current figure). The
+2,096 inventory rows include provisional entries and runtime/library code;
+they are not an authored-code denominator. The whole executable has not been
+rebuilt. Owner matches, runtime fixture coverage, original TU partitioning and
+whole-image/link closure are separate facts.
 
 | Question | Authoritative evidence |
 | --- | --- |
@@ -19,9 +20,15 @@ original TU partitioning and whole-image/link closure are separate facts.
 | What extent, identity and origin were reviewed? | [`functions.csv`](../config/functions.csv), [`function-boundaries.csv`](../config/function-boundaries.csv), [`origins.csv`](../config/origins.csv) |
 | What behavior was observed? | [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md), candidate evidence in the function inventory, and the scoped local fixture records |
 
-The workspace was parked with `build/` emptied. Accepted credits are unchanged;
-local producers and probe executables must be rebuilt before use. Saved fixture
-records report earlier runs, not fresh verification.
+`build/` is emptied at handoff. Accepted credits are unchanged; producers and
+probe executables must be rebuilt before use. Saved fixture records report
+earlier runs, not fresh verification. The bullet transform/spawn runtime
+fixtures and a full `--all` replay were not rerun after the latest bullet
+source changes (the units linking those sources were replayed exact).
+
+Commits use a plain subject and body: no model prefix and no trailers.
+Work on the large and hard owners first; the operator does not want easy
+functions picked for their count.
 
 ## Resume workflow
 
@@ -112,8 +119,10 @@ Preserve these verified properties when revising cases:
 
 ## Photo and actor dependencies
 
-These are complete but **non-exact** candidates; numbers are from named
-builds, not blanket claims for the current tree. Recipes below are relative to
+These are complete but **non-exact** candidates; numbers are from older named
+builds and were not re-measured for this handoff (the whole-source link reads
+7,708 bytes for `UpdatePlayerPhoto`, 4,061 for `TickPhotoEnemyMotion` and 886
+for `ClearEnemiesInPhoto`). Recipes below are relative to
 `.analysis/player-photo-update/`.
 
 | Owner | Target / candidate bytes | Resume |
@@ -137,36 +146,64 @@ the ledger. `PlayerCameraFrameContainsCircle` is also exact (228 bytes, three
 fields), using an LTCG linked context, not normal COFF. The angle-to-player
 and angle-toward-player helpers instead use ordinary COFF.
 
-## Other large-owner entry points
+## Where to continue
 
-These are **diagnostic checkpoints** (some historical). Rebuild the selected
-context before running its comparator. Positional counts across different
-code lengths are not a measure of behavior.
+### Near-exact candidates
+
+Measured on 2026-12-22 in one link of every `src/*.cpp` (see below). Counts
+are differing instructions with absolute addresses masked, so zero does **not**
+mean exact: relocation targets, jump tables and stack slots still need a
+complete unit comparison. Several also have older notes in their
+`functions.csv` row; read those first.
+
+| Owner | Target / candidate bytes | Differing instructions |
+| --- | ---: | ---: |
+| `DrawAnimationMode8` `0x45ABE0` | 1,411 / 1,432 | 39 |
+| `DrawDebugTextVm` `0x458850` | 1,592 / 1,600 | 44 |
+| `SpawnSingleBullet` `0x4089B0` | 2,124 / 2,128 | 52 |
+| `MovePlayerCamera` `0x438550` | 1,698 / 1,702 | 68 |
+| `LineLaserUpdateView::Update` `0x421740` | 1,179 / 1,151 | 35 |
+| `StepBulletSpecial` `0x40AD00` | 1,062 / 1,058 | 23 |
+| `DrawOutlinedSurfaceText` `0x44C830` | 525 / 525 | 4 with stack slots compared (four slot bytes) |
+| `RebuildBgmBuffers` `0x465CD0` | 353 / 353 | 0 masked |
+| `DrawAnimationVertexFan` `0x45B820` | 246 / 246 | 0 masked |
+| `FindBgmTrackIndex` `0x4523C0` | 215 / 215 | 0 masked |
+| `TextSurfaceTransferView::ReadFromSurface` `0x44CA40` | 201 / 201 | 0 masked |
+| `RunBgmWorkerThread` `0x4535E0` | 177 / 177 | 0 masked |
+
+### Large owners
 
 | Owner | Target / candidate bytes | Where to resume in `.analysis/` |
 | --- | ---: | --- |
 | `ExecuteAnimationScript` `0x454430` | 13,288 / no maintained full source | Reviewed target extent; existing VM and value-accessor supports, `vm-interrupt/` |
-| `UpdateBullet` `0x407900` | 3,636 / 3,656 | `bullet-update/frontier/spawn-first.json`; unaligned `0x18` frame vs native `0x28`, so slot assignment dominates the positional differences; both tables remain in scope |
-| `SpawnSingleBullet` `0x4089B0` | 2,124 / 2,128 | `bullet-spawn/frontier/full.json` with `BulletSpawn.cpp` first; only the tail after the transform copy differs (register choice, `transformIndex` increment order, cursor reload) |
-| `ExecuteStageSceneScript` `0x405440` | 3,124 / 3,092 | `gpt-web/execute-stage-scene-script-order.json`; both switch tables and two EH delete actions remain in scope |
+| `UpdateBullet` `0x407900` | 3,636 / 3,656 | `bullet-update/frontier/spawn-first.json`; about 185 instructions differ once stack offsets are ignored; candidate frame is `0x18`, native `0x28` (native keeps one more 12-byte vector and one dword) |
+| `SpawnSingleBullet` `0x4089B0` | 2,124 / 2,128 | `bullet-spawn/frontier/spawn-first.json`; only the tail after the transform copy differs (register choice, `transformIndex` increment order, cursor reload) |
+| `ExecuteStageSceneScript` `0x405440` | 3,124 / 3,052 | `gpt-web/execute-stage-scene-script-order.json`; both switch tables and two EH delete actions remain in scope |
 | `UpdateMusicRoom` `0x448680` | 2,396 / 2,312 | `audio-exact/music/current.json`; four states and their switch entries |
-| `WinMain` `0x44DFD0` | 2,365 / 2,365 | `runtime-entry/entry-input-graph.json`; 1,305 differences; three trace calls should share native tail |
-| `DispatchAudioCommands` `0x452CE0` | 1,292 / 1,292 | `audio-exact/baseline.json`; 58 differences, 90 fields incl. all eight entries |
+| `WinMain` `0x44DFD0` | 2,365 / 2,365 | `runtime-entry/entry-input-graph.json`; three trace calls should share native tail |
+| `DispatchAudioCommands` `0x452CE0` | 1,292 / 1,292 | `audio-exact/baseline.json`; 90 fields incl. all eight entries |
 | `CurvedLaserCapture` `0x427350` | 1,189 / 1,155 | `curved-laser-capture/`, `curved-laser-capture-runtime/`; preserve publication and manager reload |
 | `InitializeSoundEffects` `0x451E70` | 791 / 791 | `vm-interrupt/sound-init-failure-layout-context.json`; six register bytes, 28 bound fields |
 
 Startup configuration, DirectInput setup, D3D creation, viewport and all six
 frame dispatch/present mode owners have exact recipes. WinMain, runtime
-shutdown (441/441, 12 entry differences) and runtime task registration
-(738/713) remain candidates. `EnsureRuntimeSurfaces` is exact; the 361-byte
-`RuntimeCameraView::Apply` at `0x42A6E0` still differs in four x87 operand
-bytes, distinct from exact `ApplyFlatCamera` at `0x42A580`.
+shutdown and runtime task registration remain candidates.
+`EnsureRuntimeSurfaces` is exact; the 361-byte `RuntimeCameraView::Apply` at
+`0x42A6E0` still differs in x87 operand bytes, distinct from exact
+`ApplyFlatCamera` at `0x42A580`.
 
-Two LTCG context facts found on the bullet transform apply to other owners:
+## Link contexts: what changes codegen
 
+- Replace anchor stubs with real callee sources before judging an owner: check
+  the MAP for `link-anchors.obj` rows. A stubbed callee hides which registers
+  it preserves. This took `SpawnSingleBullet` from 179 to 52 differing
+  instructions and made `AdvanceBulletTransformProgram` and its neighbours
+  exact.
 - Code generation order decides private register parameters inside a call
   cycle. `Advance` -> `SpawnBulletPattern` -> `SpawnSingleBullet` -> `Advance`
   only passes the descriptor in ESI when `BulletSpawn.cpp` is linked first.
+  With `BulletUpdate.cpp` first, `UpdateBullet` also gets an aligned stack the
+  native owner does not have.
 - A direct call from an ordinary COFF object keeps a `/GL` function on its
   declared convention (`probes/bullet-pattern-ctor-context.cpp` restores the
   ECX constructor), but callers then lose the information used to reserve one
@@ -174,15 +211,33 @@ Two LTCG context facts found on the bullet transform apply to other owners:
 - `AimBulletAtPlayer` callers reserve one argument block only when link-time
   code generation sees its body. `probes/bullet-aim-context.cpp` built `/O1`
   gives that and keeps ECX; it is context only, and `0x436BB0` stays credited
-  to the ordinary COFF helper. `AdvanceBulletTransformProgram` (3,284 bytes)
-  is exact with these three conditions; try them on `UpdateBullet`,
-  `SpawnSingleBullet` and the direction/bounce steps.
+  to the ordinary COFF helper.
+- Declaration and initialization order can decide a single register:
+  `FixBestShotEdges` became exact by declaring the accumulators first and
+  zeroing them in two chained assignments.
 
-Replace anchor stubs with real callee sources before judging an owner: check
-the MAP for `link-anchors.obj` rows. A stubbed callee hides which registers it
-preserves. This took `SpawnSingleBullet` from 179 to 52 differing instructions.
-Put `BulletSpawn.cpp` first for `UpdateBullet` too; with `BulletUpdate.cpp`
-first the linker aligns its stack and the native owner does not.
+### Whole-source diagnostic link
+
+`.analysis/whole-program/all.json` compiles every source (about 15 minutes on
+one CPU). `cold_link` then fails with no linker output, because 410 objects
+exceed the command line; link the compiled objects with a response file and
+evaluate every inventory owner:
+
+```sh
+TH125_DISPATCH_BUILD=Whole timeout 3600 taskset -c 5 scripts/repo-python .analysis/vm-interrupt/dispatch-build.py .analysis/whole-program/all.json  # ends in ValueError
+taskset -c 5 scripts/repo-python .analysis/whole-program/link.py build/match-linked/Whole WinMain@16
+taskset -c 5 scripts/repo-python .analysis/whole-program/eval.py build/match-linked/Whole    # stack offsets ignored
+taskset -c 5 scripts/repo-python .analysis/whole-program/strict.py build/match-linked/Whole  # stack offsets compared
+```
+
+Regenerate `all.json`'s source list after adding files. Use it to find leads;
+acceptance units still need their own small recipe.
+
+Local helpers in `.analysis/tools/`: `affected.py SOURCE...` lists units whose
+linked inputs include a source, `many.py BUILD Name=symbol...` counts
+differences, `d2.py BUILD ADDR SIZE SYMBOL` prints them side by side.
+`.analysis/twin-port/tools/` has `port.py` (diff and unit emission) and
+`ledger.py` (record an accepted owner).
 
 Use TH12/TH11 twins as source/ABI leads (`scripts/scan-twins.py`), not as an
 acceptance oracle. 707 reviewed runtime-library rows were classified using
@@ -200,7 +255,7 @@ experiments, some superseded) remain searchable with
 `db908e1`. Start with the current ledgers before relying on an old statement.
 
 Retired linked-build archives, compiler outputs and old cleanup inventories
-were removed. Selected comparison reports and probe records are under
+were removed; `build/` was emptied again on 2026-12-22. Selected comparison reports and probe records are under
 `.analysis/paused-checkpoints/`; resume recipes and fixture source are still
 in their original scratch directories. Older local notes can name deleted
 outputs or archives. The target, tools and analyzer state were left intact.
