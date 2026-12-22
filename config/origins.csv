@@ -56,7 +56,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00406FF0,authored,stage-rendering,include,target-and-source-observed,select-stage-runtime-camera-stage-main
 0x00407120,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
 0x00407260,authored,bullet-capture,include,target-and-compiler-observed,remove-bullet
-0x00407310,unknown,,review,unknown,4895ce367f6ab90c6593a94ca0ecfa2aabe7477f0a9b7dd2ee8860327069436c
+0x00407310,authored,bullet-spawn,include,target-and-source-observed,construct-bullet-spawn-pattern
 0x004073C0,authored,bullet,include,target-and-source-observed,construct-owned-bullet-storage
 0x00407410,authored,bullet,include,target-and-source-observed,destroy-owned-bullet-storage
 0x00407450,authored,bullet,include,target-and-source-observed,initialize-bullet-manager
@@ -75,7 +75,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00408980,authored,bullet-manager,include,target-and-compiler-observed,bullet-manager-source-and-native-review
 0x004089B0,authored,bullet-spawn,include,target-and-source-observed,bullet-spawn-source-and-boundary-review
 0x00409200,authored,bullet,include,target-and-source-observed,bullet-transform-program
-0x00409EE0,authored,bullet-spawn,include,target-and-source-observed,bullet-spawn-source-and-boundary-review
+0x00409EE0,authored,bullet-spawn,include,target-and-source-observed,spawn-bullet-pattern
 0x00409F70,authored,bullet-motion,include,target-and-compiler-observed,bullet-motion-source-and-native-review
 0x00409FF0,authored,bullet-motion,include,target-and-compiler-observed,bullet-motion-source-and-native-review
 0x0040A100,authored,bullet-motion,include,target-and-compiler-observed,bullet-motion-source-and-native-review

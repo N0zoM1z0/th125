@@ -442,3 +442,5 @@ create-enemy-attachment-animation,0x0041A6A0,183,src/EnemyAttachmentAnimation.cp
 read-packed-enemy-script-int,0x00418C70,49,src/EnemyScriptOperands.cpp,exact
 read-packed-enemy-script-float,0x00418CB0,57,src/EnemyScriptOperands.cpp,exact
 bullet-transform-program,0x00409200,3284,src/BulletTransform.cpp,exact
+spawn-bullet-pattern,0x00409EE0,136,src/BulletSpawn.cpp,exact
+construct-bullet-spawn-pattern,0x00407310,33,src/BulletTransform.cpp,exact

@@ -10530,3 +10530,40 @@ linkages = [
   { offset = 3276, type = "DIR32", local = true, target = 0x4099a0 },
   { offset = 3280, type = "DIR32", local = true, target = 0x4099b4 },
 ]
+
+[units.spawn-bullet-pattern]
+artifact_kind = "linked-pe"
+source = "src/BulletSpawn.cpp"
+support_sources = ["src/BulletTransform.cpp", "src/BulletSoundQueue.cpp", "src/BulletTweenTime.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/AngleMath.cpp", "src/AnimationVmReset.cpp", "probes/bullet-transform-context.cpp", "src/BulletUpdate.cpp", "probes/bullet-sound-context.cpp", "src/BulletAnimationInterrupt.cpp", "src/AnimationBulletInitialize.cpp", "src/BulletCancel.cpp", "probes/bullet-pattern-ctor-context.cpp", "probes/bullet-aim-context.cpp"]
+normal_support_sources = ["probes/bullet-transform-context.cpp", "probes/bullet-pattern-ctor-context.cpp"]
+support_profiles = { "probes/bullet-aim-context.cpp" = ["/TP", "/O1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/BulletSpawnPatternRun"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletTransformProbe@4"
+functions = ["SpawnBulletPattern"]
+symbol = "?SpawnBulletPattern@@YGHPAUBulletSpawnPattern@@@Z"
+target_address = 0x409EE0
+size = 136
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "?g_BulletManager@@3PAUBulletManagerTransformView@@A", target = 0x4B677C },
+  { offset = 16, type = "REL32", symbol = "?AimBulletAtPlayer@@YIMPBUBulletVectorView@@@Z", target = 0x436BB0 },
+  { offset = 63, type = "REL32", symbol = "?SpawnSingleBullet@@YGHPAUBulletManagerTransformView@@PAUBulletSpawnPattern@@HHM@Z", target = 0x4089B0 },
+  { offset = 123, type = "REL32", symbol = "?PlayPositionedBulletSound@@YGXHM@Z", target = 0x452B60 },
+]
+
+[units.construct-bullet-spawn-pattern]
+artifact_kind = "linked-pe"
+source = "src/BulletTransform.cpp"
+support_sources = ["src/BulletSpawn.cpp", "src/BulletSoundQueue.cpp", "src/BulletTweenTime.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/AngleMath.cpp", "src/AnimationVmReset.cpp", "probes/bullet-transform-context.cpp", "src/BulletUpdate.cpp", "probes/bullet-sound-context.cpp", "src/BulletAnimationInterrupt.cpp", "src/AnimationBulletInitialize.cpp", "src/BulletCancel.cpp", "probes/bullet-pattern-ctor-context.cpp", "probes/bullet-aim-context.cpp"]
+normal_support_sources = ["probes/bullet-transform-context.cpp", "probes/bullet-pattern-ctor-context.cpp"]
+support_profiles = { "probes/bullet-aim-context.cpp" = ["/TP", "/O1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/BulletTransformProgram"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletTransformProbe@4"
+functions = ["BulletSpawnPattern"]
+symbol = "??0BulletSpawnPattern@@QAE@XZ"
+target_address = 0x407310
+size = 33
+linkages = [
+  { offset = 12, type = "REL32", symbol = "_memset", target = 0x475B00 },
+]

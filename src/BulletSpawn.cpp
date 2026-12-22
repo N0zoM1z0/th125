@@ -191,8 +191,11 @@ int __stdcall SpawnBulletPattern(BulletSpawnPattern *pattern)
     float angleToPlayer = AimBulletAtPlayer(&pattern->position);
     for (int index2 = 0; index2 < pattern->count2; ++index2)
         for (int index1 = 0; index1 < pattern->count1; ++index1)
-            if (SpawnSingleBullet(manager, pattern, index1, index2, angleToPlayer) == 1)
-                goto done;
+        {
+            int result = SpawnSingleBullet(manager, pattern, index1, index2, angleToPlayer);
+            if (result == 0) continue;
+            if (result == 1) goto done;
+        }
 done:
     if (pattern->flags & 0x80)
         PlayPositionedBulletSound(pattern->spawnSound, pattern->position.x);
