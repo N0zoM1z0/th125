@@ -444,3 +444,4 @@ read-packed-enemy-script-float,0x00418CB0,57,src/EnemyScriptOperands.cpp,exact
 bullet-transform-program,0x00409200,3284,src/BulletTransform.cpp,exact
 spawn-bullet-pattern,0x00409EE0,136,src/BulletSpawn.cpp,exact
 construct-bullet-spawn-pattern,0x00407310,33,src/BulletTransform.cpp,exact
+fix-best-shot-edges,0x0043E2C0,809,src/PhotoPixelRepair.cpp,exact

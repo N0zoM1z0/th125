@@ -41,7 +41,9 @@ void __stdcall FixBestShotEdges(unsigned char *pixels, PhotoFileHeaderView *head
             {
                 if (!source->alpha)
                 {
-                    int red = 0, neighbors = 0, colors = 0, alpha = 0, green = 0, blue = 0;
+                    int red, green, blue, colors, neighbors, alpha;
+                    alpha = neighbors = colors = 0;
+                    red = green = blue = 0;
                     if (column != 0) ACCUMULATE_EDGE(-1);
                     if (column != header->width - 1) ACCUMULATE_EDGE(1);
                     if (row != 0) ACCUMULATE_EDGE(-stride);

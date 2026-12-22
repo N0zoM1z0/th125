@@ -10567,3 +10567,20 @@ size = 33
 linkages = [
   { offset = 12, type = "REL32", symbol = "_memset", target = 0x475B00 },
 ]
+
+[units.fix-best-shot-edges]
+artifact_kind = "linked-pe"
+source = "src/PhotoPixelRepair.cpp"
+support_sources = ["src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp", "src/BestShotSave.cpp", "src/ReplayCompressionEncoder.cpp", "src/SharedFile.cpp", "src/PhotoPixelReadback.cpp", "src/ByteCipher.cpp", "probes/byte-cipher-context.cpp", "probes/best-shot-save-context.cpp"]
+output_dir = "build/match-linked/FixBestShotEdges"
+profile = ["/TP", "/O2", "/Oi-", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
+entry = "BestShotSaveProbe@36"
+functions = ["FixBestShotEdges"]
+symbol = "?FixBestShotEdges@@YGXPAEPAUPhotoFileHeaderView@@H@Z"
+target_address = 0x43E2C0
+size = 809
+linkages = [
+  { offset = 33, type = "REL32", symbol = "_malloc", target = 0x46BB9C },
+  { offset = 61, type = "REL32", symbol = "_memcpy", target = 0x4762D0 },
+  { offset = 792, type = "REL32", symbol = "_free", target = 0x46B493 },
+]
