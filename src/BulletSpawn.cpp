@@ -120,8 +120,8 @@ int __stdcall SpawnSingleBullet(BulletManagerTransformView *manager,
         const double x = static_cast<double>(bullet->position.x) - g_PlayerSystem->position.x;
         if (manager->spawnExclusionDistanceSquared > static_cast<float>(x * x + y * y)) return -1;
     }
-    bullet->flags |= 1;
     bullet->state = 1;
+    bullet->flags |= 1;
     ResetSpawnTimer(&bullet->despawnTime);
     ResetSpawnTimer(&bullet->lifetime);
     bullet->scale = 1.0f;
@@ -131,8 +131,8 @@ int __stdcall SpawnSingleBullet(BulletManagerTransformView *manager,
     bullet->activeFlags = pattern->flags;
     bullet->color = pattern->color;
     bullet->type = static_cast<short>(pattern->type);
-    bullet->flags = (bullet->flags & ~12u) | 2;
     bullet->spawnReset51c = 0;
+    bullet->flags = (bullet->flags & ~12u) | 2;
     CreatedAnimationVmView *vm = reinterpret_cast<CreatedAnimationVmView *>(bullet->vmPrefix);
     ResetCreatedAnimationVm(vm);
     bullet->vmCallback = SynchronizeBulletAnimation;
@@ -168,9 +168,10 @@ int __stdcall SpawnSingleBullet(BulletManagerTransformView *manager,
     {
         SignalSpawnAnimation(vm, static_cast<short>(static_cast<short>(pattern->transforms[start].argument0) + 7));
         bullet->state = 2;
-        BulletVectorView offset = {static_cast<float>(bullet->velocity.x * 4.0),
-            static_cast<float>(bullet->velocity.y * 4.0),
-            static_cast<float>(4.0 * bullet->velocity.z)};
+        const BulletVectorView &velocity = bullet->velocity;
+        BulletVectorView offset = {static_cast<float>(velocity.x * 4.0),
+            static_cast<float>(velocity.y * 4.0),
+            static_cast<float>(4.0 * velocity.z)};
         bullet->position.x -= offset.x;
         bullet->position.y -= offset.y;
         bullet->position.z -= offset.z;
