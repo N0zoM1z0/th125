@@ -86,6 +86,34 @@ AnimationVmId __stdcall CreateChildDocumentAnimation(AnimationDocumentView *docu
     return id;
 }
 
+// A child that starts where its parent is drawn and joins the active list unlinked.
+AnimationVmId __stdcall CreatePlacedChildDocumentAnimation(AnimationDocumentView *document,
+    int script, CreatedAnimationVmView *parent)
+{
+    if (g_MainRuntime.flags & 0x8000)
+    {
+        EnterCriticalSection(&g_MainRuntime.criticalSections[9]);
+        ++g_MainRuntime.criticalDepth[9];
+    }
+    ++reinterpret_cast<AnimationCreationDocumentView *>(document)->creationCount;
+    CreatedAnimationVmView *vm = AllocateAnimationVm();
+    vm->layer = parent->layer;
+    vm->flags2 |= 2;
+    vm->position = parent->position;
+    InitializeDocumentAnimation(vm, document, script);
+    vm->rotation = parent->rotation;
+    vm->position2 = parent->origin;
+
+    AnimationVmId id = AppendActiveAnimation(vm);
+
+    if (g_MainRuntime.flags & 0x8000)
+    {
+        LeaveCriticalSection(&g_MainRuntime.criticalSections[9]);
+        --g_MainRuntime.criticalDepth[9];
+    }
+    return id;
+}
+
 // A document VM on the secondary list, at the origin with the default layer.
 AnimationVmId __stdcall CreateSecondaryDocumentAnimation(AnimationDocumentView *document, int script)
 {

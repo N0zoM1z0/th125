@@ -171,11 +171,15 @@ complete unit comparison. Several also have older notes in their
 | `TextSurfaceTransferView::ReadFromSurface` `0x44CA40` | 201 / 201 | 0 masked |
 | `RunBgmWorkerThread` `0x4535E0` | 177 / 177 | 0 masked |
 
+- The script interpreter only gets native private conventions when its tween
+  starters, steppers, timer helpers, warp builder and child creators are real
+  bodies in the link; anchors keep them stack-called and rotate registers.
+
 ### Large owners
 
 | Owner | Target / candidate bytes | Where to resume in `.analysis/` |
 | --- | ---: | --- |
-| `ExecuteAnimationScript` `0x454430` | 13,288 / no maintained full source | Reviewed target extent; existing VM and value-accessor supports, `vm-interrupt/` |
+| `ExecuteAnimationScript` `0x454430` | 13,288 / 13,232 | `src/AnimationScriptExecute.cpp` in `bonus/exec.json`; `tools/percase.py` counts differences per opcode. Open: frame `0xf8` against `0xd8`, hold-block placement, a few cross-jumped tails, commutative x87 operand order in the update section |
 | `DisplayPlayerCameraPhotoBonuses` `0x433C20` | 6,340 / 6,495 | `bonus/full.json` + `bonus/entry.cpp`; `0x8C` frame and row structure match; the create helper takes id/manager in EDI/ESI where native has ESI/EDI, which rotates the display registers and costs a layer reload per row |
 | `UpdateBullet` `0x407900` | 3,636 / 3,656 | `bullet-update/frontier/spawn-first.json`; about 185 instructions differ once stack offsets are ignored; candidate frame is `0x18`, native `0x28` (native keeps one more 12-byte vector and one dword) |
 | `SpawnSingleBullet` `0x4089B0` | 2,124 / 2,128 | `bullet-spawn/frontier/spawn-first.json`; only the tail after the transform copy differs (register choice, `transformIndex` increment order, cursor reload) |

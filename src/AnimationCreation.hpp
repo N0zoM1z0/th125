@@ -72,7 +72,8 @@ struct CreatedAnimationVmView
     CreatedAnimationLinkView childLink;
     CreatedAnimationVmView *renderNext;
     int layer;
-    unsigned char unknown024[0x3c - 0x24];
+    CameraVector rotation;
+    unsigned char unknown030[0x3c - 0x30];
     CreatedAnimationVmView *parent;
     float scale040[2];
     float scaleX, scaleY;
@@ -102,7 +103,8 @@ struct CreatedAnimationVmView
     unsigned char unknown404[0x42c - 0x404];
     CameraVector origin;
     CameraVector position;
-    unsigned char unknown444[0x480 - 0x444];
+    CameraVector position2;
+    unsigned char unknown450[0x480 - 0x450];
     void *ownedBuffer;
     union
     {
@@ -167,6 +169,8 @@ inline AnimationVmId SpawnDocumentAnimation(AnimationDocumentView *document,
 {
     return CreateDocumentAnimation(document, script, layer, flags, position);
 }
+AnimationVmId __stdcall CreatePlacedChildDocumentAnimation(AnimationDocumentView *document,
+    int script, CreatedAnimationVmView *parent);
 AnimationVmId __stdcall CreateChildDocumentAnimation(AnimationDocumentView *document,
     int script, CreatedAnimationVmView *parent, unsigned int flags);
 AnimationVmId __stdcall CreateSecondaryDocumentAnimation(AnimationDocumentView *document, int script);
