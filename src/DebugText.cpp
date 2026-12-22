@@ -48,6 +48,20 @@ DebugTextId DebugTextManagerView::Add(const CameraVector *position, const char *
     return id;
 }
 
+// Formats with the manager's current style, without the plain-text flag override.
+DebugTextId __cdecl DebugTextManagerView::PrintStyled(const CameraVector *position,
+    const char *format, ...)
+{
+    char text[256];
+    va_list arguments;
+    va_start(arguments, format);
+    vsprintf(text, format, arguments);
+    va_end(arguments);
+    DebugTextId id;
+    id = Add(position, text);
+    return id;
+}
+
 DebugTextId __cdecl DebugTextManagerView::Print(const CameraVector *position,
     const char *format, ...)
 {

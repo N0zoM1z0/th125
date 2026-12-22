@@ -1405,3 +1405,4 @@ address,span_end,state,evidence
 0x00418C70,0x00418CA0,reviewed,"Complete 49-byte packed integer reader, 17 instructions with RET 4 and tail jump to 0x468F40; 15 following INT3 and nine calls in the high dispatcher; no observed interior entry or local table/EH."
 0x00418CB0,0x00418CE8,reviewed,"Complete 57-byte packed float reader, 18 instructions through RET 8 and seven following INT3; thirteen calls in the high dispatcher; no observed interior entry or local table/EH."
 0x00407310,0x00407330,reviewed,"Complete 33-byte thiscall constructor; 11 instructions, one memset call, one RET, sole caller 0x409771, following INT3"
+0x004016B0,0x00401713,reviewed,Complete frame-bounded owner with cookie check and single return; 29 photo bonus rows call it

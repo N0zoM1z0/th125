@@ -10,11 +10,6 @@ void __stdcall InitializeCameraPhotoBonusVm(AnimationVmView *vm,
 void __stdcall CreateCameraPhotoBonusVm(AnimationVmId *id,
     const CameraVector *position, int sprite, int layer);
 
-struct PhotoBonusTextManagerView : DebugTextManagerView
-{
-    DebugTextId __cdecl PrintStyled(const CameraVector *position, const char *format, ...);
-};
-
 namespace
 {
 struct PhotoBonusHudView
@@ -40,17 +35,28 @@ struct PhotoBonusRows
 
     __forceinline void Image(int sprite)
     {
-        if (animated)
+        if (!animated)
+            CreateCameraPhotoBonusVm(&hud->animationIds[count], &cursor, sprite, layer);
+        else
             InitializeCameraPhotoBonusVm(reinterpret_cast<AnimationVmView *>(hud->animations[count]),
                 &cursor, sprite, layer);
-        else
-            CreateCameraPhotoBonusVm(&hud->animationIds[count], &cursor, sprite, layer);
     }
-    __forceinline PhotoBonusTextManagerView *BeginValue(int sprite)
+    __forceinline DebugTextManagerView *BeginValue(int sprite)
     {
-        Image(sprite);
-        PhotoBonusTextManagerView *text = reinterpret_cast<PhotoBonusTextManagerView *>(g_DebugTextManager);
-        text->unknown1c81c = animated ? 200 : 1000000;
+        DebugTextManagerView *text;
+        if (!animated)
+        {
+            CreateCameraPhotoBonusVm(&hud->animationIds[count], &cursor, sprite, layer);
+            text = g_DebugTextManager;
+            text->unknown1c81c = 1000000;
+        }
+        else
+        {
+            InitializeCameraPhotoBonusVm(reinterpret_cast<AnimationVmView *>(hud->animations[count]),
+                &cursor, sprite, layer);
+            text = g_DebugTextManager;
+            text->unknown1c81c = 200;
+        }
         cursor.x = static_cast<float>(cursor.x + 135.0);
         text->unknown1c828 = layer;
         return text;
@@ -66,13 +72,13 @@ struct PhotoBonusRows
     }
     __forceinline void Integer(int sprite, const char *format, const int &value)
     {
-        PhotoBonusTextManagerView *text = BeginValue(sprite);
+        DebugTextManagerView *text = BeginValue(sprite);
         FinishValue(text->PrintStyled(&cursor, format, value));
     }
-    __forceinline void Multiplier(int sprite, const float &value)
+    __forceinline void Multiplier(int sprite, double value)
     {
-        PhotoBonusTextManagerView *text = BeginValue(sprite);
-        FinishValue(text->PrintStyled(&cursor, "*%2.2f", static_cast<double>(value)));
+        DebugTextManagerView *text = BeginValue(sprite);
+        FinishValue(text->PrintStyled(&cursor, "*%2.2f", value));
     }
 };
 }
@@ -184,7 +190,7 @@ void __stdcall DisplayPlayerCameraPhotoBonuses(const CameraVector *position,
     {
         // Native passes an integer zero to this floating conversion. Its second
         // vararg word is unspecified caller-stack storage; do not invent a value.
-        PhotoBonusTextManagerView *manager = rows.BeginValue(0x32);
+        DebugTextManagerView *manager = rows.BeginValue(0x32);
         rows.FinishValue(manager->PrintStyled(&rows.cursor, "*%2.2f", 0));
     }
     rows.cursor.y = static_cast<float>(rows.cursor.y + 12.0);

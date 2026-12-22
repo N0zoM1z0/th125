@@ -38,6 +38,7 @@ struct DebugTextManagerView
 
     DebugTextId Add(const CameraVector *position, const char *text);
     DebugTextId __cdecl Print(const CameraVector *position, const char *format, ...);
+    DebugTextId __cdecl PrintStyled(const CameraVector *position, const char *format, ...);
 };
 extern DebugTextManagerView *g_DebugTextManager;
 typedef char DebugTextEntrySize[(sizeof(DebugTextEntryView) == 0x164) ? 1 : -1];

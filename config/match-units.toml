@@ -3371,6 +3371,25 @@ linkages = [
   { offset = 112, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46b484 },
 ]
 
+[units.print-styled-debug-text]
+artifact_kind = "linked-pe"
+source = "src/DebugText.cpp"
+inputs = []
+support_sources = ["src/SoundTest.cpp", "probes/sound-test-context.cpp"]
+output_dir = "build/match-linked/DebugText"
+profile = ["/TP", "/O2", "/Oi", "/Ob1", "/Gy", "/MT", "/Isrc", "/D_CRTNOALIAS=", "/D_CRTRESTRICT=", "/GL"]
+entry = "SoundTestProbe@4"
+functions = ["DebugTextManagerView::PrintStyled"]
+symbol = "?PrintStyled@DebugTextManagerView@@QAA?AUDebugTextId@@PBUCameraVector@@PBDZZ"
+target_address = 0x4016b0
+size = 100
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x4ac138 },
+  { offset = 42, type = "REL32", symbol = "_vsprintf", target = 0x46b62a },
+  { offset = 69, type = "REL32", symbol = "?Add@DebugTextManagerView@@QAE?AUDebugTextId@@PBUCameraVector@@PBD@Z", target = 0x401510 },
+  { offset = 89, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46b484 },
+]
+
 [units.add-debug-text]
 artifact_kind = "linked-pe"
 source = "src/DebugText.cpp"

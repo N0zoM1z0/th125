@@ -9,10 +9,6 @@
 // Ordinary source interfaces; the native renderer has private LTCG conventions.
 void __stdcall DrawBulletAnimation(CreatedAnimationVmView *vm, AnimationManagerView *manager);
 
-struct PhotoBonusTextManagerView : DebugTextManagerView
-{
-    DebugTextId __cdecl PrintStyled(const CameraVector *position, const char *format, ...);
-};
 
 namespace
 {
@@ -72,7 +68,7 @@ int __stdcall DrawPlayerPhotoScores(PhotoCameraView *camera)
         position.x=i<5?112.0f:624.0f;
         position.y=static_cast<float>(448.0-(i%5)*80.0);
         position.z=0;
-        PhotoBonusTextManagerView *text=reinterpret_cast<PhotoBonusTextManagerView *>(g_DebugTextManager);
+        DebugTextManagerView *text=g_DebugTextManager;
         text->unknown1c814=7;
         text->unknown1c820=2;
         text->unknown1c824=1;
