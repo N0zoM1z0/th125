@@ -11,6 +11,12 @@ __forceinline float SignedRandom()
     return static_cast<float>(static_cast<float>(NextRandom32(&g_TextRandomState))
         / 2147483648.0 - 1.0);
 }
+
+__forceinline float ScaledSignedRandom(float range)
+{
+    const float unit = SignedRandom();
+    return unit * range;
+}
 }
 
 // Builds the wobbling 32-vertex fan used by VM draw mode 10.
@@ -39,8 +45,8 @@ int __stdcall BuildAnimationWarpEffect(AnimationScriptVm *vm)
     effect->vertices[0].u = 0.5f;
     effect->vertices[0].v = 0.5f;
 
-    float wobble = SignedRandom() * (1.0f / 15.0f);
     AnimationStripVertex *vertex = effect->vertices + 1;
+    float wobble = SignedRandom() * (1.0f / 15.0f);
     for (int i = 1; i < 32; ++i, ++vertex)
     {
         if (angle >= 3.1415927f) angle -= 6.2831855f;
@@ -51,9 +57,9 @@ int __stdcall BuildAnimationWarpEffect(AnimationScriptVm *vm)
         vertex->v = static_cast<float>(unit.y + 0.5);
         vertex->position.z = 0.0f;
 
-        effect->radius[i] = static_cast<float>(SignedRandom() * 8.0 + 80.0);
+        effect->radius[i] = static_cast<float>(ScaledSignedRandom(8.0f) + 80.0);
         effect->wobble[i] = wobble;
-        wobble += SignedRandom() * (1.0f / 30.0f);
+        wobble += ScaledSignedRandom(1.0f / 30.0f);
         if (wobble < -1.0f / 15.0f) wobble = -1.0f / 15.0f;
         else if (wobble > 1.0f / 15.0f) wobble = 1.0f / 15.0f;
 
