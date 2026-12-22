@@ -65,8 +65,8 @@ void __stdcall CreateCameraPhotoBonusVm(AnimationVmId *id,
     else *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(vm) + 0x428) = 1;
 }
 
-// The game's frame keeps the row state in plain locals: the row count and layer
-// live in registers and the two id arrays are cached from their memset calls.
+// The game's frame keeps the row state in plain locals. Ids are recorded on the
+// HUD seen at entry while the VMs follow the HUD global as it is reloaded.
 #define PHOTO_BONUS_IMAGE(sprite) \
     if (!animated) \
         CreateCameraPhotoBonusVm(&hud->animationIds[count], &cursor, sprite, layer); \
@@ -92,7 +92,7 @@ void __stdcall CreateCameraPhotoBonusVm(AnimationVmId *id,
         } \
         cursor.x = static_cast<float>(cursor.x + 135.0); \
         manager->unknown1c828 = layer; \
-        textIds[count] = manager->PrintStyled(&cursor, format, value); \
+        originalHud->textIds[count] = manager->PrintStyled(&cursor, format, value); \
         cursor.x = origin.x; \
         cursor.y = static_cast<float>(cursor.y + 12.0); \
         layer += 4; \
@@ -103,16 +103,15 @@ void __stdcall CreateCameraPhotoBonusVm(AnimationVmId *id,
 void __stdcall DisplayPlayerCameraPhotoBonuses(const CameraVector *position,
     const PlayerCameraShotSummary *summary, int animated)
 {
-    PhotoBonusHudView *hud = reinterpret_cast<PhotoBonusHudView *>(g_PlayerCameraHud);
+    PhotoBonusHudView *originalHud = reinterpret_cast<PhotoBonusHudView *>(g_PlayerCameraHud);
+    PhotoBonusHudView *hud = originalHud;
     CameraVector origin = *position;
     CameraVector cursor = *position;
     cursor.y = static_cast<float>(cursor.y + 16.0);
     int count = 0;
     int layer = 4;
-    AnimationVmId *animationIds = hud->animationIds;
-    memset(animationIds, 0, sizeof(hud->animationIds));
-    DebugTextId *textIds = hud->textIds;
-    memset(textIds, 0, sizeof(hud->textIds));
+    memset(originalHud->animationIds, 0, sizeof(originalHud->animationIds));
+    memset(originalHud->textIds, 0, sizeof(originalHud->textIds));
     DebugTextManagerView *text = g_DebugTextManager;
     text->unknown1c814 = 7;
     text->unknown1c820 = 2;
