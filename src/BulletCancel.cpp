@@ -76,7 +76,7 @@ int __stdcall BeginBulletCaptureRestore(BulletTransformView *bullet)
     return 1;
 }
 
-static __forceinline void CancelBulletAtHalfStep(BulletTransformView *bullet, bool rectangleOrder)
+static __forceinline void CancelBulletAtHalfStep(BulletTransformView *bullet)
 {
     SignalBulletCancel(bullet);
     int script = bullet->despawnScript;
@@ -85,10 +85,12 @@ static __forceinline void CancelBulletAtHalfStep(BulletTransformView *bullet, bo
         bullet->velocity.y * g_AnimationTimeScale, g_AnimationTimeScale * bullet->velocity.z};
     BulletVectorView half = {static_cast<float>(displacement.x * 0.5),
         static_cast<float>(displacement.y * 0.5), static_cast<float>(0.5 * displacement.z)};
-    bullet->position.x = rectangleOrder ? bullet->position.x + half.x : half.x + bullet->position.x;
-    bullet->position.y = rectangleOrder ? half.y + bullet->position.y : bullet->position.y + half.y;
-    bullet->position.z = rectangleOrder ? half.z + bullet->position.z : bullet->position.z + half.z;
-    bullet->state = 4;
+    bullet->position.x += half.x;
+    bullet->position.y += half.y;
+    bullet->position.z += half.z;
+    // Written through a reference; a direct member store is scheduled earlier.
+    short &state = bullet->state;
+    state = 4;
     SetStageTimer(&bullet->despawnTime, 0);
 }
 
@@ -99,11 +101,11 @@ static __forceinline int CancelNear(const BulletVectorView *position, float radi
     {
         if (bullet->state != 2 && bullet->state != 1) continue;
         if (cullableOnly && bullet->offscreenCullDelay) continue;
-        float x = bullet->position.x - position->x;
-        float y = bullet->position.y - position->y;
+        BulletVectorView delta = {bullet->position.x - position->x,
+            bullet->position.y - position->y, bullet->position.z - position->z};
         float reach = static_cast<float>(bullet->radius * 0.5 + radius);
-        float distance = x * x + y * y;
-        if (!(distance > reach * reach)) CancelBulletAtHalfStep(bullet, false);
+        float distance = delta.x * delta.x + delta.y * delta.y;
+        if (!(distance > reach * reach)) CancelBulletAtHalfStep(bullet);
     }
     return 0;
 }
@@ -131,7 +133,7 @@ int __stdcall CancelBulletsInRectangle(const BulletVectorView *position,
     {
         if (bullet->state != 2 && bullet->state != 1) continue;
         if (bullet->offscreenCullDelay) continue;
-        if (IsCapturedBullet(bullet, position, size, angle)) CancelBulletAtHalfStep(bullet, true);
+        if (IsCapturedBullet(bullet, position, size, angle)) CancelBulletAtHalfStep(bullet);
     }
     return 0;
 }

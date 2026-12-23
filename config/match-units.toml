@@ -10954,3 +10954,79 @@ symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z"
 target_address = 0x469660
 size = 71
 linkages = []
+# UNRESOLVED 0xd9 0x4fc0d8 0x4fc0d8
+# UNRESOLVED 0x22f 0xfff0bdc1 0xfff0bdc1
+# UNRESOLVED 0x25b 0xffffffff 0xffffffff
+
+[units.cancel-bullets-near]
+artifact_kind = "linked-pe"
+source = "src/BulletCancel.cpp"
+support_sources = ["src/BulletCapture.cpp", "src/AnimationVmLookup.cpp", "src/BulletMotionExtra.cpp", "src/BulletSpawn.cpp", "src/Random.cpp", "src/BulletUpdate.cpp", "src/BulletMotion.cpp", "src/BulletTransform.cpp", "src/BulletSoundQueue.cpp", "src/BulletTweenTime.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerAdd.cpp", "src/AngleMath.cpp", "src/AnimationVmReset.cpp", "src/AnimationVmInitialize.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmRegistration.cpp", "probes/bullet-update-context.cpp", "probes/bullet-spawn-context.cpp", "probes/bullet-motion-extra-context.cpp", "probes/bullet-cancel-context.cpp", "probes/bullet-capture-context.cpp"]
+output_dir = "build/match-linked/BulletCapture"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletCaptureProbe@8"
+functions = ["CancelBulletsNear"]
+symbol = "?CancelBulletsNear@@YGHPBUBulletVectorView@@M@Z"
+target_address = 0x40B510
+size = 638
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4A27C0 },
+  { offset = 14, type = "DIR32", symbol = "?g_BulletManager@@3PAUBulletManagerTransformView@@A", target = 0x4B677C },
+  { offset = 166, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4A27C0 },
+  { offset = 199, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1424 },
+  { offset = 211, type = "DIR32", symbol = "?g_BulletManager@@3PAUBulletManagerTransformView@@A", target = 0x4B677C },
+  { offset = 224, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2280 },
+  { offset = 230, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x497088 },
+  { offset = 236, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2361 },
+  { offset = 247, type = "REL32", symbol = "?AllocateAnimationVm@@YAPAUCreatedAnimationVmView@@XZ", target = 0x461570 },
+  { offset = 321, type = "DIR32", symbol = "__real@4060000000000000", target = 0x4A2828 },
+  { offset = 327, type = "DIR32", symbol = "__real@4068000000000000", target = 0x4A27F0 },
+  { offset = 342, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4A2820 },
+  { offset = 368, type = "REL32", symbol = "?InitializeDocumentAnimation@@YGXPAUCreatedAnimationVmView@@PAUAnimationDocumentView@@H@Z", target = 0x453A50 },
+  { offset = 379, type = "REL32", symbol = "?AppendActiveAnimation@@YG?AUAnimationVmId@@PAUCreatedAnimationVmView@@@Z", target = 0x460450 },
+  { offset = 385, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1424 },
+  { offset = 396, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2280 },
+  { offset = 402, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49708C },
+  { offset = 408, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2361 },
+  { offset = 414, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4A27C0 },
+  { offset = 428, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308 },
+  { offset = 569, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308 },
+]
+# UNRESOLVED 0xe6 0x4fc0d8 0x4fc0d8
+# UNRESOLVED 0x23c 0xfff0bdc1 0xfff0bdc1
+# UNRESOLVED 0x268 0xffffffff 0xffffffff
+
+[units.cancel-cullable-bullets-near]
+artifact_kind = "linked-pe"
+source = "src/BulletCancel.cpp"
+support_sources = ["src/BulletCapture.cpp", "src/AnimationVmLookup.cpp", "src/BulletMotionExtra.cpp", "src/BulletSpawn.cpp", "src/Random.cpp", "src/BulletUpdate.cpp", "src/BulletMotion.cpp", "src/BulletTransform.cpp", "src/BulletSoundQueue.cpp", "src/BulletTweenTime.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerAdd.cpp", "src/AngleMath.cpp", "src/AnimationVmReset.cpp", "src/AnimationVmInitialize.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmRegistration.cpp", "probes/bullet-update-context.cpp", "probes/bullet-spawn-context.cpp", "probes/bullet-motion-extra-context.cpp", "probes/bullet-cancel-context.cpp", "probes/bullet-capture-context.cpp"]
+output_dir = "build/match-linked/BulletCapture"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletCaptureProbe@8"
+functions = ["CancelCullableBulletsNear"]
+symbol = "?CancelCullableBulletsNear@@YGHPBUBulletVectorView@@M@Z"
+target_address = 0x40B790
+size = 651
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4A27C0 },
+  { offset = 14, type = "DIR32", symbol = "?g_BulletManager@@3PAUBulletManagerTransformView@@A", target = 0x4B677C },
+  { offset = 179, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4A27C0 },
+  { offset = 212, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1424 },
+  { offset = 224, type = "DIR32", symbol = "?g_BulletManager@@3PAUBulletManagerTransformView@@A", target = 0x4B677C },
+  { offset = 237, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2280 },
+  { offset = 243, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x497088 },
+  { offset = 249, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2361 },
+  { offset = 260, type = "REL32", symbol = "?AllocateAnimationVm@@YAPAUCreatedAnimationVmView@@XZ", target = 0x461570 },
+  { offset = 334, type = "DIR32", symbol = "__real@4060000000000000", target = 0x4A2828 },
+  { offset = 340, type = "DIR32", symbol = "__real@4068000000000000", target = 0x4A27F0 },
+  { offset = 355, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4A2820 },
+  { offset = 381, type = "REL32", symbol = "?InitializeDocumentAnimation@@YGXPAUCreatedAnimationVmView@@PAUAnimationDocumentView@@H@Z", target = 0x453A50 },
+  { offset = 392, type = "REL32", symbol = "?AppendActiveAnimation@@YG?AUAnimationVmId@@PAUCreatedAnimationVmView@@@Z", target = 0x460450 },
+  { offset = 398, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 1424 },
+  { offset = 409, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2280 },
+  { offset = 415, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49708C },
+  { offset = 421, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 2361 },
+  { offset = 427, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4A27C0 },
+  { offset = 441, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308 },
+  { offset = 582, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308 },
+]

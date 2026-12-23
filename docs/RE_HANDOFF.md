@@ -88,11 +88,15 @@ the way the target does.
 
 ### Closest large candidates
 
+`CancelBulletsNear` and `CancelCullableBulletsNear` are exact with a
+per-component half step. `CancelBulletsInRectangle` still differs only in the
+operand order of the y and z position adds. Writing the step with the vector
+operators fixes the rectangle but flips the x add in both radial cancels, so the
+original shared form is not yet found.
+
 | Owner | Target bytes | Whole link: bytes / diffs | Dedicated build: bytes / diffs |
 | --- | ---: | ---: | ---: |
-| `CancelBulletsNear` `0x40B510` | 638 | 636 / 24 | 638 / 6 (`Exec`) |
-| `CancelCullableBulletsNear` `0x40B790` | 651 | 649 / 24 | 651 / 6 (`Exec`) |
-| `CancelBulletsInRectangle` `0x40BA20` | 757 | 755 / 25 | 757 / 6 (`Exec`) |
+| `CancelBulletsInRectangle` `0x40BA20` | 757 | 755 / 25 | 757 / 4 (`bullet-capture` units) |
 | `CapturePlayerCameraEnemies` `0x4129C0` | 641 | 639 / 21 | 641 / 10 (`Exec`) |
 | `CurvedLaserPhotoView::ScorePhoto` `0x427800` | 774 | 773 / 11 | — |
 | `CalculateRotatedAnimationQuad` `0x459A60` | 705 | 711 / 15 | — |
