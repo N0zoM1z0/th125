@@ -100,13 +100,12 @@ int CurvedLaserUpdateView::Update()
     int hasPrevious = 0;
     for (int i = 0; i < config.pointCount; ++i, ++point)
     {
-        float frame = base.age.fraction - i;
-        if (frame >= 0.0f)
+        if (base.age.fraction - i >= 0.0f)
         {
             const CurvedLaserPointMotionView *previous = point - 1;
             EvaluateCurvedLaserPoint(reinterpret_cast<CurvedLaserActionRecord *>(&actions),
                 &point->angle, &point->speed, point, previous, previous->speed, previous->angle,
-                frame, hasPrevious);
+                base.age.fraction - i, hasPrevious);
             hasPrevious = 1;
         }
         else
