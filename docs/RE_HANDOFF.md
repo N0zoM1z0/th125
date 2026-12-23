@@ -7,7 +7,7 @@ if connected to the pinned image. Do not push without an explicit request.
 
 ## Checkpoint
 
-Handoff of 2026-12-23: **472 accepted exact owners, 102,638 complete compared
+Handoff of 2026-12-23: **473 accepted exact owners, 103,832 complete compared
 bytes** ([PROGRESS.md](PROGRESS.md) is generated and current). The 2,096
 inventory rows include provisional entries and runtime/library code; they are
 not an authored-code denominator. The whole executable has not been rebuilt.
@@ -112,7 +112,6 @@ original shared form is not yet found.
 | `InfiniteLaserAreaView::ApplyArea` `0x4245C0` | 1,576 | 1,574 / 169 | 1,567 / 56 (`InfiniteLaserRect`) |
 | `CompressReplayData` `0x44ADD0` | 795 | 793 / 56 | — |
 | `ReflectLineLaser` `0x421160` | 974 | 887 / 94 | 879 / 63 (`PlayerPhotoAnimation`) |
-| `LineLaserPhotoView::ScorePhoto` `0x422520` | 1,194 | 1,195 / 64 | — |
 | `MovePlayerCamera` `0x438550` | 1,698 | 1,702 / 68 | 1,702 / 64 (`Exec`) |
 | `CurvedLaserProgramView::AdvanceProgram` `0x426A20` | 1,571 | 1,616 / 271 | 1,620 / 69 (`CurvedProgram`) |
 
@@ -383,6 +382,13 @@ Source forms that closed real differences on this target:
   instructions and made `AdvanceBulletTransformProgram` and its neighbours
   exact. `CapturePlayerCameraEnemies` needed only the real
   `CheckRotatedCaptureCircle` in its link.
+- The straight laser photo scorer needed all of these: rotate the point in
+  place through a member function; copy the cosine into a local inside it (this
+  alone decides which operand is loaded first); index the selection buffer
+  instead of walking a pointer; and pass the step components by `const float &`
+  to the helper that forms the first sample. When an operand order will not
+  move, try copying one operand into a new local or changing how the other value
+  was initialised, not the order of the source expression.
 - The operand order of an x87 `fadd` can change with unrelated context, such
   as whether another support object is `/GL`, and no source order moves it.
   Find a context that agrees before editing the expression.

@@ -471,3 +471,4 @@ capture-player-camera-enemies,0x004129C0,641,src/PlayerCameraEnemyCapture.cpp,ex
 spawn-single-bullet,0x004089B0,2124,src/BulletSpawn.cpp,exact
 draw-debug-text-vm,0x00458850,1592,src/AnimationQuadDraw.cpp,exact
 score-curved-laser-photo,0x00427800,774,src/CurvedLaserPhoto.cpp,exact
+score-line-laser-photo,0x00422520,1194,src/LineLaserPhoto.cpp,exact

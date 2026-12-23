@@ -11295,3 +11295,63 @@ linkages = [
   { offset = 711, type = "REL32", symbol = "__ftol2_sse", target = 0x48CA30 },
   { offset = 722, type = "DIR32", symbol = "?g_PlayerCameraLaserScore@@3PAUPlayerCameraLaserScoreView@@A", target = 0x4B68A4 },
 ]
+
+[units.score-line-laser-photo]
+artifact_kind = "linked-pe"
+source = "src/LineLaserPhoto.cpp"
+support_sources = ["probes/line-laser-photo-context.cpp", "src/AngleMath.cpp", "src/LaserRibbonVector.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmInterrupt.cpp", "probes/animation-vm-lookup-context.cpp", "src/PhotoPointCapture.cpp", "probes/photo-geometry-capture-context.cpp", "probes/capture-geometry-address-context.cpp"]
+output_dir = "build/match-linked/LineLaserPhoto"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS", "/GL"]
+entry = "LineLaserPhotoProbe@28"
+normal_support_sources = ["src/AngleMath.cpp", "src/LaserRibbonVector.cpp"]
+support_profiles = { "src/PhotoPointCapture.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/AnimationVmLookup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"], "src/AnimationVmInterrupt.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"] }
+functions = ["ScorePhoto"]
+symbol = "?ScorePhoto@LineLaserPhotoView@@QAEHPBUCameraVector@@0MHHPAH@Z"
+target_address = 0x422520
+size = 1194
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "___security_cookie", target = 0x4AC138 },
+  { offset = 74, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46B484 },
+  { offset = 86, type = "DIR32", symbol = "__real@41000000", target = 0x4A2904 },
+  { offset = 125, type = "REL32", symbol = "__CIsin", target = 0x48D110 },
+  { offset = 145, type = "REL32", symbol = "__CIcos", target = 0x48D240 },
+  { offset = 212, type = "DIR32", symbol = "__real@41000000", target = 0x4A2904 },
+  { offset = 238, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x463B20 },
+  { offset = 251, type = "REL32", symbol = "?FromAngleMagnitude@LaserRibbonVectorView@@QAEXMM@Z", target = 0x428400 },
+  { offset = 259, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4A27C0 },
+  { offset = 347, type = "DIR32", symbol = "__real@41000000", target = 0x4A2904 },
+  { offset = 362, type = "REL32", symbol = "?FromAngleMagnitude@LaserRibbonVectorView@@QAEXMM@Z", target = 0x428400 },
+  { offset = 421, type = "DIR32", symbol = "__real@0000000000000000", target = 0x4A27B8 },
+  { offset = 466, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4A2820 },
+  { offset = 501, type = "DIR32", symbol = "__real@3fe8000000000000", target = 0x4A2AD8 },
+  { offset = 511, type = "DIR32", symbol = "__real@3fe8000000000000", target = 0x4A2AD8 },
+  { offset = 532, type = "DIR32", symbol = "?g_PlayerCameraEnemies@@3PAUPlayerCameraEnemyManagerView@@A", target = 0x4B678C },
+  { offset = 558, type = "DIR32", symbol = "?g_AnimationManager@@3PAUAnimationManagerView@@A", target = 0x4D0CB4 },
+  { offset = 563, type = "REL32", symbol = "?FindAnimationVm@@YGPAUAnimationVmView@@PAUAnimationManagerView@@UAnimationVmId@@@Z", target = 0x460B50 },
+  { offset = 584, type = "DIR32", symbol = "?g_PlayerCameraEnemies@@3PAUPlayerCameraEnemyManagerView@@A", target = 0x4B678C },
+  { offset = 599, type = "DIR32", symbol = "?g_AnimationManager@@3PAUAnimationManagerView@@A", target = 0x4D0CB4 },
+  { offset = 611, type = "REL32", symbol = "?FindAnimationVm@@YGPAUAnimationVmView@@PAUAnimationManagerView@@UAnimationVmId@@@Z", target = 0x460B50 },
+  { offset = 623, type = "DIR32", symbol = "__real@41000000", target = 0x4A2904 },
+  { offset = 642, type = "DIR32", symbol = "?g_PlayerCameraEnemies@@3PAUPlayerCameraEnemyManagerView@@A", target = 0x4B678C },
+  { offset = 723, type = "REL32", symbol = "?CheckRotatedCaptureCircle@@YGHMMMMMMMM@Z", target = 0x464920 },
+  { offset = 825, type = "DIR32", symbol = "__real@41400000", target = 0x4A2A98 },
+  { offset = 872, type = "DIR32", symbol = "__real@42c00000", target = 0x4A2AC8 },
+  { offset = 894, type = "DIR32", symbol = "__real@4008000000000000", target = 0x4A2960 },
+  { offset = 901, type = "REL32", symbol = "__ftol2_sse", target = 0x48CA30 },
+  { offset = 908, type = "DIR32", symbol = "?g_PlayerCameraLaserScore@@3PAUPlayerCameraLaserScoreView@@A", target = 0x4B68A4 },
+  { offset = 925, type = "DIR32", symbol = "__real@40800000", target = 0x4A2B38 },
+  { offset = 954, type = "DIR32", symbol = "__real@4010000000000000", target = 0x4A2928 },
+  { offset = 960, type = "DIR32", symbol = "__real@3fc0000000000000", target = 0x4A2978 },
+  { offset = 970, type = "DIR32", symbol = "__real@402e000000000000", target = 0x4A2B30 },
+  { offset = 975, type = "REL32", symbol = "__ftol2_sse", target = 0x48CA30 },
+  { offset = 989, type = "DIR32", symbol = "__real@41800000", target = 0x4A2918 },
+  { offset = 1018, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4A2820 },
+  { offset = 1024, type = "DIR32", symbol = "__real@4054000000000000", target = 0x4A2B08 },
+  { offset = 1030, type = "DIR32", symbol = "__real@4008000000000000", target = 0x4A2960 },
+  { offset = 1041, type = "REL32", symbol = "__ftol2_sse", target = 0x48CA30 },
+  { offset = 1048, type = "DIR32", symbol = "?g_PlayerCameraLaserScore@@3PAUPlayerCameraLaserScoreView@@A", target = 0x4B68A4 },
+  { offset = 1063, type = "DIR32", symbol = "?g_PlayerCameraLaserScore@@3PAUPlayerCameraLaserScoreView@@A", target = 0x4B68A4 },
+  { offset = 1131, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4A2820 },
+  { offset = 1145, type = "DIR32", symbol = "__real@4020000000000000", target = 0x4A2920 },
+  { offset = 1184, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46B484 },
+]

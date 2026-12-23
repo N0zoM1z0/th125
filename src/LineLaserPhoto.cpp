@@ -40,8 +40,10 @@ struct PhotoPlanePoint
     PhotoPlanePoint(float xValue, float yValue) : x(xValue), y(yValue) {}
     __forceinline void Rotate(float sine, float cosine)
     {
-        float rotated = cosine * x - y * sine;
-        y = sine * x + y * cosine;
+        // A local copy of the cosine decides the x87 operand order.
+        float axisX = cosine;
+        float rotated = axisX * x - y * sine;
+        y = sine * x + y * axisX;
         x = rotated;
     }
     __forceinline void operator+=(const CameraVector &step)
@@ -50,6 +52,16 @@ struct PhotoPlanePoint
         y = step.y + y;
     }
 };
+}
+
+// The first sample is the laser origin plus one step in the playfield plane.
+static __forceinline CameraVector SumPhotoPosition(const CameraVector &origin, const float &x, const float &y)
+{
+    CameraVector result;
+    result.x = origin.x + x;
+    result.y = origin.y + y;
+    result.z = static_cast<float>(origin.z + 0.0);
+    return result;
 }
 
 // Count samples in the rotated photograph without retiring the beam.
@@ -81,7 +93,7 @@ int LineLaserPhotoView::ScorePhoto(const CameraVector *center,
     step.FromAngleMagnitude(motion.angle, 8.0f);
     step.z = 0.0f;
     CameraVector at;
-    at = motion.origin + CameraVector(step.x, step.y, 0.0f);
+    at = SumPhotoPosition(motion.origin, step.x, step.y);
     step += step;
 
     unsigned char selected[256];
