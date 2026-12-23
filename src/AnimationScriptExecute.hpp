@@ -30,6 +30,8 @@ template<class Value> struct AnimationTween
     Value initial, target, control1, control2;
     StageTimerView time;
     int duration, mode;
+
+    float Factor() const;
 };
 
 struct AnimationColorBytes

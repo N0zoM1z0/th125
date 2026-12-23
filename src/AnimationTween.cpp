@@ -33,6 +33,13 @@ inline AnimationFloatPair AnimationFloatPair::operator*(float scale) const
     return AnimationFloatPair(x * scale, y * scale);
 }
 
+template<class Value> float AnimationTween<Value>::Factor() const
+{
+    float progress = time.fraction / duration;
+    unsigned int curve = static_cast<unsigned int>(mode) - 1;
+    return curve <= 15 ? EvaluateStageEasing(curve, progress) : progress;
+}
+
 namespace
 {
 __forceinline void ResetTweenTime(StageTimerView &time)
@@ -50,12 +57,6 @@ __forceinline void ResetTweenTime(StageTimerView &time)
     time.fraction = 0.0f;
 }
 
-template<class Value> __forceinline float TweenFactor(const AnimationTween<Value> *self)
-{
-    float progress = self->time.fraction / self->duration;
-    unsigned int curve = static_cast<unsigned int>(self->mode) - 1;
-    return curve <= 15 ? EvaluateStageEasing(curve, progress) : progress;
-}
 
 template<class Value> __forceinline void SetTweenRange(AnimationTween<Value> &tween,
     const Value &initial, const Value &target)
@@ -105,7 +106,7 @@ AnimationColorValue __stdcall StepAnimationColorTween(AnimationTween<AnimationCo
         HermiteWeights(progress, a, b, c, d);
         return ((self->initial * a + self->target * b) + self->control1 * c) + self->control2 * d;
     }
-    float factor = TweenFactor(self);
+    float factor = self->Factor();
     return (self->target - self->initial) * factor + self->initial;
 }
 
@@ -142,8 +143,9 @@ int __stdcall StepAnimationAlphaTween(AnimationTween<int> *self)
         return static_cast<int>(self->initial * a + self->target * b + self->control1 * c
             + self->control2 * d);
     }
-    float factor = TweenFactor(self);
-    return static_cast<int>((self->target - self->initial) * factor + self->initial);
+    const int initial = self->initial;
+    const float factor = self->Factor();
+    return static_cast<int>((self->target - initial) * factor + initial);
 }
 
 AnimationFloatPair __stdcall StepAnimationScaleTween(AnimationTween<AnimationFloatPair> *self)
@@ -178,7 +180,7 @@ AnimationFloatPair __stdcall StepAnimationScaleTween(AnimationTween<AnimationFlo
         HermiteWeights(progress, a, b, c, d);
         return ((self->initial * a + self->target * b) + self->control1 * c) + self->control2 * d;
     }
-    float factor = TweenFactor(self);
+    float factor = self->Factor();
     return (self->target - self->initial) * factor + self->initial;
 }
 
