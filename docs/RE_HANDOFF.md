@@ -409,6 +409,13 @@ Source forms that closed real differences on this target:
   that caller. `probes/capture-geometry-address-context.cpp` and
   `probes/laser-vtable-context.cpp` do this; the former matched the curved
   laser photo scorer.
+- Never write `__declspec(align(8))` to obtain an `and esp,-8` prologue. One
+  such local or struct in any `/GL` unit of a link made LTCG stop choosing
+  private conventions for unrelated functions (`AppendActiveAnimation` received
+  its view on the stack). The declarations were unnecessary; removing them
+  raised the whole link from 231 to 279 zero-difference matched owners. When
+  the whole link disagrees with a unit that matches, relink subsets of the
+  objects in `build/match-linked/Whole` to find the unit responsible.
 - A linked comparison needs a public symbol for every data reference. LTCG
   leaves file-local `const double` objects anonymous; `AngleMath.cpp` gives
   its two constants external linkage for this reason.
@@ -453,7 +460,7 @@ Source forms that closed real differences on this target:
 ### Whole-source diagnostic link
 
 `.analysis/whole-program/all.json` compiles every source (about 15 minutes on
-one CPU; 413 support sources on 2026-12-23). `cold_link` then fails with no linker output, because 410 objects
+one CPU; 413 support sources on 2026-12-23). `cold_link` then fails with no linker output, because the objects
 exceed the command line; link the compiled objects with a response file and
 evaluate every inventory owner:
 
