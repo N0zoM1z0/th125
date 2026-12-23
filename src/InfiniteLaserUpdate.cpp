@@ -6,20 +6,13 @@
 #include "AnimationRuntime.hpp"
 
 #include "LaserPlayerContact.hpp"
+#include "LaserVirtuals.hpp"
 
 namespace
 {
-struct InfiniteUpdateVtable
-{
-    void (__thiscall *prepare)(InfiniteLaserUpdateView *);
-    void *unknown004[5];
-    int (__thiscall *capture)(InfiniteLaserUpdateView *, const CameraVector *,
-        const CameraVector *, float, int, int);
-};
 struct InfiniteUpdateState
 {
-    const InfiniteUpdateVtable *vtable;
-    unsigned char unknown004[8];
+    unsigned char unknown000[0x0c];
     int state;
     unsigned char unknown010[4];
     StageTimerView time;
@@ -70,7 +63,8 @@ int InfiniteLaserUpdateView::Update()
 {
     InfiniteUpdateState &motion = *reinterpret_cast<InfiniteUpdateState *>(&base);
     const InfiniteUpdateConfig &settings = *reinterpret_cast<const InfiniteUpdateConfig *>(&config);
-    motion.vtable->prepare(this);
+    LaserVirtuals *virtuals = reinterpret_cast<LaserVirtuals *>(this);
+    virtuals->Prepare();
     if (motion.activeActions)
     {
         if (motion.activeActions & 0x1000)
@@ -147,7 +141,7 @@ int InfiniteLaserUpdateView::Update()
             scratch.x = 32.0f;
             scratch.y = 32.0f;
             scratch.z = 0.0f;
-            motion.vtable->capture(this, &g_PlayerSystem->position, &scratch, 0.0f, 0, 1);
+            virtuals->Capture(&g_PlayerSystem->position, &scratch, 0.0f, 0, 1);
         }
     }
 

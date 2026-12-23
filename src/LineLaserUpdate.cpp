@@ -2,6 +2,7 @@
 #include "LaserPlayerContact.hpp"
 #include "LaserPlayfield.hpp"
 #include "LaserRibbonVector.hpp"
+#include "LaserVirtuals.hpp"
 #include "PlayerLifecycle.hpp"
 #include "StageTween.hpp"
 #include "StageTimerAdd.hpp"
@@ -9,20 +10,9 @@
 
 namespace
 {
-struct LineUpdateVtable
-{
-    void (__thiscall *prepare)(LineLaserUpdateView *);
-    void *unknown004[5];
-    int (__thiscall *capture)(LineLaserUpdateView *, const CameraVector *,
-        const CameraVector *, float, int, int);
-    void *unknown01c[4];
-    int (__thiscall *control[9])(LineLaserUpdateView *);
-};
-
 struct LineUpdateMotion
 {
-    const LineUpdateVtable *vtable;
-    unsigned char unknown004[0x50 - 4];
+    unsigned char unknown000[0x50];
     CameraVector origin, velocity;
     float angle, length, width, speed, travel;
     unsigned char unknown07c[0x188 - 0x7c];
@@ -42,8 +32,6 @@ struct LineUpdateSettings
 
 typedef char LineUpdateTravelOffset[(offsetof(LineUpdateMotion, travel) == 0x78) ? 1 : -1];
 typedef char LineUpdateActionsOffset[(offsetof(LineUpdateMotion, actions) == 0x430) ? 1 : -1];
-typedef char LineUpdateControlOffset[(offsetof(LineUpdateVtable, control) == 0x2c) ? 1 : -1];
-typedef char LineUpdateCaptureOffset[(offsetof(LineUpdateVtable, capture) == 0x18) ? 1 : -1];
 typedef char LineUpdateWaitOffset[(offsetof(LineUpdateMotion, wait) == 0x188) ? 1 : -1];
 typedef char LineUpdateTravelCapOffset[(offsetof(LineUpdateSettings, travelCap) == 0x18) ? 1 : -1];
 
@@ -90,21 +78,22 @@ int LineLaserUpdateView::Update()
 {
     LineUpdateMotion &motion = *reinterpret_cast<LineUpdateMotion *>(&base);
     LineUpdateSettings &settings = *reinterpret_cast<LineUpdateSettings *>(&config);
+    LaserVirtuals *virtuals = reinterpret_cast<LaserVirtuals *>(this);
     int completed;
     do
     {
-        motion.vtable->prepare(this);
+        virtuals->Prepare();
         if (!motion.actions) break;
         completed = 0;
-        if (motion.actions & 1) completed = motion.vtable->control[0](this);
-        if (motion.actions & 4) completed += motion.vtable->control[1](this);
-        if (motion.actions & 8) completed += motion.vtable->control[2](this);
-        if (motion.actions & 0x10) completed += motion.vtable->control[3](this);
-        if (motion.actions & 0x40) completed += motion.vtable->control[4](this);
-        if (motion.actions & 0x20) completed += motion.vtable->control[5](this);
-        if (motion.actions & 0x100) completed += motion.vtable->control[6](this);
-        if (motion.actions & 0x20000) completed += motion.vtable->control[7](this);
-        if (motion.actions & 0x40000) completed += motion.vtable->control[8](this);
+        if (motion.actions & 1) completed = virtuals->Control0();
+        if (motion.actions & 4) completed += virtuals->Control1();
+        if (motion.actions & 8) completed += virtuals->Control2();
+        if (motion.actions & 0x10) completed += virtuals->Control3();
+        if (motion.actions & 0x40) completed += virtuals->Control4();
+        if (motion.actions & 0x20) completed += virtuals->Control5();
+        if (motion.actions & 0x100) completed += virtuals->Control6();
+        if (motion.actions & 0x20000) completed += virtuals->Control7();
+        if (motion.actions & 0x40000) completed += virtuals->Control8();
         if (motion.actions & 0x1000)
         {
             if (motion.wait.current <= 0)
@@ -120,11 +109,10 @@ int LineLaserUpdateView::Update()
     } while (completed != 0);
 
     // The polar helper fills only X/Y. Z is not consumed by the playfield
-    // and player-contact rectangle tests; initialize it for defined C++.
+    // and player-contact rectangle tests.
     LaserRibbonVectorView point;
     if (motion.length < settings.lengthCap)
     {
-        point.z = 0.0f;
         motion.length += motion.speed * g_AnimationTimeScale;
         if (settings.lengthCap < motion.length)
             motion.length = settings.lengthCap;
@@ -173,13 +161,11 @@ int LineLaserUpdateView::Update()
             static_cast<float>(width), static_cast<float>(motion.length * 4.0 / 5.0));
         if (collision == 1)
         {
-            int (__thiscall *capture)(LineLaserUpdateView *, const CameraVector *,
-                const CameraVector *, float, int, int) = motion.vtable->capture;
             CameraVector extent;
             extent.x = 32.0f;
             extent.y = 32.0f;
             extent.z = 0.0f;
-            capture(this, &g_PlayerSystem->position, &extent, 0.0f, 0, collision);
+            virtuals->Capture(&g_PlayerSystem->position, &extent, 0.0f, 0, collision);
         }
         else if (collision == 2)
             AdvanceStageTimer(&base.timer028);
