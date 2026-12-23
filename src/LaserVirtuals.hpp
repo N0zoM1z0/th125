@@ -25,4 +25,6 @@ struct LaserVirtuals
     virtual int Control6();
     virtual int Control7();
     virtual int Control8();
+    virtual void Slot50();
+    virtual int Control9();
 };

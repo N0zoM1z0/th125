@@ -1,6 +1,7 @@
 #include "CurvedLaserUpdate.hpp"
 #include "CurvedLaserMotion.hpp"
 #include "LaserRibbonVector.hpp"
+#include "LaserVirtuals.hpp"
 #include "AnimationRuntime.hpp"
 #include "PlayerLifecycle.hpp"
 
@@ -8,22 +9,9 @@ int __stdcall ClassifyLaserPlayerContact(const CameraVector *center, float angle
 
 namespace
 {
-typedef int (__thiscall *LaserUpdateAction)(CurvedLaserUpdateView *);
-struct CurveUpdateVtableView
-{
-    void (__thiscall *prepare)(CurvedLaserUpdateView *);
-    void *slots1To5[5];
-    int (__thiscall *capture)(CurvedLaserUpdateView *, const CameraVector *, const CameraVector *, float, int, int);
-    void *slots7To10[4];
-    LaserUpdateAction action1, action4, action8, action10, action40, action20;
-    LaserUpdateAction action100, action20000, action40000;
-    void *slot20;
-    LaserUpdateAction action400;
-};
 struct CurveUpdateStateView
 {
-    const CurveUpdateVtableView *vtable;
-    unsigned char unknown004[0x50 - 4];
+    unsigned char unknown000[0x50];
     CameraVector origin;
     unsigned char unknown05c[0xc];
     float angle, velocityX, width;
@@ -39,13 +27,11 @@ struct CurveUpdateSpawnView
     CameraVector position;
     float angle, width, speed;
 };
-typedef char CurveCaptureSlotOffset[(offsetof(CurveUpdateVtableView, capture) == 0x18) ? 1 : -1];
-typedef char CurveUpdateLastActionOffset[(offsetof(CurveUpdateVtableView, action400) == 0x54) ? 1 : -1];
 typedef char CurveActionTimerOffset[(offsetof(CurveUpdateStateView, actionTimer) == 0x188) ? 1 : -1];
 typedef char CurveUpdateFlagsOffset[(offsetof(CurveUpdateStateView, flags) == 0x430) ? 1 : -1];
 typedef char CurveActionCooldownOffset[(offsetof(CurveUpdateStateView, actionCooldown) == 0x44c) ? 1 : -1];
 
-static __forceinline bool IsUnitScale(float scale)
+static __forceinline bool IsUnitScale(const float &scale)
 {
     return scale > static_cast<double>(0.99f) && scale < 1.01f;
 }
@@ -80,22 +66,23 @@ static __forceinline void Tick(StageTimerView &timer)
 int CurvedLaserUpdateView::Update()
 {
     CurveUpdateStateView &state = *reinterpret_cast<CurveUpdateStateView *>(&base);
+    LaserVirtuals *virtuals = reinterpret_cast<LaserVirtuals *>(this);
     unsigned int repeat;
     do
     {
-        state.vtable->prepare(this);
+        virtuals->Prepare();
         if (!state.flags) break;
         repeat = 0;
-        if (state.flags & 1) repeat = state.vtable->action1(this);
-        if (state.flags & 4) repeat += state.vtable->action4(this);
-        if (state.flags & 8) repeat += state.vtable->action8(this);
-        if (state.flags & 0x10) repeat += state.vtable->action10(this);
-        if (state.flags & 0x40) repeat += state.vtable->action40(this);
-        if (state.flags & 0x20) repeat += state.vtable->action20(this);
-        if (state.flags & 0x100) repeat += state.vtable->action100(this);
-        if (state.flags & 0x20000) repeat += state.vtable->action20000(this);
-        if (state.flags & 0x40000) repeat += state.vtable->action40000(this);
-        if (state.flags & 0x400) repeat += state.vtable->action400(this);
+        if (state.flags & 1) repeat = virtuals->Control0();
+        if (state.flags & 4) repeat += virtuals->Control1();
+        if (state.flags & 8) repeat += virtuals->Control2();
+        if (state.flags & 0x10) repeat += virtuals->Control3();
+        if (state.flags & 0x40) repeat += virtuals->Control4();
+        if (state.flags & 0x20) repeat += virtuals->Control5();
+        if (state.flags & 0x100) repeat += virtuals->Control6();
+        if (state.flags & 0x20000) repeat += virtuals->Control7();
+        if (state.flags & 0x40000) repeat += virtuals->Control8();
+        if (state.flags & 0x400) repeat += virtuals->Control9();
         if (state.flags & 0x1000)
         {
             if (state.actionTimer.current <= 0)
@@ -113,20 +100,19 @@ int CurvedLaserUpdateView::Update()
     int hasPrevious = 0;
     for (int i = 0; i < config.pointCount; ++i, ++point)
     {
-        double frame = static_cast<double>(base.age.fraction) - i;
-        if (frame >= 0.0)
+        float frame = base.age.fraction - i;
+        if (frame >= 0.0f)
         {
-            const CurvedLaserPointMotionView *previous = hasPrevious ? point - 1 : point;
+            const CurvedLaserPointMotionView *previous = point - 1;
             EvaluateCurvedLaserPoint(reinterpret_cast<CurvedLaserActionRecord *>(&actions),
                 &point->angle, &point->speed, point, previous, previous->speed, previous->angle,
-                static_cast<float>(frame), hasPrevious);
+                frame, hasPrevious);
             hasPrevious = 1;
         }
         else
         {
-            point->position.x = spawn.position.x;
-            point->position.y = spawn.position.y;
-            point->position.z = spawn.position.z;
+            static_cast<BulletVectorView &>(point->position) =
+                reinterpret_cast<const BulletVectorView &>(spawn.position);
             point->direction = g_BulletTweenZero;
             point->angle = spawn.angle;
             point->speed = spawn.speed;
@@ -157,6 +143,8 @@ int CurvedLaserUpdateView::Update()
 
     point = reinterpret_cast<CurvedLaserPointMotionView *>(points);
     float distance = 0.0f;
+    // Grazing only latches this flag: nothing reads it after the loop.
+    int grazed = 0;
     for (int i = 0; i < config.pointCount - 1; ++i, ++point)
     {
         center.FromAngleMagnitude(point->angle, static_cast<float>(point->speed * 0.5));
@@ -170,9 +158,14 @@ int CurvedLaserUpdateView::Update()
                 static_cast<float>(state.width * 0.5), point->speed);
             if (contact == 1)
             {
-                CameraVector extent = {32.0f, 32.0f, 0.0f};
-                state.vtable->capture(this, &g_PlayerSystem->position, &extent, 0.0f, 0, 1);
+                CameraVector extent;
+                extent.x = 32.0f;
+                extent.y = 32.0f;
+                extent.z = 0.0f;
+                virtuals->Capture(&g_PlayerSystem->position, &extent, 0.0f, 0, 1);
             }
+            else if (contact == 2 && !grazed && base.timer028.current % 3 == 0)
+                grazed = 1;
         }
     }
     reinterpret_cast<AnimationVmView *>(&head)->Advance();
