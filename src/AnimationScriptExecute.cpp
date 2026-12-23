@@ -857,9 +857,7 @@ update:
 
     if (vm->bits.followSharedOffset)
     {
-        vm->position.x += g_AnimationSharedOffset.x;
-        vm->position.y += g_AnimationSharedOffset.y;
-        vm->position.z = g_AnimationSharedOffset.z + vm->position.z;
+        vm->position += g_AnimationSharedOffset;
     }
 
     if (vm->bits2.screenUv)
