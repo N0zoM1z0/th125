@@ -648,9 +648,8 @@ int AnimationVmView::Advance()
         }
         case 27:
         {
-            const float right = FLOAT_VALUE(2);
-            float value = FLOAT_VALUE(1);
-            value = fmodf(value, right);
+            const float right = FLOAT_VALUE(2), left = FLOAT_VALUE(1);
+            const float value = fmodf(left, right);
             float *destination = FLOAT_DESTINATION();
             *destination = value;
             break;
