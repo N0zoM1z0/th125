@@ -163,12 +163,12 @@ float *__stdcall SecondaryTweenDestination(SecondaryInstruction *instruction,
 {
     if (instruction->references & 2)
     {
-        const float reference = Arguments(instruction)[1].real;
-        if (reference >= 0)
+        SecondaryValue *argument = Arguments(instruction) + 1;
+        if (argument->real >= 0)
             return reinterpret_cast<float *>(context->stack.data
-                + (context->stack.frame + static_cast<int>(reference)));
+                + (context->stack.frame + static_cast<int>(argument->real)));
         return reinterpret_cast<SecondaryGlobalInterface *>(context->owner)
-            ->GlobalFloatPointer(static_cast<int>(reference));
+            ->GlobalFloatPointer(static_cast<int>(argument->real));
     }
     return 0;
 }
