@@ -715,9 +715,12 @@ int AnimationVmView::Advance()
         case 17:
         {
             float value = FLOAT_VALUE(1);
+            float *destination = &instruction->arguments[0].f;
             value = fmodf(FLOAT_VALUE(0), value);
-            float *destination = FLOAT_DESTINATION();
-            *destination = value;
+            if (instruction->argumentFlags & 1)
+                *ResolveAnimationScriptFloat(Operands(vm), destination) = value;
+            else
+                *destination = value;
             break;
         }
 
