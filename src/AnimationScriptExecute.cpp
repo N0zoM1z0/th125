@@ -919,14 +919,15 @@ update:
         vm->uvVelocity.y = StepBulletScale(reinterpret_cast<BulletScalarTween *>(&vm->scrollYTween));
 
     const int mode = vm->bits.drawMode;
+    float angle, coordinate;
     if (mode == 9)
     {
         const int segments = vm->integerRegisters[0] - 1;
-        float angle = vm->rotation.z;
+        angle = vm->rotation.z;
         AnimationStripVertex *vertex = vm->strip;
         const float count = static_cast<float>(segments);
         const float angleStep = static_cast<float>(6.283185307179586 / count);
-        float coordinate = 0.0f;
+        coordinate = 0.0f;
         const float coordinateStep = vm->integerRegisters[1] / count;
 
         ScriptVector world = vm->position2 + vm->origin + vm->position;
@@ -969,12 +970,12 @@ update:
     else if (mode == 13)
     {
         const int segments = vm->integerRegisters[0];
-        float angle = NormalizeAngle(static_cast<float>(
+        angle = NormalizeAngle(static_cast<float>(
             vm->rotation.z - vm->rotation.x * 0.5));
         AnimationStripVertex *vertex = vm->strip;
         const float count = static_cast<float>(segments - 1);
         const float angleStep = vm->rotation.x / count;
-        float coordinate = 0.0f;
+        coordinate = 0.0f;
         const float coordinateStep = vm->integerRegisters[1] / count;
 
         ScriptVector world = vm->origin + vm->position2 + vm->position;
