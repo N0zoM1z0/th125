@@ -175,11 +175,19 @@ complete unit comparison. Several also have older notes in their
   starters, steppers, timer helpers, warp builder and child creators are real
   bodies in the link; anchors keep them stack-called and rotate registers.
 
+- When only the operand order of a commutative x87 operation differs, naming
+  one addend in a `const float` local can fix it; rewriting `a + b` as `b + a`
+  does not.
+- A case that ends in a shared jump should use one labelled `JUMP` body; separate
+  copies get different scratch registers and VC9 does not cross-jump them.
+- The warp fan's starter, builder and update live in `AnimationTween.cpp` and
+  `AnimationWarpEffect.cpp`; the update and both scale starters are exact.
+
 ### Large owners
 
 | Owner | Target / candidate bytes | Where to resume in `.analysis/` |
 | --- | ---: | --- |
-| `ExecuteAnimationScript` `0x454430` | 13,288 / 13,232 | `src/AnimationScriptExecute.cpp` in `bonus/exec.json`; `tools/percase.py` counts differences per opcode. Open: frame `0xf8` against `0xd8`, hold-block placement, a few cross-jumped tails, commutative x87 operand order in the update section |
+| `ExecuteAnimationScript` `0x454430` | 13,288 / 13,140 | `src/AnimationScriptExecute.cpp` in `bonus/exec.json`; `tools/percase.py` and `tools/layout.py`. Compare cases share one jump tail and handler order matches. Open: frame `0xf8` against `0xd8`, the hold/update chunk lands after op 39 instead of 75, commutative x87 operand order in the update section |
 | `DisplayPlayerCameraPhotoBonuses` `0x433C20` | 6,340 / 6,495 | `bonus/full.json` + `bonus/entry.cpp`; `0x8C` frame and row structure match; the create helper takes id/manager in EDI/ESI where native has ESI/EDI, which rotates the display registers and costs a layer reload per row |
 | `UpdateBullet` `0x407900` | 3,636 / 3,656 | `bullet-update/frontier/spawn-first.json`; about 185 instructions differ once stack offsets are ignored; candidate frame is `0x18`, native `0x28` (native keeps one more 12-byte vector and one dword) |
 | `SpawnSingleBullet` `0x4089B0` | 2,124 / 2,128 | `bullet-spawn/frontier/spawn-first.json`; only the tail after the transform copy differs (register choice, `transformIndex` increment order, cursor reload) |
