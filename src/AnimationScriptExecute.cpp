@@ -154,15 +154,6 @@ int AnimationVmView::Advance()
         case 88:
             SPAWN_CHILD(0);
             break;
-        case 91:
-            SPAWN_CHILD(2);
-            break;
-        case 90:
-            SPAWN_CHILD(4);
-            break;
-        case 92:
-            SPAWN_CHILD(6);
-            break;
         case 96:
         {
             AnimationVmId id = SPAWN_CHILD(0);
@@ -172,6 +163,15 @@ int AnimationVmView::Advance()
             child->position2.y = FLOAT_VALUE(2);
             break;
         }
+        case 91:
+            SPAWN_CHILD(2);
+            break;
+        case 90:
+            SPAWN_CHILD(4);
+            break;
+        case 92:
+            SPAWN_CHILD(6);
+            break;
         case 111:
             vm->bits2.pauseMode = INT_VALUE(0);
             break;
