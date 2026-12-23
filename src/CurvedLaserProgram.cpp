@@ -149,7 +149,7 @@ void CurvedLaserProgramView::AdvanceProgram()
     {
         int index = motion.cursor;
         BulletTransformRecord *command = &settings.commands[index];
-        const unsigned int &kind = settings.commands[index].kind;
+        const unsigned int &kind = command->kind;
         if (!kind || (!command->allowWhileActive && motion.activeActions) ||
             (kind & motion.activeActions))
             return;
@@ -260,13 +260,14 @@ void CurvedLaserProgramView::AdvanceProgram()
             tip.y = motion.origin.y + tip.y;
             tip.z = 0.0f;
             unsigned int packed = static_cast<unsigned int>(command->argument0);
+            const unsigned int chain = command->argument0 & 0x80000000u;
             const unsigned char *packedFields = reinterpret_cast<const unsigned char *>(&command->argument0);
             pattern.aimMode = static_cast<unsigned short>((packed >> 24) & 0x7f);
-            pattern.transformStartIndex = packed & 0xff;
-            pattern.speed1 = command->value0;
-            pattern.speed2 = command->value1;
             pattern.type = packedFields[2];
             pattern.color = packedFields[1];
+            pattern.speed1 = command->value0;
+            pattern.speed2 = command->value1;
+            pattern.transformStartIndex = packed & 0xff;
             pattern.count1 = static_cast<short>(command->argument1);
             ++command;
             ++motion.cursor;
@@ -277,7 +278,7 @@ void CurvedLaserProgramView::AdvanceProgram()
             memcpy(pattern.transforms, settings.commands, sizeof(pattern.transforms));
             SpawnBulletPattern(&pattern);
             ++motion.cursor;
-            if ((packed & 0x80000000u) == 0) continue;
+            if (!chain) continue;
             motion.vtable->transition(this, 0, 0);
             break;
         }
@@ -289,11 +290,14 @@ void CurvedLaserProgramView::AdvanceProgram()
             motion.cursor = command->argument0;
             continue;
         case 0x10000000:
+        {
+            CreatedAnimationVmView *visual = &body;
             if (command->argument0)
-                body.flags = (body.flags & ~0xc0u) | 0x20u;
+                visual->flags = (visual->flags & ~0xc0u) | 0x20u;
             else
-                body.flags &= ~0xe0u;
+                visual->flags &= ~0xe0u;
             break;
+        }
         default:
             break;
         }
