@@ -50,21 +50,6 @@ struct PhotoPlanePoint
         y = step.y + y;
     }
 };
-__forceinline PhotoPlanePoint RotatePhotoPlane(const PhotoPlanePoint &point, float sine, float cosine)
-{
-    PhotoPlanePoint result;
-    result.x = cosine * point.x - point.y * sine;
-    result.y = sine * point.x + point.y * cosine;
-    return result;
-}
-__forceinline CameraVector SumPhotoPosition(const CameraVector &origin, const CameraVector &offset)
-{
-    CameraVector result;
-    result.x = origin.x + offset.x;
-    result.y = origin.y + offset.y;
-    result.z = static_cast<float>(origin.z + 0.0);
-    return result;
-}
 }
 
 // Count samples in the rotated photograph without retiring the beam.

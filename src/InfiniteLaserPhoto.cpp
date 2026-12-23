@@ -46,20 +46,18 @@ struct PhotoPlanePoint
 {
     float x, y, z;
     PhotoPlanePoint(float xValue, float yValue) : x(xValue), y(yValue) {}
+    __forceinline void Rotate(float sine, float cosine)
+    {
+        float rotated = cosine * x - y * sine;
+        y = sine * x + y * cosine;
+        x = rotated;
+    }
+    __forceinline void operator+=(const CameraVector &step)
+    {
+        x = step.x + x;
+        y = step.y + y;
+    }
 };
-__forceinline PhotoPlanePoint RotatePhotoPlane(const PhotoPlanePoint &point, float sine, float cosine)
-{
-    return PhotoPlanePoint(cosine * point.x - sine * point.y,
-        sine * point.x + cosine * point.y);
-}
-__forceinline CameraVector SumPhotoPosition(const CameraVector &origin, const CameraVector &offset)
-{
-    CameraVector result;
-    result.x = origin.x + offset.x;
-    result.y = origin.y + offset.y;
-    result.z = origin.z + offset.z;
-    return result;
-}
 }
 
 // Count samples in the rotated photograph without retiring the beam.
@@ -76,7 +74,8 @@ int InfiniteLaserPhotoView::ScorePhoto(const CameraVector *center,
     PhotoPlanePoint relative(motion.origin.x - center->x, motion.origin.y - center->y);
     float sine = sinf(angle);
     float cosine = cosf(angle);
-    PhotoPlanePoint rotated = RotatePhotoPlane(relative, sine, cosine);
+    PhotoPlanePoint rotated = relative;
+    rotated.Rotate(sine, cosine);
 
     LaserRibbonVectorView localStep;
     localStep.FromAngleMagnitude(NormalizeAngle(motion.angle + angle), 8.0f);
@@ -90,25 +89,23 @@ int InfiniteLaserPhotoView::ScorePhoto(const CameraVector *center,
     step.FromAngleMagnitude(motion.angle, 8.0f);
     step.z = 0.0f;
     CameraVector at;
-    at = SumPhotoPosition(motion.origin, step);
+    at = motion.origin + CameraVector(step.x, step.y, 0.0f);
     step += step;
 
     unsigned char selected[256];
-    unsigned char *mark = selected;
+    int mark = 0;
     if (16.0 <= static_cast<double>(motion.length))
     {
-        PlayerCameraEnemyManagerView *enemies = g_PlayerCameraEnemies;
         float left = -halfSize.x;
         do
         {
             if (!*blocked)
             {
-                PhotoLaserTarget *target = reinterpret_cast<PhotoLaserTarget *>(enemies->target);
+                PhotoLaserTarget *target = reinterpret_cast<PhotoLaserTarget *>(g_PlayerCameraEnemies->target);
                 AnimationSpriteView *height = FindPhotoAnimation(&target->animationId)->sprite;
-                target = reinterpret_cast<PhotoLaserTarget *>(enemies->target);
+                target = reinterpret_cast<PhotoLaserTarget *>(g_PlayerCameraEnemies->target);
                 AnimationSpriteView *width = FindPhotoAnimation(&target->animationId)->sprite;
-                enemies = g_PlayerCameraEnemies;
-                target = reinterpret_cast<PhotoLaserTarget *>(enemies->target);
+                target = reinterpret_cast<PhotoLaserTarget *>(g_PlayerCameraEnemies->target);
                 if (CheckRotatedCaptureCircle(target->position.x, target->position.y,
                         static_cast<float>(width->width * 0.75),
                         static_cast<float>(height->height * 0.75),
@@ -119,7 +116,7 @@ int InfiniteLaserPhotoView::ScorePhoto(const CameraVector *center,
                 !(rotated.y < -halfSize.y) && !(halfSize.y < rotated.y))
             {
                 ++hits;
-                *mark = 1;
+                selected[mark] = 1;
                 int score = 18;
                 if (motion.width >= 96.0f)
                     score = 22;
