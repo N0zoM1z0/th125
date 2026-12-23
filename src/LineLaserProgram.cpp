@@ -114,7 +114,7 @@ void LineLaserProgramView::AdvanceProgram()
     {
         int index = motion.cursor;
         BulletTransformRecord *command = &settings.commands[index];
-        const unsigned int &kind = settings.commands[index].kind;
+        const unsigned int &kind = command->kind;
         if (!kind || (!command->allowWhileActive && motion.activeActions))
             return;
         if (kind == 0x80000000u)
@@ -127,9 +127,8 @@ void LineLaserProgramView::AdvanceProgram()
         case 1:
             motion.activeActions |= 1;
             SetStageTimer(&motion.decelerationTime, 0);
-            ++motion.cursor;
             motion.decelerationZ = 0.0f;
-            continue;
+            break;
         case 4:
         {
             motion.activeActions |= 4;
@@ -178,9 +177,7 @@ void LineLaserProgramView::AdvanceProgram()
                 --command->argument0;
                 motion.bouncesRemaining = command->argument0;
                 motion.bouncesCompleted = 0;
-                ++motion.cursor;
                 motion.bounceFlags = command->argument1;
-                continue;
             }
             break;
         case 0x200:
@@ -202,9 +199,8 @@ void LineLaserProgramView::AdvanceProgram()
             SetActionFrame(motion.waitTime, command->argument0);
             break;
         case 0x2000:
-            ++motion.cursor;
             motion.state = 3;
-            continue;
+            break;
         case 0x4000:
             PlayPositionedBulletSound(command->argument0, motion.origin.x);
             break;
@@ -256,9 +252,12 @@ void LineLaserProgramView::AdvanceProgram()
             continue;
         case 0x10000000:
             if (command->argument0)
+            {
                 body.flags = (body.flags & ~0xc0u) | 0x20u;
-            else
-                body.flags &= ~0xe0u;
+                ++motion.cursor;
+                continue;
+            }
+            body.flags &= ~0xe0u;
             break;
         default:
             break;
