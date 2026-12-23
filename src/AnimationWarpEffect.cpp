@@ -69,7 +69,7 @@ int __stdcall BuildAnimationWarpEffect(AnimationScriptVm *vm)
 
     AnimationStripVertex *vertex = effect->vertices + 1;
     float wobble = SignedRandom() * (1.0f / 15.0f);
-    for (int i = 1; i < 32; ++i, ++vertex)
+    for (int i = 1; i < 32; ++vertex, ++i)
     {
         if (angle >= 3.1415927f) angle -= 6.2831855f;
         vertex->rhw = 1.0f;
