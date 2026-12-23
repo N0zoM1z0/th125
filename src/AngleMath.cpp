@@ -1,11 +1,9 @@
 #include "AngleMath.hpp"
 
-namespace
-{
-// TH125 stores double representations of float-rounded pi and two pi.
-const double kPi = static_cast<double>(3.14159265358979323846f);
-const double kTwoPi = static_cast<double>(6.28318530717958647692f);
-}
+// TH125 stores double representations of float-rounded pi and two pi. External
+// linkage gives linked comparisons a symbol for each constant.
+extern "C" const double kPi = static_cast<double>(3.14159265358979323846f);
+extern "C" const double kTwoPi = static_cast<double>(6.28318530717958647692f);
 
 float __stdcall NormalizeAngle(float angle)
 {

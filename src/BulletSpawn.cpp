@@ -164,9 +164,9 @@ int __stdcall SpawnSingleBullet(BulletManagerTransformView *manager,
     const int start = pattern->transformStartIndex;
     bullet->transformIndex = start;
     memcpy(bullet->transforms, pattern->transforms, sizeof(bullet->transforms));
-    if (pattern->transforms[start].kind == 2)
+    if (pattern->transforms[bullet->transformIndex].kind == 2)
     {
-        SignalSpawnAnimation(vm, static_cast<short>(static_cast<short>(pattern->transforms[start].argument0) + 7));
+        SignalSpawnAnimation(vm, static_cast<short>(static_cast<short>(pattern->transforms[bullet->transformIndex].argument0) + 7));
         bullet->state = 2;
         const BulletVectorView &velocity = bullet->velocity;
         BulletVectorView offset = {static_cast<float>(velocity.x * 4.0),
@@ -175,7 +175,8 @@ int __stdcall SpawnSingleBullet(BulletManagerTransformView *manager,
         bullet->position.x -= offset.x;
         bullet->position.y -= offset.y;
         bullet->position.z -= offset.z;
-        ++bullet->transformIndex;
+        int &transformIndex = bullet->transformIndex;
+        ++transformIndex;
     }
     else SignalSpawnAnimation(vm, 2);
     bullet->AdvanceTransformProgram();

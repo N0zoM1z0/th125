@@ -7,7 +7,7 @@ if connected to the pinned image. Do not push without an explicit request.
 
 ## Checkpoint
 
-Handoff of 2026-12-23: **469 accepted exact owners, 98,148 complete compared
+Handoff of 2026-12-23: **470 accepted exact owners, 100,272 complete compared
 bytes** ([PROGRESS.md](PROGRESS.md) is generated and current). The 2,096
 inventory rows include provisional entries and runtime/library code; they are
 not an authored-code denominator. The whole executable has not been rebuilt.
@@ -110,7 +110,6 @@ original shared form is not yet found.
 | `LineLaserUpdateView::Update` `0x421740` | 1,179 | 1,153 / 44 | — |
 | `InfiniteLaserPhotoView::ScorePhoto` `0x424140` | 1,139 | 1,138 / 44 | — |
 | `DrawDebugTextVm` `0x458850` | 1,592 | 1,600 / 44 | — |
-| `SpawnSingleBullet` `0x4089B0` | 2,124 | 2,128 / 52 | 2,128 / 52 (`SpawnNow`) |
 | `InitializeSceneCompletion` `0x40CF00` | 630 | 626 / 56 | — |
 | `InfiniteLaserAreaView::ApplyArea` `0x4245C0` | 1,576 | 1,574 / 169 | 1,567 / 56 (`InfiniteLaserRect`) |
 | `CompressReplayData` `0x44ADD0` | 795 | 793 / 56 | — |
@@ -179,7 +178,6 @@ Older resume points for some of these:
 | `ExecuteAnimationScript` `0x454430` | `bonus/exec.json` with `src/AnimationScriptExecute.cpp`; `tools/percase.py`, `tools/layout.py`. See the notes below the table |
 | `DisplayPlayerCameraPhotoBonuses` `0x433C20` | `bonus/full.json` + `bonus/entry.cpp`; frame and row structure match; the create helper takes id/manager in EDI/ESI where native has ESI/EDI, which rotates the display registers |
 | `UpdateBullet` `0x407900` | `bullet-update/frontier/spawn-first.json`; candidate frame is smaller (native keeps one more 12-byte vector and one dword) |
-| `SpawnSingleBullet` `0x4089B0` | `bullet-spawn/frontier/spawn-first.json`; only the tail after the transform copy differs (register choice, `transformIndex` increment order, cursor reload). Ternary, early-return, local and offset-helper variants did not help |
 | `ExecuteStageSceneScript` `0x405440` | `gpt-web/execute-stage-scene-script-order.json`; both switch tables and two EH delete actions remain in scope |
 | `UpdateMusicRoom` `0x448680` | `audio-exact/music/current.json`; four states and their switch entries |
 | `WinMain` `0x44DFD0` | `runtime-entry/entry-input-graph.json`; three trace calls should share the native tail |
@@ -385,7 +383,14 @@ Source forms that closed real differences on this target:
   the MAP for `link-anchors.obj` rows. A stubbed callee hides which registers
   it preserves. This took `SpawnSingleBullet` from 179 to 52 differing
   instructions and made `AdvanceBulletTransformProgram` and its neighbours
-  exact.
+  exact. `CapturePlayerCameraEnemies` needed only the real
+  `CheckRotatedCaptureCircle` in its link.
+- The operand order of an x87 `fadd` can change with unrelated context, such
+  as whether another support object is `/GL`, and no source order moves it.
+  Find a context that agrees before editing the expression.
+- A linked comparison needs a public symbol for every data reference. LTCG
+  leaves file-local `const double` objects anonymous; `AngleMath.cpp` gives
+  its two constants external linkage for this reason.
 - Code generation order decides private register parameters inside a call
   cycle. `Advance` -> `SpawnBulletPattern` -> `SpawnSingleBullet` -> `Advance`
   only passes the descriptor in ESI when `BulletSpawn.cpp` is linked first.
