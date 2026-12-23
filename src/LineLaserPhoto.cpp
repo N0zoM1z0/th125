@@ -38,6 +38,12 @@ struct PhotoPlanePoint
     float x, y, z;
     PhotoPlanePoint() {}
     PhotoPlanePoint(float xValue, float yValue) : x(xValue), y(yValue) {}
+    __forceinline void Rotate(float sine, float cosine)
+    {
+        float rotated = cosine * x - y * sine;
+        y = sine * x + y * cosine;
+        x = rotated;
+    }
     __forceinline void operator+=(const CameraVector &step)
     {
         x = step.x + x;
@@ -75,7 +81,8 @@ int LineLaserPhotoView::ScorePhoto(const CameraVector *center,
     PhotoPlanePoint relative(motion.origin.x - center->x, motion.origin.y - center->y);
     float sine = sinf(angle);
     float cosine = cosf(angle);
-    PhotoPlanePoint rotated = RotatePhotoPlane(relative, sine, cosine);
+    PhotoPlanePoint rotated = relative;
+    rotated.Rotate(sine, cosine);
 
     LaserRibbonVectorView localStep;
     localStep.FromAngleMagnitude(NormalizeAngle(motion.angle + angle), 8.0f);
@@ -93,7 +100,7 @@ int LineLaserPhotoView::ScorePhoto(const CameraVector *center,
     step += step;
 
     unsigned char selected[256];
-    unsigned char *mark = selected;
+    int mark = 0;
     if (16.0 <= static_cast<double>(motion.length))
     {
         float left = -halfSize.x;
@@ -115,7 +122,7 @@ int LineLaserPhotoView::ScorePhoto(const CameraVector *center,
             if (!(rotated.x < left) && !(halfSize.x < rotated.x) &&
                 !(rotated.y < -halfSize.y) && !(halfSize.y < rotated.y))
             {
-                *mark = 1;
+                selected[mark] = 1;
                 int score = 15;
                 ++hits;
                 if (motion.speed >= 12.0f)

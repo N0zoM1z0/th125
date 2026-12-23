@@ -7,7 +7,7 @@ if connected to the pinned image. Do not push without an explicit request.
 
 ## Checkpoint
 
-Handoff of 2026-12-23: **471 accepted exact owners, 101,864 complete compared
+Handoff of 2026-12-23: **472 accepted exact owners, 102,638 complete compared
 bytes** ([PROGRESS.md](PROGRESS.md) is generated and current). The 2,096
 inventory rows include provisional entries and runtime/library code; they are
 not an authored-code denominator. The whole executable has not been rebuilt.
@@ -97,7 +97,6 @@ original shared form is not yet found.
 | Owner | Target bytes | Whole link: bytes / diffs | Dedicated build: bytes / diffs |
 | --- | ---: | ---: | ---: |
 | `CancelBulletsInRectangle` `0x40BA20` | 757 | 755 / 25 | 757 / 4 (`bullet-capture` units) |
-| `CurvedLaserPhotoView::ScorePhoto` `0x427800` | 774 | 773 / 11 | — |
 | `CalculateRotatedAnimationQuad` `0x459A60` | 705 | 711 / 15 | — |
 | `RegisterRuntimeTasks` `0x4294B0` | 738 | 687 / 19 | 713 / 20 (`RuntimeEntryInputGraph`) |
 | `InfiniteLaserUpdateView::Update` `0x423560` | 816 | 816 / 49 | 820 / 21 (`LineLaserUpdateSecond`) |
@@ -392,6 +391,13 @@ Source forms that closed real differences on this target:
   addition in the function. When only commutative operand order differs, reach
   the object through a `__forceinline` accessor or cast at each use instead.
   This matched `DrawDebugTextVm`.
+- A function that the program reaches through a vtable or callback must have
+  its address taken in the link context, otherwise LTCG rewrites its
+  convention, drops unused parameters and omits `and esp,-8`. The same applies
+  to a callee: with a single caller, LTCG moves the callee's realignment into
+  that caller. `probes/capture-geometry-address-context.cpp` and
+  `probes/laser-vtable-context.cpp` do this; the former matched the curved
+  laser photo scorer.
 - A linked comparison needs a public symbol for every data reference. LTCG
   leaves file-local `const double` objects anonymous; `AngleMath.cpp` gives
   its two constants external linkage for this reason.
