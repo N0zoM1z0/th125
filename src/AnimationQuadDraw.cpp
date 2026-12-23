@@ -51,19 +51,39 @@ __forceinline void ModulateAnimationColor(unsigned int &color, AnimationQuadDraw
     channels[3] = ModulateAnimationChannel(channels[3], manager->alpha);
 }
 
+// Only the second colour reads its red channel through the byte view.
+__forceinline void ModulateSecondAnimationColor(unsigned int &color, AnimationQuadDrawManagerView *manager)
+{
+    unsigned char *channels = reinterpret_cast<unsigned char *>(&color);
+    channels[2] = ModulateAnimationChannel(channels[2], manager->red);
+    channels[1] = ModulateAnimationChannel(channels[1], manager->green);
+    channels[0] = ModulateAnimationChannel(channels[0], manager->blue);
+    channels[3] = ModulateAnimationChannel(channels[3], manager->alpha);
+}
+
+// The native code reaches the manager and VM through these on every use; a
+// local alias pointer changes the order of all of its x87 additions.
+static __forceinline AnimationQuadDrawManagerView *DrawState(AnimationManagerView *manager)
+{
+    return reinterpret_cast<AnimationQuadDrawManagerView *>(manager);
+}
+
+static __forceinline AnimationQuadDrawVmView *DrawData(CreatedAnimationVmView *vm)
+{
+    return reinterpret_cast<AnimationQuadDrawVmView *>(vm);
+}
+
 int __stdcall DrawDebugTextVm(AnimationManagerView *manager,
     CreatedAnimationVmView *vm, int mode)
 {
-    AnimationQuadDrawManagerView *draw = reinterpret_cast<AnimationQuadDrawManagerView *>(manager);
-    AnimationQuadDrawVmView *data = reinterpret_cast<AnimationQuadDrawVmView *>(vm);
-    g_DebugTextQuad.vertices[0].position.x = g_DebugTextQuad.vertices[0].position.x + draw->offsetX;
-    g_DebugTextQuad.vertices[0].position.y = draw->offsetY + g_DebugTextQuad.vertices[0].position.y;
-    g_DebugTextQuad.vertices[1].position.x = g_DebugTextQuad.vertices[1].position.x + draw->offsetX;
-    g_DebugTextQuad.vertices[1].position.y = draw->offsetY + g_DebugTextQuad.vertices[1].position.y;
-    g_DebugTextQuad.vertices[2].position.x = g_DebugTextQuad.vertices[2].position.x + draw->offsetX;
-    g_DebugTextQuad.vertices[2].position.y = draw->offsetY + g_DebugTextQuad.vertices[2].position.y;
-    g_DebugTextQuad.vertices[3].position.x = g_DebugTextQuad.vertices[3].position.x + draw->offsetX;
-    g_DebugTextQuad.vertices[3].position.y = draw->offsetY + g_DebugTextQuad.vertices[3].position.y;
+    g_DebugTextQuad.vertices[0].position.x = g_DebugTextQuad.vertices[0].position.x + DrawState(manager)->offsetX;
+    g_DebugTextQuad.vertices[0].position.y = DrawState(manager)->offsetY + g_DebugTextQuad.vertices[0].position.y;
+    g_DebugTextQuad.vertices[1].position.x = g_DebugTextQuad.vertices[1].position.x + DrawState(manager)->offsetX;
+    g_DebugTextQuad.vertices[1].position.y = DrawState(manager)->offsetY + g_DebugTextQuad.vertices[1].position.y;
+    g_DebugTextQuad.vertices[2].position.x = g_DebugTextQuad.vertices[2].position.x + DrawState(manager)->offsetX;
+    g_DebugTextQuad.vertices[2].position.y = DrawState(manager)->offsetY + g_DebugTextQuad.vertices[2].position.y;
+    g_DebugTextQuad.vertices[3].position.x = g_DebugTextQuad.vertices[3].position.x + DrawState(manager)->offsetX;
+    g_DebugTextQuad.vertices[3].position.y = DrawState(manager)->offsetY + g_DebugTextQuad.vertices[3].position.y;
     if (mode & 1)
     {
         // Round the four rectangle edges under the active x87 control word.
@@ -90,18 +110,18 @@ int __stdcall DrawDebugTextVm(AnimationManagerView *manager,
             fstp dword ptr [g_DebugTextQuad + QuadVertexStride*2]
         }
     }
-    data->corners[0] = g_DebugTextQuad.vertices[0].position;
-    data->corners[1] = g_DebugTextQuad.vertices[1].position;
-    data->corners[2] = g_DebugTextQuad.vertices[2].position;
-    data->corners[3] = g_DebugTextQuad.vertices[3].position;
-    g_DebugTextQuad.vertices[0].u = data->u0 + data->offsetU;
-    g_DebugTextQuad.vertices[0].v = data->v0 + data->offsetV;
-    g_DebugTextQuad.vertices[1].u = data->u0 + data->offsetU + (data->u1 - data->u0) * data->repeatX;
-    g_DebugTextQuad.vertices[1].v = data->v1 + data->offsetV;
-    g_DebugTextQuad.vertices[2].u = data->offsetU + data->u2;
-    g_DebugTextQuad.vertices[2].v = data->v0 + data->offsetV + (data->v2 - data->v0) * data->repeatY;
-    g_DebugTextQuad.vertices[3].u = data->offsetU + data->u2 + (data->u3 - data->u2) * data->repeatX;
-    g_DebugTextQuad.vertices[3].v = data->v1 + data->offsetV + (data->v3 - data->v1) * data->repeatY;
+    DrawData(vm)->corners[0] = g_DebugTextQuad.vertices[0].position;
+    DrawData(vm)->corners[1] = g_DebugTextQuad.vertices[1].position;
+    DrawData(vm)->corners[2] = g_DebugTextQuad.vertices[2].position;
+    DrawData(vm)->corners[3] = g_DebugTextQuad.vertices[3].position;
+    g_DebugTextQuad.vertices[0].u = DrawData(vm)->u0 + DrawData(vm)->offsetU;
+    g_DebugTextQuad.vertices[0].v = DrawData(vm)->v0 + DrawData(vm)->offsetV;
+    g_DebugTextQuad.vertices[1].u = DrawData(vm)->u0 + DrawData(vm)->offsetU + (DrawData(vm)->u1 - DrawData(vm)->u0) * DrawData(vm)->repeatX;
+    g_DebugTextQuad.vertices[1].v = DrawData(vm)->v1 + DrawData(vm)->offsetV;
+    g_DebugTextQuad.vertices[2].u = DrawData(vm)->offsetU + DrawData(vm)->u2;
+    g_DebugTextQuad.vertices[2].v = DrawData(vm)->v0 + DrawData(vm)->offsetV + (DrawData(vm)->v2 - DrawData(vm)->v0) * DrawData(vm)->repeatY;
+    g_DebugTextQuad.vertices[3].u = DrawData(vm)->offsetU + DrawData(vm)->u2 + (DrawData(vm)->u3 - DrawData(vm)->u2) * DrawData(vm)->repeatX;
+    g_DebugTextQuad.vertices[3].v = DrawData(vm)->v1 + DrawData(vm)->offsetV + (DrawData(vm)->v3 - DrawData(vm)->v1) * DrawData(vm)->repeatY;
 
     float maxX = g_DebugTextQuad.vertices[0].position.x > g_DebugTextQuad.vertices[1].position.x ?
         g_DebugTextQuad.vertices[0].position.x : g_DebugTextQuad.vertices[1].position.x;
@@ -124,16 +144,16 @@ int __stdcall DrawDebugTextVm(AnimationManagerView *manager,
     if (minX > static_cast<float>(g_CurrentRuntimeCamera->viewport.X + g_CurrentRuntimeCamera->viewport.Width)) return 0;
     if (minY > static_cast<float>(g_CurrentRuntimeCamera->viewport.Y + g_CurrentRuntimeCamera->viewport.Height)) return 0;
 
-    if (draw->texture != vm->sprite->texture)
+    if (DrawState(manager)->texture != vm->sprite->texture)
     {
-        draw->texture = vm->sprite->texture;
+        DrawState(manager)->texture = vm->sprite->texture;
         reinterpret_cast<AnimationDrawBatchView *>(manager)->Flush();
-        static_cast<IDirect3DDevice9 *>(g_MainRuntime.d3dDevice)->SetTexture(0, draw->texture->texture);
+        static_cast<IDirect3DDevice9 *>(g_MainRuntime.d3dDevice)->SetTexture(0, DrawState(manager)->texture->texture);
     }
-    if (draw->vertexMode != 1)
+    if (DrawState(manager)->vertexMode != 1)
     {
         reinterpret_cast<AnimationDrawBatchView *>(manager)->Flush();
-        draw->vertexMode = 1;
+        DrawState(manager)->vertexMode = 1;
     }
     if (!(mode & 2))
     {
@@ -142,20 +162,20 @@ int __stdcall DrawDebugTextVm(AnimationManagerView *manager,
         switch (colorMode)
         {
         case 0: case 1:
-            color = colorMode == 0 ? data->color : data->color2;
-            if (draw->modulateColor) ModulateAnimationColor(color, draw);
+            color = colorMode == 0 ? DrawData(vm)->color : DrawData(vm)->color2;
+            if (DrawState(manager)->modulateColor) ModulateAnimationColor(color, DrawState(manager));
             g_DebugTextQuad.vertices[2].color = color;
             g_DebugTextQuad.vertices[3].color = color;
             g_DebugTextQuad.vertices[1].color = color;
             g_DebugTextQuad.vertices[0].color = color;
             break;
         case 2: case 3:
-            color = data->color;
-            color2 = data->color2;
-            if (draw->modulateColor)
+            color = DrawData(vm)->color;
+            color2 = DrawData(vm)->color2;
+            if (DrawState(manager)->modulateColor)
             {
-                ModulateAnimationColor(color, draw);
-                ModulateAnimationColor(color2, draw);
+                ModulateAnimationColor(color, DrawState(manager));
+                ModulateSecondAnimationColor(color2, DrawState(manager));
             }
             g_DebugTextQuad.vertices[3].color = color2;
             if (colorMode == 2)

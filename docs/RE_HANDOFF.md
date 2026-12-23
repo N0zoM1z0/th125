@@ -7,7 +7,7 @@ if connected to the pinned image. Do not push without an explicit request.
 
 ## Checkpoint
 
-Handoff of 2026-12-23: **470 accepted exact owners, 100,272 complete compared
+Handoff of 2026-12-23: **471 accepted exact owners, 101,864 complete compared
 bytes** ([PROGRESS.md](PROGRESS.md) is generated and current). The 2,096
 inventory rows include provisional entries and runtime/library code; they are
 not an authored-code denominator. The whole executable has not been rebuilt.
@@ -109,7 +109,6 @@ original shared form is not yet found.
 | `DrawStageSceneLayer` `0x405160` | 722 | 718 / 42 | — |
 | `LineLaserUpdateView::Update` `0x421740` | 1,179 | 1,153 / 44 | — |
 | `InfiniteLaserPhotoView::ScorePhoto` `0x424140` | 1,139 | 1,138 / 44 | — |
-| `DrawDebugTextVm` `0x458850` | 1,592 | 1,600 / 44 | — |
 | `InitializeSceneCompletion` `0x40CF00` | 630 | 626 / 56 | — |
 | `InfiniteLaserAreaView::ApplyArea` `0x4245C0` | 1,576 | 1,574 / 169 | 1,567 / 56 (`InfiniteLaserRect`) |
 | `CompressReplayData` `0x44ADD0` | 795 | 793 / 56 | — |
@@ -388,6 +387,11 @@ Source forms that closed real differences on this target:
 - The operand order of an x87 `fadd` can change with unrelated context, such
   as whether another support object is `/GL`, and no source order moves it.
   Find a context that agrees before editing the expression.
+- A local alias pointer for a parameter (`View *draw =
+  reinterpret_cast<View *>(manager);`) can flip the operand order of every x87
+  addition in the function. When only commutative operand order differs, reach
+  the object through a `__forceinline` accessor or cast at each use instead.
+  This matched `DrawDebugTextVm`.
 - A linked comparison needs a public symbol for every data reference. LTCG
   leaves file-local `const double` objects anonymous; `AngleMath.cpp` gives
   its two constants external linkage for this reason.
