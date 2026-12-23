@@ -453,3 +453,5 @@ reset-stage-scalar-tween-time,0x0040C320,52,src/AnimationTween.cpp,exact
 next-scaled-random-float,0x0040C4F0,50,src/AnimationScriptRandom.cpp,exact
 start-animation-scale-tween,0x00458350,138,src/AnimationTween.cpp,exact
 start-animation-scale2-tween,0x00458240,138,src/AnimationTween.cpp,exact
+update-animation-warp-effect,0x0045CEE0,598,src/AnimationWarpEffect.cpp,exact
+set-animation-warp-point-polar,0x0045D160,30,src/AnimationWarpEffect.cpp,exact

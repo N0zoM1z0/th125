@@ -10710,3 +10710,34 @@ size = 138
 linkages = [
   { offset = 103, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308 },
 ]
+
+[units.update-animation-warp-effect]
+artifact_kind = "linked-pe"
+source = "src/AnimationWarpEffect.cpp"
+support_sources = ["src/AnimationTween.cpp", "src/AnimationScriptExecute.cpp", "src/AnimationScriptRandom.cpp", "src/Random.cpp", "src/StageTimerAdd.cpp", "src/StageTween.cpp", "src/AnimationCreation.cpp", "src/PlayerCameraGeometry.cpp", "src/AnimationVmPlacement.cpp", "src/BulletScale.cpp", "src/AnimationVertexDraw.cpp", "probes/animation-script-execute-context.cpp"]
+output_dir = "build/match-linked/AnimationScriptHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationScriptExecuteProbe@0"
+functions = ["UpdateAnimationWarpEffect"]
+symbol = "?UpdateAnimationWarpEffect@@YIHPAUAnimationScriptVm@@@Z"
+target_address = 0x45CEE0
+size = 598
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "__real@c0490fdb", target = 0x4A2888 },
+  { offset = 466, type = "REL32", symbol = "?SetPolar@AnimationWarpPoint@@QAEXMM@Z", target = 0x45D160 },
+  { offset = 563, type = "DIR32", symbol = "__real@3fc9f187a0000000", target = 0x4A2880 },
+]
+
+[units.set-animation-warp-point-polar]
+artifact_kind = "linked-pe"
+source = "src/AnimationWarpEffect.cpp"
+support_sources = ["src/AnimationTween.cpp", "src/AnimationScriptExecute.cpp", "src/AnimationScriptRandom.cpp", "src/Random.cpp", "src/StageTimerAdd.cpp", "src/StageTween.cpp", "src/AnimationCreation.cpp", "src/PlayerCameraGeometry.cpp", "src/AnimationVmPlacement.cpp", "src/BulletScale.cpp", "src/AnimationVertexDraw.cpp", "probes/animation-script-execute-context.cpp"]
+output_dir = "build/match-linked/AnimationScriptHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationScriptExecuteProbe@0"
+functions = ["AnimationWarpPoint::SetPolar"]
+symbol = "?SetPolar@AnimationWarpPoint@@QAEXMM@Z"
+target_address = 0x45D160
+size = 30
+linkages = [
+]

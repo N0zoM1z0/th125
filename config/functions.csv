@@ -873,8 +873,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0045C9D0,375,0x0045CB46,FUN_0045c9d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0045CB50,30,0x0045CB6D,FUN_0045cb50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0045CBB0,805,0x0045CED4,FUN_0045cbb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0045CEE0,598,0x0045D135,FUN_0045cee0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0045D160,30,0x0045D17D,FUN_0045d160,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0045CEE0,598,0x0045D135,FUN_0045cee0,UpdateAnimationWarpEffect,animation-rendering,exact,100.00,,,false,src/AnimationWarpEffect.cpp,Cold linked 598/598 bytes with every field resolved,,
+0x0045D160,30,0x0045D17D,FUN_0045d160,AnimationWarpPoint::SetPolar,animation-rendering,exact,100.00,,,false,src/AnimationWarpEffect.cpp,Cold linked 30/30 bytes; inline-asm FSINCOS polar pair,,
 0x0045D1B0,2752,0x0045DC6F,FUN_0045d1b0,AnimationVmRemovalManagerView::AnimationVmRemovalManagerView,animation-manager,exact,100.00,,,false,src/AnimationManagerConstruct.cpp,Cold complete primary PE/MAP/PDB owner; 129 resolved fields; eight oracle controls,,Full constructor; 31 callback tasks and all three member EH actions reviewed; heap/GPU runtime remains unverified
 0x0045DC70,3,0x0045DC72,manual_0045dc70,,,unclassified,0.00,,,false,,Previously omitted identity helper; MOV EAX ECX and RET; thirteen following INT3 bytes reviewed,,Nominal accessor type open; no source or exact credit
 0x0045DC80,3,0x0045DC82,manual_0045dc80,,,unclassified,0.00,,,false,,Previously omitted identity helper; MOV EAX ECX and RET; thirteen following INT3 bytes reviewed,,Nominal accessor type open; no source or exact credit
