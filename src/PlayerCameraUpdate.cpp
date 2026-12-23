@@ -11,15 +11,24 @@
 
 static __forceinline CameraVector Difference(const CameraVector &a,const CameraVector &b)
 {
-    CameraVector v={a.x-b.x,a.y-b.y,a.z-b.z};return v;
+    CameraVector v;
+    v.x = a.x-b.x;
+    v.y = a.y-b.y;
+    v.z = a.z-b.z;return v;
 }
 static __forceinline CameraVector Sum(const CameraVector &a,const CameraVector &b)
 {
-    CameraVector v={a.x+b.x,a.y+b.y,a.z+b.z};return v;
+    CameraVector v;
+    v.x = a.x+b.x;
+    v.y = a.y+b.y;
+    v.z = a.z+b.z;return v;
 }
 static __forceinline CameraVector Scale(const CameraVector &a,float scalar)
 {
-    CameraVector v={a.x*scalar,a.y*scalar,a.z*scalar};return v;
+    CameraVector v;
+    v.x = a.x*scalar;
+    v.y = a.y*scalar;
+    v.z = a.z*scalar;return v;
 }
 // TH095: viewfinder = (offset - viewfinder) * 0.4f + viewfinder.
 static __forceinline void FollowCameraPosition(PlayerCameraUpdateView *camera)

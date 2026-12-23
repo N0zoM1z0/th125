@@ -77,7 +77,10 @@ static __forceinline void SpawnPhotoCaptureAnimation(AnimationDocumentView *docu
     vm->layer = 4;
     if (!position)
     {
-        const CameraVector origin = {0.0f, 0.0f, 0.0f};
+        CameraVector origin;
+        origin.x = 0.0f;
+        origin.y = 0.0f;
+        origin.z = 0.0f;
         vm->position = origin;
     }
     else

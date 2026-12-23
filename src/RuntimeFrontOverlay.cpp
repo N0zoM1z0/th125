@@ -16,7 +16,10 @@ typedef char FrontOverlayIdOffset[(offsetof(FrontOverlayView, overlayId) == 0x1c
 void __stdcall StartRuntimeFrontOverlay(float width, float height)
 {
     FrontOverlayView *text = reinterpret_cast<FrontOverlayView *>(g_DebugTextManager);
-    CameraVector position = {width, height, 0.0f};
+    CameraVector position;
+    position.x = width;
+    position.y = height;
+    position.z = 0.0f;
     if (!text->overlayId)
     {
         AnimationVmId id = CreateDocumentAnimation(text->document, 18, 23, 0, &position);

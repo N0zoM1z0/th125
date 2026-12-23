@@ -53,7 +53,10 @@ __forceinline PhotoPlanePoint RotatePhotoPlane(const PhotoPlanePoint &point, flo
 }
 __forceinline CameraVector SumPhotoPosition(const CameraVector &origin, const CameraVector &offset)
 {
-    CameraVector result = {origin.x + offset.x, origin.y + offset.y, static_cast<float>(origin.z + 0.0)};
+    CameraVector result;
+    result.x = origin.x + offset.x;
+    result.y = origin.y + offset.y;
+    result.z = static_cast<float>(origin.z + 0.0);
     return result;
 }
 }

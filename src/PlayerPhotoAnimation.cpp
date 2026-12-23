@@ -85,7 +85,10 @@ CameraVector *__stdcall PhotoAnimationPosition(CameraVector *out, AnimationVmVie
     base.y += p.position.y;
     base.z = p.origin.z;
     base.z += p.position.z;
-    CameraVector result = {base.x + p.offset.x, p.offset.y + base.y, p.offset.z + base.z};
+    CameraVector result;
+    result.x = base.x + p.offset.x;
+    result.y = p.offset.y + base.y;
+    result.z = p.offset.z + base.z;
     *out = result;
     return out;
 }
@@ -95,7 +98,10 @@ AnimationVmId __stdcall CreatePhotoAnimation(AnimationDocumentView *document, in
     PhotoAnimationSlotLock();
     ++reinterpret_cast<AnimationCreationDocumentView *>(document)->creationCount;
     CreatedAnimationVmView *vm = AllocateAnimationVm();
-    const CameraVector position = {0.0f, 0.0f, 0.0f};
+    CameraVector position;
+    position.x = 0.0f;
+    position.y = 0.0f;
+    position.z = 0.0f;
     vm->flags2 |= 2;
     vm->layer = 0;
     vm->position = position;
@@ -116,7 +122,10 @@ AnimationVmId __stdcall CreatePhotoMarker(AnimationDocumentView *document,
     vm->flags2 |= 2;
     if (!position)
     {
-        const CameraVector zero = {0.0f, 0.0f, 0.0f};
+        CameraVector zero;
+        zero.x = 0.0f;
+        zero.y = 0.0f;
+        zero.z = 0.0f;
         vm->position = zero;
     }
     else

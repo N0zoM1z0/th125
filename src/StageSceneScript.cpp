@@ -172,7 +172,10 @@ int __stdcall ExecuteStageSceneScript(StageScriptView *self)
         }
         case 3:
         {
-            CameraVector target = { values[2], values[3], values[4] };
+            CameraVector target;
+            target.x = values[2];
+            target.y = values[3];
+            target.z = values[4];
             state.positionTween.duration = words[0];
             state.positionTween.mode = words[1];
             state.positionTween.initial = StageCamera(self).view.position;
@@ -185,7 +188,10 @@ int __stdcall ExecuteStageSceneScript(StageScriptView *self)
             break;
         case 5:
         {
-            CameraVector target = { values[2], values[3], values[4] };
+            CameraVector target;
+            target.x = values[2];
+            target.y = values[3];
+            target.z = values[4];
             state.targetTween.duration = words[0];
             state.targetTween.mode = words[1];
             state.targetTween.initial = StageCamera(self).view.direction;
@@ -198,7 +204,10 @@ int __stdcall ExecuteStageSceneScript(StageScriptView *self)
             break;
         case 18:
         {
-            CameraVector target = { values[2], values[3], values[4] };
+            CameraVector target;
+            target.x = values[2];
+            target.y = values[3];
+            target.z = values[4];
             state.upTween.duration = words[0];
             state.upTween.mode = words[1];
             state.upTween.initial = StageCamera(self).view.up;
@@ -248,7 +257,10 @@ int __stdcall ExecuteStageSceneScript(StageScriptView *self)
         {
             ScriptVector(bezierA, values + 2);
             ScriptVector(bezierB, values + 5);
-            CameraVector control2 = { values[8], values[9], values[10] };
+            CameraVector control2;
+            control2.x = values[8];
+            control2.y = values[9];
+            control2.z = values[10];
             state.positionTween.duration = words[0];
             state.positionTween.initial = StageCamera(self).view.position;
             state.positionTween.control1 = bezierA;
@@ -262,7 +274,10 @@ int __stdcall ExecuteStageSceneScript(StageScriptView *self)
         {
             ScriptVector(bezierA, values + 2);
             ScriptVector(bezierB, values + 5);
-            CameraVector control2 = { values[8], values[9], values[10] };
+            CameraVector control2;
+            control2.x = values[8];
+            control2.y = values[9];
+            control2.z = values[10];
             state.targetTween.duration = words[0];
             state.targetTween.initial = StageCamera(self).view.direction;
             state.targetTween.control1 = bezierA;

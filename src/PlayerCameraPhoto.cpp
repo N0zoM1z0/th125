@@ -58,16 +58,32 @@ int __stdcall SubmitPlayerCameraPhoto(int slot, const CameraVector *center,
     hud->width = width;
     hud->height = height;
 
-    CameraVector inner[4] = {
-        {static_cast<float>(-width * 0.5), static_cast<float>(-height * 0.5), 0.0f},
-        {static_cast<float>(width * 0.5), static_cast<float>(-height * 0.5), 0.0f},
-        {static_cast<float>(width * 0.5), static_cast<float>(height * 0.5), 0.0f},
-        {static_cast<float>(-width * 0.5), static_cast<float>(height * 0.5), 0.0f}};
-    CameraVector outer[4] = {
-        {static_cast<float>((-6 - width) * 0.5), static_cast<float>((-6 - height) * 0.5), 0.0f},
-        {static_cast<float>((width + 6) * 0.5), static_cast<float>((-6 - height) * 0.5), 0.0f},
-        {static_cast<float>((width + 6) * 0.5), static_cast<float>((height + 6) * 0.5), 0.0f},
-        {static_cast<float>((-6 - width) * 0.5), static_cast<float>((height + 6) * 0.5), 0.0f}};
+    CameraVector inner[4];
+    inner[0].x = static_cast<float>(-width * 0.5);
+    inner[0].y = static_cast<float>(-height * 0.5);
+    inner[0].z = 0.0f;
+    inner[1].x = static_cast<float>(width * 0.5);
+    inner[1].y = static_cast<float>(-height * 0.5);
+    inner[1].z = 0.0f;
+    inner[2].x = static_cast<float>(width * 0.5);
+    inner[2].y = static_cast<float>(height * 0.5);
+    inner[2].z = 0.0f;
+    inner[3].x = static_cast<float>(-width * 0.5);
+    inner[3].y = static_cast<float>(height * 0.5);
+    inner[3].z = 0.0f;
+    CameraVector outer[4];
+    outer[0].x = static_cast<float>((-6 - width) * 0.5);
+    outer[0].y = static_cast<float>((-6 - height) * 0.5);
+    outer[0].z = 0.0f;
+    outer[1].x = static_cast<float>((width + 6) * 0.5);
+    outer[1].y = static_cast<float>((-6 - height) * 0.5);
+    outer[1].z = 0.0f;
+    outer[2].x = static_cast<float>((width + 6) * 0.5);
+    outer[2].y = static_cast<float>((height + 6) * 0.5);
+    outer[2].z = 0.0f;
+    outer[3].x = static_cast<float>((-6 - width) * 0.5);
+    outer[3].y = static_cast<float>((height + 6) * 0.5);
+    outer[3].z = 0.0f;
     CameraPhotoPoint innerPoints[4], points[4];
     float sine = static_cast<float>(sin(angle));
     float cosine = static_cast<float>(cos(angle));
@@ -109,10 +125,10 @@ int __stdcall SubmitPlayerCameraPhoto(int slot, const CameraVector *center,
     }
     hud->slot = slot;
     PlayerSystemView *player = g_PlayerSystem;
-    CameraVector bonusPosition = {
-        player->position.y < 320.0f && player->position.x < 0.0f ? 352.0f : 160.0f,
-        80.0f, 0.0f
-    };
+    CameraVector bonusPosition;
+    bonusPosition.x = player->position.y < 320.0f && player->position.x < 0.0f ? 352.0f : 160.0f;
+    bonusPosition.y = 80.0f;
+    bonusPosition.z = 0.0f;
     CameraPhotoRecordView *record = reinterpret_cast<CameraPhotoRecordView *>(
         reinterpret_cast<unsigned char *>(hud) + 0xa88 + slot * 0xec);
     record->score = score;

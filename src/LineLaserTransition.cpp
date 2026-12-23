@@ -45,7 +45,10 @@ __forceinline void EmitLineTransitionEffect(const CameraVector &at, int script)
 }
 __forceinline CameraVector SumTransitionPosition(const CameraVector &origin, const CameraVector &offset)
 {
-    CameraVector result = {origin.x + offset.x, origin.y + offset.y, origin.z + offset.z};
+    CameraVector result;
+    result.x = origin.x + offset.x;
+    result.y = origin.y + offset.y;
+    result.z = origin.z + offset.z;
     return result;
 }
 __forceinline bool OutsideRewardField(const CameraVector &at)

@@ -101,7 +101,10 @@ int __stdcall ConsumeSceneAssets(SceneAssetsView *view)
                 RunAnimationInterrupt(view->animationIds[0x2a], 2);
                 if (view->flags & 0x40)
                 {
-                    CameraVector position = {396.0f, 96.0f, 0.0f};
+                    CameraVector position;
+                    position.x = 396.0f;
+                    position.y = 96.0f;
+                    position.z = 0.0f;
                     record = GetBestShotRecord(view->readyPhotos.Front() / 1000,
                         view->selectedSceneIndex);
                     DrawPhotoDetails(&position,

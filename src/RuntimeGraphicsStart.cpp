@@ -230,8 +230,14 @@ referenceDevice:
     // Narrow the positive distance before negating it, as on the x87 path.
     volatile float eyeDistance = static_cast<float>(240.0 / CameraTangent(0.2617993950843811f));
     eye.z = -eyeDistance;
-    CameraVector at = {320.0f, -240.0f, 0.0f};
-    CameraVector up = {0.0f, 1.0f, 0.0f};
+    CameraVector at;
+    at.x = 320.0f;
+    at.y = -240.0f;
+    at.z = 0.0f;
+    CameraVector up;
+    up.x = 0.0f;
+    up.y = 1.0f;
+    up.z = 0.0f;
     D3DXMatrixLookAtLH(&Graphics().view, &eye, &at, &up);
     D3DXMatrixPerspectiveFovLH(&Graphics().projection, 0.5235987901687622f, 1.3333333730697632f, 100.0f, 10000.0f);
     Device()->SetTransform(D3DTS_VIEW, &Graphics().view);

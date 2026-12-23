@@ -30,10 +30,10 @@ static __forceinline AnimationVmView *FindHitParticle(AnimationManagerView *mana
 void __stdcall BeginPlayerHit(PlayerSystemView *player)
 {
     player->state = 2;
-    CameraVector position = {
-        static_cast<float>(player->position.x + 128.0 + 192.0),
-        static_cast<float>(player->position.y + 16.0),
-        player->position.z};
+    CameraVector position;
+    position.x = static_cast<float>(player->position.x + 128.0 + 192.0);
+    position.y = static_cast<float>(player->position.y + 16.0);
+    position.z = player->position.z;
     AnimationVmId id = CreateDocumentAnimation(g_BulletManager->document, 0x51, 0, 0, 0);
     AnimationVmView *vm = FindAnimationVm(g_AnimationManager, id);
     if (vm) reinterpret_cast<CreatedAnimationVmView *>(vm)->position = position;

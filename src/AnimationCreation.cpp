@@ -15,7 +15,10 @@ AnimationVmId __stdcall CreateDocumentAnimation(AnimationDocumentView *document,
     vm->flags2 |= 2;
     if (!position && !(flags & 8))
     {
-        CameraVector origin = {0.0f, 0.0f, 0.0f};
+        CameraVector origin;
+        origin.x = 0.0f;
+        origin.y = 0.0f;
+        origin.z = 0.0f;
         vm->position = origin;
     }
     else if (flags & 1)
@@ -66,7 +69,10 @@ AnimationVmId __stdcall CreateChildDocumentAnimation(AnimationDocumentView *docu
     CreatedAnimationVmView *vm = AllocateAnimationVm();
     vm->layer = parent->layer;
     vm->flags2 |= 2;
-    CameraVector origin = {0.0f, 0.0f, 0.0f};
+    CameraVector origin;
+    origin.x = 0.0f;
+    origin.y = 0.0f;
+    origin.z = 0.0f;
     vm->position = origin;
     InitializeDocumentAnimation(vm, document, script);
     vm->parent = parent;
@@ -124,7 +130,10 @@ AnimationVmId __stdcall CreateSecondaryDocumentAnimation(AnimationDocumentView *
     }
     ++reinterpret_cast<AnimationCreationDocumentView *>(document)->creationCount;
     CreatedAnimationVmView *vm = AllocateAnimationVm();
-    CameraVector origin = {0.0f, 0.0f, 0.0f};
+    CameraVector origin;
+    origin.x = 0.0f;
+    origin.y = 0.0f;
+    origin.z = 0.0f;
     vm->flags2 |= 2;
     vm->position = origin;
     InitializeDocumentAnimation(vm, document, script);

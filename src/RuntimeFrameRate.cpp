@@ -25,7 +25,10 @@ int __stdcall DrawRuntimeFrameRate(const RuntimeFrameTimingView *time)
             if (fps < 30.0) color = 0xff5050ff;
             else if (fps < 40.0f) color = 0xffa0a0ff;
             else color = 0xffffffff;
-            CameraVector position = {588.0f, 470.0f, 0.0f};
+            CameraVector position;
+            position.x = 588.0f;
+            position.y = 470.0f;
+            position.z = 0.0f;
             g_DebugTextManager->color = color;
             DebugTextId id;
             id = g_DebugTextManager->Print(&position, g_RuntimeFrameRateFormat,

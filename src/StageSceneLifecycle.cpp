@@ -48,7 +48,10 @@ typedef char StageLifecycleCameraOffset[(offsetof(StageLifecycleFields, camera) 
 
 __forceinline CameraVector MakeStageVector(float x, float y, float z)
 {
-    CameraVector value = {x, y, z};
+    CameraVector value;
+    value.x = x;
+    value.y = y;
+    value.z = z;
     return value;
 }
 

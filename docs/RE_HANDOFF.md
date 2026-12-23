@@ -78,6 +78,14 @@ does **not** mean exact: relocation targets, jump tables and stack slots still
 need a complete unit comparison. A second column gives a smaller dedicated
 build where one newer than the owner's source existed.
 
+Whole-link counts overstate owners that natively realign the stack
+(`and esp,-8`) but are reached only through link anchors there, because their
+callback thunks and class vtables have no source yet: the compiler then omits
+the realignment and every register assignment shifts. This affects the photo
+update, draw and submit owners, `TickPhotoEnemyMotion`, the camera update and
+move owners and most laser methods. Judge those in a context that calls them
+the way the target does.
+
 ### Closest large candidates
 
 | Owner | Target bytes | Whole link: bytes / diffs | Dedicated build: bytes / diffs |
@@ -129,9 +137,9 @@ relocation binding, stack slots or a suitable unit context:
 
 | Owner | Target bytes | Whole link: bytes / diffs | Dedicated build: bytes / diffs |
 | --- | ---: | ---: | ---: |
-| `UpdatePlayerPhoto` `0x430AD0` | 8,051 | 7,730 / 1889 | 7,779 / 1697 (`PlayerPhotoAnimation`) |
+| `UpdatePlayerPhoto` `0x430AD0` | 8,051 | 7,714 / 1393 | 7,779 / 1697 (`PlayerPhotoAnimation`) |
 | `DisplayPlayerCameraPhotoBonuses` `0x433C20` | 6,340 | 4,737 / 2009 | 6,317 / 978 (`PlayerCameraBonusVm`) |
-| `TickPhotoEnemyMotion` `0x411210` | 4,094 | 4,061 / 602 | — |
+| `TickPhotoEnemyMotion` `0x411210` | 4,094 | 3,961 / 519 | — |
 | `UpdatePlayerCamera` `0x437260` | 3,656 | 3,608 / 530 | 3,620 / 182 (`PlayerCameraExhaust`) |
 | `UpdateBullet` `0x407900` | 3,636 | 3,636 / 189 | 3,604 / 394 (`LineProgramNow`) |
 | `RenderDebugTextEntry` `0x401A10` | 3,124 | 3,052 / 824 | — |
@@ -178,15 +186,9 @@ Older resume points for some of these:
 | Camera and photo core | `player-camera/NOTES.md` and `player-camera/frontier/` |
 
 `ExecuteAnimationScript` in the dedicated context: handler layout order equals
-native. About 280 of 3,773 instructions still differ, about 140 with stack
-offsets ignored. What is left:
+native. 133 of 3,773 instructions still differ (115 with stack offsets
+ignored); candidate 12,840 against 12,832 bytes of code. What is left:
 
-- The vector type needs a user-provided default constructor, as
-  `D3DXVECTOR3` has. Adding `CameraVector() {}` halves the raw count by fixing
-  stack slots. It needs the 81 brace initializers rewritten as member stores
-  and a replay of the 266 units that include the header, so do it when this
-  owner is otherwise ready. It did not change the other camera owners, except
-  `UpdatePlayerCamera`, which moved slightly away.
 - Commutative x87 operand order in the strip setup, strip loop and time-scale
   multiplies. Swapping the source operands has no effect.
 - `lea eax` against `lea esi` or `lea ecx` for the destination address in the
@@ -313,6 +315,19 @@ ordinary COFF.
 ## Matching techniques
 
 Source forms that closed real differences on this target:
+
+- The vector class has the shape of `D3DXVECTOR3` (`src/CameraVector.hpp`): a
+  plain base struct, user-provided constructors and forced-inline operators
+  defined outside the class. The default constructor fixes stack slot
+  assignment (the script interpreter went from about 280 differing
+  instructions to 133, `UpdatePlayerPhoto` lost 500), and the base struct fixes
+  member-wise against block copies. Brace initialization is therefore not
+  available for it.
+- Some owners do their arithmetic on the plain base and convert only the
+  result: `StepStageVectorTween` is exact with base-struct locals and fails
+  with every operator form tried.
+- A vector built by `return a + b` and one built member by member differ; try
+  the operator when a parent-offset or displacement sum is off.
 
 - Read the comparison code before the arithmetic: `test ah,5` against
   `test ah,0x41` is `<` against `<=` (or `>=` against `>`). This exposed seven

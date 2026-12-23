@@ -61,7 +61,10 @@ int __stdcall UpdateStageSceneStorage(StageScriptView *self)
     StageUpdateView &stage = *reinterpret_cast<StageUpdateView *>(self);
     stage.camera.view.scaleX = 0.0f;
     stage.camera.view.scaleY = 0.0f;
-    CameraVector displacement = {0, 0, 0};
+    CameraVector displacement;
+    displacement.x = 0;
+    displacement.y = 0;
+    displacement.z = 0;
     stage.camera.updateOffset = displacement;
     D3DXVec3Normalize(&stage.camera.view.unknown024, &stage.camera.view.direction);
     stage.tint = 0x00808080;

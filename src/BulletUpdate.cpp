@@ -49,7 +49,10 @@ static __forceinline AnimationVmId CreateBulletDeathEffect(AnimationDocumentView
     vm->layer = 23;
     if (!position)
     {
-        CameraVector origin = {0.0f, 0.0f, 0.0f};
+        CameraVector origin;
+        origin.x = 0.0f;
+        origin.y = 0.0f;
+        origin.z = 0.0f;
         vm->position = origin;
     }
     else

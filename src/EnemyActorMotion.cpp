@@ -27,12 +27,18 @@ extern "C" CameraVector *__stdcall D3DXVec3Normalize(CameraVector *out, const Ca
 
 static inline CameraVector Add(const CameraVector &a, const CameraVector &b)
 {
-    CameraVector out = {a.x + b.x, a.y + b.y, a.z + b.z};
+    CameraVector out;
+    out.x = a.x + b.x;
+    out.y = a.y + b.y;
+    out.z = a.z + b.z;
     return out;
 }
 static inline CameraVector Difference(const CameraVector &a, const CameraVector &b)
 {
-    CameraVector out = {a.x - b.x, a.y - b.y, a.z - b.z};
+    CameraVector out;
+    out.x = a.x - b.x;
+    out.y = a.y - b.y;
+    out.z = a.z - b.z;
     return out;
 }
 
@@ -182,8 +188,10 @@ void ActorPose::Integrate()
         axisOffset.x = stretch * axisOffset.x;
         RotatePhotoVector(&displacement, &axisOffset, tilt);
     }
-    CameraVector result = {displacement.x + velocity.x, displacement.y + velocity.y,
-        static_cast<float>(velocity.z + 0.0)};
+    CameraVector result;
+    result.x = displacement.x + velocity.x;
+    result.y = displacement.y + velocity.y;
+    result.z = static_cast<float>(velocity.z + 0.0);
     position = result;
     QuantizeEnemyPosition(&position);
 }
@@ -243,8 +251,10 @@ static __forceinline void UpdateActorLens(PhotoEnemyMovement *move)
     float diameter = static_cast<float>(originalRadius * 2.0 + 40.0);
     ResetStageSceneMesh(mesh, static_cast<float>(origin.x - originalRadius - 20.0),
         static_cast<float>(origin.y - originalRadius - 20.0), diameter, diameter);
-    CameraVector center = {static_cast<float>(move->world.position.x + 128.0 + 192.0),
-        static_cast<float>(move->world.position.y + 16.0), move->world.position.z};
+    CameraVector center;
+    center.x = static_cast<float>(move->world.position.x + 128.0 + 192.0);
+    center.y = static_cast<float>(move->world.position.y + 16.0);
+    center.z = move->world.position.z;
     StageSceneMeshVertex *vertex = move->lensMesh->vertices;
     for (int row = 0; row < move->lensMesh->rows; ++row)
         for (int column = 0; column < move->lensMesh->columns; ++column, ++samples, ++vertex)
@@ -423,7 +433,10 @@ int __stdcall TickPhotoEnemyMotion(EnemyPhoto::PhotoEnemyMovement *move)
         else
         {
             AnimationVmView *main = ResolveAnimationVmId(mainId);
-            CameraVector offset = {0.0f, static_cast<float>(move->contactHeight * 0.5), 0.0f};
+            CameraVector offset;
+            offset.x = 0.0f;
+            offset.y = static_cast<float>(move->contactHeight * 0.5);
+            offset.z = 0.0f;
             RotatePhotoVector(&offset, &offset,
                 NormalizeAngle(static_cast<float>(ActorAnimation(main).angle + static_cast<double>(1.5707964f))));
             offset = Add(position, offset);

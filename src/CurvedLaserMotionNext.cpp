@@ -9,7 +9,10 @@ namespace
 {
 static __forceinline CameraVector ScaleDirection(const CameraVector &direction, float speed)
 {
-    CameraVector offset = {speed * direction.x, direction.y * speed, speed * direction.z};
+    CameraVector offset;
+    offset.x = speed * direction.x;
+    offset.y = direction.y * speed;
+    offset.z = speed * direction.z;
     return offset;
 }
 static __forceinline LaserCapturePosition RetractPoint(const LaserCapturePosition &point,

@@ -9,8 +9,8 @@ void LaserRibbonVectorView::FromAngleMagnitude(float angle, float magnitude)
         fld angle
         fsincos
         fmul magnitude
-        fstp [eax]CameraVector.x
+        fstp [eax]CameraVectorData.x
         fmul magnitude
-        fstp [eax]CameraVector.y
+        fstp [eax]CameraVectorData.y
     }
 }

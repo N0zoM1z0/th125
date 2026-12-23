@@ -25,7 +25,10 @@ static __forceinline AnimationVmId CreateCancelEffect(BulletTransformView *bulle
     const BulletVectorView *position = &bullet->position;
     if (!position)
     {
-        CameraVector origin = {0.0f, 0.0f, 0.0f};
+        CameraVector origin;
+        origin.x = 0.0f;
+        origin.y = 0.0f;
+        origin.z = 0.0f;
         vm->position = origin;
     }
     else

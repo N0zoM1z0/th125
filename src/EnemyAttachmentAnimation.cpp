@@ -13,7 +13,10 @@ AnimationVmId __stdcall CreateEnemyAttachmentAnimation(AnimationDocumentView *do
     CreatedAnimationVmView *vm = AllocateAnimationVm();
     if (layer >= 0) vm->layer = layer;
     vm->flags2 |= 2;
-    const CameraVector origin = {0.0f, 0.0f, 0.0f};
+    CameraVector origin;
+    origin.x = 0.0f;
+    origin.y = 0.0f;
+    origin.z = 0.0f;
     vm->position = origin;
     InitializeDocumentAnimation(vm, document, script);
     AnimationVmId id;

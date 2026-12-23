@@ -115,10 +115,10 @@ void __stdcall MovePlayerCamera(PlayerCameraUpdateView *camera)
         created->scale040[0] = scale;
         created->scale040[1] = scale;
     }
-    CameraVector position = {
-        static_cast<float>(camera->center.x + 128.0 + 192.0),
-        static_cast<float>(camera->center.y + 16.0), camera->center.z
-    };
+    CameraVector position;
+    position.x = static_cast<float>(camera->center.x + 128.0 + 192.0);
+    position.y = static_cast<float>(camera->center.y + 16.0);
+    position.z = camera->center.z;
     vm = FindAnimationVm(manager, camera->animationIds[6]);
     if (vm) reinterpret_cast<CreatedAnimationVmView *>(vm)->position = position;
 }

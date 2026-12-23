@@ -253,8 +253,10 @@ int __stdcall UpdatePlayerPhoto(PhotoCameraView *camera)
         const int phase=hud->time;
         if (phase==1)
         {
-            CameraVector screen={static_cast<float>(hud->center.x+128.0+192.0),
-                static_cast<float>(hud->center.y+16.0),0};
+            CameraVector screen;
+            screen.x = static_cast<float>(hud->center.x+128.0+192.0);
+            screen.y = static_cast<float>(hud->center.y+16.0);
+            screen.z = 0;
             if (!hud->successful)
             {
                 hud->flags=captureFlags|2;
@@ -383,8 +385,10 @@ int __stdcall UpdatePlayerPhoto(PhotoCameraView *camera)
         }
         else if (phase==2)
         {
-            CameraVector screen={static_cast<float>(hud->center.x+128.0+192.0),
-                static_cast<float>(hud->center.y+16.0),hud->center.z};
+            CameraVector screen;
+            screen.x = static_cast<float>(hud->center.x+128.0+192.0);
+            screen.y = static_cast<float>(hud->center.y+16.0);
+            screen.z = hud->center.z;
             AnimationVmId *old=&hud->photoIds[hud->slot];
             if (!FindAnimationVm(g_AnimationManager, *old)) old->value=0;
             else RetireAnimationVmById(*old);
@@ -404,7 +408,10 @@ int __stdcall UpdatePlayerPhoto(PhotoCameraView *camera)
             ShowAnimationVm(menu->animationIds[1]);
             if (!(hud->flags&2))
             {
-                CameraVector size={static_cast<float>(hud->width),static_cast<float>(hud->height),0};
+                CameraVector size;
+                size.x = static_cast<float>(hud->width);
+                size.y = static_cast<float>(hud->height);
+                size.z = 0;
                 ClearLasersInPhoto(&hud->center,&size,hud->angle);
                 ClearEnemiesInPhoto(&hud->center,&size,hud->angle);
                 FinishEnemyPhotoCapture(g_PlayerCameraEnemies);
@@ -541,7 +548,10 @@ int __stdcall UpdatePlayerPhoto(PhotoCameraView *camera)
                 int next=PhotoPlayer()->shotIndex+1;
                 if (next<=PhotoPlayer()->limit)
                 {
-                    CameraVector position={0,0,0};
+                    CameraVector position;
+                    position.x = 0;
+                    position.y = 0;
+                    position.z = 0;
                     PlayerSystemView *player=g_PlayerSystem;
                     if (player->position.y<284.0f && player->position.y>228.0 &&
                         player->position.x<96.0f && player->position.x>-96.0f)
@@ -567,7 +577,10 @@ int __stdcall UpdatePlayerPhoto(PhotoCameraView *camera)
                 AnimationVmView *vm=FindAnimationVm(g_AnimationManager,id);
                 PhotoVmView *photoVm=reinterpret_cast<PhotoVmView *>(vm);
                 float height=photoVm->height*photoVm->scaleY;
-                CameraVector position={0,static_cast<float>(-height*static_cast<double>(0.6f)*0.5),0};
+                CameraVector position;
+                position.x = 0;
+                position.y = static_cast<float>(-height*static_cast<double>(0.6f)*0.5);
+                position.z = 0;
                 RotatePhotoVector(&position,&position,photoVm->angle);
                 CameraVector origin;
                 const CameraVector *base=PhotoAnimationPosition(&origin,vm);

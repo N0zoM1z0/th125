@@ -293,11 +293,16 @@ static inline CameraVector LaserPatternOrigin(const PhotoEnemyMovement &move, in
     const BulletVectorView &origin = move.bulletOrigins[index];
     if (origin.z > static_cast<double>(0.9f))
     {
-        const CameraVector absolute = {offset.x + origin.x, offset.y + origin.y, 0.0f};
+        CameraVector absolute;
+        absolute.x = offset.x + origin.x;
+        absolute.y = offset.y + origin.y;
+        absolute.z = 0.0f;
         return absolute;
     }
-    const CameraVector relative = {offset.x + move.world.position.x,
-        offset.y + move.world.position.y, offset.z + move.world.position.z};
+    CameraVector relative;
+    relative.x = offset.x + move.world.position.x;
+    relative.y = offset.y + move.world.position.y;
+    relative.z = offset.z + move.world.position.z;
     return relative;
 }
 
@@ -346,11 +351,8 @@ int PhotoEnemyMovement::DispatchHighScript()
     const double unchanged = -999999.0;
     const double pi = static_cast<double>(3.1415927f);
     const double quarterTurn = static_cast<double>(1.5707964f);
-    union
-    {
-        MainMenuSpawnView spawn;
-        char completionName[0x50];
-    };
+    MainMenuSpawnView spawn;
+    char completionName[0x50];
     const SecondaryValue *spawnValues;
     switch (instruction->opcode)
     {
@@ -839,8 +841,14 @@ int PhotoEnemyMovement::DispatchHighScript()
         EnemyPhoto::ActorPose &pose = useBase ? base : offset;
         StageVectorTween &tween = useBase ? basePosition : offsetPosition;
         const float x = ReadSecondaryFloatArgument(CurrentScript(), 3), y = ReadSecondaryFloatArgument(CurrentScript(), 4);
-        const CameraVector control1 = {ReadSecondaryFloatArgument(CurrentScript(), 1), ReadSecondaryFloatArgument(CurrentScript(), 2), 0.0f};
-        const CameraVector control2 = {ReadSecondaryFloatArgument(CurrentScript(), 5), ReadSecondaryFloatArgument(CurrentScript(), 6), 0.0f};
+        CameraVector control1;
+        control1.x = ReadSecondaryFloatArgument(CurrentScript(), 1);
+        control1.y = ReadSecondaryFloatArgument(CurrentScript(), 2);
+        control1.z = 0.0f;
+        CameraVector control2;
+        control2.x = ReadSecondaryFloatArgument(CurrentScript(), 5);
+        control2.y = ReadSecondaryFloatArgument(CurrentScript(), 6);
+        control2.z = 0.0f;
         tween.duration = ReadSecondaryIntArgument(CurrentScript(), 0);
         tween.control1 = control1;
         tween.control2 = control2;
@@ -1537,7 +1545,10 @@ int PhotoEnemyMovement::DispatchHighScript()
     case 0x25d:
     {
         LaserDataCaptureView *laser = FindScriptLaser(0, ReadScriptInt(0));
-        const CameraVector value = {ReadScriptFloat(1), ReadScriptFloat(2), 0.0f};
+        CameraVector value;
+        value.x = ReadScriptFloat(1);
+        value.y = ReadScriptFloat(2);
+        value.z = 0.0f;
         if (laser)
         {
             if (instruction->opcode == 0x25c)

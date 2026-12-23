@@ -81,8 +81,10 @@ int __stdcall UpdateBulletRewards(BulletRewardManagerView *manager)
             if (item->time.current < 40)
             {
                 float weight = static_cast<float>(40.0 - item->time.fraction);
-                CameraVector delta = {weight * item->velocity.x,
-                    item->velocity.y * weight, weight * item->velocity.z};
+                CameraVector delta;
+                delta.x = weight * item->velocity.x;
+                delta.y = item->velocity.y * weight;
+                delta.z = weight * item->velocity.z;
                 delta.x = static_cast<float>(delta.x * static_cast<double>(0.025f));
                 delta.y = static_cast<float>(delta.y * static_cast<double>(0.025f));
                 delta.z = static_cast<float>(static_cast<double>(0.025f) * delta.z);
@@ -92,9 +94,10 @@ int __stdcall UpdateBulletRewards(BulletRewardManagerView *manager)
             }
             else
             {
-                CameraVector direction = {g_PlayerSystem->position.x - item->position.x,
-                    g_PlayerSystem->position.y - item->position.y,
-                    g_PlayerSystem->position.z - item->position.z};
+                CameraVector direction;
+                direction.x = g_PlayerSystem->position.x - item->position.x;
+                direction.y = g_PlayerSystem->position.y - item->position.y;
+                direction.z = g_PlayerSystem->position.z - item->position.z;
                 float acceleration = item->acceleration;
                 CameraVector *velocity = reinterpret_cast<CameraVector *>(&item->velocity);
                 D3DXVec3Normalize(velocity, &direction);

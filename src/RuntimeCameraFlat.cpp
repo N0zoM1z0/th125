@@ -25,9 +25,18 @@ void __stdcall ApplyFlatCamera(RuntimeCameraView *camera)
     float centerY = static_cast<float>(camera->viewport.Height) * 0.5;
     float aspect = static_cast<float>(camera->viewport.Width) /
                    static_cast<float>(camera->viewport.Height);
-    CameraVector eye = { centerX, centerY, centerY / CameraTangent(0.15707963705062866f) };
-    CameraVector at = { centerX, centerY, 0.0f };
-    CameraVector up = { 0.0f, -1.0f, 0.0f };
+    CameraVector eye;
+    eye.x = centerX;
+    eye.y = centerY;
+    eye.z = centerY / CameraTangent(0.15707963705062866f);
+    CameraVector at;
+    at.x = centerX;
+    at.y = centerY;
+    at.z = 0.0f;
+    CameraVector up;
+    up.x = 0.0f;
+    up.y = -1.0f;
+    up.z = 0.0f;
     D3DXMatrixLookAtLH(&camera->view, &eye, &at, &up);
     D3DXMatrixPerspectiveFovLH(&camera->projection, 0.3141592741012573f, aspect, 1.0f, 10000.0f);
 

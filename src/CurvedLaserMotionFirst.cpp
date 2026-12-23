@@ -9,7 +9,10 @@ namespace
 {
 static __forceinline CameraVector ScaleMotion(const CameraVector &direction, float factor)
 {
-    CameraVector scaled = {direction.x * factor, direction.y * factor, factor * direction.z};
+    CameraVector scaled;
+    scaled.x = direction.x * factor;
+    scaled.y = direction.y * factor;
+    scaled.z = factor * direction.z;
     return scaled;
 }
 

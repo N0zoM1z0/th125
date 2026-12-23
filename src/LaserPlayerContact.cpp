@@ -49,7 +49,10 @@ int __stdcall ClassifyLaserPlayerContact(const CameraVector *origin, float angle
     float width, float length)
 {
     PlayerSystemView *player = g_PlayerSystem;
-    CameraVector relative = {player->position.x - origin->x, player->position.y - origin->y, player->position.z - origin->z};
+    CameraVector relative;
+    relative.x = player->position.x - origin->x;
+    relative.y = player->position.y - origin->y;
+    relative.z = player->position.z - origin->z;
     float rotation = -angle;
     float sine = BeamSine(rotation);
     float cosine = BeamCosine(rotation);

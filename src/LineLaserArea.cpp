@@ -40,12 +40,18 @@ typedef char AreaConfigLayout[(sizeof(AreaConfigView) == 0x1e8 &&
 
 __forceinline CameraVector AddPosition(const CameraVector &a, const CameraVector &b)
 {
-    CameraVector result = {a.x + b.x, a.y + b.y, a.z + b.z};
+    CameraVector result;
+    result.x = a.x + b.x;
+    result.y = a.y + b.y;
+    result.z = a.z + b.z;
     return result;
 }
 __forceinline CameraVector ScalePosition(const CameraVector &v, float scale)
 {
-    CameraVector result = {v.x * scale, v.y * scale, v.z * scale};
+    CameraVector result;
+    result.x = v.x * scale;
+    result.y = v.y * scale;
+    result.z = v.z * scale;
     return result;
 }
 __forceinline bool OutsideAreaField(const CameraVector &at)

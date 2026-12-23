@@ -3,7 +3,10 @@
 
 int __stdcall DrawSoundTest(SoundTestView *self)
 {
-    CameraVector position = {0, 0, 0};
+    CameraVector position;
+    position.x = 0;
+    position.y = 0;
+    position.z = 0;
     g_DebugTextManager->Print(&position, "Sound Test\n");
     switch (self->mode)
     {

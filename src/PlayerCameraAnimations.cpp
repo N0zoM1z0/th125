@@ -39,10 +39,10 @@ void __stdcall UpdatePlayerCameraAnimations(PlayerCameraUpdateView *camera)
         vm->flags |= 4;
         reinterpret_cast<CameraAnimationAngleView *>(vm)->angle = camera->angle;
     }
-    CameraVector position = {
-        static_cast<float>(camera->center.x + 128.0 + 192.0),
-        static_cast<float>(camera->center.y + 16.0), camera->center.z
-    };
+    CameraVector position;
+    position.x = static_cast<float>(camera->center.x + 128.0 + 192.0);
+    position.y = static_cast<float>(camera->center.y + 16.0);
+    position.z = camera->center.z;
     PositionCameraAnimation(manager, camera->animationIds[0], position);
     PositionCameraAnimation(g_AnimationManager, camera->animationIds[1], position);
     PositionCameraAnimation(g_AnimationManager, camera->animationIds[9], position);

@@ -14,8 +14,7 @@ struct UnsnappedQuadOffsetView
 
 __forceinline CameraVector AddUnsnappedQuadVector(const CameraVector &a, const CameraVector &b)
 {
-    CameraVector result = {a.x + b.x, a.y + b.y, a.z + b.z};
-    return result;
+    return a + b;
 }
 
 __forceinline void AddUnsnappedParentPosition(CameraVector &position, CreatedAnimationVmView *parent)

@@ -18,11 +18,10 @@ struct CameraBatchScaleView
 inline CameraVector *CameraCross(CameraVector *out, const CameraVector *a,
     const CameraVector *b)
 {
-    CameraVector result = {
-        a->y * b->z - a->z * b->y,
-        a->z * b->x - a->x * b->z,
-        a->x * b->y - a->y * b->x
-    };
+    CameraVector result;
+    result.x = a->y * b->z - a->z * b->y;
+    result.y = a->z * b->x - a->x * b->z;
+    result.z = a->x * b->y - a->y * b->x;
     *out = result;
     return out;
 }
@@ -31,10 +30,14 @@ void RuntimeCameraView::Apply()
 {
     if (g_AnimationManager)
         reinterpret_cast<AnimationDrawBatchView *>(g_AnimationManager)->Flush();
-    CameraVector at = {direction.x + position.x, direction.y + position.y,
-        direction.z + position.z};
-    CameraVector eye = {eyeOffset.x + position.x, eyeOffset.y + position.y,
-        eyeOffset.z + position.z};
+    CameraVector at;
+    at.x = direction.x + position.x;
+    at.y = direction.y + position.y;
+    at.z = direction.z + position.z;
+    CameraVector eye;
+    eye.x = eyeOffset.x + position.x;
+    eye.y = eyeOffset.y + position.y;
+    eye.z = eyeOffset.z + position.z;
     D3DXMatrixLookAtLH(&view, &eye, &at, &up);
     D3DXMatrixPerspectiveFovLH(&projection, fieldOfView,
         static_cast<float>(viewport.Width) / static_cast<float>(viewport.Height),

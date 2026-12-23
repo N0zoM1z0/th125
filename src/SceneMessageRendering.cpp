@@ -22,7 +22,10 @@ static __forceinline IDirect3DDevice9 *Device()
 
 static __forceinline CameraVector Position(float x, float y, float z)
 {
-    CameraVector result = {x, y, z};
+    CameraVector result;
+    result.x = x;
+    result.y = y;
+    result.z = z;
     return result;
 }
 

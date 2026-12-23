@@ -59,28 +59,6 @@ __forceinline void StoreScreenUv(const CameraVector *point, AnimationFloatPair *
     if (out->y < 0.0f)
         out->y = 0.0f;
 }
-
-// A constructor temporary, as D3DXVECTOR3 gives: operands are read last to first.
-struct ScriptVector : CameraVector
-{
-    __forceinline ScriptVector() {}
-    __forceinline ScriptVector(float first, float second, float third)
-    {
-        x = first;
-        y = second;
-        z = third;
-    }
-};
-__forceinline ScriptVector operator+(const CameraVector &left, const CameraVector &right)
-{
-    return ScriptVector(left.x + right.x, left.y + right.y, left.z + right.z);
-}
-__forceinline void operator+=(CameraVector &left, const CameraVector &right)
-{
-    left.x += right.x;
-    left.y += right.y;
-    left.z += right.z;
-}
 }
 
 #define SCRIPT_ZERO reinterpret_cast<const CameraVector &>(g_BulletTweenZero)
@@ -293,9 +271,9 @@ int AnimationVmView::Advance()
 
         case 48:
             if (!vm->bits.placedByPosition)
-                vm->origin = ScriptVector(FLOAT_VALUE(0), FLOAT_VALUE(1), FLOAT_VALUE(2));
+                vm->origin = CameraVector(FLOAT_VALUE(0), FLOAT_VALUE(1), FLOAT_VALUE(2));
             else
-                vm->position2 = ScriptVector(FLOAT_VALUE(0), FLOAT_VALUE(1), FLOAT_VALUE(2));
+                vm->position2 = CameraVector(FLOAT_VALUE(0), FLOAT_VALUE(1), FLOAT_VALUE(2));
             break;
         case 75:
             SubtractStageTimer(&vm->scriptTime, INT_VALUE(0));
@@ -397,7 +375,7 @@ int AnimationVmView::Advance()
                 vm->positionTween.initial = vm->origin;
             else
                 vm->positionTween.initial = vm->position2;
-            vm->positionTween.target = ScriptVector(FLOAT_VALUE(2), FLOAT_VALUE(3), FLOAT_VALUE(4));
+            vm->positionTween.target = CameraVector(FLOAT_VALUE(2), FLOAT_VALUE(3), FLOAT_VALUE(4));
             ResetStageVectorTweenTime(
                 reinterpret_cast<StageVectorTween *>(&vm->positionTween));
             break;
@@ -419,7 +397,7 @@ int AnimationVmView::Advance()
                 vm->positionTween.initial = vm->origin;
             else
                 vm->positionTween.initial = vm->position2;
-            vm->positionTween.target = ScriptVector(FLOAT_VALUE(4), FLOAT_VALUE(5), FLOAT_VALUE(6));
+            vm->positionTween.target = CameraVector(FLOAT_VALUE(4), FLOAT_VALUE(5), FLOAT_VALUE(6));
             ResetStageVectorTweenTime(
                 reinterpret_cast<StageVectorTween *>(&vm->positionTween));
             break;
@@ -458,7 +436,7 @@ int AnimationVmView::Advance()
         }
         case 59:
         {
-            const CameraVector target = ScriptVector(FLOAT_VALUE(2), FLOAT_VALUE(3), FLOAT_VALUE(4));
+            const CameraVector target = CameraVector(FLOAT_VALUE(2), FLOAT_VALUE(3), FLOAT_VALUE(4));
             vm->rotationTween.duration = INT_VALUE(0);
             vm->rotationTween.control1 = SCRIPT_ZERO;
             vm->rotationTween.control2 = SCRIPT_ZERO;
@@ -933,7 +911,7 @@ update:
         coordinate = 0.0f;
         const float coordinateStep = vm->integerRegisters[1] / count;
 
-        ScriptVector world = vm->position2 + vm->origin + vm->position;
+        CameraVector world = vm->position2 + vm->origin + vm->position;
         if (vm->parent)
         {
             AnimationScriptVm *parent = vm->parent;
@@ -981,7 +959,7 @@ update:
         coordinate = 0.0f;
         const float coordinateStep = vm->integerRegisters[1] / count;
 
-        ScriptVector world = vm->origin + vm->position2 + vm->position;
+        CameraVector world = vm->origin + vm->position2 + vm->position;
         if (vm->parent)
         {
             AnimationScriptVm *parent = vm->parent;
