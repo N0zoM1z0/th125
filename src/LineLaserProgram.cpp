@@ -233,11 +233,11 @@ void LineLaserProgramView::AdvanceProgram()
             pattern.speed2 = command->value1;
             pattern.type = packedFields[2];
             pattern.color = packedFields[1];
+            pattern.count1 = static_cast<short>(command->argument1);
             ++command;
             ++motion.cursor;
             pattern.angle = command->value0;
             pattern.angleStep = command->value1;
-            pattern.count1 = static_cast<short>(command->argument1);
             pattern.count2 = static_cast<short>(command->argument0);
             pattern.flags = command->argument1;
             memcpy(pattern.transforms, settings.commands, sizeof(pattern.transforms));
