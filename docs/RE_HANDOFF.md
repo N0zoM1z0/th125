@@ -388,6 +388,12 @@ Source forms that closed real differences on this target:
   to the helper that forms the first sample. When an operand order will not
   move, try copying one operand into a new local or changing how the other value
   was initialised, not the order of the source expression.
+- Open: the slow path of the countdown in `LineLaserUpdateView::Update` (and
+  twice in `UpdateCurvedLaser`) keeps `fmul` by the pooled literal `1.0`. Every
+  helper form, argument type, floating point option, `/Ob2` and a helper in
+  another unit folded it. A constant the compiler cannot see keeps the right
+  instructions, but the target's address is the shared literal, so that is not
+  the explanation.
 - The operand order of an x87 `fadd` can change with unrelated context, such
   as whether another support object is `/GL`, and no source order moves it.
   Find a context that agrees before editing the expression.
