@@ -60,10 +60,26 @@ __forceinline void StoreScreenUv(const CameraVector *point, AnimationFloatPair *
         out->y = 0.0f;
 }
 
-__forceinline CameraVector MakeVector(float x, float y, float z)
+// A constructor temporary, as D3DXVECTOR3 gives: operands are read last to first.
+struct ScriptVector : CameraVector
 {
-    CameraVector value = {x, y, z};
-    return value;
+    __forceinline ScriptVector() {}
+    __forceinline ScriptVector(float first, float second, float third)
+    {
+        x = first;
+        y = second;
+        z = third;
+    }
+};
+__forceinline ScriptVector operator+(const CameraVector &left, const CameraVector &right)
+{
+    return ScriptVector(left.x + right.x, left.y + right.y, left.z + right.z);
+}
+__forceinline void operator+=(CameraVector &left, const CameraVector &right)
+{
+    left.x += right.x;
+    left.y += right.y;
+    left.z += right.z;
 }
 }
 
@@ -339,9 +355,9 @@ int AnimationVmView::Advance()
 
         case 48:
             if (!vm->bits.placedByPosition)
-                vm->origin = MakeVector(FLOAT_VALUE(0), FLOAT_VALUE(1), FLOAT_VALUE(2));
+                vm->origin = ScriptVector(FLOAT_VALUE(0), FLOAT_VALUE(1), FLOAT_VALUE(2));
             else
-                vm->position2 = MakeVector(FLOAT_VALUE(0), FLOAT_VALUE(1), FLOAT_VALUE(2));
+                vm->position2 = ScriptVector(FLOAT_VALUE(0), FLOAT_VALUE(1), FLOAT_VALUE(2));
             break;
         case 75:
             SubtractStageTimer(&vm->scriptTime, INT_VALUE(0));
@@ -377,11 +393,11 @@ int AnimationVmView::Advance()
             vm->positionTween.control1 = SCRIPT_ZERO;
             vm->positionTween.control2 = SCRIPT_ZERO;
             vm->positionTween.mode = instruction->arguments[1].i;
-            if (vm->bits.placedByPosition)
-                vm->positionTween.initial = vm->position2;
-            else
+            if (!vm->bits.placedByPosition)
                 vm->positionTween.initial = vm->origin;
-            vm->positionTween.target = MakeVector(FLOAT_VALUE(2), FLOAT_VALUE(3), FLOAT_VALUE(4));
+            else
+                vm->positionTween.initial = vm->position2;
+            vm->positionTween.target = ScriptVector(FLOAT_VALUE(2), FLOAT_VALUE(3), FLOAT_VALUE(4));
             ResetStageVectorTweenTime(
                 reinterpret_cast<StageVectorTween *>(&vm->positionTween));
             break;
@@ -399,11 +415,11 @@ int AnimationVmView::Advance()
             vm->positionTween.control1 = control1;
             vm->positionTween.control2 = control2;
             vm->positionTween.mode = 8;
-            if (vm->bits.placedByPosition)
-                vm->positionTween.initial = vm->position2;
-            else
+            if (!vm->bits.placedByPosition)
                 vm->positionTween.initial = vm->origin;
-            vm->positionTween.target = MakeVector(FLOAT_VALUE(4), FLOAT_VALUE(5), FLOAT_VALUE(6));
+            else
+                vm->positionTween.initial = vm->position2;
+            vm->positionTween.target = ScriptVector(FLOAT_VALUE(4), FLOAT_VALUE(5), FLOAT_VALUE(6));
             ResetStageVectorTweenTime(
                 reinterpret_cast<StageVectorTween *>(&vm->positionTween));
             break;
@@ -442,7 +458,7 @@ int AnimationVmView::Advance()
         }
         case 59:
         {
-            const CameraVector target = MakeVector(FLOAT_VALUE(2), FLOAT_VALUE(3), FLOAT_VALUE(4));
+            const CameraVector target = ScriptVector(FLOAT_VALUE(2), FLOAT_VALUE(3), FLOAT_VALUE(4));
             vm->rotationTween.duration = INT_VALUE(0);
             vm->rotationTween.control1 = SCRIPT_ZERO;
             vm->rotationTween.control2 = SCRIPT_ZERO;
@@ -548,11 +564,11 @@ int AnimationVmView::Advance()
         case 104:
             vm->bits.drawMode = 15;
             vm->scriptSize.x = FLOAT_VALUE(0);
-            vm->integerRegisters[0] = INT_VALUE(1);
-            break;
+            goto storeSegmentCount;
         case 105:
             vm->bits.drawMode = 16;
             vm->scriptSize.x = FLOAT_VALUE(0);
+        storeSegmentCount:
             vm->integerRegisters[0] = INT_VALUE(1);
             break;
         case 112:
@@ -910,36 +926,19 @@ update:
     {
         const int segments = vm->integerRegisters[0] - 1;
         float angle = vm->rotation.z;
+        AnimationStripVertex *vertex = vm->strip;
         const float count = static_cast<float>(segments);
         const float angleStep = static_cast<float>(6.283185307179586 / count);
         float coordinate = 0.0f;
         const float coordinateStep = vm->integerRegisters[1] / count;
 
-        CameraVector center;
-        center.x = vm->position2.x + vm->origin.x;
-        center.y = vm->position2.y + vm->origin.y;
-        center.z = vm->position2.z + vm->origin.z;
-        CameraVector world;
-        world.x = center.x + vm->position.x;
-        world.y = vm->position.y + center.y;
-        world.z = vm->position.z + center.z;
+        ScriptVector world = vm->position2 + vm->origin + vm->position;
         if (vm->parent)
         {
             AnimationScriptVm *parent = vm->parent;
-            CameraVector offset;
-            center.x = parent->position2.x + parent->origin.x;
-            center.y = parent->origin.y + parent->position2.y;
-            center.z = parent->origin.z + parent->position2.z;
-            offset.x = center.x + parent->position.x;
-            offset.y = parent->position.y + center.y;
-            offset.z = parent->position.z + center.z;
-            world.x += offset.x;
-            world.y += offset.y;
-            world.z += offset.z;
+            world += parent->position2 + parent->origin + parent->position;
         }
         const D3DCOLOR color = vm->bits.colorMode ? vm->color2 : vm->color;
-        AnimationStripVertex *vertex = vm->strip;
-        const float depth = static_cast<float>(world.z + 0.0);
         for (int i = 0; i < segments; ++i)
         {
             vertex->color = color;
@@ -950,7 +949,7 @@ update:
                 static_cast<float>(vm->scale.x * 0.5 + vm->scale.y));
             vertex->position.x += world.x;
             vertex->position.y += world.y;
-            vertex->position.z = depth;
+            vertex->position.z = static_cast<float>(world.z + 0.0);
             ++vertex;
             vertex->color = color;
             vertex->rhw = 1.0f;
@@ -960,7 +959,7 @@ update:
                 static_cast<float>(vm->scale.y - vm->scale.x * 0.5));
             vertex->position.x += world.x;
             vertex->position.y += world.y;
-            vertex->position.z = depth;
+            vertex->position.z = static_cast<float>(world.z + 0.0);
             ++vertex;
             coordinate += coordinateStep;
             angle = AddAngles(angle, angleStep);
@@ -975,36 +974,19 @@ update:
         const int segments = vm->integerRegisters[0];
         float angle = NormalizeAngle(static_cast<float>(
             vm->rotation.z - vm->rotation.x * 0.5));
+        AnimationStripVertex *vertex = vm->strip;
         const float count = static_cast<float>(segments - 1);
         const float angleStep = vm->rotation.x / count;
         float coordinate = 0.0f;
         const float coordinateStep = vm->integerRegisters[1] / count;
 
-        CameraVector center;
-        center.x = vm->origin.x + vm->position2.x;
-        center.y = vm->origin.y + vm->position2.y;
-        center.z = vm->origin.z + vm->position2.z;
-        CameraVector world;
-        world.x = center.x + vm->position.x;
-        world.y = vm->position.y + center.y;
-        world.z = vm->position.z + center.z;
+        ScriptVector world = vm->origin + vm->position2 + vm->position;
         if (vm->parent)
         {
             AnimationScriptVm *parent = vm->parent;
-            CameraVector offset;
-            center.x = parent->position2.x + parent->origin.x;
-            center.y = parent->origin.y + parent->position2.y;
-            center.z = parent->origin.z + parent->position2.z;
-            offset.x = center.x + parent->position.x;
-            offset.y = parent->position.y + center.y;
-            offset.z = parent->position.z + center.z;
-            world.x += offset.x;
-            world.y += offset.y;
-            world.z += offset.z;
+            world += parent->origin + parent->position2 + parent->position;
         }
         const D3DCOLOR color = vm->bits.colorMode ? vm->color2 : vm->color;
-        AnimationStripVertex *vertex = vm->strip;
-        const float depth = static_cast<float>(world.z + 0.0);
         for (int i = 0; i < segments; ++i)
         {
             vertex->color = color;
@@ -1015,7 +997,7 @@ update:
                 static_cast<float>(vm->scale.x * 0.5 + vm->scale.y));
             vertex->position.x += world.x;
             vertex->position.y += world.y;
-            vertex->position.z = depth;
+            vertex->position.z = static_cast<float>(world.z + 0.0);
             ++vertex;
             vertex->color = color;
             vertex->rhw = 1.0f;
@@ -1025,7 +1007,7 @@ update:
                 static_cast<float>(vm->scale.y - vm->scale.x * 0.5));
             vertex->position.x += world.x;
             vertex->position.y += world.y;
-            vertex->position.z = depth;
+            vertex->position.z = static_cast<float>(world.z + 0.0);
             ++vertex;
             coordinate += coordinateStep;
             angle = AddAngles(angle, angleStep);
