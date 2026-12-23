@@ -134,6 +134,7 @@ hashes and a current cold producer are separate facts.
 | Main VM draw and mode 6/7/8 | `animation-vm-draw*`, `animation-vm-mode6*`, `animation-vm-mode7*`, `animation-vm-mode8*` |
 | Strip/fan submission | `animation-vm-vertices*` |
 | Curved-laser ribbon/head | `laser-draw*` |
+| Laser action programs, clearing and area effects / `*Laser*.cpp` | see the [handoff](RE_HANDOFF.md#laser-family) |
 | Laser RTTI and capture/split / `CurvedLaserCapture.cpp` (nonexact) | `curved-laser-layout/`, `curved-laser-capture/`, `curved-laser-capture-runtime/` |
 | BGM creation, lifecycle and playback | `vm-interrupt/`, `laser-manager/`, `bgm-runtime/` and `bgm-*-runtime/`; see handoff for exact versus diagnostic owners |
 | VMs/documents/tasks/threads | history: “Animation documents, VMs and EH ownership”, “Tasks, threads, menus and player” |
@@ -159,13 +160,14 @@ Transform record payload precedes kind +0x10 and allow-while-active +0x14.
 An inactive/already-active kind stops processing. A zero allow word blocks
 while flags other than 0x400 are active. Kind 0x80000000 advances the cursor.
 The full transform owner is 3284 bytes, including three pointer tables and a
-64-byte index map; update is 3636 incl. 7/5-pointer tables. Neither is exact.
+64-byte index map; update is 3636 incl. 7/5-pointer tables. The transform owner
+is exact; update is not.
 TH125 adds distinct angle sentinels, tween/movement commands and sprite-reset
 dispatches; TH095 offsets, VC7.1 profiles and emission locals are not applicable.
 
 | Maintained files | Complete responsibilities |
 | --- | --- |
-| `BulletTransform.cpp`, `BulletUpdate.cpp` | Whole program/state/capture/collision/VM paths; nonexact |
+| `BulletTransform.cpp`, `BulletUpdate.cpp` | Program/state/capture/collision/VM paths; transform program exact, per-bullet update nonexact |
 | `BulletMotion.cpp`, `BulletMotionExtra.cpp` | Acceleration/direction, reflection/bounce, wraps/tweens/waiting |
 | `BulletBounds.cpp`, `BulletScatter.cpp`, `BulletScale.cpp` | Culling/wrap bounds, polar vector and RNG angle, scalar tween |
 | `PlayerBulletContact.cpp`, `PlayerHit.cpp` | Contact hit/graze classification and nonexact hit reaction |
@@ -200,9 +202,9 @@ Maintain these target-specific behaviors:
 Exact selectors include polar acceleration, top/bottom reflection, extra
 displacement, capture restore, retirement and manager update/tick. Left/right
 reflection were diagnostic-zero with attested anonymous pi literals, but lack
-canonical unique symbol binding; no exact credit. Captured selection's six
-publication-scheduling differences and manager draw's register differences are
-parked. Use the manifest/ledgers for exact counts, not source-function totals.
+canonical unique symbol binding; no exact credit. Manager draw's register
+differences are parked. Captured selection and the waiting/special step are
+exact. Use the manifest/ledgers for exact counts, not source-function totals.
 
 ## Rendering contracts
 
