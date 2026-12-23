@@ -167,17 +167,9 @@ int __stdcall StepBulletAngleSpeed(BulletTransformView *bullet)
     return 0;
 }
 
-static __forceinline BulletDirection2 DirectionToCorner(BulletTransformView *bullet,
-    double x, double y)
-{
-    BulletDirection2 corner = {static_cast<float>(x - bullet->position.x),
-        static_cast<float>(y - bullet->position.y)};
-    D3DXVec2Normalize(&corner, &corner);
-    return corner;
-}
-static __forceinline float Cross(const BulletDirection2 &direction, const BulletDirection2 &corner)
+static __forceinline float Cross(BulletDirection2 direction, BulletDirection2 corner)
 { return direction.x * corner.y - direction.y * corner.x; }
-static __forceinline float Dot(const BulletDirection2 &direction, const BulletDirection2 &corner)
+static __forceinline float Dot(BulletDirection2 direction, BulletDirection2 corner)
 { return direction.x * corner.x + direction.y * corner.y; }
 
 int __stdcall StepBulletSpecial(BulletTransformView *bullet)
@@ -188,32 +180,38 @@ int __stdcall StepBulletSpecial(BulletTransformView *bullet)
     {
         BulletDirection2 direction;
         direction.FromAngleMagnitude(bullet->angle, 1.0f);
-        BulletDirection2 topLeft = DirectionToCorner(bullet,
-            (-384.0 - bullet->sprite->width) * 0.5,
-            (-448.0 - bullet->sprite->height) * 0.5 + 224.0);
-        float cross0 = Cross(direction, topLeft), dot0 = Dot(direction, topLeft);
-        BulletDirection2 topRight = DirectionToCorner(bullet,
-            (bullet->sprite->width + 384.0) * 0.5,
-            (-448.0 - bullet->sprite->height) * 0.5 + 224.0);
-        float cross1 = Cross(direction, topRight), dot1 = Dot(direction, topRight);
-        BulletDirection2 bottomLeft = DirectionToCorner(bullet,
-            (-384.0 - bullet->sprite->width) * 0.5,
-            (bullet->sprite->height + 448.0) * 0.5 + 224.0);
-        float cross2 = Cross(direction, bottomLeft), dot2 = Dot(direction, bottomLeft);
-        BulletDirection2 bottomRight = DirectionToCorner(bullet,
-            (bullet->sprite->width + 384.0) * 0.5,
-            (bullet->sprite->height + 448.0) * 0.5 + 224.0);
-        float cross3 = Cross(direction, bottomRight), dot3 = Dot(direction, bottomRight);
+        BulletDirection2 corner;
+        float cross[4], dot[4];
+        corner.x = static_cast<float>((-384.0 - bullet->sprite->width) * 0.5 - bullet->position.x);
+        corner.y = static_cast<float>((-448.0 - bullet->sprite->height) * 0.5 + 224.0 - bullet->position.y);
+        D3DXVec2Normalize(&corner, &corner);
+        cross[0] = Cross(direction, corner);
+        dot[0] = Dot(direction, corner);
+        corner.x = static_cast<float>((bullet->sprite->width + 384.0) * 0.5 - bullet->position.x);
+        corner.y = static_cast<float>((-448.0 - bullet->sprite->height) * 0.5 + 224.0 - bullet->position.y);
+        D3DXVec2Normalize(&corner, &corner);
+        cross[1] = Cross(direction, corner);
+        dot[1] = Dot(direction, corner);
+        corner.x = static_cast<float>((-384.0 - bullet->sprite->width) * 0.5 - bullet->position.x);
+        corner.y = static_cast<float>((bullet->sprite->height + 448.0) * 0.5 + 224.0 - bullet->position.y);
+        D3DXVec2Normalize(&corner, &corner);
+        cross[2] = Cross(direction, corner);
+        dot[2] = Dot(direction, corner);
+        corner.x = static_cast<float>((bullet->sprite->width + 384.0) * 0.5 - bullet->position.x);
+        corner.y = static_cast<float>((bullet->sprite->height + 448.0) * 0.5 + 224.0 - bullet->position.y);
+        D3DXVec2Normalize(&corner, &corner);
+        cross[3] = Cross(direction, corner);
+        dot[3] = Dot(direction, corner);
         float left = -999.0f;
-        if (cross0 <= 0.0f && dot0 > -999.0 && dot0 >= 0.0f) left = dot0;
-        if (cross1 <= 0.0f && left < dot1 && dot1 >= 0.0f) left = dot1;
-        if (cross2 <= 0.0f && left < dot2 && dot2 >= 0.0f) left = dot2;
-        if (cross3 <= 0.0f && left < dot3 && dot3 > 0.0f) left = dot3;
+        if (cross[0] <= 0.0f && dot[0] > -999.0 && dot[0] >= 0.0f) left = dot[0];
+        if (cross[1] <= 0.0f && left < dot[1] && dot[1] >= 0.0f) left = dot[1];
+        if (cross[2] <= 0.0f && left < dot[2] && dot[2] >= 0.0f) left = dot[2];
+        if (cross[3] <= 0.0f && left < dot[3] && dot[3] >= 0.0f) left = dot[3];
         float right = -999.0f;
-        if (cross0 >= 0.0f && dot0 > -999.0 && dot0 >= 0.0f) right = dot0;
-        if (cross1 > 0.0f && right < dot1 && dot1 > 0.0f) right = dot1;
-        if (cross2 > 0.0f && right < dot2 && dot2 > 0.0f) right = dot2;
-        if (cross3 > 0.0f && right < dot3 && dot3 > 0.0f) right = dot3;
+        if (cross[0] >= 0.0f && dot[0] > -999.0 && dot[0] >= 0.0f) right = dot[0];
+        if (cross[1] >= 0.0f && right < dot[1] && dot[1] >= 0.0f) right = dot[1];
+        if (cross[2] >= 0.0f && right < dot[2] && dot[2] >= 0.0f) right = dot[2];
+        if (cross[3] >= 0.0f && right < dot[3] && dot[3] >= 0.0f) right = dot[3];
         if (left < -998.0 || right < -998.0) goto finished;
     }
     if (bullet->specialTime.current > 0) return 0;

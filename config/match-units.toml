@@ -10788,3 +10788,45 @@ linkages = [
   { offset = 1524, type = "DIR32", local = true, target = 0x420D95 },
   { offset = 1528, type = "DIR32", local = true, target = 0x420E3E },
 ]
+
+[units.step-bullet-special]
+artifact_kind = "linked-pe"
+source = "src/BulletMotionExtra.cpp"
+support_sources = ["src/BulletSpawn.cpp", "src/Random.cpp", "src/BulletUpdate.cpp", "src/BulletMotion.cpp", "src/BulletBounds.cpp", "src/BulletTransform.cpp", "src/BulletSoundQueue.cpp", "src/BulletTweenTime.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerAdd.cpp", "src/AngleMath.cpp", "src/AnimationVmReset.cpp", "src/AnimationVmInitialize.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmRegistration.cpp", "probes/bullet-update-context.cpp", "probes/bullet-spawn-context.cpp"]
+output_dir = "build/match-linked/StepSpecial"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletUpdateProbe@4"
+functions = ["StepBulletSpecial"]
+symbol = "?StepBulletSpecial@@YGHPAUBulletTransformView@@@Z"
+target_address = 0x40AD00
+size = 1062
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "__real@bf800000", target = 0x4A2860 },
+  { offset = 21, type = "REL32", symbol = "?AddStageTimer@@YGHPAUStageTimerView@@M@Z", target = 0x463E60 },
+  { offset = 69, type = "REL32", symbol = "?IsBulletFullyOutside@@YGHPBUBulletVectorView@@MM@Z", target = 0x407890 },
+  { offset = 104, type = "REL32", symbol = "?FromAngleMagnitude@BulletDirection2@@QAEXMM@Z", target = 0x40C410 },
+  { offset = 119, type = "DIR32", symbol = "__real@c078000000000000", target = 0x4A2848 },
+  { offset = 125, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4A27C0 },
+  { offset = 150, type = "DIR32", symbol = "__real@c07c000000000000", target = 0x4A2C30 },
+  { offset = 162, type = "DIR32", symbol = "__real@406c000000000000", target = 0x4A2C28 },
+  { offset = 177, type = "REL32", symbol = "_D3DXVec2Normalize@8", target = 0x46B20E },
+  { offset = 245, type = "DIR32", symbol = "__real@4078000000000000", target = 0x4A2838 },
+  { offset = 251, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4A27C0 },
+  { offset = 274, type = "DIR32", symbol = "__real@c07c000000000000", target = 0x4A2C30 },
+  { offset = 283, type = "DIR32", symbol = "__real@406c000000000000", target = 0x4A2C28 },
+  { offset = 298, type = "REL32", symbol = "_D3DXVec2Normalize@8", target = 0x46B20E },
+  { offset = 369, type = "DIR32", symbol = "__real@c078000000000000", target = 0x4A2848 },
+  { offset = 375, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4A27C0 },
+  { offset = 396, type = "DIR32", symbol = "__real@407c000000000000", target = 0x4A2810 },
+  { offset = 404, type = "DIR32", symbol = "__real@406c000000000000", target = 0x4A2C28 },
+  { offset = 419, type = "REL32", symbol = "_D3DXVec2Normalize@8", target = 0x46B20E },
+  { offset = 482, type = "DIR32", symbol = "__real@4078000000000000", target = 0x4A2838 },
+  { offset = 488, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4A27C0 },
+  { offset = 513, type = "DIR32", symbol = "__real@407c000000000000", target = 0x4A2810 },
+  { offset = 525, type = "DIR32", symbol = "__real@406c000000000000", target = 0x4A2C28 },
+  { offset = 540, type = "REL32", symbol = "_D3DXVec2Normalize@8", target = 0x46B20E },
+  { offset = 594, type = "DIR32", symbol = "__real@c479c000", target = 0x4A2C20 },
+  { offset = 623, type = "DIR32", symbol = "__real@c08f380000000000", target = 0x4A2C18 },
+  { offset = 823, type = "DIR32", symbol = "__real@c08f380000000000", target = 0x4A2C18 },
+  { offset = 996, type = "DIR32", symbol = "__real@c08f300000000000", target = 0x4A2C10 },
+]
