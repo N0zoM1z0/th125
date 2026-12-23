@@ -457,3 +457,7 @@ update-animation-warp-effect,0x0045CEE0,598,src/AnimationWarpEffect.cpp,exact
 set-animation-warp-point-polar,0x0045D160,30,src/AnimationWarpEffect.cpp,exact
 advance-line-laser-program,0x00420B50,1548,src/LineLaserProgram.cpp,exact
 step-bullet-special,0x0040AD00,1062,src/BulletMotionExtra.cpp,exact
+find-secondary-context,0x004691D0,36,src/SecondaryScriptContext.cpp,exact
+secondary-angle-difference,0x00469220,101,src/AngleMath.cpp,exact
+set-secondary-vector-polar,0x00469290,30,src/SecondaryScriptContext.cpp,exact
+construct-secondary-script-context,0x0040F670,116,src/SecondaryScriptContext.cpp,exact

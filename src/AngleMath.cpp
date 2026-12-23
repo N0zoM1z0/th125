@@ -43,3 +43,13 @@ float __stdcall AddAngles(float angle, float offset)
     }
     return angle;
 }
+
+// The signed shortest turn from reference to angle, for both in [-pi, pi].
+float __stdcall SecondaryAngleDifference(float angle, float reference)
+{
+    if (angle - reference > kPi)
+        return static_cast<float>(angle - (reference + kTwoPi));
+    if (reference - angle > kPi)
+        return static_cast<float>(angle - (reference - kTwoPi));
+    return angle - reference;
+}

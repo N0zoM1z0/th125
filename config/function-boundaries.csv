@@ -1415,3 +1415,7 @@ address,span_end,state,evidence
 0x00458240,0x004582C9,reviewed,"Target disassembly reviewed: contiguous entry to the single return, no interior data"
 0x0045CEE0,0x0045D135,reviewed,"Target disassembly reviewed: contiguous entry to the single return, no interior data"
 0x0045D160,0x0045D17D,reviewed,"Target disassembly reviewed: contiguous entry to the single return, no interior data"
+0x004691D0,0x004691F3,reviewed,"Complete 36-byte owner; 12 instructions, 1 RET and 0 calls; 12 following INT3 bytes; no jump table or EH"
+0x00469220,0x00469284,reviewed,"Complete 101-byte owner; 34 instructions, 3 RET and 0 calls; 11 following INT3 bytes; no jump table or EH"
+0x00469290,0x004692AD,reviewed,"Complete 30-byte owner; 11 instructions, 1 RET and 0 calls; 2 following INT3 bytes; no jump table or EH"
+0x0040F670,0x0040F6E3,reviewed,"Complete 116-byte owner; 21 instructions, 1 RET and 0 calls; 12 following INT3 bytes; no jump table or EH"

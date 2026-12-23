@@ -10,11 +10,11 @@ struct SecondaryInstruction
     unsigned int unknown00c;
 };
 
-// Declaration-only global interface: slot zero is never called by this group.
-// No original virtual implementation or concrete class construction is supplied.
+// The script owner's virtual interface. Slot zero runs the instructions the
+// low-level interpreter does not know; no concrete class is supplied here.
 struct SecondaryGlobalInterface
 {
-    virtual void UnknownSlotZero() = 0;
+    virtual int ExecuteInstruction() = 0;
     virtual int ReadGlobalInt(int reference) = 0;
     virtual int *GlobalIntPointer(int reference) = 0;
     virtual float ReadGlobalFloat(int reference) = 0;

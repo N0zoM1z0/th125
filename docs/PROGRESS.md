@@ -1,8 +1,8 @@
 # TH125 reconstruction progress
 
 - Function inventory rows: 2,096 (includes provisional and runtime/library entries).
-- Reviewed exact source owners: 458.
-- Complete compared owner bytes: 95,071.
+- Reviewed exact source owners: 462.
+- Complete compared owner bytes: 95,354.
 - Authored-code denominator and whole-product closure: not established.
 
 | Unit | Target | Bytes |
@@ -465,3 +465,7 @@
 | set-animation-warp-point-polar | `0x0045D160` | 30 |
 | advance-line-laser-program | `0x00420B50` | 1548 |
 | step-bullet-special | `0x0040AD00` | 1062 |
+| find-secondary-context | `0x004691D0` | 36 |
+| secondary-angle-difference | `0x00469220` | 101 |
+| set-secondary-vector-polar | `0x00469290` | 30 |
+| construct-secondary-script-context | `0x0040F670` | 116 |
