@@ -35,15 +35,17 @@ void __stdcall CalculateUnsnappedAnimationQuad(CreatedAnimationVmView *vm,
     float height = reinterpret_cast<UnsnappedQuadMetricsView *>(vm)->height * vm->scale040[1] * vm->scaleY;
     if (vm->parent && !(vm->flags2 & 0x100))
     {
-        width = vm->parent->scaleX * vm->parent->scale040[0] * width;
+        CreatedAnimationVmView *parent = vm->parent;
+        width = parent->scaleX * parent->scale040[0] * width;
         height = vm->parent->scaleY * vm->parent->scale040[1] * height;
     }
     float halfHeight = static_cast<float>(height * 0.5);
+    float halfWidth = static_cast<float>(width * 0.5);
     switch ((vm->flags >> 20) & 3)
     {
     case 0:
         topLeft->position.x = bottomLeft->position.x =
-            vm->position.x + vm->origin.x + reinterpret_cast<UnsnappedQuadOffsetView *>(vm)->offset.x - static_cast<float>(width * 0.5);
+            vm->position.x + vm->origin.x + reinterpret_cast<UnsnappedQuadOffsetView *>(vm)->offset.x - halfWidth;
         topRight->position.x = bottomRight->position.x = topLeft->position.x + width;
         break;
     case 1:
