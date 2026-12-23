@@ -7,7 +7,7 @@ if connected to the pinned image. Do not push without an explicit request.
 
 ## Checkpoint
 
-Handoff of 2026-12-23: **473 accepted exact owners, 103,832 complete compared
+Handoff of 2026-12-23: **474 accepted exact owners, 104,971 complete compared
 bytes** ([PROGRESS.md](PROGRESS.md) is generated and current). The 2,096
 inventory rows include provisional entries and runtime/library code; they are
 not an authored-code denominator. The whole executable has not been rebuilt.
@@ -107,7 +107,6 @@ original shared form is not yet found.
 | `DrawAnimationMode8` `0x45ABE0` | 1,411 | 1,432 / 39 | — |
 | `DrawStageSceneLayer` `0x405160` | 722 | 718 / 42 | — |
 | `LineLaserUpdateView::Update` `0x421740` | 1,179 | 1,153 / 44 | — |
-| `InfiniteLaserPhotoView::ScorePhoto` `0x424140` | 1,139 | 1,138 / 44 | — |
 | `InitializeSceneCompletion` `0x40CF00` | 630 | 626 / 56 | — |
 | `InfiniteLaserAreaView::ApplyArea` `0x4245C0` | 1,576 | 1,574 / 169 | 1,567 / 56 (`InfiniteLaserRect`) |
 | `CompressReplayData` `0x44ADD0` | 795 | 793 / 56 | — |

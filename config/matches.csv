@@ -472,3 +472,4 @@ spawn-single-bullet,0x004089B0,2124,src/BulletSpawn.cpp,exact
 draw-debug-text-vm,0x00458850,1592,src/AnimationQuadDraw.cpp,exact
 score-curved-laser-photo,0x00427800,774,src/CurvedLaserPhoto.cpp,exact
 score-line-laser-photo,0x00422520,1194,src/LineLaserPhoto.cpp,exact
+score-infinite-laser-photo,0x00424140,1139,src/InfiniteLaserPhoto.cpp,exact
