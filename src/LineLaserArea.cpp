@@ -4,6 +4,7 @@
 #include "BulletReward.hpp"
 #include "AngleMath.hpp"
 #include "LaserPlayfield.hpp"
+#include "LaserVirtuals.hpp"
 #include "MainRuntime.hpp"
 #include <math.h>
 #include <new>
@@ -191,8 +192,7 @@ int LineLaserAreaView::ApplyArea(const CameraVector *center, float radius,
                 previous->next = laser;
                 ++manager->count;
                 manager->tail = laser;
-                typedef void (__thiscall *Initialize)(LaserDataCaptureView *, const AreaConfigView *);
-                reinterpret_cast<Initialize>(laser->vtable->initialize)(laser, &settings);
+                reinterpret_cast<LaserVirtuals *>(laser)->Initialize(&settings);
                 manager = g_PlayerCameraLaserScore;
             }
         }
@@ -340,8 +340,7 @@ int LineLaserAreaView::ClearRectangle(const CameraVector *center,
                 previous->next = laser;
                 ++manager->count;
                 manager->tail = laser;
-                typedef void (__thiscall *Initialize)(LaserDataCaptureView *, const AreaConfigView *);
-                reinterpret_cast<Initialize>(laser->vtable->initialize)(laser, &settings);
+                reinterpret_cast<LaserVirtuals *>(laser)->Initialize(&settings);
                 manager = g_PlayerCameraLaserScore;
             }
         }

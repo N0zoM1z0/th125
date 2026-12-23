@@ -6,7 +6,7 @@
 struct LaserVirtuals
 {
     virtual void Prepare();
-    virtual void Slot04();
+    virtual void Initialize(const void *settings);
     virtual void Slot08();
     virtual void Slot0c();
     virtual void Slot10();
