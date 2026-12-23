@@ -1,35 +1,34 @@
 #include "SecondaryScriptContext.hpp"
 #include "AngleMath.hpp"
 #include "StageTimer.hpp"
+#include "SecondaryStackOperations.hpp"
 #include <math.h>
 
 namespace
 {
-__forceinline void PushRaw(SecondaryStack *stack, unsigned int value)
+__forceinline SecondaryValue *Slot(SecondaryScriptContext *target, int cursor)
 {
-    if (stack->top + 4 < 4096)
-    {
-        *reinterpret_cast<unsigned int *>(stack->data + stack->top) = value;
-        stack->top += 4;
-    }
+    return reinterpret_cast<SecondaryValue *>(target->stack.data + cursor);
 }
-__forceinline void PopRaw(SecondaryStack *stack, int *value)
+__forceinline int ResolveInt(SecondaryScriptContext *caller, int index, int value)
 {
-    if (stack->top - 4 >= 0)
-    {
-        stack->top -= 4;
-        *value = *reinterpret_cast<int *>(stack->data + stack->top);
-    }
+    if (caller->instruction->references & (1 << index))
+        return ReadSecondaryIntReference(caller, value);
+    return value;
+}
+__forceinline float ResolveFloat(SecondaryScriptContext *caller, int index, float value)
+{
+    if (caller->instruction->references & (1 << index))
+        return ReadSecondaryFloatReference(caller, value);
+    return value;
 }
 __forceinline SecondaryValue *Arguments(SecondaryInstruction *instruction)
 {
     return reinterpret_cast<SecondaryValue *>(instruction + 1);
 }
-__forceinline unsigned char *Bytes(SecondaryInstruction *instruction)
-{
-    return reinterpret_cast<unsigned char *>(instruction);
 }
-}
+
+void __cdecl ScriptMessage(const char *format, ...);
 
 SecondaryScriptContext::SecondaryScriptContext()
 {
@@ -53,8 +52,13 @@ SecondaryScriptNode *__stdcall FindSecondaryContext(SecondaryManager *owner, int
 
 void __stdcall KillSecondaryContexts(SecondaryManager *owner)
 {
-    for (SecondaryScriptNode *node = owner->head.next; node; node = node->next)
+    SecondaryScriptNode *node = owner->head.next;
+    while (node)
+    {
+        SecondaryScriptNode *next = node->next;
         node->context->instruction = 0;
+        node = next;
+    }
 }
 
 int __stdcall CreateSecondaryContext(SecondaryManager *owner, int id, int shift)
@@ -74,54 +78,50 @@ int __stdcall CreateSecondaryContext(SecondaryManager *owner, int id, int shift)
 }
 
 // Lays the call's converted arguments above the callee's saved words, links
-// the two contexts' frames and enters the named subroutine. Saving the caller's
-// time through the typed push also reproduces that helper's native convention.
+// the two contexts' frames and enters the named subroutine. The untagged pushes
+// expand in place, and give PushSecondaryValue its tag test and convention.
 int __stdcall CallSecondarySubroutine(SecondaryScriptContext *target,
     SecondaryScriptContext *caller, int shift)
 {
     int offset = Arguments(caller->instruction)[0].integer + shift * 4 + 4;
     int saved = 0;
     const int top = target->stack.top;
-    int cursor = top ? top + 12 : 0;
+    int cursor = top + 12;
     if (!top)
     {
-        PushRaw(&target->stack, 0);
+        PushSecondaryValue(&target->stack, 0, &saved);
         cursor = 16;
     }
 
     for (int i = shift + 1; i < caller->instruction->arguments; ++i)
     {
-        const char type = Bytes(caller->instruction)[offset + 16];
-        SecondaryValue *output =
-            reinterpret_cast<SecondaryValue *>(target->stack.data + cursor);
+        const char type = reinterpret_cast<const char *>(Arguments(caller->instruction))[offset];
         if (type != 'f' && type != 'g')
         {
-            int value = *reinterpret_cast<int *>(Bytes(caller->instruction) + offset + 20);
-            if (caller->instruction->references & (1 << i))
-                value = ReadSecondaryIntReference(caller, value);
-            if (Bytes(caller->instruction)[offset + 17] == 'f')
-                output->real = static_cast<float>(value);
+            int value = ResolveInt(caller, i, Arguments(caller->instruction)[
+                (offset + sizeof(int)) / sizeof(SecondaryValue)].integer);
+            if (reinterpret_cast<const char *>(Arguments(caller->instruction))[offset + 1] == 'f')
+                Slot(target, cursor)->real = static_cast<float>(value);
             else
-                output->integer = value;
+                Slot(target, cursor)->integer = value;
         }
         else
         {
-            float value = *reinterpret_cast<float *>(Bytes(caller->instruction) + offset + 20);
-            if (caller->instruction->references & (1 << i))
-                value = ReadSecondaryFloatReference(caller, value);
-            if (Bytes(caller->instruction)[offset + 17] == 'f')
-                output->real = value;
+            float value = ResolveFloat(caller, i, Arguments(caller->instruction)[
+                (offset + sizeof(int)) / sizeof(SecondaryValue)].real);
+            if (reinterpret_cast<const char *>(Arguments(caller->instruction))[offset + 1] == 'f')
+                Slot(target, cursor)->real = value;
             else
-                output->integer = static_cast<int>(value);
+                Slot(target, cursor)->integer = static_cast<int>(value);
         }
-        cursor += 4;
         offset += 8;
+        cursor += 4;
     }
 
     const int frameTop = target->stack.top;
     if (top)
     {
-        PopRaw(&target->stack, &saved);
+        PopSecondaryValue(&target->stack, 0, &saved);
         target->stack.top = top;
         *reinterpret_cast<int *>(target->stack.data + top - 4) = saved;
     }
@@ -129,16 +129,17 @@ int __stdcall CallSecondarySubroutine(SecondaryScriptContext *target,
     {
         target->stack.top = 4;
     }
-    PushRaw(&target->stack, frameTop);
+    PushSecondaryValue(&target->stack, 0, &frameTop);
     if (top)
     {
         PushSecondaryValue(&target->stack, 0, &caller->time);
-        PushRaw(&target->stack, reinterpret_cast<unsigned int>(caller->instruction));
+        PushSecondaryValue(&target->stack, 0, &caller->instruction);
     }
     else
     {
-        PushRaw(&target->stack, 0);
-        PushRaw(&target->stack, 0);
+        const int none = 0;
+        PushSecondaryValue(&target->stack, 0, &none);
+        PushSecondaryValue(&target->stack, 0, &none);
     }
 
     SecondaryScriptContext *previous = caller->owner->current;
@@ -149,6 +150,7 @@ int __stdcall CallSecondarySubroutine(SecondaryScriptContext *target,
     owner->current->time = 0.0f;
     if (!owner->current->instruction)
     {
+        ScriptMessage(reinterpret_cast<const char *>(&Arguments(caller->instruction)[1]));
         caller->instruction = 0;
         return -1;
     }

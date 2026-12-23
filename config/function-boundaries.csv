@@ -1419,3 +1419,6 @@ address,span_end,state,evidence
 0x00469220,0x00469284,reviewed,"Complete 101-byte owner; 34 instructions, 3 RET and 0 calls; 11 following INT3 bytes; no jump table or EH"
 0x00469290,0x004692AD,reviewed,"Complete 30-byte owner; 11 instructions, 1 RET and 0 calls; 2 following INT3 bytes; no jump table or EH"
 0x0040F670,0x0040F6E3,reviewed,"Complete 116-byte owner; 21 instructions, 1 RET and 0 calls; 12 following INT3 bytes; no jump table or EH"
+0x00469200,0x0046921E,reviewed,"Complete 31-byte owner; 12 instructions, 1 RET and 0 calls; 1 following INT3 bytes; no jump table or EH"
+0x00469130,0x004691C3,reviewed,"Complete 148-byte owner; 44 instructions, 1 RET and 4 calls; 12 following INT3 bytes; no jump table or EH"
+0x00466E60,0x004670C5,reviewed,"Complete 614-byte owner; 182 instructions, 2 RET and 5 calls; 10 following INT3 bytes; no jump table or EH"

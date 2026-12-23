@@ -10831,19 +10831,6 @@ linkages = [
   { offset = 996, type = "DIR32", symbol = "__real@c08f300000000000", target = 0x4A2C10 },
 ]
 
-[units.find-secondary-context]
-artifact_kind = "linked-pe"
-source = "src/SecondaryScriptContext.cpp"
-support_sources = ["src/SecondaryScriptExecute.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryStackOperations.cpp", "src/SecondarySubroutine.cpp", "src/EnemyActorScript.cpp", "src/AnimationTween.cpp", "src/AngleMath.cpp", "src/BulletScale.cpp", "src/BulletUpdate.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/PlayerPhotoAnimation.cpp", "probes/secondary-script-execute-context.cpp"]
-output_dir = "build/match-linked/SecondaryScript"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SecondaryScriptExecuteProbe@8"
-functions = ["FindSecondaryContext"]
-symbol = "?FindSecondaryContext@@YGPAUSecondaryScriptNode@@PAUSecondaryManager@@H@Z"
-target_address = 0x4691D0
-size = 36
-linkages = []
-
 [units.secondary-angle-difference]
 artifact_kind = "coff"
 source = "src/AngleMath.cpp"
@@ -10859,12 +10846,41 @@ relocations = [
   { offset = 69, type = "DIR32", symbol = "_kTwoPi", target = 0x4a2790 },
 ]
 
+[units.find-secondary-context]
+artifact_kind = "linked-pe"
+source = "src/SecondaryScriptContext.cpp"
+support_sources = ["src/SecondaryScriptExecute.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryStackOperations.cpp", "src/SecondarySubroutine.cpp", "src/EnemyActorScript.cpp", "src/AnimationTween.cpp", "src/AngleMath.cpp", "src/BulletScale.cpp", "src/BulletUpdate.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/PlayerPhotoAnimation.cpp", "probes/secondary-script-execute-context.cpp", "src/ScriptMessage.cpp"]
+normal_support_sources = ["src/ScriptMessage.cpp"]
+output_dir = "build/match-linked/SecondaryScript"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryScriptExecuteProbe@8"
+functions = ["FindSecondaryContext"]
+symbol = "?FindSecondaryContext@@YGPAUSecondaryScriptNode@@PAUSecondaryManager@@H@Z"
+target_address = 0x4691D0
+size = 36
+linkages = []
+
+[units.kill-secondary-contexts]
+artifact_kind = "linked-pe"
+source = "src/SecondaryScriptContext.cpp"
+support_sources = ["src/SecondaryScriptExecute.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryStackOperations.cpp", "src/SecondarySubroutine.cpp", "src/EnemyActorScript.cpp", "src/AnimationTween.cpp", "src/AngleMath.cpp", "src/BulletScale.cpp", "src/BulletUpdate.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/PlayerPhotoAnimation.cpp", "probes/secondary-script-execute-context.cpp", "src/ScriptMessage.cpp"]
+normal_support_sources = ["src/ScriptMessage.cpp"]
+output_dir = "build/match-linked/SecondaryScript"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryScriptExecuteProbe@8"
+functions = ["KillSecondaryContexts"]
+symbol = "?KillSecondaryContexts@@YGXPAUSecondaryManager@@@Z"
+target_address = 0x469200
+size = 31
+linkages = []
+
 [units.set-secondary-vector-polar]
 artifact_kind = "linked-pe"
 source = "src/SecondaryScriptContext.cpp"
-support_sources = ["src/SecondaryScriptExecute.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryStackOperations.cpp", "src/SecondarySubroutine.cpp", "src/EnemyActorScript.cpp", "src/AnimationTween.cpp", "src/AngleMath.cpp", "src/BulletScale.cpp", "src/BulletUpdate.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/PlayerPhotoAnimation.cpp", "probes/secondary-script-execute-context.cpp"]
+support_sources = ["src/SecondaryScriptExecute.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryStackOperations.cpp", "src/SecondarySubroutine.cpp", "src/EnemyActorScript.cpp", "src/AnimationTween.cpp", "src/AngleMath.cpp", "src/BulletScale.cpp", "src/BulletUpdate.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/PlayerPhotoAnimation.cpp", "probes/secondary-script-execute-context.cpp", "src/ScriptMessage.cpp"]
+normal_support_sources = ["src/ScriptMessage.cpp"]
 output_dir = "build/match-linked/SecondaryScript"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryScriptExecuteProbe@8"
 functions = ["SecondaryVector::SetPolar"]
 symbol = "?SetPolar@SecondaryVector@@QAEXMM@Z"
@@ -10875,12 +10891,66 @@ linkages = []
 [units.construct-secondary-script-context]
 artifact_kind = "linked-pe"
 source = "src/SecondaryScriptContext.cpp"
-support_sources = ["src/SecondaryScriptExecute.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryStackOperations.cpp", "src/SecondarySubroutine.cpp", "src/EnemyActorScript.cpp", "src/AnimationTween.cpp", "src/AngleMath.cpp", "src/BulletScale.cpp", "src/BulletUpdate.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/PlayerPhotoAnimation.cpp", "probes/secondary-script-execute-context.cpp"]
+support_sources = ["src/SecondaryScriptExecute.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryStackOperations.cpp", "src/SecondarySubroutine.cpp", "src/EnemyActorScript.cpp", "src/AnimationTween.cpp", "src/AngleMath.cpp", "src/BulletScale.cpp", "src/BulletUpdate.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/PlayerPhotoAnimation.cpp", "probes/secondary-script-execute-context.cpp", "src/ScriptMessage.cpp"]
+normal_support_sources = ["src/ScriptMessage.cpp"]
 output_dir = "build/match-linked/SecondaryScript"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryScriptExecuteProbe@8"
 functions = ["SecondaryScriptContext::SecondaryScriptContext"]
 symbol = "??0SecondaryScriptContext@@QAE@XZ"
 target_address = 0x40F670
 size = 116
+linkages = []
+
+[units.create-secondary-context]
+artifact_kind = "linked-pe"
+source = "src/SecondaryScriptContext.cpp"
+support_sources = ["src/SecondaryScriptExecute.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryStackOperations.cpp", "src/SecondarySubroutine.cpp", "src/EnemyActorScript.cpp", "src/AnimationTween.cpp", "src/AngleMath.cpp", "src/BulletScale.cpp", "src/BulletUpdate.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/PlayerPhotoAnimation.cpp", "probes/secondary-script-execute-context.cpp", "src/ScriptMessage.cpp"]
+normal_support_sources = ["src/ScriptMessage.cpp"]
+output_dir = "build/match-linked/SecondaryScript"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryScriptExecuteProbe@8"
+functions = ["CreateSecondaryContext"]
+symbol = "?CreateSecondaryContext@@YGHPAUSecondaryManager@@HH@Z"
+target_address = 0x469130
+size = 148
+linkages = [
+  { offset = 10, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46B53C },
+  { offset = 22, type = "REL32", symbol = "??0SecondaryScriptContext@@QAE@XZ", target = 0x40F670 },
+  { offset = 35, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46B53C },
+  { offset = 139, type = "REL32", symbol = "?CallSecondarySubroutine@@YGHPAUSecondaryScriptContext@@0H@Z", target = 0x466E60 },
+]
+
+[units.call-secondary-subroutine]
+artifact_kind = "linked-pe"
+source = "src/SecondaryScriptContext.cpp"
+support_sources = ["src/SecondaryScriptExecute.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryStackOperations.cpp", "src/SecondarySubroutine.cpp", "src/EnemyActorScript.cpp", "src/AnimationTween.cpp", "src/AngleMath.cpp", "src/BulletScale.cpp", "src/BulletUpdate.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/PlayerPhotoAnimation.cpp", "probes/secondary-script-execute-context.cpp", "src/ScriptMessage.cpp"]
+normal_support_sources = ["src/ScriptMessage.cpp"]
+output_dir = "build/match-linked/SecondaryScript"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryScriptExecuteProbe@8"
+functions = ["CallSecondarySubroutine"]
+symbol = "?CallSecondarySubroutine@@YGHPAUSecondaryScriptContext@@0H@Z"
+target_address = 0x466E60
+size = 614
+linkages = [
+  { offset = 169, type = "REL32", symbol = "?ReadSecondaryIntReference@@YGHPAUSecondaryVm@@H@Z", target = 0x468F40 },
+  { offset = 244, type = "REL32", symbol = "?ReadSecondaryFloatReference@@YGMPAUSecondaryVm@@M@Z", target = 0x468FB0 },
+  { offset = 275, type = "REL32", symbol = "__ftol2_sse", target = 0x48CA30 },
+  { offset = 537, type = "REL32", symbol = "?FindSecondarySubroutine@@YGPAUSecondaryInstruction@@PAUSecondaryProgramView@@PBD@Z", target = 0x469510 },
+  { offset = 568, type = "REL32", symbol = "?ScriptMessage@@YAXPBDZZ", target = 0x466E00 },
+]
+
+[units.push-secondary-value]
+artifact_kind = "linked-pe"
+source = "src/SecondaryStackOperations.cpp"
+support_sources = ["src/SecondaryScriptExecute.cpp", "src/SecondaryScriptContext.cpp", "src/SecondaryScriptValues.cpp", "src/SecondarySubroutine.cpp", "src/EnemyActorScript.cpp", "src/AnimationTween.cpp", "src/AngleMath.cpp", "src/BulletScale.cpp", "src/BulletUpdate.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/PlayerPhotoAnimation.cpp", "probes/secondary-script-execute-context.cpp", "src/ScriptMessage.cpp"]
+normal_support_sources = ["src/ScriptMessage.cpp"]
+output_dir = "build/match-linked/SecondaryScript"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryScriptExecuteProbe@8"
+functions = ["PushSecondaryValue"]
+symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z"
+target_address = 0x469660
+size = 71
 linkages = []

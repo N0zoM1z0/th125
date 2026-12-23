@@ -15,6 +15,11 @@ __forceinline void PushRaw(SecondaryStack *stack, unsigned int value)
         stack->top = Add(stack->top, 4);
     }
 }
+__forceinline void Store(SecondaryStack *stack, const void *source, size_t size)
+{
+    memcpy(stack->data + stack->top, source, size);
+    stack->top = Add(stack->top, 4);
+}
 }
 
 int __stdcall PushSecondaryValue(SecondaryStack *self, char type, const void *value)
@@ -26,8 +31,7 @@ int __stdcall PushSecondaryValue(SecondaryStack *self, char type, const void *va
         self->data[self->top] = type;
         self->top = Add(self->top, 4);
     }
-    memcpy(self->data + self->top, value, sizeof(unsigned int));
-    self->top = Add(self->top, 4);
+    Store(self, value, sizeof(unsigned int));
     return 0;
 }
 

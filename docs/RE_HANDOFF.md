@@ -7,7 +7,7 @@ if connected to the pinned image. Do not push without an explicit request.
 
 ## Checkpoint
 
-Handoff of 2026-12-23: **458 accepted exact owners, 95,071 complete compared
+Handoff of 2026-12-23: **466 accepted exact owners, 96,218 complete compared
 bytes** ([PROGRESS.md](PROGRESS.md) is generated and current). The 2,096
 inventory rows include provisional entries and runtime/library code; they are
 not an authored-code denominator. The whole executable has not been rebuilt.
@@ -295,6 +295,23 @@ Preserve these verified properties when revising cases:
   again. Adding a break fails the fixture. The `0x1F5` origin threshold is
   strictly above the float-rounded `0.9f`, not inclusive.
 
+## Low-level script interpreter
+
+`EnemyPhoto::StepEnemyScript` (`0x4670D0`, 6,952 bytes,
+`SecondaryScriptExecute.cpp`) is the VM below the enemy high script. Its stack
+helpers, subroutine call, child creation and the small owners around them are
+exact. The unit is `.analysis/ecl/unit.json` (plain `/O2`).
+
+- A candidate under `/Ob1` sits at 7,273 bytes with 957 differing instructions,
+  159 when stack offsets are ignored; the slots are the native set, permuted.
+- Under the recipe's `/O2`, link-time inlining also expands most of the 31
+  `PushSecondaryValue` calls that stay calls natively. The inliner spends a
+  budget on the call sites in source order, and source forms that emit the same
+  helper code leave between 0 and 30 of the calls. The original form that
+  keeps all 31 is not known.
+- Still open with it: `SecondaryTweenDestination` (`0x4690E0`) and the
+  `atan2f`/`sqrtf` wrappers, which lack the native stack realignment.
+
 ## Photo and actor dependencies
 
 `UpdatePlayerPhoto` `0x430AD0`, `TickPhotoEnemyMotion` `0x411210` and
@@ -394,6 +411,11 @@ Source forms that closed real differences on this target:
 - An entry probe that calls the owner directly skews its private convention;
   enter through the real caller. `StepBulletSpecial` is entered through
   `UpdateBullet` and needs `BulletBounds.cpp` linked for its bounds test.
+- A helper's private convention can come from call sites that are inlined
+  afterwards: `PushSecondaryValue` takes its tag in DL only because
+  `CallSecondarySubroutine` pushes untagged values through it.
+- A call to an empty function survives only if the callee is an ordinary COFF
+  object; `ScriptMessage.cpp` is listed in `normal_support_sources`.
 - The script interpreter only gets native private conventions when its tween
   starters, steppers, timer helpers, warp builder and child creators are real
   bodies in the link. The warp fan's starter, builder and update live in

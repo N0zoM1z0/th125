@@ -461,3 +461,7 @@ find-secondary-context,0x004691D0,36,src/SecondaryScriptContext.cpp,exact
 secondary-angle-difference,0x00469220,101,src/AngleMath.cpp,exact
 set-secondary-vector-polar,0x00469290,30,src/SecondaryScriptContext.cpp,exact
 construct-secondary-script-context,0x0040F670,116,src/SecondaryScriptContext.cpp,exact
+kill-secondary-contexts,0x00469200,31,src/SecondaryScriptContext.cpp,exact
+create-secondary-context,0x00469130,148,src/SecondaryScriptContext.cpp,exact
+call-secondary-subroutine,0x00466E60,614,src/SecondaryScriptContext.cpp,exact
+push-secondary-value,0x00469660,71,src/SecondaryStackOperations.cpp,exact
