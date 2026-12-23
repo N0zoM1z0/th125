@@ -44,7 +44,7 @@ __forceinline AnimationVmView *FindPhotoAnimation(AnimationVmId *id)
 }
 struct PhotoPlanePoint
 {
-    float x, y;
+    float x, y, z;
     PhotoPlanePoint(float xValue, float yValue) : x(xValue), y(yValue) {}
 };
 __forceinline PhotoPlanePoint RotatePhotoPlane(const PhotoPlanePoint &point, float sine, float cosine)
@@ -91,9 +91,7 @@ int InfiniteLaserPhotoView::ScorePhoto(const CameraVector *center,
     step.z = 0.0f;
     CameraVector at;
     at = SumPhotoPosition(motion.origin, step);
-    step.x += step.x;
-    step.y += step.y;
-    step.z += step.z;
+    step += step;
 
     unsigned char selected[256];
     unsigned char *mark = selected;

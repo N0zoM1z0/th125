@@ -35,7 +35,7 @@ __forceinline AnimationVmView *FindPhotoAnimation(AnimationVmId *id)
 }
 struct PhotoPlanePoint
 {
-    float x, y;
+    float x, y, z;
     PhotoPlanePoint() {}
     PhotoPlanePoint(float xValue, float yValue) : x(xValue), y(yValue) {}
     __forceinline void operator+=(const CameraVector &step)
@@ -82,18 +82,15 @@ int LineLaserPhotoView::ScorePhoto(const CameraVector *center,
     PhotoPlanePoint halfSize(static_cast<float>(extent->x * 0.5),
         static_cast<float>(extent->y * 0.5));
     rotated += localStep;
-    localStep.x += localStep.x;
-    localStep.y += localStep.y;
     localStep.z = 0.0f;
+    localStep += localStep;
 
     LaserRibbonVectorView step;
     step.FromAngleMagnitude(motion.angle, 8.0f);
     step.z = 0.0f;
     CameraVector at;
-    at = SumPhotoPosition(motion.origin, step);
-    step.x += step.x;
-    step.y += step.y;
-    step.z = localStep.z;
+    at = motion.origin + CameraVector(step.x, step.y, 0.0f);
+    step += step;
 
     unsigned char selected[256];
     unsigned char *mark = selected;
@@ -118,9 +115,9 @@ int LineLaserPhotoView::ScorePhoto(const CameraVector *center,
             if (!(rotated.x < left) && !(halfSize.x < rotated.x) &&
                 !(rotated.y < -halfSize.y) && !(halfSize.y < rotated.y))
             {
+                *mark = 1;
                 int score = 15;
                 ++hits;
-                *mark = 1;
                 if (motion.speed >= 12.0f)
                     score = 45;
                 else if (motion.speed >= 4.0f && motion.speed < 12.0f)
