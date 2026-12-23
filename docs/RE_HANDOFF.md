@@ -7,7 +7,7 @@ if connected to the pinned image. Do not push without an explicit request.
 
 ## Checkpoint
 
-Handoff of 2026-12-23: **468 accepted exact owners, 97,507 complete compared
+Handoff of 2026-12-23: **469 accepted exact owners, 98,148 complete compared
 bytes** ([PROGRESS.md](PROGRESS.md) is generated and current). The 2,096
 inventory rows include provisional entries and runtime/library code; they are
 not an authored-code denominator. The whole executable has not been rebuilt.
@@ -97,7 +97,6 @@ original shared form is not yet found.
 | Owner | Target bytes | Whole link: bytes / diffs | Dedicated build: bytes / diffs |
 | --- | ---: | ---: | ---: |
 | `CancelBulletsInRectangle` `0x40BA20` | 757 | 755 / 25 | 757 / 4 (`bullet-capture` units) |
-| `CapturePlayerCameraEnemies` `0x4129C0` | 641 | 639 / 21 | 641 / 10 (`Exec`) |
 | `CurvedLaserPhotoView::ScorePhoto` `0x427800` | 774 | 773 / 11 | — |
 | `CalculateRotatedAnimationQuad` `0x459A60` | 705 | 711 / 15 | — |
 | `RegisterRuntimeTasks` `0x4294B0` | 738 | 687 / 19 | 713 / 20 (`RuntimeEntryInputGraph`) |

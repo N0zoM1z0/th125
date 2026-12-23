@@ -71,10 +71,11 @@ int __stdcall CapturePlayerCameraEnemies(const CameraVector *center,
                 CameraCaptureEnemyView *target = manager->target;
                 AnimationSpriteView *targetHeight = FindCaptureAnimation(animations, &target->animationId)->sprite;
                 target = reinterpret_cast<CameraCaptureManagerView *>(g_PlayerCameraEnemies)->target;
-                AnimationSpriteView *targetWidth = FindCaptureAnimation(g_AnimationManager, &target->animationId)->sprite;
+                // The width sprite is read only when the argument is built.
+                AnimationVmView *targetWidth = FindCaptureAnimation(g_AnimationManager, &target->animationId);
                 target = reinterpret_cast<CameraCaptureManagerView *>(g_PlayerCameraEnemies)->target;
                 int overlap = PlayerCameraEnemyBoundsOverlap(target->position.x, target->position.y,
-                    static_cast<float>(targetWidth->width * 0.75), static_cast<float>(targetHeight->height * 0.75),
+                    static_cast<float>(targetWidth->sprite->width * 0.75), static_cast<float>(targetHeight->height * 0.75),
                     enemy->position.x, enemy->position.y,
                     static_cast<float>(enemyWidth->width * 0.75), static_cast<float>(enemyHeight->height * 0.75));
                 manager = reinterpret_cast<CameraCaptureManagerView *>(g_PlayerCameraEnemies);

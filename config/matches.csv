@@ -467,3 +467,4 @@ call-secondary-subroutine,0x00466E60,614,src/SecondaryScriptContext.cpp,exact
 push-secondary-value,0x00469660,71,src/SecondaryStackOperations.cpp,exact
 cancel-bullets-near,0x0040B510,638,src/BulletCancel.cpp,exact
 cancel-cullable-bullets-near,0x0040B790,651,src/BulletCancel.cpp,exact
+capture-player-camera-enemies,0x004129C0,641,src/PlayerCameraEnemyCapture.cpp,exact
