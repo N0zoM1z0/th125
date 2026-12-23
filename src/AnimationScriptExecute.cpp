@@ -140,68 +140,6 @@ int AnimationVmView::Advance()
             --*INT_DESTINATION();
             if (INT_VALUE(0) <= 0) break;
             JUMP(2, 1)
-        case 69:
-            vm->bits.visible = 0;
-        case 63:
-        {
-            interrupt = vm->pendingInterrupt;
-            if (!interrupt)
-            {
-                vm->bits.waiting = 1;
-            holdTimer:
-                AddStageTimer(&vm->scriptTime, -1.0f);
-                goto update;
-            }
-        scan:
-            AnimationScriptInstruction *fallback = 0;
-            AnimationScriptInstruction *marker =
-                reinterpret_cast<AnimationScriptInstruction *>(vm->scriptBegin);
-            while (!(marker->opcode == 64 && interrupt == marker->arguments[0].i)
-                && marker->opcode != -1)
-            {
-                if (marker->opcode == 64 && marker->arguments[0].i == -1) fallback = marker;
-                marker = reinterpret_cast<AnimationScriptInstruction *>(
-                    INSTRUCTION_BYTES(marker) + marker->size);
-            }
-            vm->bits.waiting = 0;
-            vm->pendingInterrupt = 0;
-            if (marker->opcode != 64)
-            {
-                if (!fallback) goto holdTimer;
-                marker = fallback;
-            }
-            CopyStageTimer(&vm->returnTime, vm->scriptTime);
-            vm->returnCursor = vm->cursor;
-            SetStageTimer(&vm->scriptTime, marker->time);
-            vm->cursor = reinterpret_cast<AnimationScriptInstruction *>(
-                INSTRUCTION_BYTES(marker) + marker->size);
-            vm->bits.visible = 1;
-            continue;
-        }
-        case 81:
-            CopyStageTimer(&vm->scriptTime, vm->returnTime);
-            vm->cursor = vm->returnCursor;
-            continue;
-
-        case 28: if (INT_VALUE(0) == INT_VALUE(1)) goto takeJump; break;
-        case 29: if (FLOAT_VALUE(0) == FLOAT_VALUE(1)) goto takeJump; break;
-        case 30: if (INT_VALUE(0) != INT_VALUE(1)) goto takeJump; break;
-        case 31: if (FLOAT_VALUE(0) != FLOAT_VALUE(1)) goto takeJump; break;
-        case 32: if (INT_VALUE(0) < INT_VALUE(1)) goto takeJump; break;
-        case 33: if (FLOAT_VALUE(0) < FLOAT_VALUE(1)) goto takeJump; break;
-        case 34: if (INT_VALUE(0) <= INT_VALUE(1)) goto takeJump; break;
-        case 35: if (FLOAT_VALUE(0) <= FLOAT_VALUE(1)) goto takeJump; break;
-        case 36: if (INT_VALUE(0) > INT_VALUE(1)) goto takeJump; break;
-        case 37: if (FLOAT_VALUE(0) > FLOAT_VALUE(1)) goto takeJump; break;
-        case 38: if (INT_VALUE(0) >= INT_VALUE(1)) goto takeJump; break;
-        case 39:
-            if (FLOAT_VALUE(0) >= FLOAT_VALUE(1))
-            {
-            takeJump:
-                JUMP(3, 2)
-            }
-            break;
-
         case -1:
         case 1:
             vm->bits.visible = 0;
@@ -361,6 +299,68 @@ int AnimationVmView::Advance()
             break;
         case 75:
             SubtractStageTimer(&vm->scriptTime, INT_VALUE(0));
+            break;
+
+        case 69:
+            vm->bits.visible = 0;
+        case 63:
+        {
+            interrupt = vm->pendingInterrupt;
+            if (!interrupt)
+            {
+                vm->bits.waiting = 1;
+            holdTimer:
+                AddStageTimer(&vm->scriptTime, -1.0f);
+                goto update;
+            }
+        scan:
+            AnimationScriptInstruction *fallback = 0;
+            AnimationScriptInstruction *marker =
+                reinterpret_cast<AnimationScriptInstruction *>(vm->scriptBegin);
+            while (!(marker->opcode == 64 && interrupt == marker->arguments[0].i)
+                && marker->opcode != -1)
+            {
+                if (marker->opcode == 64 && marker->arguments[0].i == -1) fallback = marker;
+                marker = reinterpret_cast<AnimationScriptInstruction *>(
+                    INSTRUCTION_BYTES(marker) + marker->size);
+            }
+            vm->bits.waiting = 0;
+            vm->pendingInterrupt = 0;
+            if (marker->opcode != 64)
+            {
+                if (!fallback) goto holdTimer;
+                marker = fallback;
+            }
+            CopyStageTimer(&vm->returnTime, vm->scriptTime);
+            vm->returnCursor = vm->cursor;
+            SetStageTimer(&vm->scriptTime, marker->time);
+            vm->cursor = reinterpret_cast<AnimationScriptInstruction *>(
+                INSTRUCTION_BYTES(marker) + marker->size);
+            vm->bits.visible = 1;
+            continue;
+        }
+        case 81:
+            CopyStageTimer(&vm->scriptTime, vm->returnTime);
+            vm->cursor = vm->returnCursor;
+            continue;
+
+        case 28: if (INT_VALUE(0) == INT_VALUE(1)) goto takeJump; break;
+        case 29: if (FLOAT_VALUE(0) == FLOAT_VALUE(1)) goto takeJump; break;
+        case 30: if (INT_VALUE(0) != INT_VALUE(1)) goto takeJump; break;
+        case 31: if (FLOAT_VALUE(0) != FLOAT_VALUE(1)) goto takeJump; break;
+        case 32: if (INT_VALUE(0) < INT_VALUE(1)) goto takeJump; break;
+        case 33: if (FLOAT_VALUE(0) < FLOAT_VALUE(1)) goto takeJump; break;
+        case 34: if (INT_VALUE(0) <= INT_VALUE(1)) goto takeJump; break;
+        case 35: if (FLOAT_VALUE(0) <= FLOAT_VALUE(1)) goto takeJump; break;
+        case 36: if (INT_VALUE(0) > INT_VALUE(1)) goto takeJump; break;
+        case 37: if (FLOAT_VALUE(0) > FLOAT_VALUE(1)) goto takeJump; break;
+        case 38: if (INT_VALUE(0) >= INT_VALUE(1)) goto takeJump; break;
+        case 39:
+            if (FLOAT_VALUE(0) >= FLOAT_VALUE(1))
+            {
+            takeJump:
+                JUMP(3, 2)
+            }
             break;
 
         case 72:
