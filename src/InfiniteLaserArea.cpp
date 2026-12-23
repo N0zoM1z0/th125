@@ -97,6 +97,22 @@ __forceinline AnimationVmId EmitAreaEffect(const CameraVector &at, int script)
 
 // Remove selected samples from an infinite beam. The leading surviving
 // run remains infinite; later surviving runs are emitted as new line lasers.
+// Link a new line laser at the tail, as the manager's factory does for kind 0.
+static __forceinline void AppendLineLaser(PlayerCameraLaserScoreView *manager, void *config)
+{
+    if (manager->count >= 256) return;
+    if (static_cast<int>(++manager->nextId) < 0x10000)
+        manager->nextId = 0x10000;
+    void *storage = ::operator new(sizeof(LineLaserView));
+    LaserDataCaptureView *laser = storage ? &(new (storage) LineLaserView)->base : 0;
+    laser->id = manager->nextId;
+    LaserDataCaptureView *previous = manager->tail;
+    laser->previous = previous;
+    previous->next = laser;
+    ++manager->count;
+    manager->tail = laser;
+    reinterpret_cast<LaserVirtuals *>(laser)->Initialize(config);
+}
 int InfiniteLaserAreaView::ApplyArea(const CameraVector *center, float radius,
     unsigned int flags, int respectProtection)
 {
@@ -190,22 +206,7 @@ int InfiniteLaserAreaView::ApplyArea(const CameraVector *center, float radius,
                 settings.width = motion.width;
                 settings.travelCap = static_cast<float>(configured->travelCap - static_cast<float>(start) * 16.0);
 
-                PlayerCameraLaserScoreView *manager = g_PlayerCameraLaserScore;
-                int &activeCount = manager->count;
-                if (activeCount < 256)
-                {
-                    if (static_cast<int>(++manager->nextId) < 0x10000)
-                        manager->nextId = 0x10000;
-                    void *storage = ::operator new(sizeof(LineLaserView));
-                    LaserDataCaptureView *laser = storage ? &(new (storage) LineLaserView)->base : 0;
-                    laser->id = manager->nextId;
-                    LaserDataCaptureView *previous = manager->tail;
-                    laser->previous = previous;
-                    previous->next = laser;
-                    ++activeCount;
-                    manager->tail = laser;
-                    reinterpret_cast<LaserVirtuals *>(laser)->Initialize(&settings);
-                }
+                AppendLineLaser(g_PlayerCameraLaserScore, &settings);
             }
         }
     }
@@ -328,22 +329,7 @@ int InfiniteLaserAreaView::ClearRectangle(const CameraVector *center,
             settings.reflectionSound = -1;
             settings.originOffset = 0.0f;
 
-            PlayerCameraLaserScoreView *manager = g_PlayerCameraLaserScore;
-            int &activeCount = manager->count;
-            if (activeCount < 256)
-            {
-                if (static_cast<int>(++manager->nextId) < 0x10000)
-                    manager->nextId = 0x10000;
-                void *storage = ::operator new(sizeof(LineLaserView));
-                LaserDataCaptureView *laser = storage ? &(new (storage) LineLaserView)->base : 0;
-                laser->id = manager->nextId;
-                LaserDataCaptureView *previous = manager->tail;
-                laser->previous = previous;
-                previous->next = laser;
-                ++activeCount;
-                manager->tail = laser;
-                reinterpret_cast<LaserVirtuals *>(laser)->Initialize(&settings);
-            }
+            AppendLineLaser(g_PlayerCameraLaserScore, &settings);
         }
     }
     return hits;
