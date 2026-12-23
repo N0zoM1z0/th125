@@ -473,3 +473,13 @@ draw-debug-text-vm,0x00458850,1592,src/AnimationQuadDraw.cpp,exact
 score-curved-laser-photo,0x00427800,774,src/CurvedLaserPhoto.cpp,exact
 score-line-laser-photo,0x00422520,1194,src/LineLaserPhoto.cpp,exact
 score-infinite-laser-photo,0x00424140,1139,src/InfiniteLaserPhoto.cpp,exact
+draw-scene-message-base,0x004510D0,132,src/SceneMessageRendering.cpp,exact
+reflect-bullet-right,0x0040A6F0,103,src/BulletMotionExtra.cpp,exact
+reflect-bullet-left,0x0040A680,103,src/BulletMotionExtra.cpp,exact
+draw-scene-message4,0x00451400,81,src/SceneMessageRendering.cpp,exact
+draw-scene-message7,0x00451300,74,src/SceneMessageRendering.cpp,exact
+draw-scene-message2,0x004511F0,74,src/SceneMessageRendering.cpp,exact
+draw-scene-message6,0x004512C0,64,src/SceneMessageRendering.cpp,exact
+flush-animation-back-buffer-copies,0x0044DF20,48,src/AnimationBackBufferCopy.cpp,exact
+resume-runtime-thread,0x004641E0,15,src/RuntimeThreadStart.cpp,exact
+trace-animation-load,0x00461690,1,src/AnimationDocumentLoad.cpp,exact

@@ -11405,3 +11405,183 @@ linkages = [
   { offset = 1092, type = "DIR32", symbol = "__real@4020000000000000", target = 0x4A2920 },
   { offset = 1129, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46B484 },
 ]
+
+[units.draw-scene-message-base]
+artifact_kind = "linked-pe"
+source = "src/SceneMessageRendering.cpp"
+support_sources = ["src/Random.cpp", "src/SceneMessageCallbacks.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/SceneMessageData.cpp", "src/TextSurfaceData.cpp", "probes/scene-message-tick-context.cpp", "probes/stage-tween-context.cpp", "src/SceneMessage.cpp", "src/CallbackTaskCreation.cpp", "src/CallbackTaskRegistration.cpp", "src/ReplayScene.cpp", "probes/scene-message-context.cpp", "src/SceneMessageLifetime.cpp", "src/CallbackTaskRemoval.cpp", "src/CallbackTaskCleanup.cpp", "src/CallbackTaskDispatch.cpp", "src/RuntimeThread.cpp", "probes/scene-message-lifetime-context.cpp", "src/AnimationBatchRendering.cpp", "probes/scene-message-render-context.cpp"]
+output_dir = "build/match-linked/DrawSceneMessageBaseOwner"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneMessageTickProbe@12"
+functions = ["DrawSceneMessageBase"]
+symbol = "?DrawSceneMessageBase@@YIHPAX@Z"
+target_address = 0x4510D0
+size = 132
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "?g_AnimationManager@@3PAUAnimationManagerView@@A", target = 0x4D0CB4 },
+  { offset = 23, type = "DIR32", symbol = "__real@44200000", target = 0x4A2974 },
+  { offset = 36, type = "DIR32", symbol = "__real@43f00000", target = 0x4A2970 },
+  { offset = 45, type = "REL32", symbol = "?Flush@AnimationDrawBatchView@@QAEXXZ", target = 0x458ED0 },
+  { offset = 52, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 220 },
+  { offset = 57, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 224 },
+  { offset = 62, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 8 },
+  { offset = 68, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 228 },
+  { offset = 78, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 232 },
+  { offset = 95, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4D0CD0, addend = 220 },
+  { offset = 116, type = "REL32", symbol = "?DrawSceneMessageRectangle@@YAXPBUSceneMessageRectView@@I@Z", target = 0x450CB0 },
+]
+
+[units.reflect-bullet-right]
+artifact_kind = "linked-pe"
+source = "src/BulletMotionExtra.cpp"
+support_sources = ["src/BulletSpawn.cpp", "src/Random.cpp", "src/BulletUpdate.cpp", "src/BulletMotion.cpp", "src/BulletTransform.cpp", "src/BulletSoundQueue.cpp", "src/BulletTweenTime.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerAdd.cpp", "src/AngleMath.cpp", "src/AnimationVmReset.cpp", "src/AnimationVmInitialize.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmRegistration.cpp", "probes/bullet-update-context.cpp", "probes/bullet-spawn-context.cpp", "probes/bullet-motion-extra-context.cpp"]
+output_dir = "build/match-linked/ReflectBulletRightOwner"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletMotionExtraProbe@4"
+functions = ["ReflectBulletRight"]
+symbol = "?ReflectBulletRight@@YGHPAUBulletTransformView@@@Z"
+target_address = 0x40A6F0
+size = 103
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__real@43400000", target = 0x4A2840 },
+  { offset = 48, type = "DIR32", symbol = "_kPi", target = 0x4A2798 },
+  { offset = 64, type = "REL32", symbol = "?AddAngles@@YGMMM@Z", target = 0x463A80 },
+  { offset = 82, type = "DIR32", symbol = "__real@4078000000000000", target = 0x4A2838 },
+]
+
+[units.reflect-bullet-left]
+artifact_kind = "linked-pe"
+source = "src/BulletMotionExtra.cpp"
+support_sources = ["src/BulletSpawn.cpp", "src/Random.cpp", "src/BulletUpdate.cpp", "src/BulletMotion.cpp", "src/BulletTransform.cpp", "src/BulletSoundQueue.cpp", "src/BulletTweenTime.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerAdd.cpp", "src/AngleMath.cpp", "src/AnimationVmReset.cpp", "src/AnimationVmInitialize.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmRegistration.cpp", "probes/bullet-update-context.cpp", "probes/bullet-spawn-context.cpp", "probes/bullet-motion-extra-context.cpp"]
+output_dir = "build/match-linked/ReflectBulletRightOwner"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletMotionExtraProbe@4"
+functions = ["ReflectBulletLeft"]
+symbol = "?ReflectBulletLeft@@YGHPAUBulletTransformView@@@Z"
+target_address = 0x40A680
+size = 103
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__real@c3400000", target = 0x4A2850 },
+  { offset = 48, type = "DIR32", symbol = "_kPi", target = 0x4A2798 },
+  { offset = 64, type = "REL32", symbol = "?AddAngles@@YGMMM@Z", target = 0x463A80 },
+  { offset = 82, type = "DIR32", symbol = "__real@c078000000000000", target = 0x4A2848 },
+]
+
+[units.draw-scene-message4]
+artifact_kind = "linked-pe"
+source = "src/SceneMessageRendering.cpp"
+support_sources = ["src/Random.cpp", "src/SceneMessageCallbacks.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/SceneMessageData.cpp", "src/TextSurfaceData.cpp", "probes/scene-message-tick-context.cpp", "probes/stage-tween-context.cpp", "src/SceneMessage.cpp", "src/CallbackTaskCreation.cpp", "src/CallbackTaskRegistration.cpp", "src/ReplayScene.cpp", "probes/scene-message-context.cpp", "src/SceneMessageLifetime.cpp", "src/CallbackTaskRemoval.cpp", "src/CallbackTaskCleanup.cpp", "src/CallbackTaskDispatch.cpp", "src/RuntimeThread.cpp", "probes/scene-message-lifetime-context.cpp", "src/AnimationBatchRendering.cpp", "probes/scene-message-render-context.cpp"]
+output_dir = "build/match-linked/DrawSceneMessageBaseOwner"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneMessageTickProbe@12"
+functions = ["DrawSceneMessage4"]
+symbol = "?DrawSceneMessage4@@YIHPAX@Z"
+target_address = 0x451400
+size = 81
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "__real@43000000", target = 0x4A2878 },
+  { offset = 18, type = "DIR32", symbol = "__real@41800000", target = 0x4A2918 },
+  { offset = 37, type = "DIR32", symbol = "__real@44000000", target = 0x4A2938 },
+  { offset = 51, type = "DIR32", symbol = "__real@43e80000", target = 0x4A2968 },
+  { offset = 66, type = "REL32", symbol = "?DrawSceneMessageRectangle@@YAXPBUSceneMessageRectView@@I@Z", target = 0x450CB0 },
+]
+
+[units.draw-scene-message7]
+artifact_kind = "linked-pe"
+source = "src/SceneMessageRendering.cpp"
+support_sources = ["src/Random.cpp", "src/SceneMessageCallbacks.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/SceneMessageData.cpp", "src/TextSurfaceData.cpp", "probes/scene-message-tick-context.cpp", "probes/stage-tween-context.cpp", "src/SceneMessage.cpp", "src/CallbackTaskCreation.cpp", "src/CallbackTaskRegistration.cpp", "src/ReplayScene.cpp", "probes/scene-message-context.cpp", "src/SceneMessageLifetime.cpp", "src/CallbackTaskRemoval.cpp", "src/CallbackTaskCleanup.cpp", "src/CallbackTaskDispatch.cpp", "src/RuntimeThread.cpp", "probes/scene-message-lifetime-context.cpp", "src/AnimationBatchRendering.cpp", "probes/scene-message-render-context.cpp"]
+output_dir = "build/match-linked/DrawSceneMessageBaseOwner"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneMessageTickProbe@12"
+functions = ["DrawSceneMessage7"]
+symbol = "?DrawSceneMessage7@@YIHPAX@Z"
+target_address = 0x451300
+size = 74
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "__real@42000000", target = 0x4A2830 },
+  { offset = 19, type = "DIR32", symbol = "__real@41800000", target = 0x4A2918 },
+  { offset = 35, type = "DIR32", symbol = "__real@43d00000", target = 0x4A296C },
+  { offset = 50, type = "DIR32", symbol = "__real@43e80000", target = 0x4A2968 },
+  { offset = 59, type = "REL32", symbol = "?DrawSceneMessageRectangle@@YAXPBUSceneMessageRectView@@I@Z", target = 0x450CB0 },
+]
+
+[units.draw-scene-message2]
+artifact_kind = "linked-pe"
+source = "src/SceneMessageRendering.cpp"
+support_sources = ["src/Random.cpp", "src/SceneMessageCallbacks.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/SceneMessageData.cpp", "src/TextSurfaceData.cpp", "probes/scene-message-tick-context.cpp", "probes/stage-tween-context.cpp", "src/SceneMessage.cpp", "src/CallbackTaskCreation.cpp", "src/CallbackTaskRegistration.cpp", "src/ReplayScene.cpp", "probes/scene-message-context.cpp", "src/SceneMessageLifetime.cpp", "src/CallbackTaskRemoval.cpp", "src/CallbackTaskCleanup.cpp", "src/CallbackTaskDispatch.cpp", "src/RuntimeThread.cpp", "probes/scene-message-lifetime-context.cpp", "src/AnimationBatchRendering.cpp", "probes/scene-message-render-context.cpp"]
+output_dir = "build/match-linked/DrawSceneMessageBaseOwner"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneMessageTickProbe@12"
+functions = ["DrawSceneMessage2"]
+symbol = "?DrawSceneMessage2@@YIHPAX@Z"
+target_address = 0x4511F0
+size = 74
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "__real@42000000", target = 0x4A2830 },
+  { offset = 19, type = "DIR32", symbol = "__real@41800000", target = 0x4A2918 },
+  { offset = 35, type = "DIR32", symbol = "__real@43d00000", target = 0x4A296C },
+  { offset = 50, type = "DIR32", symbol = "__real@43e80000", target = 0x4A2968 },
+  { offset = 59, type = "REL32", symbol = "?DrawSceneMessageRectangle@@YAXPBUSceneMessageRectView@@I@Z", target = 0x450CB0 },
+]
+
+[units.draw-scene-message6]
+artifact_kind = "linked-pe"
+source = "src/SceneMessageRendering.cpp"
+support_sources = ["src/Random.cpp", "src/SceneMessageCallbacks.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/SceneMessageData.cpp", "src/TextSurfaceData.cpp", "probes/scene-message-tick-context.cpp", "probes/stage-tween-context.cpp", "src/SceneMessage.cpp", "src/CallbackTaskCreation.cpp", "src/CallbackTaskRegistration.cpp", "src/ReplayScene.cpp", "probes/scene-message-context.cpp", "src/SceneMessageLifetime.cpp", "src/CallbackTaskRemoval.cpp", "src/CallbackTaskCleanup.cpp", "src/CallbackTaskDispatch.cpp", "src/RuntimeThread.cpp", "probes/scene-message-lifetime-context.cpp", "src/AnimationBatchRendering.cpp", "probes/scene-message-render-context.cpp"]
+output_dir = "build/match-linked/DrawSceneMessageBaseOwner"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneMessageTickProbe@12"
+functions = ["DrawSceneMessage6"]
+symbol = "?DrawSceneMessage6@@YIHPAX@Z"
+target_address = 0x4512C0
+size = 64
+linkages = [
+  { offset = 22, type = "DIR32", symbol = "__real@44200000", target = 0x4A2974 },
+  { offset = 36, type = "DIR32", symbol = "__real@43f00000", target = 0x4A2970 },
+  { offset = 49, type = "REL32", symbol = "?DrawSceneMessageRectangle@@YAXPBUSceneMessageRectView@@I@Z", target = 0x450CB0 },
+]
+
+[units.flush-animation-back-buffer-copies]
+artifact_kind = "linked-pe"
+source = "src/AnimationBackBufferCopy.cpp"
+support_sources = ["src/RuntimeGraphicsStart.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/RuntimeDeviceState.cpp", "src/DeviceBackBuffers.cpp", "src/AnimationBatchRendering.cpp"]
+output_dir = "build/match-linked/FlushAnimationBackBufferCopiesOwner"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?CreateRuntimeGraphicsDevice@@YAHXZ"
+support_profiles = { "src/LogBuffer.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ErrorLog.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/RuntimeDeviceState.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/DeviceBackBuffers.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationBatchRendering.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+functions = ["FlushAnimationBackBufferCopies"]
+symbol = "?FlushAnimationBackBufferCopies@@YAXXZ"
+target_address = 0x44DF20
+size = 48
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_AnimationManager@@3PAUAnimationManagerView@@A", target = 0x4D0CB4 },
+  { offset = 26, type = "REL32", symbol = "?CopyBackBufferToAnimationTexture@@YGXPAUAnimationDrawBatchView@@PBUAnimationBackBufferCopyRequest@@@Z", target = 0x45FB20 },
+]
+
+[units.resume-runtime-thread]
+artifact_kind = "linked-pe"
+source = "src/RuntimeThreadStart.cpp"
+support_sources = ["src/RuntimeWorker.cpp", "src/RuntimeThread.cpp", "probes/runtime-thread-start-context.cpp"]
+output_dir = "build/match-linked/ResumeRuntimeThreadOwner"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeThreadStartProbe@16"
+functions = ["Resume"]
+symbol = "?Resume@RuntimeThreadView@@QAEXXZ"
+target_address = 0x4641E0
+size = 15
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "__imp__ResumeThread@4", target = 0x497114 },
+]
+
+[units.trace-animation-load]
+artifact_kind = "linked-pe"
+source = "src/AnimationDocumentLoad.cpp"
+support_sources = ["src/BulletManagerResources.cpp", "src/AnimationDocumentDestroy.cpp", "src/AnimationDocumentMarks.cpp", "src/LogBuffer.cpp", "probes/bullet-manager-resources-context.cpp"]
+output_dir = "build/match-linked/TraceAnimationLoadOwner"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS", "/GL"]
+entry = "BulletManagerResourcesProbe@12"
+functions = ["TraceAnimationLoad"]
+symbol = "?TraceAnimationLoad@@YAXZZ"
+target_address = 0x461690
+size = 1
+linkages = []
