@@ -14,7 +14,7 @@ struct JoystickConfigurationView
     unsigned char unknown000[0x1de];
     short thresholdX, thresholdY;
 };
-struct __declspec(align(8)) JoystickState2View
+struct JoystickState2View
 {
     LONG x, y, z, rx, ry, rz;
     LONG sliders[2];

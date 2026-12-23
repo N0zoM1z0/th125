@@ -37,13 +37,13 @@ int __stdcall DrawStageSceneStorage(StageScriptView *self)
         const D3DVIEWPORT9 &viewport = Runtime().cameras[2].view.viewport;
         if ((self->flags & 4) && stage->fadeAge < 34)
         {
-            __declspec(align(8)) D3DRECT rect = {viewport.X, viewport.Y, viewport.X + viewport.Width,
+            D3DRECT rect = {viewport.X, viewport.Y, viewport.X + viewport.Width,
                 viewport.Y + viewport.Height};
             Device()->Clear(1, &rect, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER, 0, 1.0f, 0);
         }
         else
         {
-            __declspec(align(8)) D3DRECT rect = {viewport.X, viewport.Y, viewport.X + viewport.Width,
+            D3DRECT rect = {viewport.X, viewport.Y, viewport.X + viewport.Width,
                 viewport.Y + viewport.Height};
             Device()->Clear(1, &rect, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER,
                 stage->camera.fogColor, 1.0f, 0);
