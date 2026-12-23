@@ -52,7 +52,7 @@ __forceinline bool OutsideAreaField(const CameraVector &at)
     return at.x + 32.0 <= -192.0 || at.x - 32.0 >= 192.0 ||
         at.y + 32.0 <= 0.0 || at.y - 32.0 >= 448.0;
 }
-__forceinline void EmitAreaEffect(const CameraVector &at, int script)
+__forceinline AnimationVmId EmitAreaEffect(const CameraVector &at, int script)
 {
     AnimationDocumentView *document = g_PlayerCameraLaserScore->document;
     if (g_MainRuntime.flags & 0x8000)
@@ -68,12 +68,14 @@ __forceinline void EmitAreaEffect(const CameraVector &at, int script)
     vm->position.y = at.y + 16.0;
     vm->position.z = at.z;
     InitializeDocumentAnimation(vm, document, script);
-    AppendActiveAnimation(vm);
+    AnimationVmId id;
+    id = AppendActiveAnimation(vm);
     if (g_MainRuntime.flags & 0x8000)
     {
         LeaveCriticalSection(&g_MainRuntime.criticalSections[9]);
         --g_MainRuntime.criticalDepth[9];
     }
+    return id;
 }
 
 }
