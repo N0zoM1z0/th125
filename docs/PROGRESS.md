@@ -1,8 +1,8 @@
 # TH125 reconstruction progress
 
 - Function inventory rows: 2,096 (includes provisional and runtime/library entries).
-- Reviewed exact source owners: 471.
-- Complete compared owner bytes: 101,864.
+- Reviewed exact source owners: 472.
+- Complete compared owner bytes: 102,638.
 - Authored-code denominator and whole-product closure: not established.
 
 | Unit | Target | Bytes |
@@ -478,3 +478,4 @@
 | capture-player-camera-enemies | `0x004129C0` | 641 |
 | spawn-single-bullet | `0x004089B0` | 2124 |
 | draw-debug-text-vm | `0x00458850` | 1592 |
+| score-curved-laser-photo | `0x00427800` | 774 |

@@ -11255,3 +11255,43 @@ linkages = [
   { offset = 1584, type = "DIR32", local = true, target = 0x458D72 },
   { offset = 1588, type = "DIR32", local = true, target = 0x458D72 },
 ]
+
+[units.score-curved-laser-photo]
+artifact_kind = "linked-pe"
+source = "src/CurvedLaserPhoto.cpp"
+support_sources = ["probes/curved-laser-photo-context.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-lookup-context.cpp", "src/PhotoPointCapture.cpp", "probes/photo-geometry-capture-context.cpp", "src/AnimationVmInterrupt.cpp", "src/AngleMath.cpp", "src/LaserRibbonVector.cpp", "probes/capture-geometry-address-context.cpp"]
+output_dir = "build/match-linked/CurvedLaserPhoto"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "CurvedLaserPhotoProbe@28"
+functions = ["ScorePhoto"]
+symbol = "?ScorePhoto@CurvedLaserPhotoView@@QAEHPBUCameraVector@@0MHHPAH@Z"
+target_address = 0x427800
+size = 774
+linkages = [
+  { offset = 63, type = "DIR32", symbol = "?g_PlayerCameraEnemies@@3PAUPlayerCameraEnemyManagerView@@A", target = 0x4B678C },
+  { offset = 70, type = "DIR32", symbol = "?g_AnimationManager@@3PAUAnimationManagerView@@A", target = 0x4D0CB4 },
+  { offset = 84, type = "DIR32", symbol = "__real@3fe8000000000000", target = 0x4A2AD8 },
+  { offset = 256, type = "DIR32", symbol = "?g_AnimationManager@@3PAUAnimationManagerView@@A", target = 0x4D0CB4 },
+  { offset = 300, type = "DIR32", symbol = "__real@41000000", target = 0x4A2904 },
+  { offset = 394, type = "REL32", symbol = "?CheckRotatedCaptureCircle@@YGHMMMMMMMM@Z", target = 0x464920 },
+  { offset = 404, type = "DIR32", symbol = "?g_AnimationManager@@3PAUAnimationManagerView@@A", target = 0x4D0CB4 },
+  { offset = 487, type = "REL32", symbol = "?CheckRotatedCapturePoint@@YGHMMMMMMM@Z", target = 0x464740 },
+  { offset = 501, type = "DIR32", symbol = "__real@41400000", target = 0x4A2A98 },
+  { offset = 541, type = "DIR32", symbol = "__real@42c00000", target = 0x4A2AC8 },
+  { offset = 563, type = "DIR32", symbol = "__real@4008000000000000", target = 0x4A2960 },
+  { offset = 569, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x4A27A0 },
+  { offset = 574, type = "REL32", symbol = "__ftol2_sse", target = 0x48CA30 },
+  { offset = 587, type = "DIR32", symbol = "__real@40800000", target = 0x4A2B38 },
+  { offset = 616, type = "DIR32", symbol = "__real@4010000000000000", target = 0x4A2928 },
+  { offset = 622, type = "DIR32", symbol = "__real@3fc0000000000000", target = 0x4A2978 },
+  { offset = 630, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x4A27A0 },
+  { offset = 636, type = "DIR32", symbol = "__real@402e000000000000", target = 0x4A2B30 },
+  { offset = 641, type = "REL32", symbol = "__ftol2_sse", target = 0x48CA30 },
+  { offset = 655, type = "DIR32", symbol = "__real@41800000", target = 0x4A2918 },
+  { offset = 684, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4A2820 },
+  { offset = 690, type = "DIR32", symbol = "__real@4054000000000000", target = 0x4A2B08 },
+  { offset = 696, type = "DIR32", symbol = "__real@4008000000000000", target = 0x4A2960 },
+  { offset = 706, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x4A27A0 },
+  { offset = 711, type = "REL32", symbol = "__ftol2_sse", target = 0x48CA30 },
+  { offset = 722, type = "DIR32", symbol = "?g_PlayerCameraLaserScore@@3PAUPlayerCameraLaserScoreView@@A", target = 0x4B68A4 },
+]
