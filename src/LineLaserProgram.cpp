@@ -222,12 +222,13 @@ void LineLaserProgramView::AdvanceProgram()
             tip.y = motion.origin.y + tip.y;
             tip.z = 0.0f;
             unsigned int packed = static_cast<unsigned int>(command->argument0);
+            const unsigned int chain = command->argument0 & 0x80000000u;
             const unsigned char *packedFields = reinterpret_cast<const unsigned char *>(&command->argument0);
             pattern.aimMode = static_cast<unsigned short>((packed >> 24) & 0x7f);
+            pattern.type = packedFields[2];
             pattern.transformStartIndex = packed & 0xff;
             pattern.speed1 = command->value0;
             pattern.speed2 = command->value1;
-            pattern.type = packedFields[2];
             pattern.color = packedFields[1];
             pattern.count1 = static_cast<short>(command->argument1);
             ++command;
@@ -239,7 +240,7 @@ void LineLaserProgramView::AdvanceProgram()
             memcpy(pattern.transforms, settings.commands, sizeof(pattern.transforms));
             SpawnBulletPattern(&pattern);
             ++motion.cursor;
-            if ((packed & 0x80000000u) == 0) continue;
+            if (!chain) continue;
             motion.vtable->transition(this, 0, 0);
             break;
         }
@@ -251,14 +252,14 @@ void LineLaserProgramView::AdvanceProgram()
             motion.cursor = command->argument0;
             continue;
         case 0x10000000:
+        {
+            CreatedAnimationVmView *visual = &body;
             if (command->argument0)
-            {
-                body.flags = (body.flags & ~0xc0u) | 0x20u;
-                ++motion.cursor;
-                continue;
-            }
-            body.flags &= ~0xe0u;
+                visual->flags = (visual->flags & ~0xc0u) | 0x20u;
+            else
+                visual->flags &= ~0xe0u;
             break;
+        }
         default:
             break;
         }

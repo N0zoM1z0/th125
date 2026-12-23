@@ -455,3 +455,4 @@ start-animation-scale-tween,0x00458350,138,src/AnimationTween.cpp,exact
 start-animation-scale2-tween,0x00458240,138,src/AnimationTween.cpp,exact
 update-animation-warp-effect,0x0045CEE0,598,src/AnimationWarpEffect.cpp,exact
 set-animation-warp-point-polar,0x0045D160,30,src/AnimationWarpEffect.cpp,exact
+advance-line-laser-program,0x00420B50,1548,src/LineLaserProgram.cpp,exact

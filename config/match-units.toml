@@ -10741,3 +10741,50 @@ target_address = 0x45D160
 size = 30
 linkages = [
 ]
+
+[units.advance-line-laser-program]
+artifact_kind = "linked-pe"
+source = "src/LineLaserProgram.cpp"
+support_sources = ["probes/line-laser-program-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "probes/stage-tween-context.cpp", "src/PlayerCameraAngles.cpp", "src/AnimationVmReset.cpp", "src/AnimationVmInitialize.cpp", "src/LaserRibbonVector.cpp", "src/BulletSoundQueue.cpp", "probes/bullet-sound-context.cpp", "src/BulletTransform.cpp", "src/BulletSpawn.cpp", "src/BulletTweenTime.cpp", "src/AngleMath.cpp", "src/BulletUpdate.cpp", "src/BulletAnimationInterrupt.cpp", "src/AnimationBulletInitialize.cpp", "src/BulletCancel.cpp", "src/Random.cpp", "src/AnimationScriptRandom.cpp", "src/BulletScatter.cpp", "src/StageTimerAdd.cpp", "src/AnimationVmPool.cpp", "src/AnimationVmRegistration.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmPlacement.cpp", "src/BulletEffectTween.cpp", "src/BulletCapture.cpp", "src/BulletBounds.cpp", "src/BulletScale.cpp", "src/BulletMotionExtra.cpp", "src/PlayerBulletContact.cpp", "src/BulletReward.cpp", "src/BulletMotion.cpp"]
+normal_support_sources = ["src/PlayerCameraAngles.cpp"]
+support_profiles = { "src/BulletTransform.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"] }
+output_dir = "build/match-linked/LineProgramNow"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs-c-", "/GS-", "/GL"]
+entry = "LineLaserProgramProbe@12"
+functions = ["AdvanceProgram"]
+symbol = "?AdvanceProgram@LineLaserProgramView@@QAEXXZ"
+target_address = 0x420B50
+size = 1548
+linkages = [
+  { offset = 146, type = "DIR32", local = true, target = 0x42114C },
+  { offset = 153, type = "DIR32", local = true, target = 0x421138 },
+  { offset = 174, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x402CF0 },
+  { offset = 219, type = "DIR32", symbol = "__real@c08ef00000000000", target = 0x4A28D0 },
+  { offset = 240, type = "DIR32", symbol = "__real@408ef00000000000", target = 0x4A2CB8 },
+  { offset = 255, type = "REL32", symbol = "?PlayerCameraAngleTowardPlayer@@YIMPBUCameraVector@@@Z", target = 0x436BB0 },
+  { offset = 286, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x402CF0 },
+  { offset = 328, type = "REL32", symbol = "?FromAngleMagnitude@LaserRibbonVectorView@@QAEXMM@Z", target = 0x428400 },
+  { offset = 359, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0 },
+  { offset = 364, type = "REL32", symbol = "?Play@BulletSoundPlayerView@@QAEXH@Z", target = 0x452AE0 },
+  { offset = 413, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x402CF0 },
+  { offset = 453, type = "DIR32", symbol = "?g_BulletSoundPlayer@@3UBulletSoundPlayerView@@A", target = 0x4D38D0 },
+  { offset = 458, type = "REL32", symbol = "?Play@BulletSoundPlayerView@@QAEXH@Z", target = 0x452AE0 },
+  { offset = 600, type = "DIR32", symbol = "__real@c08f380000000000", target = 0x4A2C18 },
+  { offset = 674, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308 },
+  { offset = 777, type = "DIR32", symbol = "?g_BulletManager@@3PAUBulletManagerTransformView@@A", target = 0x4B677C },
+  { offset = 789, type = "DIR32", symbol = "?g_BulletSprites@@3PAUBulletSpriteMetadata@@A", target = 0x4B0D48 },
+  { offset = 809, type = "REL32", symbol = "?ResetCreatedAnimationVm@@YGXPAUCreatedAnimationVmView@@@Z", target = 0x402F50 },
+  { offset = 830, type = "REL32", symbol = "?InitializeDocumentAnimation@@YGXPAUCreatedAnimationVmView@@PAUAnimationDocumentView@@H@Z", target = 0x453A50 },
+  { offset = 899, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4B5308 },
+  { offset = 1004, type = "REL32", symbol = "?PlayPositionedBulletSound@@YGXHM@Z", target = 0x452B60 },
+  { offset = 1054, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x402CF0 },
+  { offset = 1097, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x402CF0 },
+  { offset = 1124, type = "REL32", symbol = "_memset", target = 0x475B00 },
+  { offset = 1160, type = "REL32", symbol = "?FromAngleMagnitude@LaserRibbonVectorView@@QAEXMM@Z", target = 0x428400 },
+  { offset = 1342, type = "REL32", symbol = "?SpawnBulletPattern@@YGHPAUBulletSpawnPattern@@@Z", target = 0x409EE0 },
+  { offset = 1512, type = "DIR32", local = true, target = 0x420BED },
+  { offset = 1516, type = "DIR32", local = true, target = 0x420C15 },
+  { offset = 1520, type = "DIR32", local = true, target = 0x420CCB },
+  { offset = 1524, type = "DIR32", local = true, target = 0x420D95 },
+  { offset = 1528, type = "DIR32", local = true, target = 0x420E3E },
+]
