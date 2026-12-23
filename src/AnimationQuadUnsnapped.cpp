@@ -17,11 +17,11 @@ __forceinline CameraVector AddUnsnappedQuadVector(const CameraVector &a, const C
     return a + b;
 }
 
-__forceinline void AddUnsnappedParentPosition(CameraVector &position, CreatedAnimationVmView *parent)
+__forceinline void AddUnsnappedParentPosition(CameraVector &position, CreatedAnimationVmView *vm)
 {
-    CameraVector origin = AddUnsnappedQuadVector(parent->origin, parent->position);
+    CameraVector origin = AddUnsnappedQuadVector(vm->parent->origin, vm->parent->position);
     CameraVector translated = AddUnsnappedQuadVector(origin,
-        reinterpret_cast<UnsnappedQuadOffsetView *>(parent)->offset);
+        reinterpret_cast<UnsnappedQuadOffsetView *>(vm->parent)->offset);
     position.x += translated.x;
     position.y += translated.y;
     position.z += translated.z;
@@ -31,10 +31,8 @@ void __stdcall CalculateUnsnappedAnimationQuad(CreatedAnimationVmView *vm,
     DebugTextVertexView *topLeft, DebugTextVertexView *topRight,
     DebugTextVertexView *bottomLeft, DebugTextVertexView *bottomRight)
 {
-    UnsnappedQuadMetricsView *metrics = reinterpret_cast<UnsnappedQuadMetricsView *>(vm);
-    UnsnappedQuadOffsetView *extra = reinterpret_cast<UnsnappedQuadOffsetView *>(vm);
-    float width = metrics->width * vm->scale040[0] * vm->scaleX;
-    float height = metrics->height * vm->scale040[1] * vm->scaleY;
+    float width = reinterpret_cast<UnsnappedQuadMetricsView *>(vm)->width * vm->scale040[0] * vm->scaleX;
+    float height = reinterpret_cast<UnsnappedQuadMetricsView *>(vm)->height * vm->scale040[1] * vm->scaleY;
     if (vm->parent && !(vm->flags2 & 0x100))
     {
         width = vm->parent->scaleX * vm->parent->scale040[0] * width;
@@ -45,51 +43,51 @@ void __stdcall CalculateUnsnappedAnimationQuad(CreatedAnimationVmView *vm,
     {
     case 0:
         topLeft->position.x = bottomLeft->position.x =
-            vm->position.x + vm->origin.x + extra->offset.x - static_cast<float>(width * 0.5);
+            vm->position.x + vm->origin.x + reinterpret_cast<UnsnappedQuadOffsetView *>(vm)->offset.x - static_cast<float>(width * 0.5);
         topRight->position.x = bottomRight->position.x = topLeft->position.x + width;
         break;
     case 1:
         topLeft->position.x = bottomLeft->position.x =
-            vm->position.x + vm->origin.x + extra->offset.x;
+            vm->position.x + vm->origin.x + reinterpret_cast<UnsnappedQuadOffsetView *>(vm)->offset.x;
         topRight->position.x = bottomRight->position.x =
-            vm->position.x + vm->origin.x + extra->offset.x + width;
+            vm->position.x + vm->origin.x + reinterpret_cast<UnsnappedQuadOffsetView *>(vm)->offset.x + width;
         break;
     case 2:
         topLeft->position.x = bottomLeft->position.x =
-            vm->position.x + vm->origin.x + extra->offset.x - width;
+            vm->position.x + vm->origin.x + reinterpret_cast<UnsnappedQuadOffsetView *>(vm)->offset.x - width;
         topRight->position.x = bottomRight->position.x =
-            vm->position.x + vm->origin.x + extra->offset.x;
+            vm->position.x + vm->origin.x + reinterpret_cast<UnsnappedQuadOffsetView *>(vm)->offset.x;
         break;
     }
     switch ((vm->flags >> 22) & 3)
     {
     case 0:
         topLeft->position.y = topRight->position.y =
-            vm->position.y + vm->origin.y + extra->offset.y - halfHeight;
+            vm->position.y + vm->origin.y + reinterpret_cast<UnsnappedQuadOffsetView *>(vm)->offset.y - halfHeight;
         bottomLeft->position.y = bottomRight->position.y = topLeft->position.y + height;
         break;
     case 1:
         topLeft->position.y = topRight->position.y =
-            vm->position.y + vm->origin.y + extra->offset.y;
+            vm->position.y + vm->origin.y + reinterpret_cast<UnsnappedQuadOffsetView *>(vm)->offset.y;
         bottomLeft->position.y = bottomRight->position.y =
-            vm->position.y + vm->origin.y + extra->offset.y + height;
+            vm->position.y + vm->origin.y + reinterpret_cast<UnsnappedQuadOffsetView *>(vm)->offset.y + height;
         break;
     case 2:
         topLeft->position.y = topRight->position.y =
-            vm->position.y + vm->origin.y + extra->offset.y - height;
+            vm->position.y + vm->origin.y + reinterpret_cast<UnsnappedQuadOffsetView *>(vm)->offset.y - height;
         bottomLeft->position.y = bottomRight->position.y =
-            vm->position.y + vm->origin.y + extra->offset.y;
+            vm->position.y + vm->origin.y + reinterpret_cast<UnsnappedQuadOffsetView *>(vm)->offset.y;
         break;
     }
     if (vm->parent && !(vm->flags2 & 0x100))
     {
-        AddUnsnappedParentPosition(topLeft->position, vm->parent);
-        AddUnsnappedParentPosition(topRight->position, vm->parent);
-        AddUnsnappedParentPosition(bottomLeft->position, vm->parent);
-        AddUnsnappedParentPosition(bottomRight->position, vm->parent);
+        AddUnsnappedParentPosition(topLeft->position, vm);
+        AddUnsnappedParentPosition(topRight->position, vm);
+        AddUnsnappedParentPosition(bottomLeft->position, vm);
+        AddUnsnappedParentPosition(bottomRight->position, vm);
     }
     topLeft->position.z = topRight->position.z = bottomLeft->position.z = bottomRight->position.z =
-        vm->position.z + vm->origin.z + extra->offset.z;
+        vm->position.z + vm->origin.z + reinterpret_cast<UnsnappedQuadOffsetView *>(vm)->offset.z;
 }
 
 void __stdcall DrawUnsnappedAnimationVm(AnimationManagerView *manager,
