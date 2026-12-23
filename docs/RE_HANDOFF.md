@@ -165,7 +165,7 @@ Older resume points for some of these:
 
 | Owner | Where to resume in `.analysis/` |
 | --- | --- |
-| `ExecuteAnimationScript` `0x454430` | `bonus/exec.json` with `src/AnimationScriptExecute.cpp`; `tools/percase.py`, `tools/layout.py`. Compare cases share one jump tail and handler order matches. Open: frame `0xf8` vs `0xd8`, the hold/update chunk lands after op 39 instead of 75, x87 operand order in the update section |
+| `ExecuteAnimationScript` `0x454430` | `bonus/exec.json` with `src/AnimationScriptExecute.cpp`; `tools/percase.py`, `tools/layout.py`. See the notes below the table |
 | `DisplayPlayerCameraPhotoBonuses` `0x433C20` | `bonus/full.json` + `bonus/entry.cpp`; frame and row structure match; the create helper takes id/manager in EDI/ESI where native has ESI/EDI, which rotates the display registers |
 | `UpdateBullet` `0x407900` | `bullet-update/frontier/spawn-first.json`; candidate frame is smaller (native keeps one more 12-byte vector and one dword) |
 | `SpawnSingleBullet` `0x4089B0` | `bullet-spawn/frontier/spawn-first.json`; only the tail after the transform copy differs (register choice, `transformIndex` increment order, cursor reload). Ternary, early-return, local and offset-helper variants did not help |
@@ -176,6 +176,21 @@ Older resume points for some of these:
 | `CurvedLaserCaptureView::Capture` `0x427350` | `curved-laser-capture/`, `curved-laser-capture-runtime/`; preserve publication and manager reload |
 | `InitializeSoundEffects` `0x451E70` | `vm-interrupt/sound-init-failure-layout-context.json`; six register bytes |
 | Camera and photo core | `player-camera/NOTES.md` and `player-camera/frontier/` |
+
+`ExecuteAnimationScript` in the dedicated context: handler layout order equals
+native. About 280 of 3,773 instructions still differ, about 140 with stack
+offsets ignored. What is left:
+
+- The vector type needs a user-provided default constructor, as
+  `D3DXVECTOR3` has. Adding `CameraVector() {}` halves the raw count by fixing
+  stack slots. It needs the 81 brace initializers rewritten as member stores
+  and a replay of the 266 units that include the header, so do it when this
+  owner is otherwise ready. It did not change the other camera owners, except
+  `UpdatePlayerCamera`, which moved slightly away.
+- Commutative x87 operand order in the strip setup, strip loop and time-scale
+  multiplies. Swapping the source operands has no effect.
+- `lea eax` against `lea esi` or `lea ecx` for the destination address in the
+  math handlers, color byte registers, and the by-value timer copy.
 
 ### Laser family
 
@@ -317,6 +332,14 @@ Source forms that closed real differences on this target:
   test.
 - An inline effect helper that returns its `AnimationVmId` keeps the temporaries
   of several inlined copies distinct; a `void` helper lets VC9 merge them.
+- In a large switch, cases that leave through `continue` or an explicit jump
+  are emitted first; the rest, and the out-of-line blocks between them, follow
+  source order. Compare the native handler order and move the cases in source.
+- A float local shared by two sibling blocks (declared before the `if`) takes
+  a different stack slot from one declared in each block.
+- Writing a result through either destination in an `if`/`else` differs from
+  selecting a pointer and storing once; it also keeps VC9 from merging the
+  tails of neighboring cases.
 - Field assignment order, statement position relative to a call (a zero stored
   after `FromAngleMagnitude`), and the exact shape of a guard condition all
   change code.
