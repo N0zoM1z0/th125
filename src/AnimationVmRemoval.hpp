@@ -18,7 +18,8 @@ struct AnimationManagerDrawCacheView
 struct AnimationVmRemovalManagerView
 {
     AnimationManagerBindingView bindings[4];
-    unsigned char unknown0a0[0x18];
+    unsigned char unknown0a0[0x10];
+    float drawOffsetX, drawOffsetY; // cleared before layer 20
     int updateCount;
     CreatedAnimationVmView slots[4096];
     unsigned char occupied[4096];
@@ -37,8 +38,6 @@ struct AnimationVmRemovalManagerView
     int RemoveVm(CreatedAnimationVmView *vm);
     int UpdateActive();
     int UpdateSecondary();
-    int TickActive();
-    int TickSecondary();
 };
 
 typedef char AnimationRemovalOccupiedOffset[(offsetof(AnimationVmRemovalManagerView, occupied) == 0x4bc0bc) ? 1 : -1];

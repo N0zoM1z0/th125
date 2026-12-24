@@ -31,7 +31,7 @@ static __forceinline int CheckBulletCollision(BulletTransformView *bullet)
         BulletCollisionSize scaled = {scale * bullet->radius, scale * bullet->radiusCopy};
         return CheckBulletRectangle(position, &scaled);
     }
-    else radius = bullet->scale * bullet->radius;
+    else return CheckBulletCircle(position, bullet->scale * bullet->radius);
     return CheckBulletCircle(position, radius);
 }
 
@@ -73,7 +73,8 @@ static __forceinline AnimationVmId CreateBulletDeathEffect(AnimationDocumentView
 
 static __forceinline void FadeBulletDeathEffect(BulletTransformView *bullet, int script)
 {
-    AnimationVmId id = CreateBulletDeathEffect(g_BulletManager->document, &bullet->position, script);
+    unsigned int value = CreateBulletDeathEffect(g_BulletManager->document, &bullet->position, script).value;
+    AnimationVmId id(value);
     BulletVectorView displacement = BulletDisplacement(bullet);
     BulletVectorView target = {displacement.x * 10.0, displacement.y * 10.0,
         10.0 * displacement.z};
