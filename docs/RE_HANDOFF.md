@@ -22,20 +22,22 @@ whole-image/link closure are separate facts.
 
 Byte counts and difference counts inside candidate rows of `functions.csv`, and
 in private `next.md`/`NOTES.md` files, date from when they were written. Use the
-measured tables below or re-measure.
+tables below or re-measure.
 
-The linked outputs in `build/` were deleted for this handoff; accepted credits
-are unaffected, and any producer or probe executable must be rebuilt before
-use. Exact units were replayed selectively as their inputs changed; a full
-`--all` replay was not run for this handoff. Saved runtime fixture records
-report earlier runs and were not rerun after recent source changes.
+The linked outputs in `build/` were deleted for this handoff. Accepted credits
+are unaffected, but every producer, probe or diagnostic link must be rebuilt
+before use (the whole-source link takes over ten minutes). Exact units were
+replayed selectively as their inputs changed; a full `--all` replay was not run.
+Saved runtime fixture records report earlier runs and were not rerun after
+recent source changes.
 
 Operator preferences:
 
 - Commit often, with a plain subject: no model prefix, no trailers.
 - Take the large and hard owners and their related small ones; do not pick easy
   functions for the count.
-- Replay only the units a change affects, one compiler job on one CPU.
+- Replay only the units a change affects, one compiler job on one CPU. Other
+  projects build on the same machine; leave their processes and prefixes alone.
 
 ## Resume workflow
 
@@ -48,35 +50,75 @@ taskset -c 5 timeout 300s scripts/repo-python scripts/replay-exact-units.py --un
 
 The last command is an example cold replay. On a fresh workspace follow
 [README setup](../README.md#fresh-setup), including toolchain verification. Use
-an available CPU if CPU 5 is unavailable. Do not touch other projects' tool
-payloads, prefixes or Wine servers.
+an available CPU if CPU 5 is unavailable.
 
-To take one owner to acceptance (helpers are private, see
+To take one owner to acceptance (helpers are private and listed in
 `.analysis/tools/README.md`):
 
 1. Write or copy a recipe `.analysis/twin-port/NAME.json` (`linked-pe` unit plus
    `unit_name`, `symbol`, `target_address`, `size`), then run
    `.analysis/twin-port/tools/port.py RECIPE` to build and diff it.
-2. Iterate on source with `.analysis/tools/variants.py`.
+2. Iterate on source with `.analysis/tools/variants.py` (one file) or
+   `unit_variants.sh` (several files).
 3. At zero differences run `port.py RECIPE --no-build --emit`, replay the new
    unit cold, then `.analysis/twin-port/tools/ledger.py`.
 4. Replay the other units listed by `.analysis/tools/affected.py SOURCE`, run
    `python3 scripts/progress.py`, and commit.
 
-Replaying 15 bullet units took about ten minutes; run long sets in the
-background. Resolve every field in a cold complete comparison, including owned
-tables, gaps/shared entries and relevant EH. Do not mask relocations, shorten
-the owner, add padding, copy opcodes or invent an ABI. A diagnostic link with
-data anchors is not a runnable executable. `scripts/test-linked-oracle.py`
+Replaying 40 units takes over half an hour on a loaded machine; run long sets in
+the background. Resolve every field in a cold complete comparison, including
+owned tables, gaps/shared entries and relevant EH. Do not mask relocations,
+shorten the owner, add padding, copy opcodes or invent an ABI. A diagnostic link
+with data anchors is not a runnable executable. `scripts/test-linked-oracle.py`
 provides linked acceptance controls.
+
+## Where to start
+
+Ordered by how much each one unlocks.
+
+1. **Rectangle and other shape draws.** `DrawAnimationShape14` `0x45BF00`
+   (552 of 562 bytes) and `DrawAnimationShape18` `0x45C360` (556 of 566) are 23
+   instructions short of exact (`src/AnimationShapeDraw.cpp`, recipe
+   `.analysis/twin-port/draw-animation-shapes.json`). Left: the native entry
+   keeps the angle and the initial 0/1 in x87 registers and stores them only on
+   the zero-angle path. `DrawPhotoFrameRectangle` `0x45C140` (528 of 544) has
+   the same corners with `__asm` already in its body; the angle copy and
+   declaration order that helped the shapes have not been tried there. The
+   remaining shape callees of the renderer
+   (`0x45C5A0`, `0x45C640`, `0x45C6F0`, `0x45C9D0` and neighbours up to
+   `0x45CEE0`) have no source.
+2. **`RenderAnimationVm` `0x45B920`.** Native takes the VM in EAX and the manager
+   on the stack. Until its callees are real and it gets that convention,
+   `DrawSceneAnimationLayer` `0x4603D0` receives the manager in ECX instead of
+   EDI, which keeps about thirty draw-task entries in
+   `src/AnimationManagerCallbacks.cpp` non-exact. In that recipe
+   (`.analysis/twin-port/animation-manager-callbacks.json`)
+   `AnimationManagerTickSecondary` `0x45FDB0` already had zero differences and
+   only needs the acceptance steps; the two-layer entries `0x460070` and
+   `0x460150` had one difference each.
+3. **`UpdateBullet` `0x407900`.** In the small context
+   `.analysis/bullet-update/frontier/small-context.json` the length is native
+   (3,636) with 229 differing instructions; the whole link reads 3,668 / 248.
+   Open: the frame is `0x20` against `0x28`, the early `flags & 8` return is
+   placed differently, and several x87 add operand orders.
+4. **`InitializeDocumentAnimation` `0x453A50` convention.** It heads a recursion
+   cycle with the script executor and the child creators. In a unit that enters
+   through `Advance` first it gets the native EAX/EDI/EBX arguments; in the whole
+   link it stays on the stack. Object bisection attributes this to the chain
+   `MainMenuWorkerView::Tick`, the menu worker thread entry, player factory,
+   initialize and reset.
 
 ## Work queue
 
-Difference counts are differing instructions in one link of every source,
-measured on 2026-12-23, with absolute addresses and stack offsets masked. Zero
-does **not** mean exact: relocation targets, jump tables and stack slots still
-need a complete unit comparison. A second column gives a smaller dedicated
-build where one newer than the owner's source existed.
+Whole-link figures were measured on 2026-12-24 with every source
+(`.analysis/whole-program/rank-2026-12-24.txt`): candidate bytes / differing
+instructions, with addresses and stack offsets masked. Zero does **not** mean
+exact: relocation targets, jump tables and stack slots still need a complete
+unit comparison. The last column is a smaller dedicated reading; unless marked
+`unit` or `small context` it dates from 2026-12-23 and names the
+`build/match-linked/` directory of the recipe. That link also evaluates the 429
+accepted owners it can find by symbol: 317 are at zero there, the others match
+only in their own unit context.
 
 Whole-link counts overstate owners that natively realign the stack
 (`and esp,-8`) but are reached only through link anchors there, because their
@@ -94,78 +136,76 @@ operand order of the y and z position adds. Writing the step with the vector
 operators fixes the rectangle but flips the x add in both radial cancels, so the
 original shared form is not yet found.
 
-| Owner | Target bytes | Whole link: bytes / diffs | Dedicated build: bytes / diffs |
+| Owner | Target bytes | Whole link: bytes / diffs | Smaller reading |
 | --- | ---: | ---: | ---: |
-| `CancelBulletsInRectangle` `0x40BA20` | 757 | 755 / 25 | 757 / 4 (`bullet-capture` units) |
-| `CalculateRotatedAnimationQuad` `0x459A60` | 705 | 711 / 15 | — |
-| `RegisterRuntimeTasks` `0x4294B0` | 738 | 687 / 19 | 713 / 20 (`RuntimeEntryInputGraph`) |
-| `InfiniteLaserUpdateView::Update` `0x423560` | 816 | 816 / 49 | 820 / 21 (`LineLaserUpdateSecond`) |
-| `DrawStageSceneStorage` `0x404170` | 1,131 | 1,112 / 33 | — |
-| `UpdatePlayerCameraAnimations` `0x4380B0` | 628 | 650 / 55 | 643 / 34 (`Exec`) |
-| `CalculateDebugTextQuad` `0x459080` | 1,181 | 1,204 / 34 | — |
-| `ClearCapturedBullets` `0x40BD20` | 687 | 655 / 60 | 658 / 39 (`CurvedProgram`) |
-| `DrawAnimationMode8` `0x45ABE0` | 1,411 | 1,432 / 39 | — |
-| `DrawStageSceneLayer` `0x405160` | 722 | 718 / 42 | — |
-| `LineLaserUpdateView::Update` `0x421740` | 1,179 | 1,153 / 44 | — |
-| `InitializeSceneCompletion` `0x40CF00` | 630 | 626 / 56 | — |
-| `InfiniteLaserAreaView::ApplyArea` `0x4245C0` | 1,576 | 1,574 / 169 | 1,567 / 56 (`InfiniteLaserRect`) |
+| `CalculateUnsnappedAnimationQuad` `0x459560` | 1,081 | 1,081 / 6 | — |
+| `CalculateRotatedAnimationQuad` `0x459A60` | 705 | 705 / 7 | — |
+| `CancelBulletsInRectangle` `0x40BA20` | 757 | 757 / 37 | 757 / 4 (`bullet-capture` units) |
+| `LineLaserUpdateView::Update` `0x421740` | 1,179 | 1,163 / 17 | — |
+| `RegisterRuntimeTasks` `0x4294B0` | 738 | 713 / 20 | 713 / 20 (`RuntimeEntryInputGraph`) |
+| `ReleasePlayerCamera` `0x438C00` | 1,005 | 973 / 25 | 964 / 100 (`PlayerCameraExhaust`) |
+| `CalculateDebugTextQuad` `0x459080` | 1,181 | 1,201 / 27 | — |
+| `InfiniteLaserUpdateView::Update` `0x423560` | 816 | 820 / 34 | 820 / 21 (`LineLaserUpdateSecond`) |
+| `DrawAnimationMode8` `0x45ABE0` | 1,411 | 1,422 / 34 | — |
+| `DrawStageSceneStorage` `0x404170` | 1,131 | 1,109 / 40 | — |
+| `DrawStageSceneLayer` `0x405160` | 722 | 718 / 43 | — |
+| `DispatchAudioCommands` `0x452CE0` | 1,292 | 1,288 / 45 | — |
+| `UpdatePlayerCameraAnimations` `0x4380B0` | 628 | 650 / 47 | 643 / 34 (`Exec`) |
+| `InitializeSceneCompletion` `0x40CF00` | 630 | 633 / 55 | — |
 | `CompressReplayData` `0x44ADD0` | 795 | 793 / 56 | — |
-| `ReflectLineLaser` `0x421160` | 974 | 887 / 94 | 879 / 63 (`PlayerPhotoAnimation`) |
-| `MovePlayerCamera` `0x438550` | 1,698 | 1,702 / 68 | 1,702 / 64 (`Exec`) |
-| `CurvedLaserProgramView::AdvanceProgram` `0x426A20` | 1,571 | 1,616 / 271 | 1,620 / 69 (`CurvedProgram`) |
+| `MovePlayerCamera` `0x438550` | 1,698 | 1,708 / 61 | 1,702 / 64 (`Exec`) |
+| `InfiniteLaserAreaView::ApplyArea` `0x4245C0` | 1,576 | 1,539 / 67 | unit: 1,575 / 1,576 |
 
-The name in brackets was the `build/match-linked/` directory of that recipe.
-Where the two columns differ widely, the link context is what differs; trust the
-lower one and rebuild that context. `ExecuteAnimationScript`,
+Where the two readings differ widely, the link context is what differs; trust
+the lower one and rebuild that context. `ExecuteAnimationScript`,
 `UpdateCurvedLaser`, `SummarizePlayerCameraShot` and `ActorPairTween::Step`
-were not matched by symbol in this measurement; the interpreter's last recipe
+are not matched by symbol in this measurement; the interpreter's last recipe
 reading was 13,140 of 13,288 bytes.
 
 Smaller owners at zero masked differences in the whole link, needing only
 relocation binding, stack slots or a suitable unit context:
-`RebuildBgmBuffers` `0x465CD0`, `DrawAnimationVertexFan` `0x45B820`,
-`FindBgmTrackIndex` `0x4523C0`, `TextSurfaceTransferView::ReadFromSurface`
-`0x44CA40`, `RunBgmWorkerThread` `0x4535E0`, `UpdateNumericPopups` `0x43EEE0`,
-`PauseBgmPlayback` `0x4663F0`, `ReflectBulletLeft`/`Right` `0x40A680/F0`
-(anonymous pi literal without a unique symbol), `DrawDebugTextOverlay`
-`0x402650`, `FindIdleBgmBuffer` `0x466180`, and `DrawOutlinedSurfaceText`
-`0x44C830` (four stack slot bytes).
+`BuildAnimationWorldMatrix` `0x45A830`, `DrawAnimationVertexFan` `0x45B820`,
+`TextSurfaceTransferView::ReadFromSurface` `0x44CA40`,
+`UpdateNumericPopups` `0x43EEE0`, `InitializeBulletRewardManager` `0x41F0D0`,
+`DrawDebugTextOverlay` `0x402650`, `DrawRotatedAnimationVm` `0x459D30`,
+`RemoveSceneMessage` `0x4516E0`, the three `CreateActive/Inactive*Task` helpers
+at `0x461D00`-`0x461D40`, and `DrawOutlinedSurfaceText` `0x44C830` (four stack
+slot bytes).
 
 ### Larger or further candidates
 
-| Owner | Target bytes | Whole link: bytes / diffs | Dedicated build: bytes / diffs |
+| Owner | Target bytes | Whole link: bytes / diffs | Smaller reading |
 | --- | ---: | ---: | ---: |
-| `UpdatePlayerPhoto` `0x430AD0` | 8,051 | 7,714 / 1393 | 7,779 / 1697 (`PlayerPhotoAnimation`) |
+| `UpdatePlayerPhoto` `0x430AD0` | 8,051 | 7,818 / 1451 | 7,779 / 1697 (`PlayerPhotoAnimation`) |
+| `EnemyPhoto::StepEnemyScript` `0x4670D0` | 6,952 | 7,241 / 324 | 7,273 / 957 under `/Ob1` |
 | `DisplayPlayerCameraPhotoBonuses` `0x433C20` | 6,340 | 4,737 / 2009 | 6,317 / 978 (`PlayerCameraBonusVm`) |
-| `TickPhotoEnemyMotion` `0x411210` | 4,094 | 3,961 / 519 | — |
-| `UpdatePlayerCamera` `0x437260` | 3,656 | 3,608 / 530 | 3,620 / 182 (`PlayerCameraExhaust`) |
-| `UpdateBullet` `0x407900` | 3,636 | 3,636 / 189 | 3,604 / 394 (`LineProgramNow`) |
-| `RenderDebugTextEntry` `0x401A10` | 3,124 | 3,052 / 824 | — |
-| `ExecuteStageSceneScript` `0x405440` | 3,124 | 3,052 / 398 | 3,060 / 337 (`StageSceneMeshReset`) |
-| `UpdateMusicRoom` `0x448680` | 2,396 | 2,264 / 767 | — |
-| `WinMain` `0x44DFD0` | 2,365 | 2,365 / 205 | — |
-| `LineLaserAreaView::ClearRectangle` `0x421CB0` | 2,148 | 2,233 / 258 | 2,197 / 165 (`LineLaserRect`) |
-| `InfiniteLaserAreaView::ClearRectangle` `0x423960` | 2,013 | 2,015 / 235 | 2,020 / 137 (`InfiniteLaserRect`) |
-| `UpdateStageSceneStorage` `0x403A60` | 1,806 | 1,844 / 180 | 1,853 / 155 (`StageSceneMeshReset`) |
-| `SubmitPlayerCameraPhoto` `0x4332D0` | 1,716 | 1,690 / 464 | 1,708 / 461 (`PlayerCameraExhaust`) |
-| `DrawAnimationMode6` `0x45A1A0` | 1,668 | 1,696 / 378 | — |
-| `LineLaserAreaView::ApplyArea` `0x4229D0` | 1,517 | 1,531 / 162 | 1,533 / 100 (`LineLaserRect`) |
-| `CullStageSceneObject` `0x4049B0` | 1,503 | 1,501 / 225 | — |
-| `CurvedLaserInitializationView::Initialize` `0x425240` | 1,490 | 1,304 / 329 | — |
-| `RenderAnimationVm` `0x45B920` | 1,392 | 1,352 / 371 | 1,336 / 461 (`AnimationWarpDraw`) |
-| `ConsumeSceneAssets` `0x443290` | 1,306 | 1,249 / 159 | 1,214 / 257 (`RuntimeEntryInputGraph`) |
-| `DispatchAudioCommands` `0x452CE0` | 1,292 | 1,328 / 88 | — |
-| `TickSceneLifecycle` `0x41DA00` | 1,276 | 1,225 / 195 | — |
+| `TickPhotoEnemyMotion` `0x411210` | 4,094 | 4,081 / 413 | — |
+| `UpdatePlayerCamera` `0x437260` | 3,656 | 3,628 / 430 | 3,620 / 182 (`PlayerCameraExhaust`) |
+| `UpdateBullet` `0x407900` | 3,636 | 3,668 / 248 | small context: 3,636 / 229 |
+| `RenderDebugTextEntry` `0x401A10` | 3,124 | 3,064 / 747 | — |
+| `ExecuteStageSceneScript` `0x405440` | 3,124 | 3,040 / 406 | 3,060 / 337 (`StageSceneMeshReset`) |
+| `UpdateMusicRoom` `0x448680` | 2,396 | 2,332 / 323 | — |
+| `WinMain` `0x44DFD0` | 2,365 | 2,365 / 114 | — |
+| `LineLaserAreaView::ClearRectangle` `0x421CB0` | 2,148 | 2,253 / 256 | 2,197 / 165 (`LineLaserRect`) |
+| `InfiniteLaserAreaView::ClearRectangle` `0x423960` | 2,013 | 2,010 / 204 | unit: 2,004 / 2,013 |
+| `UpdateStageSceneStorage` `0x403A60` | 1,806 | 1,843 / 158 | 1,853 / 155 (`StageSceneMeshReset`) |
+| `SubmitPlayerCameraPhoto` `0x4332D0` | 1,716 | 1,687 / 432 | 1,708 / 461 (`PlayerCameraExhaust`) |
+| `DrawAnimationMode6` `0x45A1A0` | 1,668 | 1,696 / 379 | — |
+| `CurvedLaserProgramView::AdvanceProgram` `0x426A20` | 1,571 | 1,592 / 87 | 1,620 / 69 (`CurvedProgram`) |
+| `LineLaserAreaView::ApplyArea` `0x4229D0` | 1,517 | 1,532 / 165 | 1,533 / 100 (`LineLaserRect`) |
+| `CullStageSceneObject` `0x4049B0` | 1,503 | 1,496 / 222 | — |
+| `CurvedLaserInitializationView::Initialize` `0x425240` | 1,490 | 1,303 / 325 | — |
+| `RenderAnimationVm` `0x45B920` | 1,392 | 1,368 / 341 | — |
+| `ConsumeSceneAssets` `0x443290` | 1,306 | 1,278 / 181 | — |
+| `TickSceneLifecycle` `0x41DA00` | 1,276 | 1,224 / 195 | — |
+| `CurvedLaserCaptureView::Capture` `0x427350` | 1,189 | 1,199 / 232 | — |
 | `MainMenuWorkerView::Tick` `0x40D950` | 1,196 | 1,130 / 178 | — |
-| `CurvedLaserCaptureView::Capture` `0x427350` | 1,189 | 1,191 / 261 | — |
-| `InitializeSceneMessage` `0x4517D0` | 1,168 | 408 / 366 | — |
-| `UpdateBulletRewards` `0x41F3E0` | 1,134 | 1,020 / 229 | 1,021 / 219 (`BulletRewardDraw`) |
-| `CalculateUnsnappedAnimationQuad` `0x459560` | 1,081 | 1,106 / 87 | — |
-| `EvaluateCurvedLaserFirstPoint` `0x425E90` | 1,065 | 1,098 / 130 | 1,101 / 115 (`CurvedProgram`) |
-| `UpdateRuntimeSceneAux` `0x41EA80` | 1,064 | 968 / 111 | — |
-| `InitializePlayerCamera` `0x436E50` | 1,031 | 1,061 / 174 | — |
-| `ReleasePlayerCamera` `0x438C00` | 1,005 | 939 / 126 | 964 / 100 (`PlayerCameraExhaust`) |
-
+| `InitializeSceneMessage` `0x4517D0` | 1,168 | 344 / 348 | — |
+| `UpdateBulletRewards` `0x41F3E0` | 1,134 | 1,018 / 222 | — |
+| `EvaluateCurvedLaserFirstPoint` `0x425E90` | 1,065 | 1,101 / 117 | 1,101 / 115 (`CurvedProgram`) |
+| `UpdateRuntimeSceneAux` `0x41EA80` | 1,064 | 1,040 / 92 | — |
+| `InitializePlayerCamera` `0x436E50` | 1,031 | 1,103 / 188 | — |
+| `ReflectLineLaser` `0x421160` | 974 | 873 / 91 | 879 / 63 (`PlayerPhotoAnimation`) |
 
 Older resume points for some of these:
 
@@ -173,7 +213,7 @@ Older resume points for some of these:
 | --- | --- |
 | `ExecuteAnimationScript` `0x454430` | `bonus/exec.json` with `src/AnimationScriptExecute.cpp`; `tools/percase.py`, `tools/layout.py`. See the notes below the table |
 | `DisplayPlayerCameraPhotoBonuses` `0x433C20` | `bonus/full.json` + `bonus/entry.cpp`; frame and row structure match; the create helper takes id/manager in EDI/ESI where native has ESI/EDI, which rotates the display registers |
-| `UpdateBullet` `0x407900` | `bullet-update/frontier/spawn-first.json`; candidate frame is smaller (native keeps one more 12-byte vector and one dword) |
+| `UpdateBullet` `0x407900` | `bullet-update/frontier/small-context.json` (see above) |
 | `ExecuteStageSceneScript` `0x405440` | `gpt-web/execute-stage-scene-script-order.json`; both switch tables and two EH delete actions remain in scope |
 | `UpdateMusicRoom` `0x448680` | `audio-exact/music/current.json`; four states and their switch entries |
 | `WinMain` `0x44DFD0` | `runtime-entry/entry-input-graph.json`; three trace calls should share the native tail |
@@ -206,7 +246,9 @@ program (`0x420B50`, 1,548 bytes) are exact. Recipes are in
   has not been retried with the forms that matched the straight program.
 - `ClearRectangle` (`0x421CB0`, `0x423960`;
   `clear-{line,infinite}-laser-rectangle.json`) and the three `ApplyArea`
-  owners are complete but non-exact source. In the two `ClearRectangle`
+  owners are complete but non-exact source. Appending split lasers through one
+  inline helper brought the straight infinite laser's `ApplyArea` and
+  `ClearRectangle` to within 1 and 9 bytes of native length. In the two `ClearRectangle`
   candidates the effect spawns and object layout agree; open are the prologue
   parameter loads, the frame size and some x87 operand orders.
   `ClearLasersInPhoto` calls `ClearRectangle` through vtable slot `+0x18`.
@@ -239,7 +281,7 @@ a 152-entry pointer table (`0x4172A8`), a 357-byte raw opcode map (`0x417508`,
 name table slots, not raw opcodes. Separate GS/EH free action (`0x495EC0`),
 handler (`0x495ECE`) and FuncInfo (`0x4AA7D8`) remain unmatched.
 
-The figures in this section were not re-measured for the 2026-12-23 handoff.
+The figures in this section were not re-measured for this handoff.
 Local folder `D=.analysis/player-photo-update/enemy-frontier/high-dispatch`:
 
 | Build | Recipe relative to `D` | Whole owner / executable bytes | Main entries | Address-field inventory |
@@ -297,7 +339,8 @@ Preserve these verified properties when revising cases:
 `EnemyPhoto::StepEnemyScript` (`0x4670D0`, 6,952 bytes,
 `SecondaryScriptExecute.cpp`) is the VM below the enemy high script. Its stack
 helpers, subroutine call, child creation and the small owners around them are
-exact. The unit is `.analysis/ecl/unit.json` (plain `/O2`).
+exact. The unit is `.analysis/ecl/unit.json` (plain `/O2`). The whole link of
+2026-12-24 reads 7,241 bytes and 324 differing instructions.
 
 - A candidate under `/Ob1` sits at 7,273 bytes with 957 differing instructions,
   159 when stack offsets are ignored; the slots are the native set, permuted.
@@ -329,6 +372,16 @@ ordinary COFF.
 ## Matching techniques
 
 Source forms that closed real differences on this target:
+
+- `__asm` written in a function body stops VC9 from sharing floating-point
+  subexpressions in that whole function; the same block inside a
+  `__forceinline` helper does not. The shape draws need it: with a helper every
+  `sine * height` is computed once and spilled, natively each corner recomputes
+  it. Writing corner offsets with negated widths instead adds `fchs`, and
+  `#pragma fenv_access(on)` also stops the reuse of the constants 0 and 1, which
+  the target does reuse.
+- One more copy of a returned `AnimationVmId` (`unsigned int value = ...;
+  AnimationVmId id(value);`) reproduced a native temporary in `UpdateBullet`.
 
 - The vector class has the shape of `D3DXVECTOR3` (`src/CameraVector.hpp`): a
   plain base struct, user-provided constructors and forced-inline operators
@@ -416,6 +469,9 @@ Source forms that closed real differences on this target:
   raised the whole link from 231 to 279 zero-difference matched owners. When
   the whole link disagrees with a unit that matches, relink subsets of the
   objects in `build/match-linked/Whole` to find the unit responsible.
+- Call the callee's real neighbours before judging a thunk: the animation
+  manager draw entries differ only because the renderer below them is not yet
+  in its native convention.
 - A linked comparison needs a public symbol for every data reference. LTCG
   leaves file-local `const double` objects anonymous; `AngleMath.cpp` gives
   its two constants external linkage for this reason.
@@ -459,22 +515,21 @@ Source forms that closed real differences on this target:
 
 ### Whole-source diagnostic link
 
-`.analysis/whole-program/all.json` compiles every source (about 15 minutes on
-one CPU; 413 support sources on 2026-12-23). `cold_link` then fails with no linker output, because the objects
-exceed the command line; link the compiled objects with a response file and
-evaluate every inventory owner:
+`.analysis/whole-program/all.json` compiles every source (419 support sources
+on 2026-12-24). The dispatch build then fails with no linker output, because the
+objects exceed the command line; `link.py` links the compiled objects with a
+response file, and `eval.py` ranks every inventory owner.
 
 ```sh
-TH125_DISPATCH_BUILD=Whole timeout 3600 taskset -c 5 scripts/repo-python .analysis/vm-interrupt/dispatch-build.py .analysis/whole-program/all.json  # ends in ValueError
-taskset -c 5 scripts/repo-python .analysis/whole-program/link.py build/match-linked/Whole WinMain@16
-taskset -c 5 scripts/repo-python .analysis/whole-program/eval.py build/match-linked/Whole    # stack offsets ignored
+.analysis/whole-program/rebuild.sh     # all of the above into rank.txt
 taskset -c 5 scripts/repo-python .analysis/whole-program/strict.py build/match-linked/Whole  # stack offsets compared
 ```
 
-Add new source files to `all.json` before building. Copying it to
-`build/match-linked/Whole/unit.json` lets `relink.py` and `variants.py` retry
-one source against the whole link in about a minute. Use it to find leads;
-acceptance units still need their own small recipe.
+Add new source files to `all.json` before building. Afterwards
+`.analysis/tools/compile_into.py SOURCE...` plus `whole-program/link.py`, or
+`relink.py` / `variants.py` on `build/match-linked/Whole`, retry single sources
+in about a minute. Use it to find leads; acceptance units still need their own
+small recipe.
 
 Use TH12/TH11 twins as source/ABI leads (`scripts/scan-twins.py`), not as an
 acceptance oracle. 707 reviewed runtime-library rows were classified using
@@ -492,7 +547,9 @@ experiments, some superseded) remain searchable with
 `db908e1`. Start with the current ledgers before relying on an old statement.
 
 Retired linked-build archives, compiler outputs, one-off variant scripts and old
-cleanup inventories were removed; `build/` was emptied again on 2026-12-23.
+cleanup inventories were removed; `build/` was emptied again on 2026-12-24,
+together with compiler logs, disassembly dumps and allocator-trace directories
+under `.analysis/`.
 Selected comparison reports and probe records are under
 `.analysis/paused-checkpoints/`; resume recipes and fixture source are still in
 their original scratch directories. Older local notes can name deleted outputs

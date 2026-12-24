@@ -199,12 +199,10 @@ Maintain these target-specific behaviors:
   uniform scale, and reads next-draw after the renderer. Callback mutations
   of that link are observable.
 
-Exact selectors include polar acceleration, top/bottom reflection, extra
-displacement, capture restore, retirement and manager update/tick. Left/right
-reflection were diagnostic-zero with attested anonymous pi literals, but lack
-canonical unique symbol binding; no exact credit. Manager draw's register
-differences are parked. Captured selection and the waiting/special step are
-exact. Use the manifest/ledgers for exact counts, not source-function totals.
+Exact selectors include polar acceleration, all four reflections, extra
+displacement, capture restore, retirement and manager update/tick. The bucket
+draw and its registered callback remain candidates. Captured selection and the
+waiting/special step are exact. Use the manifest/ledgers for exact counts, not source-function totals.
 
 ## Rendering contracts
 
