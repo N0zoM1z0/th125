@@ -1,6 +1,7 @@
 #include "AnimationVmDraw.hpp"
 #include "AnimationQuadSubmission.hpp"
 #include "MainRuntime.hpp"
+#include "AnimationShapeDraw.hpp"
 
 // Ordinary source interfaces for the renderer's private native conventions.
 int __stdcall DrawAnimationMode0(AnimationManagerView *,CreatedAnimationVmView *);
@@ -17,8 +18,6 @@ int __stdcall DrawAnimationVertexFan(CreatedAnimationVmView *,AnimationManagerVi
 void __stdcall BeginAnimationCameraMode(MainRuntimeView *);
 void __stdcall EndAnimationCameraMode(MainRuntimeView *);
 CameraVector *__stdcall AnimationRenderPosition(CameraVector *,CreatedAnimationVmView *);
-void __stdcall DrawAnimationShape14(AnimationManagerView *,float,float,float,float,float,unsigned int);
-void __stdcall DrawAnimationShape18(AnimationManagerView *,float,float,float,float,float,unsigned int,unsigned int);
 void __stdcall DrawAnimationShape19(AnimationManagerView *,float,float,float,float,float,unsigned int);
 void __stdcall DrawAnimationShape20(AnimationManagerView *,float,float,float,float,float,unsigned int,unsigned int);
 void __stdcall DrawAnimationShape15(AnimationManagerView *,float,float,float,float,unsigned int,unsigned int,unsigned int);
